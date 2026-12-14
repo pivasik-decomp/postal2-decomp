@@ -1,5 +1,21 @@
 /* 27 functions from 0x10147070 to 0x10147E9E, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
+
+undefined4 func_101477A0(int *param_1)
+{
+  int iVar1;
+  
+  iVar1 = 0;
+  do {
+    if (*param_1 != 0) {
+      return 0;
+    }
+    iVar1 = iVar1 + 1;
+    param_1 = param_1 + 1;
+  } while (iVar1 < 3);
+  return 1;
+}
 
 void func_10147A50(int a0, int a1) {
     extern int D_1015D130;
