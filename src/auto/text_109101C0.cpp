@@ -41,3 +41,8 @@ int func_1091100A(void) {
     return (int)&D_10911046;
 }
 
+int func_1091102C(void) {
+    extern int D_1091103B;
+    return (int)&D_1091103B;
+}
+
