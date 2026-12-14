@@ -13,6 +13,7 @@ static inline void appFree(void *Original) { GMalloc->Free(Original); }
 class C_102696C0 {
 public:
     void D_102019C9(void);
+    static void operator delete(void *p) { GMalloc->Free(p); }
     void *func_102696C0(u32 Flags);
 };
 
@@ -20,7 +21,7 @@ public:
 void *C_102696C0::func_102696C0(u32 Flags) {
     D_102019C9();
     if (Flags & 1) {
-        GMalloc->Free(this);
+        appFree(this);
     }
     return this;
 }
