@@ -1,5 +1,9 @@
 /* 53 functions from 0x10141000 to 0x10141FE1, found by Ghidra. */
 #include "common.h"
+struct C_10141A84 {
+    void func_10141A5B();
+};
+
 struct C_10141070 {
     void func_10141010();
 };
@@ -18,6 +22,11 @@ int func_10141000(void) {
 void func_10141070(void) {
     extern int D_1015DEE0;
     ((C_10141070*)&D_1015DEE0)->func_10141010();
+}
+
+void func_10141A84(void) {
+    extern int D_1015E00C;
+    ((C_10141A84*)&D_1015E00C)->func_10141A5B();
 }
 
 void C_10141C3D::func_10141C3D(void) {
