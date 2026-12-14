@@ -5,6 +5,7 @@ extern int D_100354A0;
 
 class UObject {
 public:
+    virtual void Dummy(void) {}
     __declspec(dllimport) int __thiscall ConditionalDestroy(void);
 };
 
@@ -17,3 +18,8 @@ class C_10022310 : public AEmitter {
 public:
     ~C_10022310(void);
 };
+
+C_10022310::~C_10022310(void) {
+    *(void **)this = &D_100354A0;
+    ConditionalDestroy();
+}
