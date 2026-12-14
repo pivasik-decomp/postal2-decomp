@@ -25,4 +25,7 @@ typedef int BOOL;
 #define NULL 0
 #endif
 
+/* Security cookie MSVC's /GS uses (UE2 games: __security_cookie global). */
+extern unsigned int __security_cookie;
+
 #endif
