@@ -2,6 +2,15 @@
 #include "common.h"
 #include "ghidra.h"
 
+undefined4 func_1014C60E(void)
+{
+  int func_1015444E(...);
+  int iVar1;
+  
+  iVar1 = func_1015444E();
+  return *(undefined4 *)(iVar1 + 0xc4);
+}
+
 int func_1014C841(void) {
     int func_1014B420(...);
     func_1014B420();
