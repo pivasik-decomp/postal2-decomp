@@ -1,5 +1,11 @@
 /* 32 functions from 0x101B1F40 to 0x101B2E2F, found by Ghidra. */
 #include "common.h"
+struct C_101B23C0 {
+    char pad0[0x10];
+    int unk10;
+    int func_101B23C0(void);
+};
+
 struct C_101B23B0 {
     char pad0[0xC];
     int unkC;
@@ -17,5 +23,9 @@ int func_101B2390(void) {
 
 int C_101B23B0::func_101B23B0(void) {
     return unkC;
+}
+
+int C_101B23C0::func_101B23C0(void) {
+    return unk10;
 }
 
