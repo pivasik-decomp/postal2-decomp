@@ -1,2 +1,7 @@
 /* 32 functions from 0x109101C0 to 0x109111BE, found by Ghidra. */
 #include "common.h"
+
+int func_10910276(void) {
+    extern int D_109102B2;
+    return (int)&D_109102B2;
+}
