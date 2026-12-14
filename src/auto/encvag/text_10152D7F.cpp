@@ -23,6 +23,12 @@ C_1015388F* C_1015388F::func_1015388F(void) {
 void func_10153BB4(void) {
 }
 
+void func_10153BB5(void) {
+    extern int func_10153BC1;
+    int func_10142310(...);
+    func_10142310((int)&func_10153BC1);
+}
+
 int func_10153C5B(void) {
     extern int D_101562C0;
     return (int)&D_101562C0;
