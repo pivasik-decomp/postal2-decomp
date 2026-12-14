@@ -29,3 +29,7 @@ int C_101B23C0::func_101B23C0(void) {
     return unk10;
 }
 
+int func_101B23D0(void) {
+    return 65532;
+}
+
