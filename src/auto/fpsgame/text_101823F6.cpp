@@ -11,6 +11,17 @@ void func_10182429(int a0) {
     D_101A036C = a0;
 }
 
+void func_10182443(int a0) {
+    extern int D_101A0370;
+    extern int D_101A0374;
+    extern int D_101A0378;
+    extern int D_101A037C;
+    D_101A0370 = a0;
+    D_101A0374 = a0;
+    D_101A0378 = a0;
+    D_101A037C = a0;
+}
+
 void func_10182654(int a0) {
     extern int D_101A0384;
     D_101A0384 = a0;
