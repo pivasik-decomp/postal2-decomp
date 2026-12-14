@@ -24,6 +24,13 @@ void func_10141070(void) {
     ((C_10141070*)&D_1015DEE0)->func_10141010();
 }
 
+void __stdcall func_101410C0(short a0) {
+    extern short D_1015DFE0;
+    int func_101410E0(...);
+    D_1015DFE0 = a0;
+    func_101410E0();
+}
+
 void func_10141A84(void) {
     extern int D_1015E00C;
     ((C_10141A84*)&D_1015E00C)->func_10141A5B();
