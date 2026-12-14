@@ -10,3 +10,7 @@ void C_101540C8::func_101540C8(void) {
     extern int D_101561FC;
     unk0 = (int)&D_101561FC;
 }
+
+void func_10154468(void) {
+}
+
