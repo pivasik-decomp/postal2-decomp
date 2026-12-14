@@ -5,3 +5,9 @@ void func_1037762A(void) {
     int func_10376DB4(...);
     func_10376DB4(13);
 }
+
+void func_103777A5(void) {
+    int func_10376DB4(...);
+    func_10376DB4(13);
+}
+
