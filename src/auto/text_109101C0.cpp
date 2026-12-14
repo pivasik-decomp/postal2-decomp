@@ -26,3 +26,8 @@ int func_10910ECC(void) {
     return (int)&D_10910F08;
 }
 
+int func_10910EEE(void) {
+    extern int D_10910EFD;
+    return (int)&D_10910EFD;
+}
+
