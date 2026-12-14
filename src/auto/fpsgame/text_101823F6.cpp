@@ -1,2 +1,7 @@
 /* 19 functions from 0x101823F6 to 0x10182957, found by Ghidra. */
 #include "common.h"
+
+void func_1018241C(int a0) {
+    extern int D_101A0368;
+    D_101A0368 = a0;
+}
