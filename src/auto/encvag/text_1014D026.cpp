@@ -1,5 +1,9 @@
 /* 59 functions from 0x1014D026 to 0x1014DFFE, found by Ghidra. */
 #include "common.h"
+struct C_1014D0F9 {
+    void func_1014D1EF(int);
+};
+
 struct C_1014D0BB {
     void func_1014D1EF(int);
 };
@@ -20,6 +24,11 @@ void func_1014D0C8(void) {
     extern int func_1014D0D4;
     int func_10142310(...);
     func_10142310((int)&func_1014D0D4);
+}
+
+void func_1014D0F9(void) {
+    extern int D_1015FDA0;
+    ((C_1014D0F9*)&D_1015FDA0)->func_1014D1EF(1);
 }
 
 void func_1014D106(void) {
