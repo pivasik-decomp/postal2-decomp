@@ -1,6 +1,12 @@
 /* 65 functions from 0x1014C039 to 0x1014D026, found by Ghidra. */
 #include "common.h"
 
+int func_1014C841(void) {
+    int func_1014B420(...);
+    func_1014B420();
+    return 0;
+}
+
 int func_1014CB33(void) {
     extern int D_1015A444;
     return (int)&D_1015A444;
