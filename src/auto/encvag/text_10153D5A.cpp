@@ -19,3 +19,6 @@ void func_101545B1(void) {
     func_10154295();
 }
 
+void func_10154723(void) {
+}
+
