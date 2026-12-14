@@ -3,3 +3,9 @@
 
 void func_1050B6C0(void) {
 }
+
+int func_1050B710(void) {
+    extern int D_10515158;
+    return (int)&D_10515158;
+}
+
