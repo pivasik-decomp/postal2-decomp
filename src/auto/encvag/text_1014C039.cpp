@@ -1,6 +1,12 @@
 /* 65 functions from 0x1014C039 to 0x1014D026, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+struct C_1014CE0D {
+    int unk0;
+    int unk4;
+    C_1014CE0D* func_1014CE0D(int a0);
+};
+
 
 undefined4 func_1014C60E(void)
 {
@@ -35,5 +41,12 @@ int func_1014CB33(void) {
 int func_1014CD96(void) {
     extern int D_10156558;
     return (int)&D_10156558;
+}
+
+C_1014CE0D* C_1014CE0D::func_1014CE0D(int a0) {
+    extern int D_1015691C;
+    unk0 = (int)&D_1015691C;
+    unk4 = a0;
+    return this;
 }
 
