@@ -33,6 +33,12 @@ void func_10154F15(void) {
 void func_10154F3A(void) {
 }
 
+void func_10154F3B(void) {
+    extern int func_10154F47;
+    int func_10142310(...);
+    func_10142310((int)&func_10154F47);
+}
+
 void C_10155150::func_10155150(void)
 {
   int __stdcall func_10150148(int);
