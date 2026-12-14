@@ -39,3 +39,9 @@ int func_1050B770(void) {
     return (int)&D_10515B68;
 }
 
+int __stdcall func_1050C210(int a0, int a1, int a2) {
+    extern int D_105141F0;
+    D_105141F0 = a0;
+    return 1;
+}
+
