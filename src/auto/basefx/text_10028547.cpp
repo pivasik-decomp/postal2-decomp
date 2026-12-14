@@ -1,2 +1,7 @@
 /* 28 functions from 0x10028547 to 0x10028D39, found by Ghidra. */
 #include "common.h"
+
+void func_1002867E(void) {
+    int func_1002BDAA(...);
+    func_1002BDAA(8);
+}
