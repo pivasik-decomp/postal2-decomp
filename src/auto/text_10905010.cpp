@@ -5,3 +5,9 @@ int func_10905075(void) {
     extern int D_109050B1;
     return (int)&D_109050B1;
 }
+
+int func_10905097(void) {
+    extern int D_109050A6;
+    return (int)&D_109050A6;
+}
+
