@@ -24,6 +24,12 @@ void func_10154D80(void) {
 void func_10154F14(void) {
 }
 
+void func_10154F15(void) {
+    extern int func_10154F21;
+    int func_10142310(...);
+    func_10142310((int)&func_10154F21);
+}
+
 void func_10154F3A(void) {
 }
 
