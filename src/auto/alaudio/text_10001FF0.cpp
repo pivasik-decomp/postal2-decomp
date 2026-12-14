@@ -1,5 +1,9 @@
 /* 23 functions from 0x10001FF0 to 0x100027F0, found by Ghidra. */
 #include "common.h"
+
+struct S_10001FF0 {
+    void func_10002860(void);
+};
 struct C_10002010 {
     char pad0[0xE4];
     int unkE4;
