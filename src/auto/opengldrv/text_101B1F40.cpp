@@ -46,3 +46,8 @@ int C_101B2410::func_101B2410(void) {
 void __stdcall func_101B24C0(int a0) {
 }
 
+int func_101B24D0(void) {
+    extern int D_101E5CC0;
+    return (int)&D_101E5CC0;
+}
+
