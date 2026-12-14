@@ -29,6 +29,12 @@ void func_10141A84(void) {
     ((C_10141A84*)&D_1015E00C)->func_10141A5B();
 }
 
+void func_10141A8E(void) {
+    extern int func_10141A9A;
+    int func_10142310(...);
+    func_10142310((int)&func_10141A9A);
+}
+
 void C_10141C3D::func_10141C3D(void) {
     extern int D_101562AC;
     unk0 = (int)&D_101562AC;
