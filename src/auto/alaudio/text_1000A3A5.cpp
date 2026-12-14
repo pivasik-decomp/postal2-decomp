@@ -1,2 +1,7 @@
 /* 15 functions from 0x1000A3A5 to 0x1000B326, found by Ghidra. */
 #include "common.h"
+
+int func_1000A661(void) {
+    extern int D_1000A69D;
+    return (int)&D_1000A69D;
+}
