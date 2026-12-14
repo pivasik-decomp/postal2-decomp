@@ -6,3 +6,10 @@ void func_10147A50(int a0, int a1) {
     int func_10147880(...);
     func_10147880(a0, a1, (int)&D_1015D130);
 }
+
+void func_10147A70(int a0, int a1) {
+    extern int D_1015D148;
+    int func_10147880(...);
+    func_10147880(a0, a1, (int)&D_1015D148);
+}
+
