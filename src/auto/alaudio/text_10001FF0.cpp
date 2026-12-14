@@ -16,3 +16,9 @@ int func_10002200(void) {
     return (int)&D_100151C8;
 }
 
+int __stdcall func_10002210(int a0, int a1, int a2) {
+    extern int D_100151B8;
+    D_100151B8 = a0;
+    return 1;
+}
+
