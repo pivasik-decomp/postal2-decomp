@@ -43,3 +43,6 @@ int C_101B2410::func_101B2410(void) {
     return unk14;
 }
 
+void __stdcall func_101B24C0(int a0) {
+}
+
