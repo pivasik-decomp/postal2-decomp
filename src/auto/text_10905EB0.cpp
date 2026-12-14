@@ -5,6 +5,7 @@ template <class T>
 class TArray {
 public:
     T *Data;
+    T &operator()(int i) { return Data[i]; }
 };
 
 class C_10905EB0;
@@ -20,3 +21,7 @@ public:
     int Index;
     UObject *func_10905EB0(void);
 };
+
+UObject *C_10905EB0::func_10905EB0(void) {
+    return UObject::GObjObjects.Data[Index];
+}
