@@ -16,3 +16,8 @@ int func_1000A6C4(void) {
     return (int)func_1000A700;
 }
 
+int func_1000A6E6(void) {
+    extern int D_1000A6F5;
+    return (int)&D_1000A6F5;
+}
+
