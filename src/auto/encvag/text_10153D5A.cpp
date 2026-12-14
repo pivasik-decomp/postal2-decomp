@@ -1,2 +1,12 @@
 /* 67 functions from 0x10153D5A to 0x10154D2A, found by Ghidra. */
 #include "common.h"
+struct C_101540C8 {
+    int unk0;
+    void func_101540C8(void);
+};
+
+
+void C_101540C8::func_101540C8(void) {
+    extern int D_101561FC;
+    unk0 = (int)&D_101561FC;
+}
