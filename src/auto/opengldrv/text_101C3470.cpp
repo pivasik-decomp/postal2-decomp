@@ -4,3 +4,8 @@
 int func_101C3470(void) {
     return 0;
 }
+
+int func_101C3480(void) {
+    return 1;
+}
+
