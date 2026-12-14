@@ -13,3 +13,10 @@ undefined4 func_1015171A(void)
 
 void func_1015172D(void) {
 }
+
+void func_1015172E(void) {
+    extern int func_1015173A;
+    int func_10142310(...);
+    func_10142310((int)&func_1015173A);
+}
+
