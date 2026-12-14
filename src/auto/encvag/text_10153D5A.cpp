@@ -14,3 +14,8 @@ void C_101540C8::func_101540C8(void) {
 void func_10154468(void) {
 }
 
+void func_101545B1(void) {
+    int func_10154295(...);
+    func_10154295();
+}
+
