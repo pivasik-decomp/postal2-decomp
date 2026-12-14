@@ -10,3 +10,9 @@ struct C_10002010 {
 int C_10002010::func_10002010(void) {
     return unkE4;
 }
+
+int func_10002200(void) {
+    extern int D_100151C8;
+    return (int)&D_100151C8;
+}
+
