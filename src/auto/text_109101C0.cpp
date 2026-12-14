@@ -66,3 +66,8 @@ int func_10911196(void) {
     return (int)&D_109111D2;
 }
 
+int func_109111B8(void) {
+    extern int D_109111C7;
+    return (int)&D_109111C7;
+}
+
