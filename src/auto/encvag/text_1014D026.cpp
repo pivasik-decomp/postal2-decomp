@@ -7,6 +7,12 @@ struct C_1014DE30 {
 };
 
 
+void func_1014D0C8(void) {
+    extern int func_1014D0D4;
+    int func_10142310(...);
+    func_10142310((int)&func_1014D0D4);
+}
+
 void func_1014D5A3(void) {
 }
 
