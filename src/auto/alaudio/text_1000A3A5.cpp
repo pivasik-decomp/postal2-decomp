@@ -11,3 +11,8 @@ int func_1000A683(void) {
     return (int)&D_1000A692;
 }
 
+int func_1000A6C4(void) {
+    int func_1000A700(...);
+    return (int)func_1000A700;
+}
+
