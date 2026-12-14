@@ -11,6 +11,12 @@ struct C_10002010 {
 };
 
 
+void func_10001FF0(S_10001FF0 *p) {
+    if (p != NULL) {
+        p->func_10002860();
+    }
+}
+
 int C_10002010::func_10002010(void) {
     return unkE4;
 }
