@@ -34,3 +34,8 @@ int func_1050B760(void) {
     return (int)&D_10516070;
 }
 
+int func_1050B770(void) {
+    extern int D_10515B68;
+    return (int)&D_10515B68;
+}
+
