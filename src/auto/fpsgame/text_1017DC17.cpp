@@ -1,2 +1,7 @@
 /* 28 functions from 0x1017DC17 to 0x1017E409, found by Ghidra. */
 #include "common.h"
+
+void func_1017DD4E(void) {
+    int func_1018205D(...);
+    func_1018205D(8);
+}
