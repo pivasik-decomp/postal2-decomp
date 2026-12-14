@@ -1,0 +1,2 @@
+/* 1 function from 0x1021BD70 to 0x1021BD78, found by Ghidra. */
+#include "common.h"

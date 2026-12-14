@@ -1,0 +1,2 @@
+/* 1 function from 0x10219630 to 0x10219631, found by Ghidra. */
+#include "common.h"

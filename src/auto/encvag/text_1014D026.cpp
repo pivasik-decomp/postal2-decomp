@@ -1,0 +1,2 @@
+/* 59 functions from 0x1014D026 to 0x1014DFFE, found by Ghidra. */
+#include "common.h"
