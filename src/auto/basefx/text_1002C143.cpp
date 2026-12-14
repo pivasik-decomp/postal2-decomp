@@ -15,6 +15,19 @@ undefined * func_1002C143(void)
   return (undefined *)(iVar1 + 0xc);
 }
 
+undefined * func_1002C177(void)
+{
+  int func_10028B84(...);
+  extern undefined D_10040388;
+  int iVar1;
+  
+  iVar1 = func_10028B84();
+  if (iVar1 == 0) {
+    return ((undefined *)&D_10040388);
+  }
+  return (undefined *)(iVar1 + 8);
+}
+
 void func_1002C1F1(int a0) {
     extern int D_100435D8;
     D_100435D8 = a0;
