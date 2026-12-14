@@ -1,6 +1,17 @@
 /* 53 functions from 0x1014B040 to 0x1014C039, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+struct C_1014B5BE {
+    int unk0;
+    int unk4;
+    int unk8;
+    int unkC;
+    int unk10;
+    int unk14;
+    int unk18;
+    C_1014B5BE* func_1014B5BE(int a0);
+};
+
 struct C_1014B43B {
     int unk0;
     int unk4;
@@ -21,6 +32,18 @@ C_1014B43B* C_1014B43B::func_1014B43B(int a0) {
     unk4 = 0;
     unk14 = 0;
     unk0 = (int)&D_10157284;
+    unk18 = a0;
+    return this;
+}
+
+C_1014B5BE* C_1014B5BE::func_1014B5BE(int a0) {
+    extern int D_101571B4;
+    unk4 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+    unk0 = (int)&D_101571B4;
+    unk8 = 17;
     unk18 = a0;
     return this;
 }
