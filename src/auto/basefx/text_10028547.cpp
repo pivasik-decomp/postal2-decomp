@@ -21,3 +21,8 @@ void func_10028B2D(void) {
     func_1002BF14(12);
 }
 
+void func_10028C94(void) {
+    int func_1002BF14(...);
+    func_1002BF14(13);
+}
+
