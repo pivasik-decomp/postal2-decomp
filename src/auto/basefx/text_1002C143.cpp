@@ -6,6 +6,11 @@ void func_1002C1F1(int a0) {
     D_100435D8 = a0;
 }
 
+void func_1002C41C(int a0) {
+    extern int D_100435F0;
+    D_100435F0 = a0;
+}
+
 void func_1002C77D(void) {
     int func_1002BF14(...);
     func_1002BF14(13);
