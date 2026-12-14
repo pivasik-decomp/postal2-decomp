@@ -1,6 +1,10 @@
 /* 67 functions from 0x10153D5A to 0x10154D2A, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
+struct C_1015444E {
+    void func_101541F1(int);
+};
+
 struct C_101540C8 {
     int unk0;
     void func_101540C8(void);
@@ -17,6 +21,12 @@ void func_10154373(void)
   extern undefined4 D_1015E05C;
   D_1015E05C = D_1015E05C + 1;
   return;
+}
+
+void func_1015444E(void) {
+    int func_10141B31(...);
+    extern int D_1015E060;
+    ((C_1015444E*)&D_1015E060)->func_101541F1((int)func_10141B31);
 }
 
 void func_10154468(void) {
