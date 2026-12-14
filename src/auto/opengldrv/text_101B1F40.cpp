@@ -51,3 +51,9 @@ int func_101B24D0(void) {
     return (int)&D_101E5CC0;
 }
 
+int __stdcall func_101B26E0(int a0, int a1, int a2) {
+    extern int D_101E548C;
+    D_101E548C = a0;
+    return 1;
+}
+
