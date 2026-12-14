@@ -11,3 +11,12 @@ char func_100549D0(void) {
     return D_10073431;
 }
 
+extern "C" void func_10066071(void *);
+bool func_10054A40(u8 *arg0) {
+    if (arg0 != NULL && *(void **)(arg0 + 0x130) != NULL) {
+        func_10066071(*(void **)(arg0 + 0x130));
+        *(void **)(arg0 + 0x130) = NULL;
+    }
+    return true;
+}
+
