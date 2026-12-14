@@ -1,5 +1,10 @@
 /* 44 functions from 0x10152D7F to 0x10153D5A, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
+struct C_1015350B {
+    void func_1015350B(undefined4 param_1);
+};
+
 struct C_1015388F {
     int unk0;
     C_1015388F* func_1015388F(void);
@@ -9,6 +14,15 @@ struct C_1015358E {
     C_1015358E* func_1015358E(void);
 };
 
+
+void C_1015350B::func_1015350B(undefined4 param_1)
+{
+  int in_ECX = (int)this;
+  
+  *(uint *)(in_ECX + 0xb8) = *(uint *)(in_ECX + 0xb8) | 1;
+  *(undefined4 *)(in_ECX + 0xa8) = param_1;
+  return;
+}
 
 C_1015358E* C_1015358E::func_1015358E(void) {
     return this;
