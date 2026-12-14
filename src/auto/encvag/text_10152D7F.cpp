@@ -17,3 +17,8 @@ int func_10153C5B(void) {
     return (int)&D_101562C0;
 }
 
+int func_10153D41(void) {
+    extern int D_10156460;
+    return (int)&D_10156460;
+}
+
