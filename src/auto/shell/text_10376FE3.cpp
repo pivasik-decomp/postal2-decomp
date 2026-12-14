@@ -11,6 +11,17 @@ void func_1037709E(int a0) {
     D_1038A394 = a0;
 }
 
+void func_103770B8(int a0) {
+    extern int D_1038A398;
+    extern int D_1038A39C;
+    extern int D_1038A3A0;
+    extern int D_1038A3A4;
+    D_1038A398 = a0;
+    D_1038A39C = a0;
+    D_1038A3A0 = a0;
+    D_1038A3A4 = a0;
+}
+
 void func_103772C9(int a0) {
     extern int D_1038A3AC;
     D_1038A3AC = a0;
