@@ -1,5 +1,19 @@
 /* 27 functions from 0x1017FDF2 to 0x10180C20, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
+
+undefined * func_10180086(void)
+{
+  int func_1017E254(...);
+  extern undefined D_1019A228;
+  int iVar1;
+  
+  iVar1 = func_1017E254();
+  if (iVar1 == 0) {
+    return ((undefined *)&D_1019A228);
+  }
+  return (undefined *)(iVar1 + 8);
+}
 
 void func_101803E0(void) {
     int func_101821C7(...);
