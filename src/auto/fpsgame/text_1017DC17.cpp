@@ -5,3 +5,9 @@ void func_1017DD4E(void) {
     int func_1018205D(...);
     func_1018205D(8);
 }
+
+void func_1017DD57(void) {
+    int func_101821C7(...);
+    func_101821C7(8);
+}
+
