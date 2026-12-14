@@ -8,9 +8,20 @@ public:
     virtual void Free(void *Original) = 0;
 };
 __declspec(dllimport) extern FMalloc *GMalloc;
+static inline void appFree(void *Original) { GMalloc->Free(Original); }
 
 class C_102696C0 {
 public:
     void D_102019C9(void);
     void *func_102696C0(u32 Flags);
 };
+
+#pragma optimize("s", on)
+void *C_102696C0::func_102696C0(u32 Flags) {
+    D_102019C9();
+    if (Flags & 1) {
+        GMalloc->Free(this);
+    }
+    return this;
+}
+#pragma optimize("", on)
