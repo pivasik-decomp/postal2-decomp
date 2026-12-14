@@ -9,8 +9,14 @@ public:
 
 class C_10002D20 : public FArray {
 public:
-    void func_10002D20(const int &Item);
+    int func_10002D20(const int &Item);
 };
+
+int C_10002D20::func_10002D20(const int &Item) {
+    int Index = Add(1, 4);
+    ((int *)Data)[Index] = Item;
+    return Index;
+}
 
 void __stdcall func_10002DC0(int a0, int a1, int a2) {
 }
