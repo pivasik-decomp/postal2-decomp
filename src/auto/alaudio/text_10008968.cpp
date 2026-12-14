@@ -1,2 +1,7 @@
 /* 8 functions from 0x10008968 to 0x10008E91, found by Ghidra. */
 #include "common.h"
+
+int func_10008AFF(void) {
+    extern int D_10008B3B;
+    return (int)&D_10008B3B;
+}
