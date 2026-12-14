@@ -5,3 +5,9 @@ void func_1018241C(int a0) {
     extern int D_101A0368;
     D_101A0368 = a0;
 }
+
+void func_10182429(int a0) {
+    extern int D_101A036C;
+    D_101A036C = a0;
+}
+
