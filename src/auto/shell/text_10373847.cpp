@@ -16,3 +16,8 @@ void func_10373E21(void) {
     func_10376DB4(13);
 }
 
+void func_10373F94(void) {
+    int func_10376DB4(...);
+    func_10376DB4(13);
+}
+
