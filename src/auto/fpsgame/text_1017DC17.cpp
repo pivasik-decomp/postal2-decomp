@@ -16,3 +16,8 @@ void func_1017E1F1(void) {
     func_101821C7(13);
 }
 
+void func_1017E364(void) {
+    int func_101821C7(...);
+    func_101821C7(13);
+}
+
