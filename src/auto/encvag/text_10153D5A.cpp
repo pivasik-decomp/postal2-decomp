@@ -22,3 +22,8 @@ void func_101545B1(void) {
 void func_10154723(void) {
 }
 
+void func_1015479C(void) {
+    int func_10154503(...);
+    func_10154503();
+}
+
