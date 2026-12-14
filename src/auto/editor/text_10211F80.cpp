@@ -10,3 +10,7 @@ class C_10211F80 : public FArray {
 public:
     void func_10211F80(int Slack);
 };
+
+void C_10211F80::func_10211F80(int Slack) {
+    Empty(4, Slack);
+}
