@@ -20,6 +20,5 @@ public:
 };
 
 C_10022310::~C_10022310(void) {
-    *(void **)this = &D_100354A0;
     ConditionalDestroy();
 }
