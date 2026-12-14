@@ -1,5 +1,19 @@
 /* 32 functions from 0x1002C143 to 0x1002D032, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
+
+undefined * func_1002C143(void)
+{
+  int func_10028B84(...);
+  extern undefined D_1004038C;
+  int iVar1;
+  
+  iVar1 = func_10028B84();
+  if (iVar1 == 0) {
+    return ((undefined *)&D_1004038C);
+  }
+  return (undefined *)(iVar1 + 0xc);
+}
 
 void func_1002C1F1(int a0) {
     extern int D_100435D8;
