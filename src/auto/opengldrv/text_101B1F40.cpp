@@ -4,3 +4,8 @@
 int __stdcall func_101B2330(int a0) {
     return 0;
 }
+
+int func_101B2390(void) {
+    return 2;
+}
+
