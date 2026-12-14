@@ -3,3 +3,7 @@
 
 void func_10154F14(void) {
 }
+
+void func_10154F3A(void) {
+}
+
