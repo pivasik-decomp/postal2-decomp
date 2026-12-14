@@ -53,3 +53,9 @@ void func_10154C12(void) {
     func_10142310((int)&func_10154C1E);
 }
 
+void func_10154C4A(void) {
+    extern int func_10154C56;
+    int func_10142310(...);
+    func_10142310((int)&func_10154C56);
+}
+
