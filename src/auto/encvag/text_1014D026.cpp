@@ -3,3 +3,9 @@
 
 void func_1014D5A3(void) {
 }
+
+int func_1014D5D3(void) {
+    int func_1014D5A4(...);
+    return (int)func_1014D5A4;
+}
+
