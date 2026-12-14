@@ -33,6 +33,17 @@ void func_1002C1F1(int a0) {
     D_100435D8 = a0;
 }
 
+void func_1002C20B(int a0) {
+    extern int D_100435DC;
+    extern int D_100435E0;
+    extern int D_100435E4;
+    extern int D_100435E8;
+    D_100435DC = a0;
+    D_100435E0 = a0;
+    D_100435E4 = a0;
+    D_100435E8 = a0;
+}
+
 void func_1002C41C(int a0) {
     extern int D_100435F0;
     D_100435F0 = a0;
