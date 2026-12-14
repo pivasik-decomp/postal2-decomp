@@ -8,3 +8,9 @@ struct C_101C1EE0 {
 C_101C1EE0* C_101C1EE0::func_101C1EE0(void) {
     return this;
 }
+
+void func_101C1EF0(void) {
+    int func_101C7600(...);
+    func_101C7600();
+}
+
