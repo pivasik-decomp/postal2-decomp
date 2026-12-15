@@ -6,4 +6,10 @@ extern "C" void func_1017FC2A(int, int);
 void func_1017FC19(int a0) {
     func_1017FC2A(a0, 0);
 }
+
+extern "C" void func_1017FD15(int, int);
+void func_1017FD04(int a0) {
+    func_1017FD15(a0, 0);
+}
+
 #pragma optimize("", on)
