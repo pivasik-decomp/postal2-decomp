@@ -1,5 +1,15 @@
 /* 53 functions from 0x1014B040 to 0x1014C039, found by Ghidra. */
 #include "common.h"
+
+extern "C" int func_1015171A(void);
+extern "C" void __stdcall func_1015502C(int);
+
+struct C_1014BA1D {
+    u8 pad0[0x1C];
+    int unk1C;
+    void func_1014BCED(void);
+    void func_1014BA1D(void);
+};
 #include "ghidra.h"
 struct C_1014B5BE {
     int unk0;
