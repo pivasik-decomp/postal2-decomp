@@ -11,3 +11,6 @@ class C_100221D0 : public AEmitter {
 public:
     C_100221D0(void);
 };
+
+C_100221D0::C_100221D0(void) {
+}
