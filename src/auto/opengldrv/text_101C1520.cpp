@@ -21,6 +21,10 @@ struct C_101C1EE0 {
 };
 
 
+UTerrainMaterial *func_101C1580(UObject *Src) {
+    return Src && Src->IsA(UTerrainMaterial::StaticClass()) ? (UTerrainMaterial *)Src : NULL;
+}
+
 C_101C1EE0* C_101C1EE0::func_101C1EE0(void) {
     return this;
 }
