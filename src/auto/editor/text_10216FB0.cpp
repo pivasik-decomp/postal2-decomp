@@ -11,3 +11,7 @@ public:
     __declspec(dllimport) static UObject * __cdecl StaticFindObjectChecked(
         UClass *Class, UObject *InOuter, const wchar_t *Name, int ExactClass);
 };
+
+UClass *func_10216FB0(UObject *Outer, const wchar_t *Name, int ExactClass) {
+    return (UClass *)UObject::StaticFindObjectChecked(UClass::StaticClass(), Outer, Name, ExactClass);
+}
