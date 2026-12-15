@@ -9,3 +9,7 @@ public:
 };
 __declspec(dllimport) int __cdecl ParseObject(
     const wchar_t *Stream, const wchar_t *Match, UClass *Type, UObject *&DestRes, UObject *InParent);
+
+int func_1024C620(const wchar_t *Stream, const wchar_t *Match, UMeshAnimation *&Value, UObject *Outer) {
+    return ParseObject(Stream, Match, UMeshAnimation::StaticClass(), (UObject *&)Value, Outer);
+}
