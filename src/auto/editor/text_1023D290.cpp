@@ -10,3 +10,7 @@ struct S_1023D290 {
     virtual void f5() = 0;
     virtual void f6(int arg1) = 0;
 };
+
+void func_1023D290(S_1023D290 *arg0, int arg1) {
+    arg0->f6(arg1);
+}
