@@ -76,6 +76,23 @@ int func_1014D5D3(void) {
     return (int)func_1014D5A4;
 }
 
+extern "C" void func_10141B31(void);
+extern "C" u8 *func_101547A1(void);
+extern "C" __declspec(dllimport) int __stdcall UnhookWindowsHookEx(void *);
+extern S_1015E060 D_1015E060;
+int func_1014DA55(void) {
+    u8 *p = D_1015E060.func_101541F1((void *)func_10141B31);
+    if (*(u8 *)(func_101547A1() + 0x14) != 0 && *(void **)(p + 0x2c) != NULL) {
+        UnhookWindowsHookEx(*(void **)(p + 0x2c));
+        *(void **)(p + 0x2c) = NULL;
+    }
+    if (*(u32 *)(p + 0x14) != 0) {
+        *(u32 *)(p + 0x14) = 0;
+        return 0;
+    }
+    return 1;
+}
+
 int C_1014DE30::func_1014DE30(void) {
     return (int)&unk28;
 }
