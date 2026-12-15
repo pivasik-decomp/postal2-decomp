@@ -11,3 +11,6 @@ class C_10275B60 : public FArray {
 public:
     C_10275B60(void);
 };
+
+C_10275B60::C_10275B60(void) {
+}
