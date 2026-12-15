@@ -10,3 +10,7 @@ class C_11013EB0 : public FArray {
 public:
     int func_11013EB0(int Count);
 };
+
+int C_11013EB0::func_11013EB0(int Count) {
+    return Add(Count, 4);
+}
