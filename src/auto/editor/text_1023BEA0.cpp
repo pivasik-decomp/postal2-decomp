@@ -8,3 +8,7 @@ public:
 class UObject;
 __declspec(dllimport) int __cdecl ParseObject(
     const wchar_t *Stream, const wchar_t *Match, UClass *Type, UObject *&DestRes, UObject *InParent);
+
+int func_1023BEA0(const wchar_t *Stream, const wchar_t *Match, UClass *&Value, UObject *Outer) {
+    return ParseObject(Stream, Match, UClass::StaticClass(), (UObject *&)Value, Outer);
+}
