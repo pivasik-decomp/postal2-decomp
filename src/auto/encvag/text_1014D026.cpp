@@ -1,5 +1,6 @@
 /* 59 functions from 0x1014D026 to 0x1014DFFE, found by Ghidra. */
 #include "common.h"
+struct S_1015E060 { u8 *func_101541F1(void *); };
 struct C_1014D175 {
     void func_1014D1EF(int);
 };
