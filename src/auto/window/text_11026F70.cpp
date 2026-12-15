@@ -9,3 +9,8 @@ public:
     void D_110015D7(void);
     C_11026F70(void);
 };
+
+C_11026F70::C_11026F70(void) {
+    D_110015D7();
+    vtbl = &D_110522A0;
+}
