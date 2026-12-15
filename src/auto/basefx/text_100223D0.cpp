@@ -1,2 +1,10 @@
 /* 1 function from 0x100223D0 to 0x100223E4, found by Ghidra. */
 #include "common.h"
+
+class FMalloc {
+public:
+    virtual void *Malloc(u32 Count, const u16 *Tag) = 0;
+    virtual void *Realloc(void *Original, u32 Count, const u16 *Tag) = 0;
+    virtual void Free(void *Original) = 0;
+};
+__declspec(dllimport) extern FMalloc *GMalloc;
