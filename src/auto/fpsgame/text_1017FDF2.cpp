@@ -2,6 +2,19 @@
 #include "common.h"
 #include "ghidra.h"
 
+undefined * func_10180052(void)
+{
+  int func_1017E254(...);
+  extern undefined D_1019A22C;
+  int iVar1;
+  
+  iVar1 = func_1017E254();
+  if (iVar1 == 0) {
+    return ((undefined *)&D_1019A22C);
+  }
+  return (undefined *)(iVar1 + 0xc);
+}
+
 undefined * func_10180086(void)
 {
   int func_1017E254(...);
