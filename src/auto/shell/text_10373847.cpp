@@ -6,6 +6,16 @@ void func_10373847(void) {
     func_10373990(0, 0, 1);
 }
 
+#pragma optimize("s", on)
+int func_1037395C(int (**pfbegin)(), int (**pfend)()) {
+  int ret = 0;
+  while (pfbegin < pfend && ret == 0) {
+    if (*pfbegin != 0)
+      ret = (**pfbegin)();
+    ++pfbegin;
+  }
+  return ret;
+}
 void func_1037397E(void) {
     int func_10376C4A(...);
     func_10376C4A(8);
