@@ -14,3 +14,7 @@ class C_102177F0 : public UCommandlet {
 public:
     C_102177F0(void) {}
 };
+
+void func_102177F0(void *X) {
+    new((EInternal *)X) C_102177F0();
+}
