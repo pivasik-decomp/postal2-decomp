@@ -3,7 +3,6 @@
 
 enum EInternal { EC_InternalUseOnlyConstructor };
 inline void * __cdecl operator new(unsigned int, EInternal *Mem) { return Mem; }
-inline void __cdecl operator delete(void *, EInternal *) {}
 
 class AEmitter {
 public:
@@ -15,3 +14,7 @@ class C_10022730 : public AEmitter {
 public:
     C_10022730(void) {}
 };
+
+void func_10022730(void *X) {
+    new((EInternal *)X) C_10022730();
+}
