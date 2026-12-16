@@ -2,6 +2,28 @@
 #include "common.h"
 #include "ghidra.h"
 
+extern "C" int __fastcall func_1014D44D(void* self);
+extern "C" void* __fastcall func_1014EA86(void* self);
+extern "C" void* __fastcall func_101529A4(void* self);
+extern "C" void __fastcall func_101529AB(void* self, void* edx, void* view, int notify);
+extern "C" __declspec(dllimport) void* __stdcall GetFocus();
+extern "C" __declspec(dllimport) int __stdcall IsChild(void* hParent, void* hWnd);
+#pragma optimize("s", on)
+int __fastcall func_101511CF(void** self, void* edx, void* a0, unsigned int a1, unsigned int a2) {
+  int r = func_1014D44D(self);
+  if (r == 3 || r == 4) return r;
+  void* pf = func_1014EA86(self);
+  if (pf) {
+    void* av = func_101529A4(pf);
+    void* foc = GetFocus();
+    if (av == self && self[7] != foc && !IsChild(self[7], foc)) {
+      ((void (__fastcall **)(void*, void*, int, void*, void*))self[0])[0xec / 4](self, 0, 1, self, self);
+    } else {
+      func_101529AB(pf, 0, self, 1);
+    }
+  }
+  return r;
+}
 undefined4 func_1015171A(void)
 {
   int func_101547A1(...);
