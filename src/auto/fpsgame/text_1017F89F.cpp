@@ -11,8 +11,10 @@ void func_1017FC19(undefined4 param_1)
 }
 
 extern "C" void func_1017FD15(int, int);
-void func_1017FD04(int a0) {
-    func_1017FD15(a0, 0);
+void func_1017FD04(undefined4 param_1)
+{
+  func_1017FD15(param_1,0);
+  return;
 }
 
 #pragma optimize("", on)
