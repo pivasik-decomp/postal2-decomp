@@ -36,8 +36,9 @@ undefined4 func_101C3470(void)
   return 0;
 }
 
-int func_101C3480(void) {
-    return 1;
+undefined4 func_101C3480(void)
+{
+  return 1;
 }
 
 void __stdcall func_101C3B90(int a0, int a1) {
