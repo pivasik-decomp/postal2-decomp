@@ -5,3 +5,40 @@ void func_1002E26C(void) {
     int func_1002852B(...);
     func_1002852B(2);
 }
+
+#pragma optimize("s", on)
+extern "C" void func_1002BDAA(int);
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
+void func_1002E5A7(int a0, u8 *a1) {
+    if (a0 < 0x14) {
+        func_1002BDAA(a0 + 0x10);
+        *(u32 *)(a1 + 0xc) |= 0x8000;
+        return;
+    }
+    EnterCriticalSection(a1 + 0x20);
+}
+
+#pragma optimize("s", on)
+extern "C" int* __cdecl func_1002C177();
+extern "C" void __cdecl func_1002BD6F();
+int func_1002E71A(wchar_t* dst, unsigned int sizeInWords, const wchar_t* src) {
+  if (!dst || !sizeInWords || !src) {
+    *dst = 0;
+    *func_1002C177() = 0x16;
+    func_1002BD6F();
+    return 0x16;
+  }
+  wchar_t* p = dst;
+  unsigned int avail = sizeInWords;
+  while ((*p++ = *src++) != 0 && --avail > 0) {}
+  if (avail == 0) {
+    *dst = 0;
+    *func_1002C177() = 0x22;
+    func_1002BD6F();
+    return 0x22;
+  }
+  return 0;
+}
+
+#pragma optimize("", on)
+
