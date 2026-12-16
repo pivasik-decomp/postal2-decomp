@@ -11,3 +11,6 @@ class C_10022170 : public AEmitter {
 public:
     C_10022170(const C_10022170 &Other);
 };
+
+C_10022170::C_10022170(const C_10022170 &Other) : AEmitter(Other) {
+}
