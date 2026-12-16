@@ -59,6 +59,24 @@ void func_1002C8F8(void) {
     func_1002BF14(13);
 }
 
+extern "C" long __stdcall InterlockedIncrement(long*);
+extern "C" int _D_100408B4;
+extern "C" long __cdecl _InterlockedIncrement(long volatile*);
+#pragma optimize("s", on)
+#pragma intrinsic(_InterlockedIncrement)
+void func_1002CCD8(int* p) {
+  _InterlockedIncrement((long*)p);
+  if (p[0x1e]) _InterlockedIncrement((long*)p[0x1e]);
+  if (p[0x20]) _InterlockedIncrement((long*)p[0x20]);
+  if (p[0x1f]) _InterlockedIncrement((long*)p[0x1f]);
+  if (p[0x22]) _InterlockedIncrement((long*)p[0x22]);
+  for (int i = 0; i < 6; i++) {
+    int* s = p + 4 + i * 4;
+    if (s[1] != (int)&_D_100408B4 && s[3]) _InterlockedIncrement((long*)s[3]);
+    if (s[0] != 0 && s[2]) _InterlockedIncrement((long*)s[2]);
+  }
+  _InterlockedIncrement((long*)(p[0x27] + 0xb0));
+}
 void func_1002CFDE(void) {
     int func_1002BF14(...);
     func_1002BF14(12);
