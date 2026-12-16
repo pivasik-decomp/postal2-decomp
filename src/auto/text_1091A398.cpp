@@ -4,6 +4,8 @@ extern "C" __declspec(dllimport) int __stdcall IsDebuggerPresent(void);
 extern "C" void __cdecl __crt_debugger_hook(int);
 extern "C" int __cdecl ___crtUnhandledException(int);
 extern "C" void __cdecl ___crtTerminateProcess(unsigned int);
+extern "C" __declspec(dllimport) int __stdcall RtlCreateUnicodeString(void *, const wchar_t *, unsigned short);
+
 #include "common.h"
 
 void func_1091AD20(void) {
