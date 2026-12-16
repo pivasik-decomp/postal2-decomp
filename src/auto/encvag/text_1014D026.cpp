@@ -80,6 +80,7 @@ extern "C" void func_10141B31(void);
 extern "C" u8 *func_101547A1(void);
 extern "C" __declspec(dllimport) int __stdcall UnhookWindowsHookEx(void *);
 extern S_1015E060 D_1015E060;
+#pragma optimize("s", on)
 int func_1014DA55(void) {
     u8 *p = D_1015E060.func_101541F1((void *)func_10141B31);
     if (*(u8 *)(func_101547A1() + 0x14) != 0 && *(void **)(p + 0x2c) != NULL) {
@@ -92,7 +93,7 @@ int func_1014DA55(void) {
     }
     return 1;
 }
-
+#pragma optimize("", on)
 int C_1014DE30::func_1014DE30(void) {
     return (int)&unk28;
 }
