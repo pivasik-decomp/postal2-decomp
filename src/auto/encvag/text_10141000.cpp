@@ -47,3 +47,12 @@ void C_10141C3D::func_10141C3D(void) {
     unk0 = (int)&D_101562AC;
 }
 
+#pragma optimize("s", on)
+extern "C" __declspec(dllimport) long __stdcall TabbedTextOutA(void*, int, int, const char*, int, int, int*, int);
+#pragma optimize("s", on)
+int* __fastcall func_10141D22(void** self, void* edx, int* out, int x, int y, const char* s, int len, int nTab, int* pTab, int nTabOrigin) {
+  long r = TabbedTextOutA(self[1], x, y, s, len, nTab, pTab, nTabOrigin);
+  out[0] = (short)r;
+  out[1] = (short)((unsigned long)r >> 16);
+  return out;
+}
