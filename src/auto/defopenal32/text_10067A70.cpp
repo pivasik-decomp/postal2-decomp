@@ -47,3 +47,6 @@ void func_10068297(void) {
     int func_100682A6(...);
     func_100682A6(0, 0, 1);
 }
+
+void func_10068679(const char* cmdstart, char** argv, char* args, int* numargs, int* numchars) {}
+
