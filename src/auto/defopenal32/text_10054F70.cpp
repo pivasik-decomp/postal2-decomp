@@ -17,3 +17,22 @@ void func_100557B0(undefined4 param_1)
   func_10060FD0(iVar1);
   return;
 }
+
+void _func_10055CA0(void)
+{
+  int func_10061850(...);
+  void func_10060FC0(...);
+  void func_10060FD0(...);
+  void func_100557B0(...);
+  int context;
+
+  context = func_10061850();
+  if (context != 0) {
+    func_10060FC0(context);
+    func_100557B0(0xa002);
+    func_10060FD0(context);
+    return;
+  }
+  func_100557B0(0xa004);
+}
+
