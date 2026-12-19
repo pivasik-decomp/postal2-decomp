@@ -37,13 +37,13 @@ void _func_10056E00(char *s, int param, int value) {
             func_10060FD0(context);
             return;
         }
-        if (*(float *)(s + (param * 3 - 0x3003) * 8) == (float)value) {
-            func_10060FD0(context);
-            return;
+        if (*(float *)(s + (param * 3 - 0x3003) * 8) != (float)value) {
+            *(float *)(s + (param * 3 - 0x3003) * 8) = (float)value;
+            flags = *(unsigned int *)(s + 0xc2c) | 0x100;
+            break;
         }
-        *(float *)(s + (param * 3 - 0x3003) * 8) = (float)value;
-        flags = *(unsigned int *)(s + 0xc2c) | 0x100;
-        break;
+        func_10060FD0(context);
+        return;
     case 0x202:
         if (value != 0 && value != 1) {
             func_100557B0(0xa003);
@@ -97,9 +97,9 @@ void _func_10056E00(char *s, int param, int value) {
             --*(int *)(s + 0xc14);
             node = *(char **)(s + 0xc10);
         }
+        *(unsigned int *)(s + 0xc2c) |= 0x10000;
         *(int *)(s + 0xc20) = count;
         *(int *)(s + 0xc1c) = size;
-        *(unsigned int *)(s + 0xc2c) |= 0x10000;
         func_10062130(context, 1, s);
         if (value != 0) {
             node = (char *)func_10065C30(0x10);
@@ -110,9 +110,9 @@ void _func_10056E00(char *s, int param, int value) {
             *(char **)(s + 0xc10) = node;
             *(int *)(s + 0xc14) = 1;
             ++*(int *)(value + 0x1c);
+            *(unsigned int *)(s + 0xc2c) |= 0x8000;
             *(int *)(s + 0xc1c) = *(int *)(value + 8);
             *(int *)(s + 0xc20) = 1;
-            *(unsigned int *)(s + 0xc2c) |= 0x8000;
             func_10062130(context, 1, s);
         }
         *(int *)(s + 0xc18) = 0;
