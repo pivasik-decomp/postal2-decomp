@@ -26,10 +26,21 @@ extern "C" int(__stdcall *const _imp__IsBadCodePtr)(void *lpfn);
 
 int func_10147F80(const void *ptr, unsigned int size)
 {
-  int ok;
+  int bad = _imp__IsBadReadPtr(ptr, size);
+  int ok = TRUE;
 
-  ok = TRUE;
-  if (__imp__IsBadReadPtr(ptr, size))
+  if (bad)
     ok = FALSE;
   return ok;
 }
+
+void func_101451F0(int, ...);
+void func_10149270(int, ...);
+void func_10142BB0(int, ...);
+void func_10147FE0(void)
+{
+  func_101451F0(10);
+  func_10149270(0x16);
+  func_10142BB0(3);
+}
+
