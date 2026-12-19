@@ -9,6 +9,13 @@ extern int *D_10161380[];
 extern int D_1015D170[];
 extern int D_1015D1D0[];
 
+extern int D_101601EC;
+extern void *D_101602D8;
+extern void *D_1015AA1C;
+void func_101486F0(void *p);
+void func_10142CE0(void *p);
+int func_10148370(void *p);
+
 int *func_10146990(int, int);
 void func_10142630(int status);
 
