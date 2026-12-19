@@ -20,12 +20,16 @@ extern "C" int(__stdcall *const __imp__IsBadReadPtr)(const void *lp, unsigned in
 extern "C" int(__stdcall *const __imp__IsBadWritePtr)(void *lp, unsigned int ucb);
 extern "C" int(__stdcall *const __imp__IsBadCodePtr)(void *lpfn);
 
+extern "C" int(__stdcall *const _imp__IsBadReadPtr)(const void *lp, unsigned int ucb);
+extern "C" int(__stdcall *const _imp__IsBadWritePtr)(void *lp, unsigned int ucb);
+extern "C" int(__stdcall *const _imp__IsBadCodePtr)(void *lpfn);
+
 int func_10147F80(const void *ptr, unsigned int size)
 {
   int ok;
 
   ok = TRUE;
-  if (IsBadReadPtr(ptr, size))
+  if (__imp__IsBadReadPtr(ptr, size))
     ok = FALSE;
   return ok;
 }
