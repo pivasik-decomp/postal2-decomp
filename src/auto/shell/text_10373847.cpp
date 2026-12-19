@@ -36,6 +36,19 @@ void func_10373E2D(void) {
     func_10376DB4(12);
 }
 
+void func_10373E36(int param_1) {
+    extern int D_10387030;
+    int func_10376413(int);
+    void func_10376432(int, int);
+    void __stdcall func_10373D01(int);
+    if (D_10387030 != -1) {
+        if (param_1 == 0)
+            param_1 = func_10376413(D_10387030);
+        func_10376432(D_10387030, 0);
+        func_10373D01(param_1);
+    }
+}
+
 void func_10373F94(void) {
     int func_10376DB4(...);
     func_10376DB4(13);
