@@ -10218,6 +10218,9 @@
   "src/auto/encvag/text_10149230.cpp": [
     "/Oy-"
   ],
+  "src/auto/encvag/text_10149270.cpp": [
+    "/Oa"
+  ],
   "src/auto/encvag/text_1014FEEE.cpp": [
     "/Oy-"
   ],
@@ -10765,7 +10768,10 @@
     "/Oy-"
   ],
   "src/auto/fpsgame/text_1017DC17.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/Os",
+    "/O1",
+    "/Ob1"
   ],
   "src/auto/fpsgame/text_1017E738.cpp": [
     "/Oy-"
