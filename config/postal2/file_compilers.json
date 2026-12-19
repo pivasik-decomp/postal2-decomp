@@ -1,6 +1,5 @@
 {
   "src/auto/defopenal32/text_10054F70.cpp": "6.0",
-  "src/auto/defopenal32/text_10055F50.cpp": "6.0",
   "src/auto/defopenal32/text_10056E00.cpp": "6.0",
   "src/auto/defopenal32/text_100576F0.cpp": "9.0SP1",
   "src/auto/defopenal32/text_100674DB.cpp": "6.0",
@@ -8,6 +7,7 @@
   "src/auto/encvag/text_10146D10.cpp": "6.0",
   "src/auto/encvag/text_10146F30.cpp": "6.0",
   "src/auto/encvag/text_10147070.cpp": "7.0",
+  "src/auto/encvag/text_10147EA0.cpp": "6.0",
   "src/auto/encvag/text_1014B040.cpp": "6.0",
   "src/auto/encvag/text_1014C039.cpp": "6.0",
   "src/auto/encvag/text_1014D026.cpp": "6.0",
