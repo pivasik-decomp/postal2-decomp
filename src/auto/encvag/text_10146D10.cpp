@@ -15,6 +15,18 @@ extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int 
                                                                   char *lpMultiByteStr, int cbMultiByte,
                                                                   const char *lpDefaultChar, int *lpUsedDefaultChar);
 
+extern "C" int(__stdcall *const __imp__LCMapStringA)(unsigned int Locale, unsigned long dwMapFlags,
+                                                     const char *lpSrcStr, int cchSrc, char *lpDestStr, int cchDest);
+extern "C" int(__stdcall *const __imp__LCMapStringW)(unsigned int Locale, unsigned long dwMapFlags,
+                                                     const void *lpSrcStr, int cchSrc, void *lpDestStr, int cchDest);
+extern "C" int(__stdcall *const __imp__MultiByteToWideChar)(unsigned int CodePage, unsigned long dwFlags,
+                                                             const char *lpMultiByteStr, int cbMultiByte,
+                                                             void *lpWideCharStr, int cchWideChar);
+extern "C" int(__stdcall *const __imp__WideCharToMultiByte)(unsigned int CodePage, unsigned long dwFlags,
+                                                             const void *lpWideCharStr, int cchWideChar,
+                                                             char *lpMultiByteStr, int cbMultiByte,
+                                                             const char *lpDefaultChar, int *lpUsedDefaultChar);
+
 extern int D_101601D4;
 extern int D_101601F0;
 extern char D_101582F8;
@@ -29,14 +41,14 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
 {
     int retval;
     int cchWide;
-    wchar_t *wide_str;
-    wchar_t *dest_str = NULL;
+    u16 *wide_str;
+    u16 *dest_str = NULL;
 
     if (D_101601D4 == 0) {
         if (LCMapStringA(0, 0x100, &D_101582F8, 1, NULL, 0) != 0)
             D_101601D4 = 2;
         else {
-            if (LCMapStringW(0, 0x100, (wchar_t *)&D_101582FC, 1, NULL, 0) == 0)
+            if (LCMapStringW(0, 0x100, &D_101582FC, 1, NULL, 0) == 0)
                 return 0;
             D_101601D4 = 1;
         }
@@ -58,7 +70,7 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
     if (cchWide == 0)
         return 0;
 
-    wide_str = (wchar_t *)func_10142E60(cchWide * 2);
+    wide_str = (u16 *)func_10142E60(cchWide * 2);
     if (wide_str == NULL)
         return 0;
 
@@ -73,11 +85,11 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
         if (cchDest != 0) {
             if (retval > cchDest)
                 goto error;
-            if (LCMapStringW(Locale, dwMapFlags, wide_str, cchWide, (wchar_t *)lpDestStr, cchDest) == 0)
+            if (LCMapStringW(Locale, dwMapFlags, wide_str, cchWide, lpDestStr, cchDest) == 0)
                 goto error;
         }
     } else {
-        dest_str = (wchar_t *)func_10142E60(retval * 2);
+        dest_str = (u16 *)func_10142E60(retval * 2);
         if (dest_str == NULL)
             goto error;
         if (LCMapStringW(Locale, dwMapFlags, wide_str, cchWide, dest_str, retval) == 0)
