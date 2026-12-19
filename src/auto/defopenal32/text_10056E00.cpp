@@ -1,7 +1,5 @@
 /* 14 functions from 0x10056E00 to 0x10057E00, found by Ghidra. */
 #include "common.h"
-static int split_anchor(int x) { return x + 1; }
-
 int func_10061850();
 void func_10060FC0(int);
 void func_10060FD0(int);
