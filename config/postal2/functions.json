@@ -356312,7 +356312,9 @@
       0
      ]
     ]
-   },
+   }
+  ],
+  "encvag/text_10146F30": [
    {
     "name": "_func_10146F30",
     "addr": 269774640,
@@ -690909,6 +690911,7 @@
   "D_1115BAB0": "UWindowsViewport::Joystick",
   "D_1115BAB4": "UWindowsViewport::JoystickCaps",
   "D_1115BAE8": "UWindowsViewport::PrivateStaticClass",
+  "func_10001770": "C_10001770::~C_10001770",
   "func_10001FF0": "UALAudioSubsystem::InternalConstructor",
   "func_10002010": "UALAudioSubsystem::LowQualitySound",
   "func_10002200": "UALAudioSubsystem::StaticClass",
@@ -691042,6 +691045,7 @@
   "func_10021770": "AFluid::execVectorsInFuzz",
   "func_10021940": "AP2Emitter::execThickLineCylinderCollide",
   "func_10021BA0": "AP2Emitter::execFireHurtRadius",
+  "func_10022170": "C_10022170::C_10022170",
   "func_100221D0": "C_100221D0::C_100221D0",
   "func_10022310": "C_10022310::~C_10022310",
   "func_100226C0": "AFluid::InternalConstructor",
@@ -691399,6 +691403,7 @@
   "func_101C1100": "UOpenGLRenderDevice::UnSetRes",
   "func_101C1270": "UOpenGLRenderDevice::Unlock",
   "func_101C1310": "UOpenGLRenderDevice::UpdateGamma",
+  "func_101C7710": "C_101C7710::~C_101C7710",
   "func_101CB110": "FRoQMovie::PreRender",
   "func_101CB116": "FRoQMovie::GetHeight",
   "func_101CB11C": "FRoQMovie::GetWidth",
@@ -691410,6 +691415,14 @@
   "func_101CB140": "FRoQMovie::StopAtEnd",
   "func_101CB146": "FRoQMovie::StopNow",
   "func_10208AF0": "C_10208AF0::C_10208AF0",
+  "func_102209E0": "C_102209E0::~C_102209E0",
+  "func_102275D0": "C_102275D0::C_102275D0",
+  "func_102759D0": "C_102759D0::C_102759D0",
+  "func_10275A30": "C_10275A30::C_10275A30",
+  "func_10275B60": "C_10275B60::C_10275B60",
+  "func_10276540": "C_10276540::C_10276540",
+  "func_1028E2F0": "C_1028E2F0::C_1028E2F0",
+  "func_1028E350": "C_1028E350::C_1028E350",
   "func_102A0462": "FStringNoInit::FStringNoInit",
   "func_102A0468": "FStringNoInit::~FStringNoInit",
   "func_102A0486": "UObject::UObject",

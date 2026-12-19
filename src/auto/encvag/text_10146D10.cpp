@@ -124,36 +124,3 @@ error:
     func_10142CE0(dest_str);
     return 0;
 }
-
-int func_10146F30(const char *str, int maxlen)
-{
-    const char *p = str;
-    int n = maxlen;
-
-    while (n != 0 && *p != '\0') {
-        p++;
-        n--;
-    }
-    if (*p != '\0')
-        return maxlen;
-    return p - str;
-}
-
-char * func_10146F60(char *string)
-{
-    char *start = string;
-    char *left = string;
-    char ch;
-
-    while (*string++)
-        ;
-    string -= 2;
-
-    while (left < string) {
-        ch = *left;
-        *left++ = *string;
-        *string-- = ch;
-    }
-    return start;
-}
-
