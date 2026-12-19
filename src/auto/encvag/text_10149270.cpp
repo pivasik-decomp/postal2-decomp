@@ -22,10 +22,10 @@ void func_10145500(int);
 void func_10142BB0(int);
 int func_10149270(int mode)
 {
+  int flag = 0;
   int ctx;
   int *slot;
   int fn;
-  int flag = 0;
   int save54;
   int save58;
   int i;
@@ -33,26 +33,38 @@ int func_10149270(int mode)
   switch (mode) {
   case 2:
     fn = D_1016031C;
+    ctx = *(volatile int *)&mode;
     slot = &D_1016031C;
     flag = 1;
     break;
   case 0x15:
     fn = D_10160320;
+    ctx = *(volatile int *)&mode;
     slot = &D_10160320;
     flag = 1;
     break;
   case 0x16:
     fn = D_10160324;
+    ctx = *(volatile int *)&mode;
     slot = &D_10160324;
     flag = 1;
     break;
   case 0xf:
     fn = D_10160328;
+    ctx = *(volatile int *)&mode;
     slot = &D_10160328;
     flag = 1;
     break;
   case 4:
+    ctx = func_10144890();
+    slot = (int *)(func_10149480(mode, *(int *)(ctx + 0x50)) + 8);
+    fn = *slot;
+    break;
   case 8:
+    ctx = func_10144890();
+    slot = (int *)(func_10149480(mode, *(int *)(ctx + 0x50)) + 8);
+    fn = *slot;
+    break;
   case 0xb:
     ctx = func_10144890();
     slot = (int *)(func_10149480(mode, *(int *)(ctx + 0x50)) + 8);
@@ -66,7 +78,7 @@ int func_10149270(int mode)
   if (fn == 1) {
     if (!flag)
       return 0;
-    func_10145500(1);
+    func_10145500(fn);
     return 0;
   }
   if (fn == 0) {
@@ -101,3 +113,32 @@ int func_10149270(int mode)
   }
   return 0;
 }
+
+Entry12 *func_10149480(int key, Entry12 *base)
+{
+  Entry12 *b = base;
+  Entry12 *p = base;
+  int n = D_1015CC74;
+
+  while (p->key != key) {
+    p++;
+    if (p >= &b[n])
+      break;
+  }
+  if (p >= &b[n] || p->key != key)
+    p = 0;
+  return p;
+}
+
+int func_101494C0(unsigned int, unsigned int, unsigned int *);
+void func_101494F0(unsigned int *p, unsigned int *q)
+{
+  if (func_101494C0(p[0], q[0], p)) {
+    if (func_101494C0(p[1], 1, &p[1]))
+      p[2]++;
+  }
+  if (func_101494C0(p[1], q[1], &p[1]))
+    p[2]++;
+  func_101494C0(p[2], q[2], &p[2]);
+}
+
