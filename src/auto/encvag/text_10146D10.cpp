@@ -39,6 +39,9 @@ extern "C" int(__stdcall *const _imp__WideCharToMultiByte)(unsigned int CodePage
                                                             char *lpMultiByteStr, int cbMultiByte,
                                                             const char *lpDefaultChar, int *lpUsedDefaultChar);
 
+extern u16 *D_1015CC80;
+int func_10148190(int a0, const char *src, int len, int *dest, int a4, int a5);
+
 extern int D_101601D4;
 extern int D_101601F0;
 extern char D_101582F8;
@@ -120,6 +123,20 @@ error:
     func_10142CE0(wide_str);
     func_10142CE0(dest_str);
     return 0;
+}
+
+int func_10146F30(const char *str, int maxlen)
+{
+    const char *p = str;
+    int n = maxlen;
+
+    while (n != 0 && *p != '\0') {
+        p++;
+        n--;
+    }
+    if (*p != '\0')
+        return maxlen;
+    return p - str;
 }
 
 char * func_10146F60(char *string)
