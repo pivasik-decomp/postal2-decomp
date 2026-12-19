@@ -55,15 +55,13 @@ void func_10142CE0(void *p);
 int func_10146F30(const char *str, int maxlen)
 {
     const char *p = str;
-    int n = maxlen;
+    int count = maxlen;
 
-    while (n != 0 && *p != '\0') {
+    while (count-- != 0 && *p != '\0')
         p++;
-        n--;
-    }
-    if (*p != '\0')
-        return maxlen;
-    return p - str;
+    if (*p == '\0')
+        return p - str;
+    return maxlen;
 }
 
 #pragma optimize("y", off)
