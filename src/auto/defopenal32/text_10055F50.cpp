@@ -182,18 +182,14 @@ char _func_10056830(void *node) {
         func_10060FC0(context);
         count = *(unsigned int *)(context + 0xe4);
         cur = *(int *)(context + 0xe0);
-        i = 0;
-        if (count > 0) {
-            while (cur != (int)node) {
-                cur = *(int *)(cur + 0xcf8);
-                if (++i >= count) { func_10060FD0(context); return found; }
-            }
-            found = 1;
+        for (i = 0; i < count; i++) {
+            if (cur == (int)node) { found = 1; break; }
+            cur = *(int *)(cur + 0xcf8);
         }
         func_10060FD0(context);
-        return found;
+    } else {
+        func_100557B0(0xa004);
     }
-    func_100557B0(0xa004);
     return found;
 }
 
