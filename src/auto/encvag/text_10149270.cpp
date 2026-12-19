@@ -7,3 +7,97 @@ extern int D_10160324;
 extern int D_10160328;
 extern int D_1015CC68;
 extern int D_1015CC6C;
+extern int D_1015CC74;
+
+typedef struct Entry12 {
+  int f0;
+  int key;
+  int f8;
+} Entry12;
+
+int func_10144890(void);
+int func_10149480(int, int);
+void func_10145480(int);
+void func_10145500(int);
+void func_10142BB0(int);
+int func_10149270(int mode)
+{
+  int ctx;
+  int *slot;
+  int fn;
+  int flag = 0;
+  int save54;
+  int save58;
+  int i;
+
+  switch (mode) {
+  case 2:
+    fn = D_1016031C;
+    slot = &D_1016031C;
+    flag = 1;
+    break;
+  case 0x15:
+    fn = D_10160320;
+    slot = &D_10160320;
+    flag = 1;
+    break;
+  case 0x16:
+    fn = D_10160324;
+    slot = &D_10160324;
+    flag = 1;
+    break;
+  case 0xf:
+    fn = D_10160328;
+    slot = &D_10160328;
+    flag = 1;
+    break;
+  case 4:
+  case 8:
+  case 0xb:
+    ctx = func_10144890();
+    slot = (int *)(func_10149480(mode, *(int *)(ctx + 0x50)) + 8);
+    fn = *slot;
+    break;
+  default:
+    return -1;
+  }
+  if (flag)
+    func_10145480(1);
+  if (fn == 1) {
+    if (!flag)
+      return 0;
+    func_10145500(1);
+    return 0;
+  }
+  if (fn == 0) {
+    if (flag)
+      func_10145500(1);
+    func_10142BB0(3);
+  }
+  if (mode == 8 || mode == 0xb || mode == 4) {
+    save54 = *(int *)(ctx + 0x54);
+    *(int *)(ctx + 0x54) = 0;
+    if (mode == 8) {
+      save58 = *(int *)(ctx + 0x58);
+      *(int *)(ctx + 0x58) = 0x8c;
+    }
+  }
+  if (mode == 8) {
+    for (i = D_1015CC68; i < D_1015CC6C + D_1015CC68; i++)
+      *(int *)(*(int *)(ctx + 0x50) + 8 + i * 12) = 0;
+  } else {
+    *slot = 0;
+  }
+  if (flag)
+    func_10145500(1);
+  if (mode == 8)
+    ((void (*)(int, int))fn)(8, *(int *)(ctx + 0x58));
+  else
+    ((void (*)(int))fn)(mode);
+  if (mode == 8 || mode == 0xb || mode == 4) {
+    *(int *)(ctx + 0x54) = save54;
+    if (mode == 8)
+      *(int *)(ctx + 0x58) = save58;
+  }
+  return 0;
+}
