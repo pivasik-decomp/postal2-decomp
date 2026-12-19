@@ -11,3 +11,7 @@ extern int D_1015D1D0[];
 
 int *func_10146990(int, int);
 void func_10142630(int status);
+
+extern "C" __declspec(dllimport) int __stdcall IsBadReadPtr(const void *lp, unsigned int ucb);
+extern "C" __declspec(dllimport) int __stdcall IsBadWritePtr(void *lp, unsigned int ucb);
+extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(void *lpfn);
