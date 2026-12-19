@@ -26,6 +26,19 @@ void func_1017E1FD(void) {
     func_101821C7(12);
 }
 
+void func_1017E206(int param_1) {
+    extern int D_1019A080;
+    int func_10181824(int);
+    void func_10181843(int, int);
+    void __stdcall func_1017E0D1(int);
+    if (D_1019A080 != -1) {
+        if (param_1 == 0)
+            param_1 = func_10181824(D_1019A080);
+        func_10181843(D_1019A080, 0);
+        func_1017E0D1(param_1);
+    }
+}
+
 void func_1017E364(void) {
     int func_101821C7(...);
     func_101821C7(13);
