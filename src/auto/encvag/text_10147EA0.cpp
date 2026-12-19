@@ -15,3 +15,17 @@ void func_10142630(int status);
 extern "C" __declspec(dllimport) int __stdcall IsBadReadPtr(const void *lp, unsigned int ucb);
 extern "C" __declspec(dllimport) int __stdcall IsBadWritePtr(void *lp, unsigned int ucb);
 extern "C" __declspec(dllimport) int __stdcall IsBadCodePtr(void *lpfn);
+
+extern "C" int(__stdcall *const __imp__IsBadReadPtr)(const void *lp, unsigned int ucb);
+extern "C" int(__stdcall *const __imp__IsBadWritePtr)(void *lp, unsigned int ucb);
+extern "C" int(__stdcall *const __imp__IsBadCodePtr)(void *lpfn);
+
+int func_10147F80(const void *ptr, unsigned int size)
+{
+  int ok;
+
+  ok = TRUE;
+  if (IsBadReadPtr(ptr, size))
+    ok = FALSE;
+  return ok;
+}
