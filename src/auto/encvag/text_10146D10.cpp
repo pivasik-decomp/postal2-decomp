@@ -45,6 +45,7 @@ extern char D_101582F8;
 extern char D_101582FC;
 
 int func_10146F30(const char *str, int maxlen);
+extern "C" unsigned int __cdecl strlen(const char *str);
 void *func_10142E60(unsigned int size);
 void func_10142CE0(void *p);
 
@@ -57,10 +58,10 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
     u16 *dest_str = NULL;
 
     if (D_101601D4 == 0) {
-        if (__imp__LCMapStringA(0, 0x100, &D_101582F8, 1, NULL, 0) != 0)
+        if (_imp__LCMapStringA(0, 0x100, &D_101582F8, 1, NULL, 0) != 0)
             D_101601D4 = 2;
         else {
-            if (__imp__LCMapStringW(0, 0x100, &D_101582FC, 1, NULL, 0) == 0)
+            if (_imp__LCMapStringW(0, 0x100, &D_101582FC, 1, NULL, 0) == 0)
                 return 0;
             D_101601D4 = 1;
         }
@@ -70,7 +71,7 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
         cchSrc = func_10146F30(lpSrcStr, cchSrc);
 
     if (D_101601D4 == 2)
-        return __imp__LCMapStringA(Locale, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest);
+        return _imp__LCMapStringA(Locale, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest);
 
     if (D_101601D4 != 1)
         return D_101601D4;
@@ -78,7 +79,7 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
     if (code_page == 0)
         code_page = D_101601F0;
 
-    cchWide = __imp__MultiByteToWideChar(code_page, 9, lpSrcStr, cchSrc, NULL, 0);
+    cchWide = _imp__MultiByteToWideChar(code_page, 9, lpSrcStr, cchSrc, NULL, 0);
     if (cchWide == 0)
         return 0;
 
@@ -86,10 +87,10 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
     if (wide_str == NULL)
         return 0;
 
-    if (__imp__MultiByteToWideChar(code_page, 1, lpSrcStr, cchSrc, wide_str, cchWide) == 0)
+    if (_imp__MultiByteToWideChar(code_page, 1, lpSrcStr, cchSrc, wide_str, cchWide) == 0)
         goto error;
 
-    retval = __imp__LCMapStringW(Locale, dwMapFlags, wide_str, cchWide, NULL, 0);
+    retval = _imp__LCMapStringW(Locale, dwMapFlags, wide_str, cchWide, NULL, 0);
     if (retval == 0)
         goto error;
 
@@ -97,16 +98,16 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
         if (cchDest != 0) {
             if (retval > cchDest)
                 goto error;
-            if (__imp__LCMapStringW(Locale, dwMapFlags, wide_str, cchWide, lpDestStr, cchDest) == 0)
+            if (_imp__LCMapStringW(Locale, dwMapFlags, wide_str, cchWide, lpDestStr, cchDest) == 0)
                 goto error;
         }
     } else {
         dest_str = (u16 *)func_10142E60(retval * 2);
         if (dest_str == NULL)
             goto error;
-        if (__imp__LCMapStringW(Locale, dwMapFlags, wide_str, cchWide, dest_str, retval) == 0)
+        if (_imp__LCMapStringW(Locale, dwMapFlags, wide_str, cchWide, dest_str, retval) == 0)
             goto error;
-        retval = __imp__WideCharToMultiByte(code_page, 0x220, dest_str, retval, lpDestStr, cchDest, NULL, NULL);
+        retval = _imp__WideCharToMultiByte(code_page, 0x220, dest_str, retval, lpDestStr, cchDest, NULL, NULL);
         if (retval == 0)
             goto error;
     }
@@ -120,3 +121,22 @@ error:
     func_10142CE0(dest_str);
     return 0;
 }
+
+char * func_10146F60(char *string)
+{
+    char *start = string;
+    char *left = string;
+    char ch;
+
+    while (*string++)
+        ;
+    string -= 2;
+
+    while (left < string) {
+        ch = *left;
+        *left++ = *string;
+        *string-- = ch;
+    }
+    return start;
+}
+
