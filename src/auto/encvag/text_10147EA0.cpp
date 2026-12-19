@@ -34,6 +34,16 @@ int func_10147F80(const void *ptr, unsigned int size)
   return ok;
 }
 
+int func_10147FC0(void *lpfn)
+{
+  int bad = _imp__IsBadCodePtr(lpfn);
+  int ok = TRUE;
+
+  if (bad)
+    ok = FALSE;
+  return ok;
+}
+
 void func_101451F0(int, ...);
 void func_10149270(int, ...);
 void func_10142BB0(int, ...);
@@ -42,5 +52,27 @@ void func_10147FE0(void)
   func_101451F0(10);
   func_10149270(0x16);
   func_10142BB0(3);
+}
+
+void func_10147FFB(void)
+{
+}
+
+void func_10148C30(char *p)
+{
+  while (*p) {
+    if (*p >= '0' && *p <= '9') {
+      *p = *p - '0';
+      p++;
+    } else if (*p == ';') {
+      char *q = p;
+      do {
+        *q = q[1];
+        q++;
+      } while (*q);
+    } else {
+      p++;
+    }
+  }
 }
 
