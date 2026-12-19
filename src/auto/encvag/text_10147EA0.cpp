@@ -31,6 +31,33 @@ extern "C" int(__stdcall *const _imp__IsBadReadPtr)(const void *lp, unsigned int
 extern "C" int(__stdcall *const _imp__IsBadWritePtr)(void *lp, unsigned int ucb);
 extern "C" int(__stdcall *const _imp__IsBadCodePtr)(void *lpfn);
 
+void func_10147EA0(void)
+{
+  int i;
+  char *src;
+  int *dst;
+  int v;
+
+  if (D_10161360 == 0)
+    D_10161360 = 0x200;
+  else if (D_10161360 < 0x14)
+    D_10161360 = 0x14;
+  D_1016034C = func_10146990(D_10161360, 4);
+  if (D_1016034C == 0) {
+    D_10161360 = 0x14;
+    D_1016034C = func_10146990(0x14, 4);
+    if (D_1016034C == 0)
+      func_10142630(0x1a);
+  }
+  for (i = 0, src = D_1015D160; (int)src < (int)D_1015D3E0; src += 0x20, i += 4)
+    *(int *)((char *)D_1016034C + i) = (int)src;
+  for (i = 0, dst = D_1015D170; (int)dst < (int)D_1015D1D0; dst += 8, i++) {
+    v = D_10161380[i >> 5][(i & 0x1f) * 9];
+    if (v == -1 || v == 0)
+      *dst = -1;
+  }
+}
+
 int func_10147F80(const void *ptr, unsigned int size)
 {
   int bad = _imp__IsBadReadPtr(ptr, size);
@@ -65,21 +92,28 @@ void func_10147FFB(void)
 {
 }
 
-void func_10148C30(char *p)
+int func_101482C0(void)
 {
-  while (*p) {
-    if (*p >= '0' && *p <= '9') {
-      *p = *p - '0';
-      p++;
-    } else if (*p == ';') {
-      char *q = p;
-      do {
-        *q = q[1];
-        q++;
-      } while (*q);
-    } else {
-      p++;
-    }
-  }
-}
+  void *obj;
 
+  if (D_101601EC != 0) {
+    obj = func_10146990(1, 0xac);
+    if (obj == 0)
+      return 1;
+    if (func_10148370(obj) != 0) {
+      func_101486F0(obj);
+      func_10142CE0(obj);
+      return 1;
+    }
+    D_1015AA1C = obj;
+    func_101486F0(D_101602D8);
+    func_10142CE0(D_101602D8);
+    D_101602D8 = obj;
+    return 0;
+  }
+  D_1015AA1C = 0;
+  func_101486F0(D_101602D8);
+  func_10142CE0(D_101602D8);
+  D_101602D8 = 0;
+  return 0;
+}
