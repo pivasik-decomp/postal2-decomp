@@ -1,5 +1,6 @@
 /* 32 functions from 0x101CB43C to 0x101CBDAD, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 
 void func_101CB5E4(void) {
     int func_101CBB76(...);
@@ -12,6 +13,18 @@ int func_101CB5ED(int x) {
     int func_101CB544(int);
     return (func_101CB544(x) != 0) - 1;
 }
+
+void __stdcall func_101CB84B(undefined4 param_1, int param_2, undefined4 param_3)
+{
+  int func_101CBCD1(...);
+  int func_101CB86E(...);
+  if (param_2 == 1) {
+    func_101CBCD1();
+  }
+  func_101CB86E(param_1,param_2,param_3);
+  return;
+}
+
 #pragma optimize("", on)
 
 void func_101CB996(void) {
