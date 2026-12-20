@@ -2,6 +2,11 @@
 #include "common.h"
 #include "ghidra.h"
 
+extern "C" void *__cdecl memset(void *, int, unsigned int);
+void func_10147790(u32 *p) {
+    memset(p, 0, 12);
+}
+
 undefined4 func_101477A0(int *param_1)
 {
   int iVar1;
