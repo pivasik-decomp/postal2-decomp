@@ -46,7 +46,6 @@ struct C {
     UObject *field4;
     void func_1021CD20();
 };
-#pragma optimize("s", on)
 void C::func_1021CD20() {
     if (!field0) return;
     for (;;) {
@@ -59,5 +58,3 @@ void C::func_1021CD20() {
         field4 = *(UObject**)((char*)field0 + 0x3c);
     }
 }
-
-#pragma optimize("s", off)
