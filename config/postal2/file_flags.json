@@ -2845,7 +2845,9 @@
     "/Oy-"
   ],
   "src/auto/editor/text_10220E10.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHa",
+    "/Ox"
   ],
   "src/auto/editor/text_10220E90.cpp": [
     "/Oy-"
