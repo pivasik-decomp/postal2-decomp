@@ -1,2 +1,13 @@
-/* 1 function from 0x11033AA0 to 0x11033AC8, found by Ghidra. */
 #include "common.h"
+
+struct C {
+    int *Data;
+    int Num;
+    int func_11033AA0(int *p);
+};
+int C::func_11033AA0(int *p) {
+    for (int i = 0; i < Num; i++) {
+        if (Data[i] == *p) return i;
+    }
+    return -1;
+}
