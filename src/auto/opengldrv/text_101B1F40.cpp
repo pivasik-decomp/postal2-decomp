@@ -164,3 +164,7 @@ UTexture *func_101B28B0(UObject *src) {
     return src && src->IsA(UTexture::StaticClass()) ? (UTexture *)src : NULL;
 }
 
+UVertexColor *func_101B28E0(UObject *src) {
+    return src && src->IsA(UVertexColor::StaticClass()) ? (UVertexColor *)src : NULL;
+}
+
