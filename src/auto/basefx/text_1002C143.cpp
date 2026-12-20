@@ -15,6 +15,25 @@ undefined * func_1002C143(void)
   return (undefined *)(iVar1 + 0xc);
 }
 
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+void func_1002C156(undefined4 param_1)
+{
+  int func_1002C143(...);
+  int func_1002C18A(...);
+  int func_1002C177(...);
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  
+  puVar1 = (undefined4 *)func_1002C143();
+  *puVar1 = param_1;
+  uVar2 = func_1002C18A(param_1);
+  puVar1 = (undefined4 *)func_1002C177();
+  *puVar1 = uVar2;
+  return;
+}
+#pragma optimize("",on)
+
 undefined * func_1002C177(void)
 {
   int func_10028B84(...);
