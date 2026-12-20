@@ -13656,7 +13656,8 @@
     "/Od"
   ],
   "src/auto/text_1090DF30.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/Od"
   ],
   "src/auto/text_1090DF60.cpp": [
     "/Oy-"
