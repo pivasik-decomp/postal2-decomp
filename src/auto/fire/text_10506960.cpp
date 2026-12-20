@@ -3,3 +3,18 @@
 
 void __stdcall func_10506E90(int a0, int a1, int a2) {
 }
+
+#if _MSC_VER < 1400
+typedef unsigned short wchar_t;
+#endif
+#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
+extern const wchar_t D_1050E268[];
+extern const wchar_t D_1050F03C[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
+extern "C" void __stdcall func_1050C512(int, int);
+void func_10507243(void) {
+    appUnwindf(D_1050E268, D_1050F03C);
+    func_1050C512(0, 0);
+    __assume(0);
+}
+
