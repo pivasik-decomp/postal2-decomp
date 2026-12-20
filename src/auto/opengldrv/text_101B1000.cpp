@@ -7,6 +7,12 @@ struct C_101B1A30 {
 };
 
 
+void __stdcall func_101CB358(void *, int, int, int);
+void func_101B1B40(void);
+void C_101B1A30::func_101B1A30(void) {
+    func_101CB358(&unk3c, 0xb4, 8, (int)func_101B1B40);
+}
+
 int func_101B1D90(int a0, int a1) {
     return a1;
 }
