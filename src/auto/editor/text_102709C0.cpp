@@ -1,2 +1,13 @@
-/* 1 function from 0x102709C0 to 0x102709E8, found by Ghidra. */
 #include "common.h"
+
+struct C {
+    int *Data;
+    int Num;
+    int func_102709C0(int *p);
+};
+int C::func_102709C0(int *p) {
+    for (int i = 0; i < Num; i++) {
+        if (Data[i] == *p) return i;
+    }
+    return -1;
+}
