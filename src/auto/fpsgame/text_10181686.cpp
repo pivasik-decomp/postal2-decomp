@@ -83,7 +83,7 @@ int __cdecl func_10181865(void *cs, unsigned spin, unsigned reserved) {
     return 1;
 }
 
-#pragma optimize("s", on)
+#pragma optimize("s", off)
 int __cdecl func_10181893(void) {
     int r = D_1019A9C0;
     if (r < 0) {
@@ -129,10 +129,8 @@ void __cdecl func_10181BB7(void) {
 #pragma optimize("s", on)
 void __cdecl func_101816BE(void) {
     unsigned cookie = D_1019A070;
+    unsigned ft[2] = {0, 0};
     if (cookie == 0xbb40e64e || (cookie & 0xffff0000) == 0) {
-        unsigned ft[2];
-        ft[0] = 0;
-        ft[1] = 0;
         GetSystemTimeAsFileTime(ft);
         cookie = ft[0] ^ ft[1];
         cookie ^= GetCurrentThreadId();
@@ -146,8 +144,10 @@ void __cdecl func_101816BE(void) {
         else if ((cookie & 0xffff0000) == 0)
             cookie |= ((cookie | 0x4711) << 16);
         D_1019A070 = cookie;
+        D_1019A074 = ~cookie;
+    } else {
+        D_1019A074 = ~cookie;
     }
-    D_1019A074 = ~cookie;
 }
 
 char * __cdecl func_1018175A(void) {
@@ -155,11 +155,10 @@ char * __cdecl func_1018175A(void) {
     if (!env) return 0;
     wchar_t *p = env;
     if (*p) {
-        for (;;) {
+        do {
             do { ++p; } while (*p);
             ++p;
-            if (!*p) break;
-        }
+        } while (*p);
     }
     int count = (int)(p - env) + 1;
     int len = WideCharToMultiByte(0, 0, env, count, 0, 0, 0, 0);
