@@ -6,3 +6,9 @@ struct C_10220320 {
     int unk4;
     C_10220320* func_10220320(int a0, int a1);
 };
+
+C_10220320* C_10220320::func_10220320(int a0, int a1) {
+    unk0 = a0;
+    unk4 = a1;
+    return this;
+}
