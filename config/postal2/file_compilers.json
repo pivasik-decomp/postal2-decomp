@@ -627,10 +627,18 @@
   "src/auto/opengldrv/text_101CA520.cpp": "6.0",
   "src/auto/opengldrv/text_101CA610.cpp": "6.0",
   "src/auto/opengldrv/text_101CA960.cpp": "6.0",
+  "src/auto/shell/text_10371C50.cpp": "6.0",
+  "src/auto/shell/text_10371F70.cpp": "6.0",
   "src/auto/shell/text_10372000.cpp": "6.0",
+  "src/auto/shell/text_103724E0.cpp": "6.0",
+  "src/auto/shell/text_10372570.cpp": "6.0",
+  "src/auto/shell/text_103726A0.cpp": "6.0",
+  "src/auto/shell/text_103727A0.cpp": "6.0",
   "src/auto/shell/text_10378630.cpp": "9.0SP1",
   "src/auto/text_10903820.cpp": "6.0",
   "src/auto/text_10904DB0.cpp": "6.0",
   "src/auto/text_10904EF0.cpp": "6.0",
+  "src/auto/text_10912210.cpp": "6.0",
+  "src/auto/uweb/text_10744720.cpp": "6.0",
   "src/auto/window/text_1101E490.cpp": "6.0"
 }
