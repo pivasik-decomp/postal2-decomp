@@ -1,5 +1,6 @@
 /* 28 functions from 0x10373847 to 0x10374039, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 
 extern int D_10387030;
 extern "C" void func_103763F4(int);
@@ -8,6 +9,13 @@ extern "C" void func_10376C7E(void);
 void func_10373847(void) {
     int func_10373990(...);
     func_10373990(0, 0, 1);
+}
+
+void func_103738DA(undefined4 param_1)
+{
+  int func_10373990(...);
+  func_10373990(param_1,1,0);
+  return;
 }
 
 #pragma optimize("s", on)
