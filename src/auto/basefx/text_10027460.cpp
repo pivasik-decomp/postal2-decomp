@@ -12,9 +12,4 @@ int __stdcall func_10027460(int a0, int a1, int a2) {
     return 1;
 }
 
-void C_10027D91::func_10027D91(void) {
-    extern int D_10036184;
-    int func_10029BEC(...);
-    unk0 = (int)&D_10036184;
-    func_10029BEC(this);
-}
+#pragma optimize("s", on)
