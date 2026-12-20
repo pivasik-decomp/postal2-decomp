@@ -7,3 +7,11 @@ struct C_11004600 {
     int unk8;
     C_11004600* func_11004600(int a0, int a1);
 };
+
+C_11004600* C_11004600::func_11004600(int a0, int a1) {
+    extern int D_1104B7D8;
+    unk4 = a0;
+    unk8 = a1;
+    unk0 = (int)&D_1104B7D8;
+    return this;
+}
