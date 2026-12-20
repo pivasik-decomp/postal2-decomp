@@ -1171,7 +1171,9 @@
     "/Ox"
   ],
   "src/auto/editor/text_1020C350.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHa",
+    "/Ox"
   ],
   "src/auto/editor/text_1020C3D0.cpp": [
     "/Oy-"
