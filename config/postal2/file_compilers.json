@@ -784,9 +784,14 @@
   "src/auto/window/text_1101A880.cpp": "6.0",
   "src/auto/window/text_1101AA80.cpp": "6.0",
   "src/auto/window/text_1101AC40.cpp": "6.0",
+  "src/auto/window/text_1101AF40.cpp": "6.0",
   "src/auto/window/text_1101B130.cpp": "6.0",
   "src/auto/window/text_1101B1F0.cpp": "6.0",
   "src/auto/window/text_1101B2A0.cpp": "6.0",
+  "src/auto/window/text_1101B5D0.cpp": "6.0",
   "src/auto/window/text_1101B850.cpp": "6.0",
+  "src/auto/window/text_1101BC80.cpp": "6.0",
+  "src/auto/window/text_1101C010.cpp": "6.0",
+  "src/auto/window/text_1101CB10.cpp": "6.0",
   "src/auto/window/text_1101E490.cpp": "6.0"
 }
