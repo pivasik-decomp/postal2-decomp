@@ -5,3 +5,7 @@ struct C_102306B0 {
     u32 field4;
     u32 func_102306B0(void);
 };
+
+u32 C_102306B0::func_102306B0(void) {
+    return ((u32 *)*(u32 *)(field0 + 0x2c))[field4];
+}
