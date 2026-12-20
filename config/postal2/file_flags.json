@@ -977,7 +977,9 @@
     "/Ox"
   ],
   "src/auto/editor/text_1020A110.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHa",
+    "/Ox"
   ],
   "src/auto/editor/text_1020A180.cpp": [
     "/Oy-"
