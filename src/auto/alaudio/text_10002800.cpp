@@ -17,7 +17,7 @@ extern "C" void __stdcall func_1000B830(int, int);
 class FArray {
 public:
     void *Data;
-    __declspec(dllimport) int __thiscall Add(int Count, int ElementSize);
+    __declspec(dllimport) int Add(int Count, int ElementSize);
 };
 
 class C_10002D20 : public FArray {
