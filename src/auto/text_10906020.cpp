@@ -7,6 +7,6 @@ public:
     int *func_10906020(int idx);
 };
 
-int * __fastcall func_10906020(int **self, int idx) {
-    return *self + idx;
+int *C_10906020::func_10906020(int idx) {
+    return Data + idx;
 }
