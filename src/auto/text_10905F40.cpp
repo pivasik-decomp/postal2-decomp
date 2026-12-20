@@ -15,11 +15,8 @@ struct C {
 };
 #pragma optimize("s", on)
 void C::func_10905F40() {
-    for (;;) {
-        ++Index;
-        int idx = Index;
-        if (idx >= UObject::GObjObjects.Num) return;
-        UObject *obj = UObject::GObjObjects.Data[idx];
+    while (++Index < UObject::GObjObjects.Num) {
+        UObject *obj = UObject::GObjObjects.Data[Index];
         if (obj && obj->IsA(cls)) return;
     }
 }
