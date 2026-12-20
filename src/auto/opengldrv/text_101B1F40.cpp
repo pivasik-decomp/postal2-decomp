@@ -152,3 +152,7 @@ UOpacityModifier *func_101B2820(UObject *src) {
     return src && src->IsA(UOpacityModifier::StaticClass()) ? (UOpacityModifier *)src : NULL;
 }
 
+UShader *func_101B2850(UObject *src) {
+    return src && src->IsA(UShader::StaticClass()) ? (UShader *)src : NULL;
+}
+
