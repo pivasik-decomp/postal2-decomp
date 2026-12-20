@@ -1,2 +1,11 @@
-/* 1 function from 0x11012A20 to 0x11012A3C, found by Ghidra. */
 #include "common.h"
+
+struct V { int x, y; };
+struct C {
+    int x, y;
+    void func_11012A20(V *out, const V *b);
+};
+void C::func_11012A20(V *out, const V *b) {
+    out->x = x + b->x;
+    out->y = y + b->y;
+}
