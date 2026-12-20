@@ -1,6 +1,10 @@
 /* 28 functions from 0x10373847 to 0x10374039, found by Ghidra. */
 #include "common.h"
 
+extern int D_10387030;
+extern "C" void func_103763F4(int);
+extern "C" void func_10376C7E(void);
+
 void func_10373847(void) {
     int func_10373990(...);
     func_10373990(0, 0, 1);
