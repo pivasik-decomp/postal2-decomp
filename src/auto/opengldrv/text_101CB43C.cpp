@@ -39,6 +39,25 @@ int func_101CBA09(int a0, int a1, int a2, int a3) {
   return __except_handler4_common(&_D_1092B0A0, func_101CB42C, a0, a1, a2, a3);
 }
 
+__declspec(dllimport) int __cdecl ext0(...);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+void func_101CBA32(int param_1)
+{
+  extern int D_101E64FC;
+  int func_101CBDCC(...);
+  int func_101CBDD2(...);
+  int func_101CBDD8(...);
+  D_101E64FC = ext0();
+  func_101CBDCC(1);
+  func_101CBDD2(param_1);
+  if (D_101E64FC == 0) {
+    func_101CBDCC(1);
+  }
+  func_101CBDD8(0xc0000409);
+  return;
+}
+#pragma optimize("", on)
 int func_101CBCA0(void *p) {
     if (*(unsigned short*)p != 0x5a4d) return 0;
     unsigned char *pe = (unsigned char*)p + *(unsigned int*)((char*)p + 0x3c);
