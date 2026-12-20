@@ -1,5 +1,6 @@
 /* 32 functions from 0x101B1F40 to 0x101B2E2F, found by Ghidra. */
 #include "common.h"
+#include "material_state.h"
 
 class UClass;
 class UBitmapMaterial {
@@ -166,5 +167,127 @@ UTexture *func_101B28B0(UObject *src) {
 
 UVertexColor *func_101B28E0(UObject *src) {
     return src && src->IsA(UVertexColor::StaticClass()) ? (UVertexColor *)src : NULL;
+}
+
+void *func_101B2910(char *device, MaterialNode *src, ModifierState *state, int fallback) {
+    void *result = func_101B2700((UObject *)(fallback && src ? src->GetFallback() : src));
+    if (result) return result;
+    MaterialNode *node = (MaterialNode *)func_101B27F0((fallback && src ? src->GetFallback() : src));
+    while (node) {
+        result = func_101B2700((UObject *)(fallback && node->child ? node->child->GetFallback() : node->child));
+        node = (MaterialNode *)func_101B27F0((fallback && node->child ? node->child->GetFallback() : node->child));
+    }
+    if (result && state) {
+        int first = 1;
+        node = (MaterialNode *)func_101B27F0((fallback && src ? src->GetFallback() : src));
+        while (node) {
+            if (node->HasFallback() && fallback)
+                state->fallback = node;
+            MaterialNode *tex = (MaterialNode *)func_101B2880((UObject *)node);
+            if (tex) {
+                char *viewport = *(char **)(device + 0x23c08);
+                char *actor = *(char **)(viewport + 0x30);
+                char *world = *(char **)(actor + 0x80);
+                FMatrix *matrix = tex->GetMatrix(*(float *)(world + 0x2c4));
+                if (matrix) {
+                    state->transform = 1;
+                    state->matrix *= *matrix;
+                }
+                if (first && tex->mode != 13) {
+                    state->transform = 1;
+                    state->source = tex->mode;
+                    state->dimension = ((unsigned char *)tex)[0x3d];
+                    state->projected = tex->flags & 1;
+                    first = 0;
+                }
+            }
+            MaterialNode *blend = (MaterialNode *)func_101B27C0((UObject *)node);
+            if (blend) {
+                state->blend = 1;
+                state->style = blend->mode;
+                state->depthWrite = blend->flags & 1;
+                state->depthTest = (blend->flags >> 1) & 1;
+                state->alphaTest = (blend->flags >> 2) & 1;
+                state->twoSided = (blend->flags >> 3) & 1;
+                state->alpha = blend->alpha;
+            }
+            MaterialNode *color = (MaterialNode *)func_101B2730((UObject *)node);
+            if (color) {
+                state->color = 1;
+                state->alphaBlend |= (color->flags >> 1) & 1;
+                state->twoSided |= color->flags & 1;
+                state->tint = color->color;
+            }
+            MaterialNode *opacity = (MaterialNode *)func_101B2820((UObject *)node);
+            if (opacity) {
+                state->opacity = 1;
+                state->opacityMap = opacity->opacity;
+                state->overrideOpacity = opacity->flags & 1;
+            }
+            node = (MaterialNode *)func_101B27F0((fallback && node->child ? node->child->GetFallback() : node->child));
+        }
+    }
+    return result;
+}
+
+void *func_101B2BA0(char *device, MaterialNode *src, ModifierState *state, int fallback) {
+    void *result = func_101B2760((UObject *)(fallback && src ? src->GetFallback() : src));
+    if (result) return result;
+    MaterialNode *node = (MaterialNode *)func_101B27F0((fallback && src ? src->GetFallback() : src));
+    while (node) {
+        result = func_101B2760((UObject *)(fallback && node->child ? node->child->GetFallback() : node->child));
+        node = (MaterialNode *)func_101B27F0((fallback && node->child ? node->child->GetFallback() : node->child));
+    }
+    if (result && state) {
+        int first = 1;
+        node = (MaterialNode *)func_101B27F0((fallback && src ? src->GetFallback() : src));
+        while (node) {
+            if (node->HasFallback() && fallback)
+                state->fallback = node;
+            MaterialNode *tex = (MaterialNode *)func_101B2880((UObject *)node);
+            if (tex) {
+                char *viewport = *(char **)(device + 0x23c08);
+                char *actor = *(char **)(viewport + 0x30);
+                char *world = *(char **)(actor + 0x80);
+                FMatrix *matrix = tex->GetMatrix(*(float *)(world + 0x2c4));
+                if (matrix) {
+                    state->transform = 1;
+                    state->matrix *= *matrix;
+                }
+                if (first && tex->mode != 13) {
+                    state->transform = 1;
+                    state->source = tex->mode;
+                    state->dimension = ((unsigned char *)tex)[0x3d];
+                    state->projected = tex->flags & 1;
+                    first = 0;
+                }
+            }
+            MaterialNode *blend = (MaterialNode *)func_101B27C0((UObject *)node);
+            if (blend) {
+                state->blend = 1;
+                state->style = blend->mode;
+                state->depthWrite = blend->flags & 1;
+                state->depthTest = (blend->flags >> 1) & 1;
+                state->alphaTest = (blend->flags >> 2) & 1;
+                state->twoSided = (blend->flags >> 3) & 1;
+                state->alpha = blend->alpha;
+            }
+            MaterialNode *color = (MaterialNode *)func_101B2730((UObject *)node);
+            if (color) {
+                state->color = 1;
+                state->alphaBlend |= (color->flags >> 1) & 1;
+                state->twoSided |= color->flags & 1;
+                state->tint = color->color;
+            }
+            MaterialNode *opacity = (MaterialNode *)func_101B2820((UObject *)node);
+            if (opacity) {
+                state->opacity = 1;
+                state->opacityMap = opacity->opacity;
+                state->overrideOpacity = opacity->flags & 1;
+            }
+            node = (MaterialNode *)func_101B27F0((fallback && node->child ? node->child->GetFallback() : node->child));
+        }
+    }
+    return result;
 }
 
