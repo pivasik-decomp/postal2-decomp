@@ -285,7 +285,9 @@
     "/Oy-"
   ],
   "src/auto/basefx/text_10026330.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHa",
+    "/Ox"
   ],
   "src/auto/basefx/text_10026390.cpp": [
     "/Oy-"
