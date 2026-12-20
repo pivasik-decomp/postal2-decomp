@@ -5,6 +5,11 @@
 #pragma optimize("s", on)
 extern u8 D_1012ECAC;
 extern "C" void func_10068020(int, int, int);
+void func_10067DA5(void) {
+    int func_1006A0CD(...);
+    func_1006A0CD(65536, 196608);
+}
+
 void func_100681C0(int a0, int a1, int a2) {
     D_1012ECAC = 1;
     func_10068020(a0, a1, a2);
