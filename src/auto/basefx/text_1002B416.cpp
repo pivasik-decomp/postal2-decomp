@@ -88,6 +88,14 @@ void __cdecl func_1002B416(void *p) {
     }
 }
 
+extern "C" __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinCount(void *, unsigned);
+int __cdecl func_1002B5F5(void *cs, unsigned spin, unsigned reserved) {
+    int (__stdcall *fn)(void *, unsigned, unsigned) = (int (__stdcall *)(void *, unsigned, unsigned))(D_10040054 ^ D_100446D0);
+    if (fn) return fn(cs, spin, reserved);
+    InitializeCriticalSectionAndSpinCount(cs, spin);
+    return 1;
+}
+
 void __cdecl func_1002B663(void) {
     void *h = GetModuleHandleW(D_10036340);
     D_100446C0 = (unsigned)GetProcAddress(h, D_1003635C) ^ D_10040054;
