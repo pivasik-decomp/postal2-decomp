@@ -2,9 +2,10 @@
 #include "common.h"
 
 struct BF_10042C40 { u32 f : 32; };
+extern "C" void *__cdecl memset(void *, int, unsigned int);
 void func_1002ADF8(void) {
-    extern BF_10042C40 D_10042C40;
-    D_10042C40.f = 0;
+    extern u32 D_10042C40;
+    D_10042C40 = 0;
 }
 
 void func_1002B0AB(void) {
