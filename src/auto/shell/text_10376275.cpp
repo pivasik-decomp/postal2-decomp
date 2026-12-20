@@ -1,9 +1,118 @@
 #include "common.h"
 
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned);
+extern "C" __declspec(dllimport) void * __stdcall GetCurrentProcess(void);
+extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void *, unsigned);
+extern "C" __declspec(dllimport) void * __stdcall SetUnhandledExceptionFilter(void *);
+extern "C" __declspec(dllimport) long __stdcall UnhandledExceptionFilter(void *);
+extern "C" __declspec(dllimport) unsigned __stdcall TlsAlloc(void);
+extern "C" __declspec(dllimport) int __stdcall TlsFree(unsigned);
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(unsigned);
+extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned, void *);
+extern "C" __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinCount(void *, unsigned);
+extern "C" __declspec(dllimport) int __stdcall HeapFree(void *, unsigned, void *);
+extern "C" __declspec(dllimport) unsigned __stdcall GetLastError(void);
+
+extern unsigned D_1038B480;
+extern unsigned D_1038B484;
+extern unsigned D_1038B488;
+extern unsigned D_1038B48C;
+extern unsigned D_1038B490;
+extern unsigned D_1038B4F4;
+extern int D_103870A8;
+extern unsigned D_1038701C;
+extern void *D_103899FC;
+extern "C" void * __cdecl func_10377017(void);
+extern "C" int __cdecl func_1037702A(unsigned);
 extern void (*D_10383FE0[])();
-extern void (*D_10383FE0[])();
-void func_10376786() {
-    for (void (**p)() = D_10383FE0; p < D_10383FE0; ++p) {
+extern "C" void (*D_10383FE0_end[])();
+extern void (*D_10383FE8[])();
+extern "C" void (*D_10383FE8_end[])();
+#pragma comment(linker, "/alternatename:_D_10383FE0_end=_D_10383FE0")
+#pragma comment(linker, "/alternatename:_D_10383FE8_end=_D_10383FE8")
+
+#pragma optimize("s", on)
+void __cdecl func_10376275(void *p) {
+    if (p) {
+        if (!HeapFree(D_103899FC, 0, p)) {
+            void *err = func_10377017();
+            *(int *)err = func_1037702A(GetLastError());
+        }
+    }
+}
+#pragma optimize("s", off)
+
+unsigned __cdecl func_103763D6(unsigned x) {
+    unsigned (__stdcall *fn)(unsigned) = (unsigned (__stdcall *)(unsigned))(D_1038701C ^ D_1038B480);
+    if (fn) return fn(x);
+    return TlsAlloc();
+}
+
+int __cdecl func_103763F4(unsigned idx) {
+    int (__stdcall *fn)(unsigned) = (int (__stdcall *)(unsigned))(D_1038701C ^ D_1038B484);
+    if (fn) return fn(idx);
+    return TlsFree(idx);
+}
+
+void * __cdecl func_10376413(unsigned idx) {
+    void * (__stdcall *fn)(unsigned) = (void * (__stdcall *)(unsigned))(D_1038701C ^ D_1038B488);
+    if (fn) return fn(idx);
+    return TlsGetValue(idx);
+}
+
+int __cdecl func_10376432(unsigned idx, void *val) {
+    int (__stdcall *fn)(unsigned, void *) = (int (__stdcall *)(unsigned, void *))(D_1038701C ^ D_1038B48C);
+    if (fn) return fn(idx, val);
+    return TlsSetValue(idx, val);
+}
+
+#pragma optimize("s", on)
+int __cdecl func_10376454(void *cs, unsigned spin, unsigned reserved) {
+    int (__stdcall *fn)(void *, unsigned, unsigned) = (int (__stdcall *)(void *, unsigned, unsigned))(D_1038701C ^ D_1038B490);
+    if (fn) return fn(cs, spin, reserved);
+    InitializeCriticalSectionAndSpinCount(cs, spin);
+    return 1;
+}
+
+int __cdecl func_10376482(void) {
+    int r = D_103870A8;
+    if (r < 0) {
+        unsigned len = 0;
+        int (__stdcall *fn)(unsigned *, void *) = (int (__stdcall *)(unsigned *, void *))(D_1038701C ^ D_1038B4F4);
+        r = 0;
+        if (fn) {
+            if (fn(&len, 0) == 0x7a)
+                ++r;
+        }
+        D_103870A8 = r;
+    }
+    return r > 0;
+}
+#pragma optimize("s", off)
+
+void __cdecl func_1037674D(unsigned ms) {
+    Sleep(ms);
+}
+
+int __cdecl func_1037675B(unsigned code) {
+    return TerminateProcess(GetCurrentProcess(), code);
+}
+
+long __cdecl func_10376770(void *info) {
+    SetUnhandledExceptionFilter(0);
+    return UnhandledExceptionFilter(info);
+}
+
+#pragma optimize("s", on)
+void __cdecl func_10376786(void) {
+    for (void (**p)() = D_10383FE0; p < D_10383FE0_end; ++p) {
         if (*p) (*p)();
     }
 }
+
+void __cdecl func_103767A6(void) {
+    for (void (**p)() = D_10383FE8; p < D_10383FE8_end; ++p) {
+        if (*p) (*p)();
+    }
+}
+#pragma optimize("s", off)
