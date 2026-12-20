@@ -21,3 +21,10 @@ int func_10142CB0(void) {
     return func_10145500(13);
 }
 
+void func_10142CC0(void (**a)(void), void (**b)(void)) {
+    for (; a < b; ++a) {
+        if (*a)
+            (*a)();
+    }
+}
+
