@@ -8,7 +8,7 @@ extern const wchar_t D_1000D568[];
 extern const wchar_t D_1000EF9C[];
 extern const wchar_t D_1000F6AC[];
 __declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1000B830(int, int);
+extern "C" __declspec(noreturn) void __stdcall func_1000B830(int, int);
 
 struct S_10001FF0 {
     void func_10002860(void);
