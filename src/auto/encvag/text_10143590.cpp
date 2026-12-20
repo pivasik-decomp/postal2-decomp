@@ -2,6 +2,11 @@
 #include "common.h"
 #include "ghidra.h"
 
+int func_10143590(int);
+int func_10143890(void) {
+    return func_10143590(-3);
+}
+
 void func_10143C30(int a0, int a1, int a2) {
     int func_101439A0(...);
     func_101439A0(a0, a1, a2, 1);
