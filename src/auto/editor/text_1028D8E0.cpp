@@ -1,10 +1,15 @@
 /* 2 functions from 0x1028D8E0 to 0x1028D9EB, found by Ghidra. */
 #include "common.h"
+#if _MSC_VER < 1400
+typedef unsigned short wchar_t;
+#endif
 
 extern const wchar_t D_102BAF48[];
 extern const wchar_t D_102D8A30[];
 __declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
+extern "C" void __stdcall func_102A1CBA(int, int);
 void func_1028D9CF(void) {
     appUnwindf(D_102BAF48, D_102D8A30);
-    throw;
+    func_102A1CBA(0, 0);
+    __assume(0);
 }
