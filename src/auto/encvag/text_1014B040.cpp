@@ -46,6 +46,17 @@ C_1014B43B* C_1014B43B::func_1014B43B(int a0) {
     return this;
 }
 
+#pragma optimize("s", on)
+extern "C" void __fastcall func_1014B49A(void* self, void* edx);
+extern "C" int __cdecl func_1014C899(void* self);
+void* __fastcall func_1014B45E(void* self, void* edx, unsigned int flags) {
+  func_1014B49A(self, edx);
+  if (flags & 1) {
+    func_1014C899(self);
+  }
+  return self;
+}
+
 C_1014B5BE* C_1014B5BE::func_1014B5BE(int a0) {
     extern int D_101571B4;
     unk4 = 0;
@@ -63,6 +74,14 @@ int func_1014BA17(void) {
     return (int)&D_10156168;
 }
 
+#pragma optimize("s", on)
+void C_1014BA1D::func_1014BA1D(void) {
+    if (unk1C == 0 && func_1015171A() != 0) {
+        func_1015502C(0);
+    }
+    func_1014BCED();
+}
+#pragma optimize("", on)
 int func_1014BC00(void)
 {
   int func_101547C7(...);
