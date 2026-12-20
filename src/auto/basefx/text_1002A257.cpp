@@ -1,5 +1,6 @@
 /* 13 functions from 0x1002A257 to 0x1002A7A9, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 
 extern "C" int func_1002D970(int);
 extern "C" void func_1002D180(int, int, int);
@@ -8,6 +9,13 @@ extern "C" void func_1002D180(int, int, int);
 int func_1002A5D1(int x) {
     int func_1002A5E2(int, int);
     return func_1002A5E2(x, 0);
+}
+
+void func_1002A662(undefined4 param_1, undefined4 param_2, undefined4 param_3)
+{
+  int func_1002A67A(...);
+  func_1002A67A(param_1,param_2,param_3,0);
+  return;
 }
 
 int func_1002A6BC(int x) {
