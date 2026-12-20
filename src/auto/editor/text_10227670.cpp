@@ -11,7 +11,8 @@ public:
     C_10227670 *func_10227670();
 };
 inline void *__cdecl operator new(unsigned int, void *p) { return p; }
+extern "C" __declspec(dllimport) void __fastcall __imp___0FMemMark__QAE_XZ(void* self);
 C_10227670 *C_10227670::func_10227670() {
-    new (&m) FMemMark;
+    __imp___0FMemMark__QAE_XZ((char*)this + 8);
     return this;
 }
