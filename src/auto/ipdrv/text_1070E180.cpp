@@ -1,7 +1,8 @@
 #include "common.h"
 
-extern "C" __declspec(dllimport) void* __imp____7FCodec__6B_;
-struct C { void func_1070E180(); };
-void C::func_1070E180() {
-    *(void**)this = __imp____7FCodec__6B_;
-}
+#pragma comment(linker, "/alternatename:__imp_??_7func_1070E180@@6B@=__imp_??_7FCodec@@6B@")
+class __declspec(dllimport) func_1070E180 {
+public:
+    virtual ~func_1070E180();
+};
+func_1070E180::~func_1070E180() {}
