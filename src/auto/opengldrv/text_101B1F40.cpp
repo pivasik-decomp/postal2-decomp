@@ -25,6 +25,10 @@ struct C_101B23B0 {
 };
 
 
+u64 C_101B2320::func_101B2320(void) {
+    return *(u64 *)&unk4;
+}
+
 int __stdcall func_101B2330(int a0) {
     return 0;
 }
