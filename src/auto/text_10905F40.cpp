@@ -13,13 +13,10 @@ struct C {
     int Index;
     void func_10905F40();
 };
-#pragma optimize("s", on)
 void C::func_10905F40() {
-    for (;;) {
+    do {
         ++Index;
-        if (Index >= UObject::GObjObjects.Num) return;
-        if (UObject::GObjObjects.Data[Index] != 0 &&
-            UObject::GObjObjects.Data[Index]->IsA(cls)) return;
-    }
+    } while (Index < UObject::GObjObjects.Num &&
+             (UObject::GObjObjects.Data[Index] == 0 ||
+              !UObject::GObjObjects.Data[Index]->IsA(cls)));
 }
-#pragma optimize("s", off)
