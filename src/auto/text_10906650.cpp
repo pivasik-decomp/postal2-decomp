@@ -9,3 +9,9 @@ public:
 };
 __declspec(dllimport) extern FMalloc *GMalloc;
 extern const u16 D_109219A4[];
+
+#pragma optimize("s", on)
+void func_10906650(void *Original) {
+    GMalloc->Free(Original);
+}
+#pragma optimize("", on)
