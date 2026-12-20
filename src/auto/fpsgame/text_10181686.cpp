@@ -76,8 +76,7 @@ int __cdecl func_10181893(void) {
         int (__stdcall *fn)(unsigned *, void *) = (int (__stdcall *)(unsigned *, void *))(D_1019A070 ^ D_101A1494);
         r = 0;
         if (fn) {
-            switch (fn(&len, 0)) {
-            case 0x7a:
+            while (fn(&len, 0) == 0x7a) {
                 ++r;
                 break;
             }
