@@ -1,5 +1,6 @@
 /* 107 functions from 0x1000B330 to 0x1000BBD5, found by Ghidra. */
 #include "common.h"
+#include "intrin.h"
 
 void func_1000B812(void) {
     int func_1000BDA0(...);
@@ -11,3 +12,9 @@ void func_1000BBCA(void) {
     D_10015020 = -1;
 }
 
+
+unsigned __int64 __cdecl __rdtsc(void);
+#pragma intrinsic(__rdtsc)
+unsigned __int64 func_1000B3C0(void) {
+    return __rdtsc();
+}
