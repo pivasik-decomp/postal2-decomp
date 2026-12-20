@@ -42,6 +42,16 @@ void C_103730BB::func_103730BB(void) {
     func_10374EEC(this);
 }
 
+extern "C" void __fastcall func_103730BB(void* self, void* edx);
+extern "C" void __cdecl func_10371700(void* self);
+void* __fastcall func_103730E7(void* self, void* edx, unsigned int flags) {
+  func_103730BB(self, edx);
+  if (flags & 1) {
+    func_10371700(self);
+  }
+  return self;
+}
+
 void __stdcall func_103732EF(undefined4 param_1, int param_2, undefined4 param_3)
 {
   int func_103762AD(...);
