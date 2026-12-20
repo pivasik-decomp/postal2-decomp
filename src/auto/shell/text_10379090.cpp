@@ -2,6 +2,11 @@
 #include "common.h"
 
 #pragma optimize("s", on)
+void func_103792DF(int param_1) {
+    int func_10379285(...);
+    func_10379285(0, param_1, 0, 4);
+}
+
 void func_103796BA(int param_1)
 {
   int func_10376275(...);
