@@ -6,3 +6,7 @@ struct C_10023A30 {
     u32 unk14;
     u64 func_10023A30(void);
 };
+
+u64 C_10023A30::func_10023A30(void) {
+    return *(u64 *)&unk10;
+}
