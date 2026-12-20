@@ -56,6 +56,11 @@ void func_103777A5(void) {
     func_10376DB4(13);
 }
 
+void func_10377B7D(void) {
+    extern u32 D_1038B468;
+    D_1038B468 = 0;
+}
+
 void func_10377E8B(void) {
     int func_10376DB4(...);
     func_10376DB4(12);
