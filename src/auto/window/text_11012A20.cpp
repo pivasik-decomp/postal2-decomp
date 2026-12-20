@@ -6,6 +6,8 @@ struct C {
     void func_11012A20(V *out, const V *b);
 };
 void C::func_11012A20(V *out, const V *b) {
-    out->x = x + b->x;
-    out->y = y + b->y;
+    V v;
+    v.x = x + b->x;
+    v.y = y + b->y;
+    *out = v;
 }
