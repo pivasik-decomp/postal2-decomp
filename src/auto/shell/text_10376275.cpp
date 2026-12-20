@@ -1,2 +1,9 @@
-/* 16 functions from 0x10376275 to 0x10376808, found by Ghidra. */
 #include "common.h"
+
+extern void (*D_10383FE0[])();
+extern void (*D_10383FE0[])();
+void func_10376786() {
+    for (void (**p)() = D_10383FE0; p < D_10383FE0; ++p) {
+        if (*p) (*p)();
+    }
+}
