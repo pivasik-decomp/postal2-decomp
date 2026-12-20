@@ -58,3 +58,13 @@ int __fastcall func_10001DF0(int* self, void* edx, int i) {
   return i * 0x6c + *self;
 }
 
+#pragma optimize("t", on)
+#pragma optimize("y", off)
+void __stdcall func_10001E80(char *p, int stride, int count, void (__thiscall *ctor)(void *)) {
+    while (--count >= 0) {
+        ctor(p);
+        p += stride;
+    }
+}
+#pragma optimize("", on)
+
