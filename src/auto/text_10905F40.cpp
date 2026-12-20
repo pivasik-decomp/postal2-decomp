@@ -1,2 +1,24 @@
-/* 1 function from 0x10905F40 to 0x10905F6C, found by Ghidra. */
 #include "common.h"
+
+class UClass;
+class UObject;
+template <class T> class TArray { public: T *Data; int Num; };
+class UObject {
+public:
+    __declspec(dllimport) static TArray<UObject*> GObjObjects;
+    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
+};
+struct C {
+    UClass *cls;
+    int Index;
+    void func_10905F40();
+};
+void C::func_10905F40() {
+    for (;;) {
+        ++Index;
+        int idx = Index;
+        if (idx >= UObject::GObjObjects.Num) return;
+        UObject *obj = UObject::GObjObjects.Data[idx];
+        if (obj && obj->IsA(cls)) return;
+    }
+}
