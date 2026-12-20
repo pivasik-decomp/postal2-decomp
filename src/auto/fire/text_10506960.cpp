@@ -50,6 +50,14 @@ void func_10506D96(void) {
     __assume(0);
 }
 
+void func_10506E6D(void) {
+    extern const unsigned short D_1050ED78[], D_1050E268[];
+    __declspec(dllimport) void __cdecl appUnwindf(const unsigned short *, ...);
+    appUnwindf(D_1050E268, D_1050ED78);
+    func_1050C512(0, 0);
+    __assume(0);
+}
+
 void __stdcall func_10506E90(int a0, int a1, int a2) {
 }
 
