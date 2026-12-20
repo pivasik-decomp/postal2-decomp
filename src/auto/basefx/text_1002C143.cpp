@@ -49,6 +49,16 @@ void func_1002C41C(int a0) {
     D_100435F0 = a0;
 }
 
+int func_1002C786(int);
+int func_1002C429(void) {
+    extern int D_10044754;
+    if (D_10044754 == 0) {
+        func_1002C786(-3);
+        D_10044754 = 1;
+    }
+    return 0;
+}
+
 void func_1002C77D(void) {
     int func_1002BF14(...);
     func_1002BF14(13);
