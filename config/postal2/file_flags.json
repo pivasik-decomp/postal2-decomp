@@ -340,6 +340,10 @@
   "src/auto/basefx/text_1002BAC0.cpp": [
     "/Oy-"
   ],
+  "src/auto/basefx/text_1002BD6F.cpp": [
+    "/O1",
+    "/Os"
+  ],
   "src/auto/basefx/text_1002C143.cpp": [
     "/Oy-",
     "/O1",
