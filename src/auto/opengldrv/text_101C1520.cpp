@@ -33,6 +33,10 @@ UMaterial *func_101C1520(UObject *src) {
     return src && src->IsA(UMaterial::StaticClass()) ? (UMaterial *)src : NULL;
 }
 
+UParticleMaterial *func_101C1550(UObject *src) {
+    return src && src->IsA(UParticleMaterial::StaticClass()) ? (UParticleMaterial *)src : NULL;
+}
+
 UTerrainMaterial *func_101C1580(UObject *Src) {
     return Src && Src->IsA(UTerrainMaterial::StaticClass()) ? (UTerrainMaterial *)Src : NULL;
 }
