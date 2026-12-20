@@ -1,5 +1,6 @@
 /* 33 functions from 0x10002800 to 0x10003521, found by Ghidra. */
 #include "common.h"
+#include "transfer_property.h"
 #if _MSC_VER < 1400
 typedef unsigned short wchar_t;
 #endif
@@ -84,6 +85,12 @@ void* __fastcall func_10002CC0(void* self, void* edx, unsigned int flags) {
     __imp___3UObject__SAXPAXI_Z(self, 0x64);
   }
   return self;
+}
+
+void *__fastcall func_10002CF0(UStrProperty *self, void *, unsigned flags) {
+    self->UStrProperty::~UStrProperty();
+    if (flags & 1) UObject::operator delete(self, 108);
+    return self;
 }
 
 void func_100029CB(void) {
