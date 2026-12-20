@@ -49,6 +49,15 @@ void func_10373E36(int param_1) {
     }
 }
 
+u32 *func_10373E84(void);
+void func_1037382B(u32);
+u32 *func_10373E6C(void) {
+    u32 *p = func_10373E84();
+    if (p == 0)
+        func_1037382B(0x10);
+    return p;
+}
+
 void func_10373F94(void) {
     int func_10376DB4(...);
     func_10376DB4(13);
