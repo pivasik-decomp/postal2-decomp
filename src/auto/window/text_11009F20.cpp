@@ -11,3 +11,9 @@ struct C_11009F20 {
     int unk10;
     V_11009F20* unk14;
 };
+
+void __stdcall func_11009F20(C_11009F20* self) {
+    if (self->unk14) {
+        self->unk10 = self->unk14->v2();
+    }
+}
