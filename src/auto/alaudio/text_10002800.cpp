@@ -24,3 +24,14 @@ void __stdcall func_10002DC0(int a0, int a1, int a2) {
 void func_100030A0(void) {
 }
 
+void __fastcall func_10003420(void* self, void* edx, void** out, const char* name, int a2, int* a3, int a4) {}
+
+
+struct S_func_10002C10_this {
+    int *data;
+    int *func_10002C10(int i);
+};
+
+int *S_func_10002C10_this::func_10002C10(int i) {
+    return data + i;
+}
