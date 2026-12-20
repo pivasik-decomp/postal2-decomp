@@ -1,6 +1,15 @@
 /* 37 functions from 0x10506960 to 0x10507915, found by Ghidra. */
 #include "common.h"
 
+extern "C" void __stdcall func_1050C512(int,int);
+void func_105069DC(void) {
+    extern const unsigned short D_1050EB80[], D_1050E268[];
+    __declspec(dllimport) void __cdecl appUnwindf(const unsigned short *, ...);
+    appUnwindf(D_1050E268, D_1050EB80);
+    func_1050C512(0, 0);
+    __assume(0);
+}
+
 void __stdcall func_10506E90(int a0, int a1, int a2) {
 }
 
