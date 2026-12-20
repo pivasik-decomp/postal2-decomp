@@ -13,3 +13,15 @@ u32 *func_1017D100(u32 *param_1, u32 param_2) {
     *(u32 **)(func_1017E23C() + 0x98) = param_1;
     return param_1;
 }
+
+#pragma optimize("s", on)
+int func_1017D17A(int param_1) {
+    int *p = *(int **)(func_1017E23C() + 0x98);
+    if (p != 0) {
+        do {
+            if (*p == param_1) return 0;
+            p = (int *)p[1];
+        } while (p != 0);
+    }
+    return 1;
+}
