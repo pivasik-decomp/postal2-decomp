@@ -237,7 +237,9 @@
     "/Oy-"
   ],
   "src/auto/basefx/text_10023C20.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHa",
+    "/Ox"
   ],
   "src/auto/basefx/text_10023C80.cpp": [
     "/Oy-"
