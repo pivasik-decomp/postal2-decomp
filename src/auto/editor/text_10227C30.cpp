@@ -5,6 +5,6 @@ public:
     __declspec(dllimport) FArchive & __thiscall ByteOrderSerialize(void *Buf, int Count);
 };
 FArchive *func_10227C30(FArchive *Ar, void *Buf) {
-    Ar->ByteOrderSerialize(Buf, 22);
+    Ar->ByteOrderSerialize(Buf, 4);
     return Ar;
 }
