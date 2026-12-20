@@ -1,5 +1,6 @@
 /* 28 functions from 0x1017DC17 to 0x1017E409, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 
 extern int D_1019A080;
 extern "C" void func_10181805(int);
@@ -8,6 +9,13 @@ extern "C" void func_10182091(void);
 void func_1017DC17(void) {
     int func_1017DD60(...);
     func_1017DD60(0, 0, 1);
+}
+
+void func_1017DCAA(undefined4 param_1)
+{
+  int func_1017DD60(...);
+  func_1017DD60(param_1,1,0);
+  return;
 }
 
 void func_1017DD4E(void) {
