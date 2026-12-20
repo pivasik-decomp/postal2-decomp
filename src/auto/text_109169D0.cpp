@@ -5,3 +5,7 @@ class C_109169D0 {
 public:
     int func_109169D0(int x);
 };
+
+int C_109169D0::func_109169D0(int x) {
+    return 0;
+}
