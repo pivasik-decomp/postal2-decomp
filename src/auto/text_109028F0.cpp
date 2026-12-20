@@ -9,3 +9,10 @@ public:
 struct Inner {
     int D_1090138E(int x);
 };
+
+#pragma optimize("", off)
+int func_109028F0(int unused, FArray *arr) {
+    int i = arr->Add(1, 0x1c);
+    return ((Inner *)arr)->D_1090138E(i);
+}
+#pragma optimize("", on)
