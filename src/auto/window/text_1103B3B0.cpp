@@ -1,2 +1,15 @@
-/* 1 function from 0x1103B3B0 to 0x1103B3DB, found by Ghidra. */
 #include "common.h"
+
+__declspec(dllimport) extern int GUnicodeOS;
+extern "C" __declspec(dllimport) int __stdcall SendMessageW(void *hwnd, unsigned msg, int w, int l);
+extern "C" __declspec(dllimport) int __stdcall SendMessageA(void *hwnd, unsigned msg, int w, int l);
+
+struct C {
+    int pad0;
+    void *hwnd;
+    int func_1103B3B0(int arg);
+};
+int C::func_1103B3B0(int arg) {
+    if (GUnicodeOS) return SendMessageW(hwnd, 0x30, arg, 0);
+    return SendMessageA(hwnd, 0x30, arg, 0);
+}
