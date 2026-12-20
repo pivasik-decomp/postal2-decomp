@@ -5,3 +5,9 @@ struct C_10901537 {
     void D_10901537(void);
 };
 extern C_10901537 D_1092BF40;
+
+#pragma optimize("", off)
+void func_10901D20(void) {
+    D_1092BF40.D_10901537();
+}
+#pragma optimize("", on)
