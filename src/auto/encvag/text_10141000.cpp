@@ -37,11 +37,9 @@ void func_10141070(void) {
     ((C_10141070*)&D_1015DEE0)->func_10141010();
 }
 
-#pragma optimize("y", on)
 void func_10141080(void) {
   func_10142310((void*)func_10141090);
 }
-#pragma optimize("", on)
 void func_10141090(void) {
   extern int D_1015DEE0;
   ((C_10141050*)&D_1015DEE0)->func_10141050();
