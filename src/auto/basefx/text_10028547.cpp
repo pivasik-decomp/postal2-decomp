@@ -1,9 +1,17 @@
 /* 28 functions from 0x10028547 to 0x10028D39, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 
 void func_10028547(void) {
     int func_10028690(...);
     func_10028690(0, 0, 1);
+}
+
+void func_100285DA(undefined4 param_1)
+{
+  int func_10028690(...);
+  func_10028690(param_1,1,0);
+  return;
 }
 
 void func_1002867E(void) {
