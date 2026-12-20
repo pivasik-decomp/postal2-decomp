@@ -28,6 +28,70 @@ undefined * func_10180086(void)
   return (undefined *)(iVar1 + 8);
 }
 
+void func_1018016F(int param_1)
+{
+  extern undefined D_1019AB18;
+  int func_10181686(...);
+  int func_101839D5(...);
+  int func_10183AD1(...);
+  extern undefined D_1019A758;
+  int func_10183B38(...);
+  extern undefined D_1019A754;
+  undefined *puVar1;
+  int *piVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  int *piVar5;
+  
+  iVar3 = param_1;
+  if ((((*(undefined **)(param_1 + 0x84) != (undefined *)0x0) &&
+       (*(undefined **)(param_1 + 0x84) != ((undefined *)&D_1019AB18))) &&
+      (*(int **)(param_1 + 0x78) != (int *)0x0)) && (**(int **)(param_1 + 0x78) == 0)) {
+    piVar5 = *(int **)(param_1 + 0x80);
+    if ((piVar5 != (int *)0x0) && (*piVar5 == 0)) {
+      func_10181686(piVar5);
+      func_101839D5(*(undefined4 *)(param_1 + 0x84));
+    }
+    piVar5 = *(int **)(param_1 + 0x7c);
+    if ((piVar5 != (int *)0x0) && (*piVar5 == 0)) {
+      func_10181686(piVar5);
+      func_10183AD1(*(undefined4 *)(param_1 + 0x84));
+    }
+    func_10181686(*(undefined4 *)(param_1 + 0x78));
+    func_10181686(*(undefined4 *)(param_1 + 0x84));
+  }
+  if ((*(int **)(param_1 + 0x88) != (int *)0x0) && (**(int **)(param_1 + 0x88) == 0)) {
+    func_10181686(*(int *)(param_1 + 0x8c) + -0xfe);
+    func_10181686(*(int *)(param_1 + 0x94) + -0x80);
+    func_10181686(*(int *)(param_1 + 0x98) + -0x80);
+    func_10181686(*(undefined4 *)(param_1 + 0x88));
+  }
+  puVar1 = *(undefined **)(param_1 + 0x9c);
+  if ((puVar1 != ((undefined *)&D_1019A758)) && (*(int *)(puVar1 + 0xb0) == 0)) {
+    func_10183B38(puVar1);
+    func_10181686(*(undefined4 *)(param_1 + 0x9c));
+  }
+  puVar4 = (undefined4 *)(param_1 + 0xa0);
+  param_1 = 6;
+  piVar5 = (int *)(iVar3 + 0x1c);
+  do {
+    if ((((undefined *)piVar5[-2] != ((undefined *)&D_1019A754)) &&
+        (piVar2 = (int *)*piVar5, piVar2 != (int *)0x0)) && (*piVar2 == 0)) {
+      func_10181686(piVar2);
+      func_10181686(*puVar4);
+    }
+    if (((piVar5[-3] != 0) && (piVar2 = (int *)piVar5[-1], piVar2 != (int *)0x0)) && (*piVar2 == 0))
+    {
+      func_10181686(piVar2);
+    }
+    puVar4 = puVar4 + 1;
+    piVar5 = piVar5 + 4;
+    param_1 = param_1 + -1;
+  } while (param_1 != 0);
+  func_10181686(iVar3);
+  return;
+}
+
 void func_101803E0(void) {
     int func_101821C7(...);
     func_101821C7(12);
