@@ -12,3 +12,9 @@ public:
     FString field;
     void func_10905250(void);
 };
+
+#pragma optimize("", off)
+void C_10905250::func_10905250(void) {
+    field.~FString();
+}
+#pragma optimize("", on)
