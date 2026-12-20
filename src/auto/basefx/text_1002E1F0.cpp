@@ -7,6 +7,17 @@ void func_1002E26C(void) {
 }
 
 #pragma optimize("s", on)
+void func_1002E275(int param_1)
+{
+  int func_1002B416(...);
+  if (param_1 != 0) {
+    param_1 -= 8;
+    if (*(int *)param_1 == 0xdddd) {
+      func_1002B416((int *)param_1);
+    }
+  }
+  return;
+}
 extern "C" void func_1002BDAA(int);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 void func_1002E5A7(int a0, u8 *a1) {
