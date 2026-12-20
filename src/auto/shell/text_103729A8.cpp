@@ -6,6 +6,26 @@ struct C_103730BB {
 };
 
 
+extern "C" u8 *func_10373E6C(void);
+u32 *func_10372FE2(u32 *param_1, u32 param_2) {
+    param_1[0] = param_2;
+    param_1[1] = *(u32 *)(func_10373E6C() + 0x98);
+    *(u32 **)(func_10373E6C() + 0x98) = param_1;
+    return param_1;
+}
+
+#pragma optimize("s", on)
+int func_1037305C(int param_1) {
+    int *p = *(int **)(func_10373E6C() + 0x98);
+    if (p != 0) {
+        do {
+            if (*p == param_1) return 0;
+            p = (int *)p[1];
+        } while (p != 0);
+    }
+    return 1;
+}
+
 void C_103730BB::func_103730BB(void) {
     extern int D_1037F8D8;
     int func_10374EEC(...);
