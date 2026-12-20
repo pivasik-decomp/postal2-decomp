@@ -6,3 +6,7 @@ public:
     int *Data;
     int *func_109060A0(int idx);
 };
+
+int *C_109060A0::func_109060A0(int idx) {
+    return Data + idx * 7;
+}
