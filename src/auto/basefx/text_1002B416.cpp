@@ -164,6 +164,12 @@ void func_1002B8EE(unsigned long ms) {
   Sleep(ms);
 }
 
+extern "C" __declspec(dllimport) void * __stdcall GetCurrentProcess(void);
+extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void *, unsigned);
+int __cdecl func_1002B8FC(unsigned code) {
+    return TerminateProcess(GetCurrentProcess(), code);
+}
+
 extern "C" __declspec(dllimport) void * __stdcall SetUnhandledExceptionFilter(void *);
 extern "C" __declspec(dllimport) long __stdcall UnhandledExceptionFilter(void *);
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned, unsigned long, const void *, int, char *, int, const char *, int *);
