@@ -1,5 +1,6 @@
 /* 13 functions from 0x10375557 to 0x10375AA9, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 
 extern "C" int func_10378810(int);
 extern "C" void func_10378020(int, int, int);
@@ -8,6 +9,13 @@ extern "C" void func_10378020(int, int, int);
 int func_103758D1(int x) {
     int func_103758E2(int, int);
     return func_103758E2(x, 0);
+}
+
+void func_10375962(undefined4 param_1, undefined4 param_2, undefined4 param_3)
+{
+  int func_1037597A(...);
+  func_1037597A(param_1,param_2,param_3,0);
+  return;
 }
 
 #pragma optimize("s", on)
