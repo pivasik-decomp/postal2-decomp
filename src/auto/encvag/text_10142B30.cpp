@@ -12,7 +12,7 @@ void func_10142BD0(void) {
 }
 
 int func_10145480(int);
-void func_10142CA0(void) {
-    func_10145480(13);
+int func_10142CA0(void) {
+    return func_10145480(13);
 }
 
