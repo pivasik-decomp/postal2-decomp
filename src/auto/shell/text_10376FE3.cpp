@@ -5,11 +5,30 @@
 u32 *func_10376FE3(void);
 u32 func_1037702A(u32);
 u32 *func_10377017(void);
+#pragma optimize("y", on)
+u32 *func_10376FE3(void) {
+    int func_10373E84(...);
+    extern u32 D_1038733C;
+    int data = func_10373E84();
+    if (!data) return &D_1038733C;
+    return (u32 *)(data + 12);
+}
+#pragma optimize("",on)
+
 void func_10376FF6(u32 param_1) {
     *func_10376FE3() = param_1;
     u32 v = func_1037702A(param_1);
     *func_10377017() = v;
 }
+
+#pragma optimize("y", on)
+u32 *func_10377017(void) {
+    extern u32 D_10387338;
+    char *func_10373E84(void);
+    char *data = func_10373E84();
+    return data ? (u32 *)(data + 12) : &D_10387338;
+}
+#pragma optimize("",on)
 
 void func_10377091(int a0) {
     extern int D_1038A390;
