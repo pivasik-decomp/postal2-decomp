@@ -26,6 +26,13 @@ void func_10154D8C(void) {
     ((C_10155150*)&D_1015FDE0)->func_10155150();
 }
 
+void func_10154F0A(void) {
+    void func_10154F14(void);
+    void func_10154F15(void);
+    func_10154F14();
+    func_10154F15();
+}
+
 void func_10154F14(void) {
 }
 
