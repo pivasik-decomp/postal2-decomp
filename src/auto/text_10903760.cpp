@@ -13,3 +13,8 @@ class C_10903760 {
 public:
     C_10903760 *func_10903760(void);
 };
+
+C_10903760 *C_10903760::func_10903760(void) {
+    ((Inner *)this)->D_10901569((int)UEngine::StaticClass());
+    return this;
+}
