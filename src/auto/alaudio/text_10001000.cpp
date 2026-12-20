@@ -1,5 +1,6 @@
 /* 29 functions from 0x10001000 to 0x10001FEC, found by Ghidra. */
 #include "common.h"
+#include "transfer_malloc.h"
 
 __declspec(dllimport) void __cdecl appFailAssert(const char *Expr, const char *File, int Line);
 extern const char D_1000D3FC[];
@@ -52,6 +53,10 @@ UObject *_func_10001960(u32 Size, UObject *InOuter, FName Name, unsigned long Fl
 #pragma optimize("", on)
 int func_10001990(int a0, int a1) {
     return a1;
+}
+
+void func_100019A0(void *p) {
+    GMalloc->Free(p);
 }
 
 int __fastcall func_10001DF0(int* self, void* edx, int i) {
