@@ -13,3 +13,8 @@ class C_10903790 {
 public:
     C_10903790 *func_10903790(void);
 };
+
+C_10903790 *C_10903790::func_10903790(void) {
+    ((Inner *)this)->D_10901569((int)UModifier::StaticClass());
+    return this;
+}
