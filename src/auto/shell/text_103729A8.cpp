@@ -7,6 +7,14 @@ struct C_103730BB {
 
 
 extern "C" u8 *func_10373E6C(void);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+int func_10372C48(int x) {
+    int func_10372B4C(int);
+    return (func_10372B4C(x) != 0) - 1;
+}
+#pragma optimize("", on)
+
 u32 *func_10372FE2(u32 *param_1, u32 param_2) {
     param_1[0] = param_2;
     param_1[1] = *(u32 *)(func_10373E6C() + 0x98);
