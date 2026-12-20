@@ -5,3 +5,12 @@ void func_1037ABDF(void) {
     int func_10376DB4(...);
     func_10376DB4(12);
 }
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+int func_1037AC22(int x) {
+    int func_1037ABE8(int, int);
+    return func_1037ABE8(x, 0);
+}
+#pragma optimize("", on)
+
