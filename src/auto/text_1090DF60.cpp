@@ -8,3 +8,7 @@ class C_1090DF60 {
 public:
     void func_1090DF60(int arg);
 };
+
+void C_1090DF60::func_1090DF60(int arg) {
+    D_109010F5(arg, &D_109220A8);
+}
