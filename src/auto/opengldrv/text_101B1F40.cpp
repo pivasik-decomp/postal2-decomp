@@ -128,6 +128,10 @@ UBitmapMaterial *func_101B2700(UObject *src) {
     return src && src->IsA(UBitmapMaterial::StaticClass()) ? (UBitmapMaterial *)src : NULL;
 }
 
+UColorModifier *func_101B2730(UObject *src) {
+    return src && src->IsA(UColorModifier::StaticClass()) ? (UColorModifier *)src : NULL;
+}
+
 void* func_101B27F0(void* Src) {
     return Src && ((UObject *)Src)->IsA(UModifier::StaticClass()) ? Src : NULL;
 }
