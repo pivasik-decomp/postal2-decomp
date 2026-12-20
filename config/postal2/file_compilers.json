@@ -905,5 +905,7 @@
   "src/auto/windrv/text_11111E80.cpp": "6.0",
   "src/auto/windrv/text_11112520.cpp": "6.0",
   "src/auto/windrv/text_11112630.cpp": "6.0",
-  "src/auto/windrv/text_111127E0.cpp": "6.0"
+  "src/auto/windrv/text_111126F0.cpp": "6.0",
+  "src/auto/windrv/text_111127E0.cpp": "6.0",
+  "src/auto/windrv/text_111128C0.cpp": "6.0"
 }
