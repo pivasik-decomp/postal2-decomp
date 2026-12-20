@@ -13,6 +13,7 @@ struct C {
     int Index;
     void func_10905F40();
 };
+#pragma optimize("s", on)
 void C::func_10905F40() {
     for (;;) {
         ++Index;
@@ -22,3 +23,4 @@ void C::func_10905F40() {
             UObject::GObjObjects.Data[idx]->IsA(cls)) return;
     }
 }
+#pragma optimize("s", off)
