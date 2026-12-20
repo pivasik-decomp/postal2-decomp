@@ -15,6 +15,15 @@ struct C_1015358E {
 };
 
 
+void __fastcall func_10152EBB(int *self)
+{
+  int __stdcall func_1014EC1F(int, int, int);
+  int in_ECX = (int)self;
+  
+  func_1014EC1F((int)(*(undefined4 *)(in_ECX + 0x1c)), (int)(0xe801), (int)(1));
+  return;
+}
+
 void C_1015350B::func_1015350B(undefined4 param_1)
 {
   int in_ECX = (int)this;
@@ -28,10 +37,11 @@ C_1015358E* C_1015358E::func_1015358E(void) {
     return this;
 }
 
-C_1015388F* C_1015388F::func_1015388F(void) {
+extern "C" C_1015388F* __fastcall func_1015388F(C_1015388F* self) {
     extern int D_101561F4;
-    unk0 = (int)&D_101561F4;
-    return this;
+    C_1015388F* p = self;
+    *(int*)p = (int)&D_101561F4;
+    return p;
 }
 
 #pragma optimize("s", on)
