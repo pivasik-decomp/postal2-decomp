@@ -1,2 +1,6 @@
-/* 1 function from 0x109029A0 to 0x109029B7, found by Ghidra. */
 #include "common.h"
+
+int func_109029A0(int a, int b, int c) {
+    if (a < b) return b;
+    return a < c ? a : c;
+}
