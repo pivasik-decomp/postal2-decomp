@@ -34,6 +34,17 @@ C_1015388F* C_1015388F::func_1015388F(void) {
     return this;
 }
 
+#pragma optimize("s", on)
+extern "C" void __fastcall func_101539FD(void* self, void* edx);
+extern "C" int __cdecl func_1014C899(void* self);
+void* __fastcall func_1015399D(void* self, void* edx, unsigned int flags) {
+  func_101539FD(self, edx);
+  if (flags & 1) {
+    func_1014C899(self);
+  }
+  return self;
+}
+
 void func_10153BB4(void) {
 }
 
