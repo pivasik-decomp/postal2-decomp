@@ -1,4 +1,3 @@
-/* 1 function from 0x1102F9DF to 0x1102F9E7, found by Ghidra. */
 #include "common.h"
 
 struct V {
@@ -67,10 +66,11 @@ struct V {
     virtual void v62();
     virtual void v63();
     virtual void v64();
+    virtual void v65();
 };
 struct C : V {
     void func_1102F9DF();
 };
 void C::func_1102F9DF() {
-    v64();
+    v65();
 }
