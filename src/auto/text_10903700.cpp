@@ -13,3 +13,8 @@ class C_10903700 {
 public:
     C_10903700 *func_10903700(void);
 };
+
+C_10903700 *C_10903700::func_10903700(void) {
+    ((Inner *)this)->D_10901569((int)AActor::StaticClass());
+    return this;
+}
