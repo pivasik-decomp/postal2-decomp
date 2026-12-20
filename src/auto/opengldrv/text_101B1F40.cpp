@@ -67,10 +67,15 @@ int __stdcall func_101B26E0(int a0, int a1, int a2) {
     return 1;
 }
 
-extern "C" __declspec(dllimport) void* __cdecl __imp__StaticClass_UModifier__SAPAVUClass__XZ();
-extern "C" __declspec(dllimport) int __fastcall __imp__IsA_UObject__QBEHPAVUClass___Z(void* self, void* edx, void* cls);
-void* func_101B27F0(void* Src) {
-  return Src && __imp__IsA_UObject__QBEHPAVUClass___Z(Src, 0, __imp__StaticClass_UModifier__SAPAVUClass__XZ()) ? Src : 0;
-}
 class UClass;
-class __declspec(dllimport) UObject { public: int IsA(UClass*) const; };
+class UModifier {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UObject {
+public:
+    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
+};
+void* func_101B27F0(void* Src) {
+    return Src && ((UObject *)Src)->IsA(UModifier::StaticClass()) ? Src : NULL;
+}
