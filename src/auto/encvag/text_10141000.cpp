@@ -118,3 +118,13 @@ int* __fastcall func_10141D22(void** self, void* edx, int* out, int x, int y, co
   out[1] = (short)((unsigned long)r >> 16);
   return out;
 }
+
+extern "C" void __fastcall func_10141FE1(void* self, void* edx);
+void* __fastcall func_10141FC5(void* self, void* edx, unsigned int flags) {
+  func_10141FE1(self, edx);
+  if (flags & 1) {
+    func_1014C899(self);
+  }
+  return self;
+}
+
