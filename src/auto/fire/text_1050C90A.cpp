@@ -7,3 +7,11 @@ extern "C" int __cdecl __except_handler4_common(int*, void (__fastcall*)(int), i
 int func_1050C969(int a0, int a1, int a2, int a3) {
   return __except_handler4_common(&_D_1092B0A0, func_1050C503, a0, a1, a2, a3);
 }
+
+int func_1050CC00(void *p) {
+    if (*(unsigned short*)p != 0x5a4d) return 0;
+    unsigned char *pe = (unsigned char*)p + *(unsigned int*)((char*)p + 0x3c);
+    if (*(unsigned int*)pe != 0x4550) return 0;
+    return *(unsigned short*)(pe + 0x18) == 0x10b;
+}
+
