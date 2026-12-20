@@ -17,4 +17,13 @@ void func_1017FD04(undefined4 param_1)
   return;
 }
 
+extern "C" int func_10183160(int);
+extern "C" void func_10182960(int, int, int);
+void func_1017FDA3(int param_1, int param_2) {
+  if (param_2 != 0) {
+    int iVar1 = func_10183160(param_1);
+    func_10182960(param_1 + param_2, param_1, iVar1 + 1);
+  }
+}
+
 #pragma optimize("", on)
