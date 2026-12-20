@@ -13,6 +13,14 @@ extern "C" __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinC
 extern "C" __declspec(dllimport) int __stdcall HeapFree(void *, unsigned, void *);
 extern "C" __declspec(dllimport) unsigned __stdcall GetLastError(void);
 
+extern "C" __declspec(dllimport) void __stdcall GetSystemTimeAsFileTime(void *);
+extern "C" __declspec(dllimport) unsigned __stdcall GetCurrentThreadId(void);
+extern "C" __declspec(dllimport) unsigned __stdcall GetCurrentProcessId(void);
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(void *);
+extern "C" __declspec(dllimport) void * __stdcall GetEnvironmentStringsW(void);
+extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned, unsigned long, const void *, int, char *, int, const char *, int *);
+extern "C" __declspec(dllimport) int __stdcall FreeEnvironmentStringsW(void *);
+extern "C" void * __cdecl func_1017DF08(int);
 extern unsigned D_101A1420;
 extern unsigned D_101A1424;
 extern unsigned D_101A1428;
@@ -21,6 +29,7 @@ extern unsigned D_101A1430;
 extern unsigned D_101A1494;
 extern int D_1019A9C0;
 extern unsigned D_1019A070;
+extern unsigned D_1019A074;
 extern void *D_1019F9D4;
 extern void (*D_101917D0[])();
 extern "C" void (*D_101917D0_end[])();
@@ -82,13 +91,11 @@ int __cdecl func_10181893(void) {
         int (__stdcall *fn)(unsigned *, void *) = (int (__stdcall *)(unsigned *, void *))(D_1019A070 ^ D_101A1494);
         r = 0;
         if (fn) {
-            while (fn(&len, 0) == 0x7a) {
-                ++r;
-                break;
-            }
+            if (fn(&len, 0) == 0x7a)
+                r++;
         }
-        D_1019A9C0 = r;
     }
+    D_1019A9C0 = r;
     return r > 0;
 }
 
@@ -118,3 +125,58 @@ void __cdecl func_10181BB7(void) {
         if (*p) (*p)();
     }
 }
+
+#pragma optimize("s", on)
+void __cdecl func_101816BE(void) {
+    unsigned cookie = D_1019A070;
+    if (cookie == 0xbb40e64e || (cookie & 0xffff0000) == 0) {
+        unsigned ft[2];
+        ft[0] = 0;
+        ft[1] = 0;
+        GetSystemTimeAsFileTime(ft);
+        cookie = ft[0] ^ ft[1];
+        cookie ^= GetCurrentThreadId();
+        cookie ^= GetCurrentProcessId();
+        unsigned perf[2];
+        QueryPerformanceCounter(perf);
+        cookie ^= perf[0] ^ perf[1];
+        cookie ^= (unsigned)&cookie;
+        if (cookie == 0xbb40e64e)
+            cookie = 0xbb40e64f;
+        else if ((cookie & 0xffff0000) == 0)
+            cookie |= ((cookie | 0x4711) << 16);
+        D_1019A070 = cookie;
+    }
+    D_1019A074 = ~cookie;
+}
+
+char * __cdecl func_1018175A(void) {
+    wchar_t *env = (wchar_t *)GetEnvironmentStringsW();
+    if (!env) return 0;
+    wchar_t *p = env;
+    if (*p) {
+        for (;;) {
+            do { ++p; } while (*p);
+            ++p;
+            if (!*p) break;
+        }
+    }
+    int count = (int)(p - env) + 1;
+    int len = WideCharToMultiByte(0, 0, env, count, 0, 0, 0, 0);
+    if (!len) {
+        FreeEnvironmentStringsW(env);
+        return 0;
+    }
+    char *buf = (char *)func_1017DF08(len);
+    if (!buf) {
+        FreeEnvironmentStringsW(env);
+        return 0;
+    }
+    if (!WideCharToMultiByte(0, 0, env, count, buf, len, 0, 0)) {
+        func_10181686(buf);
+        buf = 0;
+    }
+    FreeEnvironmentStringsW(env);
+    return buf;
+}
+#pragma optimize("s", off)
