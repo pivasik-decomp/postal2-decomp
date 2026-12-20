@@ -27,3 +27,98 @@ void func_1002F64C(void) {
     func_1002BF14(1);
 }
 
+void func_1002F7B8(undefined4 *param_1)
+{
+  int func_1002B416(...);
+  if (param_1 != (undefined4 *)0x0) {
+    func_1002B416(param_1[1]);
+    func_1002B416(param_1[2]);
+    func_1002B416(param_1[3]);
+    func_1002B416(param_1[4]);
+    func_1002B416(param_1[5]);
+    func_1002B416(param_1[6]);
+    func_1002B416(*param_1);
+    func_1002B416(param_1[8]);
+    func_1002B416(param_1[9]);
+    func_1002B416(param_1[10]);
+    func_1002B416(param_1[0xb]);
+    func_1002B416(param_1[0xc]);
+    func_1002B416(param_1[0xd]);
+    func_1002B416(param_1[7]);
+    func_1002B416(param_1[0xe]);
+    func_1002B416(param_1[0xf]);
+    func_1002B416(param_1[0x10]);
+    func_1002B416(param_1[0x11]);
+    func_1002B416(param_1[0x12]);
+    func_1002B416(param_1[0x13]);
+    func_1002B416(param_1[0x14]);
+    func_1002B416(param_1[0x15]);
+    func_1002B416(param_1[0x16]);
+    func_1002B416(param_1[0x17]);
+    func_1002B416(param_1[0x18]);
+    func_1002B416(param_1[0x19]);
+    func_1002B416(param_1[0x1a]);
+    func_1002B416(param_1[0x1b]);
+    func_1002B416(param_1[0x1c]);
+    func_1002B416(param_1[0x1d]);
+    func_1002B416(param_1[0x1e]);
+    func_1002B416(param_1[0x1f]);
+    func_1002B416(param_1[0x20]);
+    func_1002B416(param_1[0x21]);
+    func_1002B416(param_1[0x22]);
+    func_1002B416(param_1[0x23]);
+    func_1002B416(param_1[0x24]);
+    func_1002B416(param_1[0x25]);
+    func_1002B416(param_1[0x26]);
+    func_1002B416(param_1[0x27]);
+    func_1002B416(param_1[0x28]);
+    func_1002B416(param_1[0x29]);
+    func_1002B416(param_1[0x2a]);
+    func_1002B416(param_1[0x2e]);
+    func_1002B416(param_1[0x2f]);
+    func_1002B416(param_1[0x30]);
+    func_1002B416(param_1[0x31]);
+    func_1002B416(param_1[0x32]);
+    func_1002B416(param_1[0x33]);
+    func_1002B416(param_1[0x2d]);
+    func_1002B416(param_1[0x35]);
+    func_1002B416(param_1[0x36]);
+    func_1002B416(param_1[0x37]);
+    func_1002B416(param_1[0x38]);
+    func_1002B416(param_1[0x39]);
+    func_1002B416(param_1[0x3a]);
+    func_1002B416(param_1[0x34]);
+    func_1002B416(param_1[0x3b]);
+    func_1002B416(param_1[0x3c]);
+    func_1002B416(param_1[0x3d]);
+    func_1002B416(param_1[0x3e]);
+    func_1002B416(param_1[0x3f]);
+    func_1002B416(param_1[0x40]);
+    func_1002B416(param_1[0x41]);
+    func_1002B416(param_1[0x42]);
+    func_1002B416(param_1[0x43]);
+    func_1002B416(param_1[0x44]);
+    func_1002B416(param_1[0x45]);
+    func_1002B416(param_1[0x46]);
+    func_1002B416(param_1[0x47]);
+    func_1002B416(param_1[0x48]);
+    func_1002B416(param_1[0x49]);
+    func_1002B416(param_1[0x4a]);
+    func_1002B416(param_1[0x4b]);
+    func_1002B416(param_1[0x4c]);
+    func_1002B416(param_1[0x4d]);
+    func_1002B416(param_1[0x4e]);
+    func_1002B416(param_1[0x4f]);
+    func_1002B416(param_1[0x50]);
+    func_1002B416(param_1[0x51]);
+    func_1002B416(param_1[0x52]);
+    func_1002B416(param_1[0x53]);
+    func_1002B416(param_1[0x54]);
+    func_1002B416(param_1[0x55]);
+    func_1002B416(param_1[0x56]);
+    func_1002B416(param_1[0x57]);
+    func_1002B416(param_1[0x58]);
+  }
+  return;
+}
+
