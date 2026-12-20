@@ -67,3 +67,12 @@ void func_1017E36D(void) {
     func_101821C7(12);
 }
 
+void func_1017E3EC(void) {
+  int v = D_1019A080;
+  if (v != -1) {
+    func_10181805(v);
+    D_1019A080 = -1;
+  }
+  func_10182091();
+}
+
