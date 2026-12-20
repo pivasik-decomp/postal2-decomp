@@ -12,6 +12,13 @@ void func_1091AD20(void) {
     _unlock(8);
 }
 
+extern void __stdcall func_1091AE82(int);
+#pragma optimize("", off)
+void func_1091AE76(void) {
+    func_1091AE82(8);
+}
+#pragma optimize("", on)
+
 extern int D_1092B0A0;
 extern "C" void func_1091AD7B(void);
 void __fastcall func_1091B068(int cookie) {
