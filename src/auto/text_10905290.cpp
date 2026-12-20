@@ -13,3 +13,9 @@ public:
     int flag;
     void func_10905290(void);
 };
+
+void C_10905290::func_10905290(void) {
+    if (flag != 0) {
+        obj->D_1090143D();
+    }
+}
