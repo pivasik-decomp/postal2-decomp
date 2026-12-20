@@ -13,3 +13,6 @@ public:
     FString field;
     C_109040A0(void);
 };
+
+C_109040A0::C_109040A0(void) {
+}
