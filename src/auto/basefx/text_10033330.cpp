@@ -1,5 +1,6 @@
 /* 15 functions from 0x10033330 to 0x100338A3, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 
 void func_100335C4(void) {
     int func_1002BF14(...);
@@ -26,5 +27,12 @@ long long func_100336E0(int fh, long long pos, unsigned long mthd) {
   }
   _D_10042C48[fh >> 5][(fh & 0x1f) * 0x40 + 4] &= ~2;
   return newpos;
+}
+
+void func_10033848(undefined4 param_1, undefined4 param_2, undefined4 param_3)
+{
+  int func_10033753(...);
+  func_10033753(param_1,param_2,param_3,0);
+  return;
 }
 
