@@ -140,6 +140,10 @@ UConstantMaterial *func_101B2790(UObject *src) {
     return src && src->IsA(UConstantMaterial::StaticClass()) ? (UConstantMaterial *)src : NULL;
 }
 
+UFinalBlend *func_101B27C0(UObject *src) {
+    return src && src->IsA(UFinalBlend::StaticClass()) ? (UFinalBlend *)src : NULL;
+}
+
 void* func_101B27F0(void* Src) {
     return Src && ((UObject *)Src)->IsA(UModifier::StaticClass()) ? Src : NULL;
 }
