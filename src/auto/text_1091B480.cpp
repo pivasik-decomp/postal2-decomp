@@ -10,9 +10,9 @@ int func_1091B4D9(int a0, int a1, int a2, int a3) {
 }
 
 int func_1091B57D(int **p) {
-    if (**p == 0xe06d7363) {
-        terminate();
+    if (**p != 0xe06d7363) {
+        return 0;
     }
-    return 0;
+    terminate();
 }
 
