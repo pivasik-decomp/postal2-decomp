@@ -46,7 +46,6 @@ struct C {
     UObject *field4;
     void func_1021CD20();
 };
-#pragma optimize("g", off)
 void C::func_1021CD20() {
     if (!field0) return;
     for (;;) {
