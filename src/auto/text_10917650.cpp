@@ -8,3 +8,8 @@ public:
     int field8;
     int func_10917650(void);
 };
+
+int C_10917650::func_10917650(void) {
+    int *p = field4;
+    return *p + field8 * 0x2c + 0x10;
+}
