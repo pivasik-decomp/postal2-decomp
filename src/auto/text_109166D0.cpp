@@ -5,3 +5,6 @@ class C_109166D0 {
 public:
     void func_109166D0(int x);
 };
+
+void C_109166D0::func_109166D0(int x) {
+}
