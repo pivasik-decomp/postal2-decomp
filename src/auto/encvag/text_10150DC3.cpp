@@ -24,6 +24,17 @@ int __fastcall func_101511CF(void** self, void* edx, void* a0, unsigned int a1, 
   }
   return r;
 }
+
+void __stdcall func_1015170B(int param_1)
+{
+  int func_101547A1(...);
+  int iVar1;
+  
+  iVar1 = func_101547A1();
+  *(int *)(iVar1 + 0x30) = param_1;
+  return;
+}
+
 undefined4 func_1015171A(void)
 {
   int func_101547A1(...);
