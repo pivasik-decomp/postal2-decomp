@@ -41,12 +41,25 @@ int __stdcall func_10002210(int a0, int a1, int a2) {
     return 1;
 }
 
+#pragma optimize("t", on)
+#pragma optimize("y", off)
+float func_10002410(float x, float y) {
+    return x >= y ? x : y;
+}
+#pragma optimize("", on)
 
-void func_1000268B(void) {
+__declspec(noreturn) void func_1000268B(void) {
     appUnwindf(D_1000D568, D_1000F6AC);
     func_1000B830(0, 0);
     __assume(0);
 }
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+float func_100026B0(float x) {
+    return x * x;
+}
+#pragma optimize("", on)
 
 void func_100027D4(void) {
     appUnwindf(D_1000D568, D_1000EF9C);
