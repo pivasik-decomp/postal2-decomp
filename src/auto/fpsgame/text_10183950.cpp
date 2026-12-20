@@ -195,3 +195,34 @@ void func_10183B38(undefined4 *param_1)
   return;
 }
 
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+undefined4 func_10183FF0(undefined4 param_1)
+{
+  int func_101840B4(...);
+  extern undefined D_1018EC98;
+  extern undefined D_1018EC9C;
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  
+  iVar4 = 0;
+  iVar2 = 0xe3;
+  do {
+    iVar3 = (iVar2 + iVar4) / 2;
+    iVar1 = func_101840B4(param_1,*(undefined4 *)(((undefined *)&D_1018EC98) + iVar3 * 8),0x55);
+    if (iVar1 == 0) {
+      return *(undefined4 *)(((undefined *)&D_1018EC9C) + iVar3 * 8);
+    }
+    if (iVar1 < 0) {
+      iVar2 = iVar3 + -1;
+    }
+    else {
+      iVar4 = iVar3 + 1;
+    }
+  } while (iVar4 <= iVar2);
+  return 0xffffffff;
+}
+#pragma optimize("",on)
+
