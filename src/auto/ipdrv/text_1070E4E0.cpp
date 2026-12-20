@@ -7,9 +7,13 @@ public:
     virtual void Free(void *Original);
 };
 __declspec(dllimport) extern FMalloc *GMalloc;
-extern "C" __declspec(dllimport) void* __imp____7FCodec__6B_;
+class __declspec(dllimport) FCodec {
+public:
+    virtual ~FCodec();
+};
+inline FCodec::~FCodec() {}
 void* __fastcall func_1070E4E0(void* self, void* edx, unsigned int flags) {
-    *(void**)self = __imp____7FCodec__6B_;
+    ((FCodec*)self)->FCodec::~FCodec();
     if (flags & 1) {
         GMalloc->Free(self);
     }
