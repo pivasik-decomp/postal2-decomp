@@ -9,8 +9,10 @@ extern const wchar_t D_11055EE0[];
 __declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
 extern "C" void __stdcall func_1103DB1C(int, int);
 
+#pragma optimize("y", on)
 void func_110338BD(void) {
     appUnwindf(D_1104B774, D_11055EE0);
     func_1103DB1C(0, 0);
     __assume(0);
 }
+#pragma optimize("", on)
