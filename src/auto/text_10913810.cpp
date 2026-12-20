@@ -6,6 +6,10 @@ class WDialog {
 public:
     __declspec(dllimport) void __thiscall EndDialog(int result);
 };
-void __fastcall func_10913810(void** self) {
-  ((WDialog *)self[0x10])->EndDialog(1);
+struct C_10913810 {
+    char pad0[0x40];
+    WDialog *dlg;
+};
+void __fastcall func_10913810(C_10913810 *self) {
+  self->dlg->EndDialog(1);
 }
