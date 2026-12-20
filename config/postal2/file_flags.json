@@ -4726,7 +4726,9 @@
     "/Oy-"
   ],
   "src/auto/editor/text_1024CB40.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHa",
+    "/Ox"
   ],
   "src/auto/editor/text_1024CBA0.cpp": [
     "/Oy-"
