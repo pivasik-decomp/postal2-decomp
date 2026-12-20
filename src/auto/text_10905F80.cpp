@@ -7,3 +7,7 @@ public:
     int field;
     void func_10905F80(void);
 };
+
+void C_10905F80::func_10905F80(void) {
+    field++;
+}
