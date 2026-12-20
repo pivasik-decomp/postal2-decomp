@@ -11,5 +11,5 @@ public:
     int pad0;
     int pad1;
     FString field;
-    void func_10905270(void);
+    ~C_10905270(void);
 };
