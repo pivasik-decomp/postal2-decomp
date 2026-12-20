@@ -21,6 +21,11 @@ void func_1017E1F1(void) {
     func_101821C7(13);
 }
 
+void func_1017E1FA(void) {
+    int func_101821C7(...);
+    func_101821C7(12);
+}
+
 void func_1017E1FD(void) {
     int func_101821C7(...);
     func_101821C7(12);
@@ -37,6 +42,15 @@ void func_1017E206(int param_1) {
         func_10181843(D_1019A080, 0);
         func_1017E0D1(param_1);
     }
+}
+
+u32 *func_1017E254(void);
+void func_1017DBFB(u32);
+u32 *func_1017E23C(void) {
+    u32 *p = func_1017E254();
+    if (p == 0)
+        func_1017DBFB(0x10);
+    return p;
 }
 
 void func_1017E364(void) {
