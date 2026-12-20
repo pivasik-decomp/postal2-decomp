@@ -1,5 +1,14 @@
 /* 23 functions from 0x10001FF0 to 0x100027F0, found by Ghidra. */
 #include "common.h"
+#if _MSC_VER < 1400
+typedef unsigned short wchar_t;
+#endif
+#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
+extern const wchar_t D_1000D568[];
+extern const wchar_t D_1000EF9C[];
+extern const wchar_t D_1000F6AC[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
+extern "C" void __stdcall func_1000B830(int, int);
 
 struct S_10001FF0 {
     void func_10002860(void);
@@ -32,3 +41,15 @@ int __stdcall func_10002210(int a0, int a1, int a2) {
     return 1;
 }
 
+
+void func_1000268B(void) {
+    appUnwindf(D_1000D568, D_1000F6AC);
+    func_1000B830(0, 0);
+    __assume(0);
+}
+
+void func_100027D4(void) {
+    appUnwindf(D_1000D568, D_1000EF9C);
+    func_1000B830(0, 0);
+    __assume(0);
+}
