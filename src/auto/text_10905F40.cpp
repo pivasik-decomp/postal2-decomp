@@ -17,10 +17,9 @@ struct C {
 void C::func_10905F40() {
     for (;;) {
         ++Index;
-        int idx = Index;
-        if (idx >= UObject::GObjObjects.Num) return;
-        if (UObject::GObjObjects.Data[idx] != 0 &&
-            UObject::GObjObjects.Data[idx]->IsA(cls)) return;
+        if (Index >= UObject::GObjObjects.Num) return;
+        if (UObject::GObjObjects.Data[Index] != 0 &&
+            UObject::GObjObjects.Data[Index]->IsA(cls)) return;
     }
 }
 #pragma optimize("s", off)
