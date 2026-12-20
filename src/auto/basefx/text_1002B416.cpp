@@ -88,6 +88,13 @@ void __cdecl func_1002B416(void *p) {
     }
 }
 
+extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned, void *);
+int __cdecl func_1002B5D3(unsigned idx, void *val) {
+    int (__stdcall *fn)(unsigned, void *) = (int (__stdcall *)(unsigned, void *))(D_10040054 ^ D_100446CC);
+    if (fn) return fn(idx, val);
+    return TlsSetValue(idx, val);
+}
+
 extern "C" __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinCount(void *, unsigned);
 int __cdecl func_1002B5F5(void *cs, unsigned spin, unsigned reserved) {
     int (__stdcall *fn)(void *, unsigned, unsigned) = (int (__stdcall *)(void *, unsigned, unsigned))(D_10040054 ^ D_100446D0);
