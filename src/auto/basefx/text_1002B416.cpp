@@ -143,3 +143,12 @@ void __cdecl func_1002B663(void) {
 void func_1002B8EE(unsigned long ms) {
   Sleep(ms);
 }
+
+extern void (*D_1003AC18[])();
+extern "C" void (*D_101917D0_end[])();
+void __cdecl func_1002B927(void) {
+    for (void (**p)() = D_1003AC18; p < D_101917D0_end; ++p) {
+        if (*p) (*p)();
+    }
+}
+
