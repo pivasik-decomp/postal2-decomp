@@ -1,5 +1,55 @@
 /* 32 functions from 0x101B1F40 to 0x101B2E2F, found by Ghidra. */
 #include "common.h"
+
+class UClass;
+class UBitmapMaterial {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UColorModifier {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UCombiner {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UConstantMaterial {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UFinalBlend {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UOpacityModifier {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UShader {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UTexModifier {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UTexture {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UVertexColor {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UModifier {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UObject {
+public:
+    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
+};
 struct C_101B2320 {
     u32 unk0;
     u32 unk4;
@@ -74,15 +124,10 @@ int __stdcall func_101B26E0(int a0, int a1, int a2) {
     return 1;
 }
 
-class UClass;
-class UModifier {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-class UObject {
-public:
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
-};
+UBitmapMaterial *func_101B2700(UObject *src) {
+    return src && src->IsA(UBitmapMaterial::StaticClass()) ? (UBitmapMaterial *)src : NULL;
+}
+
 void* func_101B27F0(void* Src) {
     return Src && ((UObject *)Src)->IsA(UModifier::StaticClass()) ? Src : NULL;
 }
