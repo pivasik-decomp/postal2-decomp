@@ -5,11 +5,11 @@ struct C {
     int x, y;
     void func_11114450(V *out, const V *b);
 };
+#pragma optimize("s", on)
 #pragma optimize("y", off)
 void C::func_11114450(V *out, const V *b) {
-    int nx = x + b->x;
-    int ny = y + b->y;
-    out->x = nx;
-    out->y = ny;
+    out->x = x + b->x;
+    out->y = y + b->y;
 }
 #pragma optimize("y", on)
+#pragma optimize("s", off)
