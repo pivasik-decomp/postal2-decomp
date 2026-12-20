@@ -13,6 +13,10 @@ struct C_10141C3D {
     void func_10141C3D(void);
 };
 
+struct C_10141050 {
+    void func_10141050();
+};
+
 
 int func_10141000(void) {
     extern int D_10156000;
