@@ -152,3 +152,10 @@ void __cdecl func_1002B927(void) {
     }
 }
 
+extern void (*D_1003AC20[])();
+void __cdecl func_1002B947(void) {
+    for (void (**p)() = D_1003AC20; p < D_101917D0_end; ++p) {
+        if (*p) (*p)();
+    }
+}
+
