@@ -160,3 +160,7 @@ UTexModifier *func_101B2880(UObject *src) {
     return src && src->IsA(UTexModifier::StaticClass()) ? (UTexModifier *)src : NULL;
 }
 
+UTexture *func_101B28B0(UObject *src) {
+    return src && src->IsA(UTexture::StaticClass()) ? (UTexture *)src : NULL;
+}
+
