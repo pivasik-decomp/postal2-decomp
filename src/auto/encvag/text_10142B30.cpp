@@ -10,3 +10,9 @@ void func_10142BD0(void) {
     int func_10142BE0(...);
     func_10142BE0(0, 0, 1);
 }
+
+int func_10145480(int);
+void func_10142CA0(void) {
+    func_10145480(13);
+}
+
