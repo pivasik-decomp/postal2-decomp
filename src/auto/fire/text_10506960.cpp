@@ -77,6 +77,14 @@ void func_10507061(void) {
     __assume(0);
 }
 
+void func_10507103(void) {
+    extern const unsigned short D_1050F120[], D_1050E268[];
+    __declspec(dllimport) void __cdecl appUnwindf(const unsigned short *, ...);
+    appUnwindf(D_1050E268, D_1050F120);
+    func_1050C512(0, 0);
+    __assume(0);
+}
+
 #if _MSC_VER < 1400
 typedef unsigned short wchar_t;
 #endif
