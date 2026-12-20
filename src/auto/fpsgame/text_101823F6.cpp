@@ -27,3 +27,12 @@ void func_10182654(int a0) {
     D_101A0384 = a0;
 }
 
+void func_10182818(void) {
+    extern u32 D_101A1408;
+    D_101A1408 = 0;
+}
+
+void _func_10182954(void (*p)(void)) {
+    p();
+}
+
