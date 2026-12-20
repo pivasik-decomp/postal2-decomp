@@ -25,6 +25,13 @@ struct C_101B23B0 {
 };
 
 
+void __stdcall func_101B22F0(char *p, int stride, int count, void (__thiscall *ctor)(void *)) {
+    while (--count >= 0) {
+        ctor(p);
+        p += stride;
+    }
+}
+
 u64 C_101B2320::func_101B2320(void) {
     return *(u64 *)&unk4;
 }
