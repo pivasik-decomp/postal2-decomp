@@ -37,8 +37,8 @@ void func_10141070(void) {
     ((C_10141070*)&D_1015DEE0)->func_10141010();
 }
 
-void func_10141080(void) {
-  func_10142310((void*)func_10141090);
+int func_10141080(void) {
+  return func_10142310((void*)func_10141090);
 }
 void func_10141090(void) {
   extern int D_1015DEE0;
@@ -68,12 +68,13 @@ void func_10141460(int a0, int a1, short* a2, short* a3) {
 }
 
 void __stdcall func_10141970(char* p) {
+  int v = 0x77777777;
   *(short*)p = 0x700;
   p += 2;
-  *(int*)p = 0x77777777;
-  *(int*)(p + 4) = 0x77777777;
-  *(int*)(p + 8) = 0x77777777;
-  *(short*)(p + 12) = 0x7777;
+  *(int*)p = v;
+  *(int*)(p + 4) = v;
+  *(int*)(p + 8) = v;
+  *(short*)(p + 12) = v;
 }
 
 void* __fastcall func_10141A5B(void* self) {
