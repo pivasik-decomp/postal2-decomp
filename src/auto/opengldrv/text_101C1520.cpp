@@ -213,6 +213,13 @@ void *__fastcall func_101C2000(void *self, void *, unsigned flags) {
     return self;
 }
 
+void *__fastcall func_101C2030(void *self, void *, unsigned flags) {
+    void __fastcall func_101C7A10(void *);
+    func_101C7A10(self);
+    if (flags & 1) GMalloc->Free(self);
+    return self;
+}
+
 int C_101C2060::func_101C2060(void) {
     return unk24;
 }
