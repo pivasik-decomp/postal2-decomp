@@ -111,6 +111,11 @@ int C_101B2410::func_101B2410(void) {
     return unk14;
 }
 
+void func_101B2420(void *p) {
+    void __fastcall func_101BA390(void *);
+    if (p) func_101BA390(p);
+}
+
 void __stdcall func_101B24C0(int a0) {
 }
 
