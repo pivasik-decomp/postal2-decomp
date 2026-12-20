@@ -9,6 +9,15 @@ int func_103758D1(int x) {
     int func_103758E2(int, int);
     return func_103758E2(x, 0);
 }
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+int func_103759BC(int x) {
+    int func_103759CD(int, int);
+    return func_103759CD(x, 0);
+}
+#pragma optimize("", on)
+
 #pragma optimize("", on)
 
 void func_10375A5B(int param_1, int param_2) {
