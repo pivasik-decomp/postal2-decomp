@@ -5,6 +5,7 @@
 typedef unsigned short wchar_t;
 #endif
 #pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
+#pragma comment(linker, "/alternatename:___CxxThrowException@8=__CxxThrowException@8")
 extern const wchar_t D_109219EC[];
 extern const wchar_t D_10923FC0[];
 __declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
