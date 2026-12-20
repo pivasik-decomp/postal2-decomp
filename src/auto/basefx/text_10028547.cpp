@@ -34,6 +34,25 @@ void func_10028B2D(void) {
     func_1002BF14(12);
 }
 
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+void func_10028B36(int param_1)
+{
+  extern undefined4 D_10040070;
+  int func_1002B5B4(...);
+  int func_1002B5D3(...);
+  int __stdcall func_10028A01(int);
+  if (D_10040070 != -1) {
+    if (param_1 == 0) {
+      param_1 = func_1002B5B4(D_10040070);
+    }
+    func_1002B5D3(D_10040070,0);
+    func_10028A01((int)(param_1));
+  }
+  return;
+}
+#pragma optimize("",on)
+
 u32 *func_10028B84(void);
 void func_1002852B(u32);
 u32 *func_10028B6C(void) {
