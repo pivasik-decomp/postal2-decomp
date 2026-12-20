@@ -12,3 +12,6 @@ public:
     FString field;
     ~C_10905250(void);
 };
+
+C_10905250::~C_10905250(void) {
+}
