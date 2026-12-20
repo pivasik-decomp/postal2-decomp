@@ -17,7 +17,8 @@ int func_109038CF(void) {
 
 void func_109038D5(void) {
     appUnwindf(D_109219EC, D_10923FC0);
-    throw;
+    __CxxThrowException(0, 0);
+    __assume(0);
 }
 
 int func_109038F1(void) {
