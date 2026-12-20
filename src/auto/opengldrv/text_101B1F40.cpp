@@ -136,6 +136,10 @@ UCombiner *func_101B2760(UObject *src) {
     return src && src->IsA(UCombiner::StaticClass()) ? (UCombiner *)src : NULL;
 }
 
+UConstantMaterial *func_101B2790(UObject *src) {
+    return src && src->IsA(UConstantMaterial::StaticClass()) ? (UConstantMaterial *)src : NULL;
+}
+
 void* func_101B27F0(void* Src) {
     return Src && ((UObject *)Src)->IsA(UModifier::StaticClass()) ? Src : NULL;
 }
