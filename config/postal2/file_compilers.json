@@ -1,5 +1,4 @@
 {
-  "src/auto/alaudio/text_10001000.cpp": "9.0SP1",
   "src/auto/alaudio/text_10003530.cpp": "6.0",
   "src/auto/alaudio/text_10003FC0.cpp": "6.0",
   "src/auto/alaudio/text_10004C80.cpp": "6.0",
@@ -704,6 +703,14 @@
   "src/auto/window/text_1100ABF0.cpp": "6.0",
   "src/auto/window/text_1100ACD0.cpp": "6.0",
   "src/auto/window/text_1100AE20.cpp": "6.0",
+  "src/auto/window/text_1100AF60.cpp": "6.0",
+  "src/auto/window/text_1100B0E0.cpp": "6.0",
   "src/auto/window/text_1100B220.cpp": "6.0",
+  "src/auto/window/text_1100B370.cpp": "6.0",
+  "src/auto/window/text_1100B500.cpp": "6.0",
+  "src/auto/window/text_1100B640.cpp": "6.0",
+  "src/auto/window/text_1100B810.cpp": "6.0",
+  "src/auto/window/text_1100B930.cpp": "6.0",
+  "src/auto/window/text_1100C0C0.cpp": "6.0",
   "src/auto/window/text_1101E490.cpp": "6.0"
 }
