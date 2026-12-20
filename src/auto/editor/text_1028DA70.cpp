@@ -8,3 +8,8 @@ struct C_1028DA70 {
     u32 unk74;
     void func_1028DA70(void);
 };
+
+void C_1028DA70::func_1028DA70(void) {
+    unk68 = unk70;
+    unk6c = unk74;
+}
