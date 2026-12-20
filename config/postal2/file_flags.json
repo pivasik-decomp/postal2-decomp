@@ -4004,7 +4004,9 @@
     "/O1"
   ],
   "src/auto/editor/text_1023BED0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHa",
+    "/Ox"
   ],
   "src/auto/editor/text_1023BF30.cpp": [
     "/Oy-"
