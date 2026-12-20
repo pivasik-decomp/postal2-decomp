@@ -903,6 +903,7 @@
   "src/auto/window/text_110393A0.cpp": "6.0",
   "src/auto/window/text_11039540.cpp": "6.0",
   "src/auto/window/text_11039620.cpp": "6.0",
+  "src/auto/window/text_110396F0.cpp": "6.0",
   "src/auto/window/text_110397D0.cpp": "6.0",
   "src/auto/window/text_11039FC0.cpp": "6.0",
   "src/auto/window/text_1103A130.cpp": "6.0",
@@ -938,5 +939,6 @@
   "src/auto/windrv/text_11116810.cpp": "6.0",
   "src/auto/windrv/text_11116B60.cpp": "6.0",
   "src/auto/windrv/text_111174A0.cpp": "6.0",
-  "src/auto/windrv/text_11117570.cpp": "6.0"
+  "src/auto/windrv/text_11117570.cpp": "6.0",
+  "src/auto/windrv/text_111187C0.cpp": "6.0"
 }
