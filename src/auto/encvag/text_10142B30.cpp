@@ -16,3 +16,8 @@ int func_10142CA0(void) {
     return func_10145480(13);
 }
 
+int func_10145500(int);
+int func_10142CB0(void) {
+    return func_10145500(13);
+}
+
