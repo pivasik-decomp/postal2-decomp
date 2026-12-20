@@ -10,7 +10,7 @@ public:
 __declspec(dllimport) extern FMalloc *GMalloc;
 extern const u16 D_11122598[];
 
-#pragma optimize("s", on)
+#pragma optimize("y", off)
 void func_111144C0(unsigned int count) {
     GMalloc->Malloc(count, D_11122598);
 }
