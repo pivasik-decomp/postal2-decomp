@@ -29,6 +29,11 @@ void func_1002E5A7(int a0, u8 *a1) {
     EnterCriticalSection(a1 + 0x20);
 }
 
+void func_1002E698(int param_1) {
+    int func_1002E63E(...);
+    func_1002E63E(0, param_1, 0, 4);
+}
+
 #pragma optimize("s", on)
 extern "C" int* __cdecl func_1002C177();
 extern "C" void __cdecl func_1002BD6F();
