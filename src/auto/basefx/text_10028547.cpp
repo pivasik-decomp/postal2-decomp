@@ -26,6 +26,15 @@ void func_10028B2D(void) {
     func_1002BF14(12);
 }
 
+u32 *func_10028B84(void);
+void func_1002852B(u32);
+u32 *func_10028B6C(void) {
+    u32 *p = func_10028B84();
+    if (p == 0)
+        func_1002852B(0x10);
+    return p;
+}
+
 void func_10028C94(void) {
     int func_1002BF14(...);
     func_1002BF14(13);
