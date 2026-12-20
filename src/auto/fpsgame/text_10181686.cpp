@@ -76,10 +76,8 @@ int __cdecl func_10181893(void) {
         int (__stdcall *fn)(unsigned *, void *) = (int (__stdcall *)(unsigned *, void *))(D_1019A070 ^ D_101A1494);
         r = 0;
         if (fn) {
-            if (fn(&len, 0) == 0x7a) {
-                D_1019A9C0 = 1;
-                return 1;
-            }
+            if (fn(&len, 0) == 0x7a)
+                r = r + 1;
         }
         D_1019A9C0 = r;
     }
