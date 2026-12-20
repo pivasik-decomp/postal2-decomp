@@ -27,6 +27,69 @@ void func_1037A3DC(void) {
     func_10376DB4(1);
 }
 
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+void func_1037A3E5(int param_1)
+{
+  extern undefined4 D_10387D44;
+  int func_10376275(...);
+  extern undefined4 D_10387D48;
+  extern undefined4 D_10387D4C;
+  extern undefined4 D_10387D50;
+  extern undefined4 D_10387D54;
+  extern undefined4 D_10387D58;
+  extern undefined4 D_10387D5C;
+  extern undefined4 D_10387D70;
+  extern undefined4 D_10387D74;
+  extern undefined4 D_10387D78;
+  extern undefined4 D_10387D7C;
+  extern undefined4 D_10387D80;
+  extern undefined4 D_10387D84;
+  if (param_1 != 0) {
+    if (*(int *)(param_1 + 0xc) != D_10387D44) {
+      func_10376275(*(int *)(param_1 + 0xc));
+    }
+    if (*(int *)(param_1 + 0x10) != D_10387D48) {
+      func_10376275(*(int *)(param_1 + 0x10));
+    }
+    if (*(int *)(param_1 + 0x14) != D_10387D4C) {
+      func_10376275(*(int *)(param_1 + 0x14));
+    }
+    if (*(int *)(param_1 + 0x18) != D_10387D50) {
+      func_10376275(*(int *)(param_1 + 0x18));
+    }
+    if (*(int *)(param_1 + 0x1c) != D_10387D54) {
+      func_10376275(*(int *)(param_1 + 0x1c));
+    }
+    if (*(int *)(param_1 + 0x20) != D_10387D58) {
+      func_10376275(*(int *)(param_1 + 0x20));
+    }
+    if (*(int *)(param_1 + 0x24) != D_10387D5C) {
+      func_10376275(*(int *)(param_1 + 0x24));
+    }
+    if (*(int *)(param_1 + 0x38) != D_10387D70) {
+      func_10376275(*(int *)(param_1 + 0x38));
+    }
+    if (*(int *)(param_1 + 0x3c) != D_10387D74) {
+      func_10376275(*(int *)(param_1 + 0x3c));
+    }
+    if (*(int *)(param_1 + 0x40) != D_10387D78) {
+      func_10376275(*(int *)(param_1 + 0x40));
+    }
+    if (*(int *)(param_1 + 0x44) != D_10387D7C) {
+      func_10376275(*(int *)(param_1 + 0x44));
+    }
+    if (*(int *)(param_1 + 0x48) != D_10387D80) {
+      func_10376275(*(int *)(param_1 + 0x48));
+    }
+    if (*(int *)(param_1 + 0x4c) != D_10387D84) {
+      func_10376275(*(int *)(param_1 + 0x4c));
+    }
+  }
+  return;
+}
+#pragma optimize("",on)
+
 void func_1037A548(undefined4 *param_1)
 {
   int func_10376275(...);
