@@ -68,6 +68,35 @@ void func_101839D5(int param_1)
   }
   return;
 }
+
+void func_10183AD1(int *param_1)
+{
+  extern undefined4 D_1019AB18;
+  int func_10181686(...);
+  extern undefined4 D_1019AB1C;
+  extern undefined4 D_1019AB20;
+  extern undefined4 D_1019AB48;
+  extern undefined4 D_1019AB4C;
+  if (param_1 != (int *)0x0) {
+    if (*param_1 != D_1019AB18) {
+      func_10181686(*param_1);
+    }
+    if (param_1[1] != D_1019AB1C) {
+      func_10181686(param_1[1]);
+    }
+    if (param_1[2] != D_1019AB20) {
+      func_10181686(param_1[2]);
+    }
+    if (param_1[0xc] != D_1019AB48) {
+      func_10181686(param_1[0xc]);
+    }
+    if (param_1[0xd] != D_1019AB4C) {
+      func_10181686(param_1[0xd]);
+    }
+  }
+  return;
+}
+
 #pragma optimize("",on)
 
 void func_10183B38(undefined4 *param_1)
