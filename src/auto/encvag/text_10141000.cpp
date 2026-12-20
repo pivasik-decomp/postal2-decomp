@@ -19,6 +19,7 @@ struct C_10141050 {
 
 extern "C" void __fastcall func_10141C8A(void* self, void* edx);
 extern "C" int __cdecl func_1014C899(void* self);
+void func_10154373(void);
 void func_10141090(void);
 extern "C" int func_10142310(void*);
 void func_101414D0(void* a0, void* a1, double a2);
@@ -34,6 +35,16 @@ int func_10141000(void) {
 void func_10141070(void) {
     extern int D_1015DEE0;
     ((C_10141070*)&D_1015DEE0)->func_10141010();
+}
+
+#pragma optimize("y", on)
+void func_10141080(void) {
+  func_10142310((void*)func_10141090);
+}
+#pragma optimize("", on)
+void func_10141090(void) {
+  extern int D_1015DEE0;
+  ((C_10141050*)&D_1015DEE0)->func_10141050();
 }
 
 void __stdcall func_101410C0(short a0) {
@@ -57,6 +68,15 @@ void func_10141460(int a0, int a1, short* a2, short* a3) {
   func_101416C0(buf1, buf2, a2, a3);
   func_10141890(buf2, a1, *a2, *a3);
 }
+
+void __stdcall func_10141970(short* p) {
+  p[0] = 0x700;
+  *(int*)(p + 1) = 0x77777777;
+  *(int*)(p + 3) = 0x77777777;
+  *(int*)(p + 5) = 0x77777777;
+  p[7] = 0x7777;
+}
+
 #pragma optimize("", on)
 void func_10141A84(void) {
     extern int D_1015E00C;
