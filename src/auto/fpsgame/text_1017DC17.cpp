@@ -76,3 +76,14 @@ void func_1017E3EC(void) {
   func_10182091();
 }
 
+
+#pragma optimize("s", on)
+int func_1017DD2C(int (**pfbegin)(), int (**pfend)()) {
+  int ret = 0;
+  while (pfbegin < pfend && ret == 0) {
+    if (*pfbegin != 0)
+      ret = (**pfbegin)();
+    ++pfbegin;
+  }
+  return ret;
+}
