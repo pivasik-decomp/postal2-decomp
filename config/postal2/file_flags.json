@@ -1,7 +1,8 @@
 {
   "src/auto/alaudio/text_10001000.cpp": [
     "/Oy-",
-    "/O1"
+    "/O1",
+    "/Os"
   ],
   "src/auto/alaudio/text_10001FF0.cpp": [
     "/Oy-"
@@ -1142,7 +1143,9 @@
     "/Ox"
   ],
   "src/auto/editor/text_1020BF20.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHa",
+    "/Ox"
   ],
   "src/auto/editor/text_1020BFA0.cpp": [
     "/Oy-"
