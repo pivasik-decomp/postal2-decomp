@@ -1978,7 +1978,9 @@
     "/Ox"
   ],
   "src/auto/editor/text_10212380.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHa",
+    "/Ox"
   ],
   "src/auto/editor/text_102123F0.cpp": [
     "/Oy-"
