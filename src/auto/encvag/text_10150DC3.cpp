@@ -42,3 +42,13 @@ void func_1015172E(void) {
     func_10142310((int)&func_1015173A);
 }
 
+extern "C" void __fastcall func_101518AA(void* self, void* edx);
+extern "C" int __cdecl func_1014C899(void* self);
+void* __fastcall func_1015188E(void* self, void* edx, unsigned int flags) {
+  func_101518AA(self, edx);
+  if (flags & 1) {
+    func_1014C899(self);
+  }
+  return self;
+}
+
