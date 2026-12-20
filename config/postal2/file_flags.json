@@ -12956,6 +12956,10 @@
   "src/auto/shell/text_10376960.cpp": [
     "/Oy-"
   ],
+  "src/auto/shell/text_10376C0F.cpp": [
+    "/O1",
+    "/Os"
+  ],
   "src/auto/shell/text_10376FE3.cpp": [
     "/Oy-",
     "/Os",
