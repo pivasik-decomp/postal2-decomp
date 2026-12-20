@@ -13,3 +13,8 @@ class C_109037F0 {
 public:
     C_109037F0 *func_109037F0(void);
 };
+
+C_109037F0 *C_109037F0::func_109037F0(void) {
+    ((Inner *)this)->D_10901569((int)UShader::StaticClass());
+    return this;
+}
