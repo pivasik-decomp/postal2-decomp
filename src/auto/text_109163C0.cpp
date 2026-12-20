@@ -12,3 +12,7 @@ public:
     FString field;
     void func_109163C0(const wchar_t *s, int extra);
 };
+
+void C_109163C0::func_109163C0(const wchar_t *s, int extra) {
+    field += s;
+}
