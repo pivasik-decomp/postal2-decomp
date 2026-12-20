@@ -22,6 +22,12 @@ extern unsigned D_101A1494;
 extern int D_1019A9C0;
 extern unsigned D_1019A070;
 extern void *D_1019F9D4;
+extern void (*D_101917D0[])();
+extern void (*D_101917D0_end[])();
+extern void (*D_101917D8[])();
+extern void (*D_101917D8_end[])();
+#pragma comment(linker, "/alternatename:_D_101917D0_end=_D_101917D0")
+#pragma comment(linker, "/alternatename:_D_101917D8_end=_D_101917D8")
 extern "C" void * __cdecl func_10180086(void);
 extern "C" int __cdecl func_10180099(unsigned);
 
@@ -98,4 +104,16 @@ int __cdecl func_10181B6C(unsigned code) {
 long __cdecl func_10181B81(void *info) {
     SetUnhandledExceptionFilter(0);
     return UnhandledExceptionFilter(info);
+}
+
+void __cdecl func_10181B97(void) {
+    for (void (**p)() = D_101917D0; p < D_101917D0_end; ++p) {
+        if (*p) (*p)();
+    }
+}
+
+void __cdecl func_10181BB7(void) {
+    for (void (**p)() = D_101917D8; p < D_101917D8_end; ++p) {
+        if (*p) (*p)();
+    }
 }
