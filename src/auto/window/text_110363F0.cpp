@@ -11,8 +11,10 @@ extern "C" void __stdcall func_1103DB1C(int, int);
 
 void __fastcall func_110363F0(void* self) {}
 
+#pragma optimize("y", on)
 void func_11036469(void) {
     appUnwindf(D_1104B774, D_11055834);
     func_1103DB1C(0, 0);
     __assume(0);
 }
+#pragma optimize("", on)
