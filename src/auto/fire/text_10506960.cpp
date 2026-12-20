@@ -25,3 +25,10 @@ void func_105072F3(void) {
     __assume(0);
 }
 
+extern const wchar_t D_1050F37C[];
+void func_1050746E(void) {
+    appUnwindf(D_1050E268, D_1050F37C);
+    func_1050C512(0, 0);
+    __assume(0);
+}
+
