@@ -10824,7 +10824,9 @@
     "/Os"
   ],
   "src/auto/fpsgame/text_101823F6.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/O1",
+    "/Os"
   ],
   "src/auto/fpsgame/text_10182F70.cpp": [
     "/Oy-"
