@@ -58,3 +58,14 @@ void func_10028D1C(void) {
   func_1002BDDE();
 }
 
+
+#pragma optimize("s", on)
+int func_1002865C(int (**pfbegin)(), int (**pfend)()) {
+  int ret = 0;
+  while (pfbegin < pfend && ret == 0) {
+    if (*pfbegin != 0)
+      ret = (**pfbegin)();
+    ++pfbegin;
+  }
+  return ret;
+}
