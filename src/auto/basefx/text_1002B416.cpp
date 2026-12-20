@@ -88,6 +88,13 @@ void __cdecl func_1002B416(void *p) {
     }
 }
 
+extern "C" __declspec(dllimport) int __stdcall TlsFree(unsigned);
+int __cdecl func_1002B595(unsigned idx) {
+    int (__stdcall *fn)(unsigned) = (int (__stdcall *)(unsigned))(D_10040054 ^ D_100446C4);
+    if (fn) return fn(idx);
+    return TlsFree(idx);
+}
+
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned, void *);
 int __cdecl func_1002B5D3(unsigned idx, void *val) {
     int (__stdcall *fn)(unsigned, void *) = (int (__stdcall *)(unsigned, void *))(D_10040054 ^ D_100446CC);
