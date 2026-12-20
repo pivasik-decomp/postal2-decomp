@@ -99,7 +99,7 @@ void C_10141C3D::func_10141C3D(void) {
     unk0 = (int)&D_101562AC;
 }
 
-#pragma optimize("gty", on)
+#pragma optimize("s", on)
 void* __fastcall func_10141C6E(void* self, void* edx, unsigned int flags) {
   func_10141C8A(self, edx);
   if (flags & 1) {
