@@ -6,3 +6,7 @@ public:
     char *Data;
     char *func_10906100(int idx);
 };
+
+char *C_10906100::func_10906100(int idx) {
+    return Data + idx * 0x24;
+}
