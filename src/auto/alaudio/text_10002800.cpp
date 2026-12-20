@@ -49,6 +49,16 @@ int *S_func_10002C10_this::func_10002C10(int i) {
     return data + i;
 }
 
+extern "C" __declspec(dllimport) void __fastcall __imp___1UBoolProperty__UAE_XZ(void* self);
+extern "C" __declspec(dllimport) void __cdecl __imp___3UObject__SAXPAXI_Z(void* p, unsigned int size);
+void* __fastcall func_10002C30(void* self, void* edx, unsigned int flags) {
+  __imp___1UBoolProperty__UAE_XZ(self);
+  if (flags & 1) {
+    __imp___3UObject__SAXPAXI_Z(self, 0x70);
+  }
+  return self;
+}
+
 void func_100029CB(void) {
     appUnwindf(D_1000D568, D_1000D940);
     func_1000B830(0, 0);
