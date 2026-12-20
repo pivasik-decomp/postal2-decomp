@@ -45,6 +45,17 @@ struct C_1014CE0D {
 };
 
 
+#pragma optimize("s", on)
+extern "C" void __fastcall func_1014C2DF(void* self, void* edx);
+extern "C" int __cdecl func_1014C899(void* self);
+void* __fastcall func_1014C2C3(void* self, void* edx, unsigned int flags) {
+  func_1014C2DF(self, edx);
+  if (flags & 1) {
+    func_1014C899(self);
+  }
+  return self;
+}
+
 undefined4 func_1014C60E(void)
 {
   int func_1015444E(...);
@@ -100,5 +111,13 @@ C_1014CE0D* C_1014CE0D::func_1014CE0D(int a0) {
     unk0 = (int)&D_1015691C;
     unk4 = a0;
     return this;
+}
+
+void C_1014CEF2::func_1014CEF2(int a0, int a1, int a2) {
+    if (unk38 == NULL) {
+        func_1014D272(unk1C, a0, a1, a2);
+    } else {
+        unk38->f33(a0, a1, a2);
+    }
 }
 
