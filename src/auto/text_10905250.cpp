@@ -3,7 +3,7 @@
 
 class FString {
 public:
-    __declspec(dllimport) ~FString(void);
+    __declspec(dllimport) __declspec(nothrow) ~FString(void);
 };
 
 class C_10905250 {
