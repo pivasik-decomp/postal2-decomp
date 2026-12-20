@@ -74,6 +74,20 @@ extern unsigned D_10044740;
 extern unsigned D_100446D0;
 extern unsigned D_10044734;
 extern unsigned D_10040054;
+extern "C" __declspec(dllimport) int __stdcall HeapFree(void *, unsigned, void *);
+extern "C" __declspec(dllimport) unsigned __stdcall GetLastError(void);
+extern void *D_10042C40;
+extern "C" void * __cdecl func_1002C177(void);
+extern "C" int __cdecl func_1002C18A(unsigned);
+void __cdecl func_1002B416(void *p) {
+    if (p) {
+        if (!HeapFree(D_10042C40, 0, p)) {
+            void *err = func_1002C177();
+            *(int *)err = func_1002C18A(GetLastError());
+        }
+    }
+}
+
 void __cdecl func_1002B663(void) {
     void *h = GetModuleHandleW(D_10036340);
     D_100446C0 = (unsigned)GetProcAddress(h, D_1003635C) ^ D_10040054;
