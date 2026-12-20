@@ -1,2 +1,11 @@
-/* 1 function from 0x11024420 to 0x1102442F, found by Ghidra. */
 #include "common.h"
+
+struct C {
+    int pad0;
+    int *field4;
+    int field8;
+    int func_11024420();
+};
+int C::func_11024420() {
+    return field8 < field4[1];
+}
