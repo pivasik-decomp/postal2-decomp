@@ -13,3 +13,8 @@ class C_10903730 {
 public:
     C_10903730 *func_10903730(void);
 };
+
+C_10903730 *C_10903730::func_10903730(void) {
+    ((Inner *)this)->D_10901569((int)UCombiner::StaticClass());
+    return this;
+}
