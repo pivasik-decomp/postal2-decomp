@@ -33,6 +33,16 @@ void func_101803E0(void) {
     func_101821C7(12);
 }
 
+void func_10180791(int);
+int func_10180434(void) {
+    extern int D_101A14B4;
+    if (D_101A14B4 == 0) {
+        func_10180791(-3);
+        D_101A14B4 = 1;
+    }
+    return 0;
+}
+
 void func_10180788(void) {
     int func_101821C7(...);
     func_101821C7(13);
