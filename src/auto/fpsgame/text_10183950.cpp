@@ -69,6 +69,8 @@ void func_101839D5(int param_1)
   return;
 }
 
+#pragma optimize("s",on)
+#pragma optimize("y",off)
 void func_10183AD1(int *param_1)
 {
   extern undefined4 D_1019AB18;
@@ -96,7 +98,6 @@ void func_10183AD1(int *param_1)
   }
   return;
 }
-
 #pragma optimize("",on)
 
 void func_10183B38(undefined4 *param_1)
