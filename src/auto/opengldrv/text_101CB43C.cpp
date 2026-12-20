@@ -6,6 +6,14 @@ void func_101CB5E4(void) {
     func_101CBB76(8);
 }
 
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+int func_101CB5ED(int x) {
+    int func_101CB544(int);
+    return (func_101CB544(x) != 0) - 1;
+}
+#pragma optimize("", on)
+
 void func_101CB996(void) {
     extern int D_101E5020;
     D_101E5020 = -1;
