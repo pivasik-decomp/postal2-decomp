@@ -13,3 +13,8 @@ class C_109037C0 {
 public:
     C_109037C0 *func_109037C0(void);
 };
+
+C_109037C0 *C_109037C0::func_109037C0(void) {
+    ((Inner *)this)->D_10901569((int)UPackage::StaticClass());
+    return this;
+}
