@@ -1,5 +1,6 @@
 /* 23 functions from 0x10001FF0 to 0x100027F0, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 #if _MSC_VER < 1400
 typedef unsigned short wchar_t;
 #endif
@@ -39,6 +40,11 @@ int __stdcall func_10002210(int a0, int a1, int a2) {
     extern int D_100151B8;
     D_100151B8 = a0;
     return 1;
+}
+
+longdouble func_100023E0(float *param_1, float *param_2, float param_3)
+{
+  return (longdouble)((*param_2 - *param_1) * param_3 + *param_1);
 }
 
 #pragma optimize("t", on)
