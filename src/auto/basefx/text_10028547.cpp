@@ -45,3 +45,16 @@ void func_10028C9D(void) {
     func_1002BF14(12);
 }
 
+#pragma optimize("s", on)
+extern int D_10040070;
+extern "C" void func_1002B595(int);
+extern "C" void func_1002BDDE(void);
+void func_10028D1C(void) {
+  int v = D_10040070;
+  if (v != -1) {
+    func_1002B595(v);
+    D_10040070 = -1;
+  }
+  func_1002BDDE();
+}
+
