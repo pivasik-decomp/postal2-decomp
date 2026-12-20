@@ -54,6 +54,16 @@ void func_10153BB5(void) {
     func_10142310((int)&func_10153BC1);
 }
 
+#pragma optimize("s", on)
+extern "C" void __fastcall func_1015504F(void* self, void* edx);
+void* __fastcall func_10153BD0(void* self, void* edx, unsigned int flags) {
+  func_1015504F(self, edx);
+  if (flags & 1) {
+    func_1014C899(self);
+  }
+  return self;
+}
+
 int func_10153C5B(void) {
     extern int D_101562C0;
     return (int)&D_101562C0;
