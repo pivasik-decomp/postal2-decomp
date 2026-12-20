@@ -15,6 +15,22 @@ undefined * func_10180052(void)
   return (undefined *)(iVar1 + 0xc);
 }
 
+void func_10180065(undefined4 param_1)
+{
+  int func_10180052(...);
+  int func_10180099(...);
+  int func_10180086(...);
+  undefined4 *puVar1;
+  undefined4 uVar2;
+  
+  puVar1 = (undefined4 *)func_10180052();
+  *puVar1 = param_1;
+  uVar2 = func_10180099(param_1);
+  puVar1 = (undefined4 *)func_10180086();
+  *puVar1 = uVar2;
+  return;
+}
+
 undefined * func_10180086(void)
 {
   int func_1017E254(...);
