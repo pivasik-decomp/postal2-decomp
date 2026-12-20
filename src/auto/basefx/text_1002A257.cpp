@@ -9,6 +9,12 @@ int func_1002A5D1(int x) {
     int func_1002A5E2(int, int);
     return func_1002A5E2(x, 0);
 }
+
+int func_1002A6BC(int x) {
+    int func_1002A6CD(int, int);
+    return func_1002A6CD(x, 0);
+}
+
 #pragma optimize("", on)
 
 void func_1002A75B(int param_1, int param_2) {
