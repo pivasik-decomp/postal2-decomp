@@ -1,2 +1,12 @@
-/* 1 function from 0x111144A0 to 0x111144B6, found by Ghidra. */
 #include "common.h"
+
+struct V { int x, y; };
+struct C {
+    int x, y;
+    C *func_111144A0(const V *b);
+};
+C *C::func_111144A0(const V *b) {
+    x += b->x;
+    y += b->y;
+    return this;
+}
