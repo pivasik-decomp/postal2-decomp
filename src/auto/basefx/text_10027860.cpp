@@ -42,3 +42,14 @@ void C_10027D91::func_10027D91(void) {
     unk0 = (int)&D_10036184;
     func_10029BEC(this);
 }
+
+extern "C" void __fastcall func_10027D91(void* self, void* edx);
+extern "C" void __cdecl func_100223D0(void* self);
+void* __fastcall func_10027DBD(void* self, void* edx, unsigned int flags) {
+  func_10027D91(self, edx);
+  if (flags & 1) {
+    func_100223D0(self);
+  }
+  return self;
+}
+
