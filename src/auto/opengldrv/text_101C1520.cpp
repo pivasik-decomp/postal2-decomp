@@ -2,6 +2,14 @@
 #include "common.h"
 
 class UClass;
+class UMaterial {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
+class UParticleMaterial {
+public:
+    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+};
 class UTerrainMaterial {
 public:
     __declspec(dllimport) static UClass * __cdecl StaticClass(void);
@@ -20,6 +28,10 @@ struct C_101C1EE0 {
     C_101C1EE0* func_101C1EE0(void);
 };
 
+
+UMaterial *func_101C1520(UObject *src) {
+    return src && src->IsA(UMaterial::StaticClass()) ? (UMaterial *)src : NULL;
+}
 
 UTerrainMaterial *func_101C1580(UObject *Src) {
     return Src && Src->IsA(UTerrainMaterial::StaticClass()) ? (UTerrainMaterial *)Src : NULL;
