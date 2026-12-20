@@ -63,3 +63,8 @@ void func_1017E36D(void) {
     func_101821C7(12);
 }
 
+#pragma optimize("s", on)
+extern int D_1019A080;
+extern "C" void func_10181805(int);
+extern "C" void func_10182091(void);
+
