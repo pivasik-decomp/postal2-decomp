@@ -803,6 +803,11 @@
   "src/auto/window/text_1101CE90.cpp": "6.0",
   "src/auto/window/text_1101D030.cpp": "6.0",
   "src/auto/window/text_1101D100.cpp": "6.0",
+  "src/auto/window/text_1101D2F0.cpp": "6.0",
   "src/auto/window/text_1101D410.cpp": "6.0",
-  "src/auto/window/text_1101E490.cpp": "6.0"
+  "src/auto/window/text_1101D520.cpp": "6.0",
+  "src/auto/window/text_1101D650.cpp": "6.0",
+  "src/auto/window/text_1101D860.cpp": "6.0",
+  "src/auto/window/text_1101E490.cpp": "6.0",
+  "src/auto/window/text_1101F910.cpp": "6.0"
 }
