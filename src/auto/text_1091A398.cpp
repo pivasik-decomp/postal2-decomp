@@ -12,6 +12,14 @@ void func_1091AD20(void) {
     _unlock(8);
 }
 
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+int func_1091AD29(int x) {
+    int func_1091AC80(int);
+    return (func_1091AC80(x) != 0) - 1;
+}
+#pragma optimize("", on)
+
 extern void __stdcall func_1091AE82(int);
 #pragma optimize("", off)
 void func_1091AE76(void) {
