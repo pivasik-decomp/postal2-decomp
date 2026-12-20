@@ -12,3 +12,7 @@ public:
     int arg;
     int func_109100E0(void);
 };
+
+int C_109100E0::func_109100E0(void) {
+    return obj->D_1090138E(arg) + 4;
+}
