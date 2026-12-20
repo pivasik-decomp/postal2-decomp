@@ -33,6 +33,13 @@ undefined4 func_1015171A(void)
   return *(undefined4 *)(iVar1 + 0x30);
 }
 
+void func_10151723(void) {
+    void func_1015172D(void);
+    void func_1015172E(void);
+    func_1015172D();
+    func_1015172E();
+}
+
 void func_1015172D(void) {
 }
 
