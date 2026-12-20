@@ -1,5 +1,6 @@
 /* 61 functions from 0x103729A8 to 0x1037347C, found by Ghidra. */
 #include "common.h"
+#include "ghidra.h"
 struct C_103730BB {
     int unk0;
     void func_103730BB(void);
@@ -40,3 +41,15 @@ void C_103730BB::func_103730BB(void) {
     unk0 = (int)&D_1037F8D8;
     func_10374EEC(this);
 }
+
+void __stdcall func_103732EF(undefined4 param_1, int param_2, undefined4 param_3)
+{
+  int func_103762AD(...);
+  int func_10373312(...);
+  if (param_2 == 1) {
+    func_103762AD();
+  }
+  func_10373312(param_1,param_2,param_3);
+  return;
+}
+
