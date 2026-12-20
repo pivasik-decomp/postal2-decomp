@@ -1,2 +1,7 @@
-/* 1 function from 0x1070E180 to 0x1070E188, found by Ghidra. */
 #include "common.h"
+
+extern "C" __declspec(dllimport) void* __imp____7FCodec__6B_;
+struct C { void func_1070E180(); };
+void C::func_1070E180() {
+    *(void**)this = __imp____7FCodec__6B_;
+}
