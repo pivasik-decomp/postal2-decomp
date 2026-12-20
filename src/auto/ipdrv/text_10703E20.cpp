@@ -1,2 +1,10 @@
-/* 1 function from 0x10703E20 to 0x10703E36, found by Ghidra. */
 #include "common.h"
+
+class FArchive {
+public:
+    __declspec(dllimport) FArchive & __thiscall ByteOrderSerialize(void *Buf, int Count);
+};
+FArchive *func_10703E20(FArchive *Ar, void *Buf) {
+    Ar->ByteOrderSerialize(Buf, 22);
+    return Ar;
+}
