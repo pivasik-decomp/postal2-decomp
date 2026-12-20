@@ -46,6 +46,23 @@ undefined * func_10180086(void)
   return (undefined *)(iVar1 + 8);
 }
 
+extern "C" long __stdcall InterlockedIncrement(long*);
+extern "C" int _D_100408B4;
+extern "C" long __cdecl _InterlockedIncrement(long volatile*);
+void func_101800DA(int* p) {
+  _InterlockedIncrement((long*)p);
+  if (p[0x1e]) _InterlockedIncrement((long*)p[0x1e]);
+  if (p[0x20]) _InterlockedIncrement((long*)p[0x20]);
+  if (p[0x1f]) _InterlockedIncrement((long*)p[0x1f]);
+  if (p[0x22]) _InterlockedIncrement((long*)p[0x22]);
+  for (int i = 0; i < 6; i++) {
+    int* s = p + 4 + i * 4;
+    if (s[1] != (int)&_D_100408B4 && s[3]) _InterlockedIncrement((long*)s[3]);
+    if (s[0] != 0 && s[2]) _InterlockedIncrement((long*)s[2]);
+  }
+  _InterlockedIncrement((long*)(p[0x27] + 0xb0));
+}
+
 void func_1018016F(int param_1)
 {
   extern undefined D_1019AB18;
