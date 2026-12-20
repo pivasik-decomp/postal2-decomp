@@ -5900,7 +5900,9 @@
     "/Ox"
   ],
   "src/auto/editor/text_1026E470.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHa",
+    "/Ox"
   ],
   "src/auto/editor/text_1026E4D0.cpp": [
     "/Oy-"
