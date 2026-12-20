@@ -1,6 +1,15 @@
 /* 33 functions from 0x10376FE3 to 0x10377EDF, found by Ghidra. */
 #include "common.h"
 
+u32 *func_10376FE3(void);
+u32 func_1037702A(u32);
+u32 *func_10377017(void);
+void func_10376FF6(u32 param_1) {
+    *func_10376FE3() = param_1;
+    u32 v = func_1037702A(param_1);
+    *func_10377017() = v;
+}
+
 void func_10377091(int a0) {
     extern int D_1038A390;
     D_1038A390 = a0;
