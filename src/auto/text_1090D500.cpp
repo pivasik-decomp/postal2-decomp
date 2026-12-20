@@ -9,3 +9,7 @@ class C_1090D500 {
 public:
     void func_1090D500(void);
 };
+
+void C_1090D500::func_1090D500(void) {
+    LocalizeGeneral(D_10922308, D_109220CC, 0);
+}
