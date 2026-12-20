@@ -7,7 +7,11 @@ struct Inner {
 
 class C_10905F10 {
 public:
-    Inner obj;
+    Inner *obj;
     int val;
     void func_10905F10(void);
 };
+
+void C_10905F10::func_10905F10(void) {
+    obj->D_109015DC(val);
+}
