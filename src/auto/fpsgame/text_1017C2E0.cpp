@@ -3,6 +3,14 @@
 
 extern "C" u8 *func_1017E23C(void);
 int __stdcall func_1017E410(int, int, int);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+int func_1017CD66(int x) {
+    int func_1017CC6A(int);
+    return (func_1017CC6A(x) != 0) - 1;
+}
+#pragma optimize("", on)
+
 int func_1017CEBD(int a0, int a1, int a2, int a3, int a4) {
     return func_1017E410(a2, a0, a4);
 }
