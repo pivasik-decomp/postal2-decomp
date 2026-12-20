@@ -5895,7 +5895,9 @@
     "/Ox"
   ],
   "src/auto/editor/text_1026E410.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHa",
+    "/Ox"
   ],
   "src/auto/editor/text_1026E470.cpp": [
     "/Oy-"
