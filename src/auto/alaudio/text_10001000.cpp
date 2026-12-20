@@ -34,6 +34,18 @@ __declspec(dllimport) extern FOutputDeviceError *GError;
 extern UClass D_100151C8;
 
 #pragma optimize("t", off)
+C_10001770::~C_10001770(void) {
+    int Count = ArrayNum;
+    if (Count < 0) {
+        appFailAssert(D_1000D504, D_1000D3FC, 0x211);
+    }
+    if (Count > ArrayNum) {
+        appFailAssert(D_1000D514, D_1000D3FC, 0x212);
+    }
+    Remove(0, Count, 0x6c);
+}
+
+#pragma optimize("t", on)
 UObject *_func_10001960(u32 Size, UObject *InOuter, FName Name, unsigned long Flags) {
     return UObject::StaticAllocateObject(&D_100151C8, InOuter, Name, Flags, NULL, GError, NULL, 0);
 }
@@ -41,3 +53,8 @@ UObject *_func_10001960(u32 Size, UObject *InOuter, FName Name, unsigned long Fl
 int func_10001990(int a0, int a1) {
     return a1;
 }
+
+int __fastcall func_10001DF0(int* self, void* edx, int i) {
+  return i * 0x6c + *self;
+}
+
