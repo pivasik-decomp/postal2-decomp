@@ -27,12 +27,15 @@ void C_1017E502::func_1017E502(void) {
 extern "C" int _D_1018DE10;
 extern "C" void __fastcall func_10182FFE(void* self, void* edx);
 extern "C" void __cdecl func_10173950(void* self);
-void* __fastcall func_1017E50D(int* self, void* edx, unsigned int flags) {
-  self[0] = (int)&_D_1018DE10;
-  func_10182FFE(self, edx);
-  if (flags & 1) {
-    func_10173950(self);
-  }
-  return self;
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+void *__fastcall func_1017E50D(void **self, void *, unsigned flags) {
+    extern void *D_1018CBEC[];
+    void __fastcall func_10182FFE(void *);
+    void func_10173950(void *);
+    *self = D_1018CBEC;
+    func_10182FFE(self);
+    if (flags & 1) func_10173950(self);
+    return self;
 }
-
+#pragma optimize("",on)
