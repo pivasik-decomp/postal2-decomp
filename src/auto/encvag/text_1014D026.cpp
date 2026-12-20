@@ -79,6 +79,11 @@ void* __fastcall func_1014D1D3(void* self, void* edx, unsigned int flags) {
   return self;
 }
 
+void __stdcall func_1014D272(int a0, int a1, int a2, int a3) {
+    int __stdcall func_1014D223(int, int, int, int, int);
+    func_1014D223(a0, -20, a1, a2, a3);
+}
+
 void func_1014D5A3(void) {
 }
 
