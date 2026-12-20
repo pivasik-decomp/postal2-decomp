@@ -11,3 +11,11 @@ void func_10718FCA(void) {
     func_10719802(8);
 }
 
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+int func_10718FD3(int x) {
+    int func_10718F2A(int);
+    return (func_10718F2A(x) != 0) - 1;
+}
+#pragma optimize("", on)
+
