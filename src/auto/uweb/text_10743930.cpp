@@ -1,2 +1,11 @@
-/* 1 function from 0x10743930 to 0x10743954, found by Ghidra. */
 #include "common.h"
+
+struct C { void D_10741190(); };
+extern "C" __declspec(dllimport) void __cdecl __imp___3UObject__SAXPAXI_Z(void* p, unsigned int size);
+void* __fastcall func_10743930(void* self, void* edx, unsigned int flags) {
+    ((C*)self)->D_10741190();
+    if (flags & 1) {
+        __imp___3UObject__SAXPAXI_Z(self, 0x74);
+    }
+    return self;
+}
