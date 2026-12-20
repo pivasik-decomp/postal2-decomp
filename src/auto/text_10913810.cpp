@@ -10,6 +10,7 @@ struct C_10913810 {
     char pad0[0x40];
     WDialog *dlg;
 };
+#pragma optimize("", off)
 void __fastcall func_10913810(C_10913810 *self) {
   self->dlg->EndDialog(1);
 }
