@@ -16,3 +16,20 @@ void C_101B1A30::func_101B1A30(void) {
 int func_101B1D90(int a0, int a1) {
     return a1;
 }
+
+class UClass;
+class FName { public: u32 Index; };
+class FOutputDevice {};
+class FOutputDeviceError : public FOutputDevice {};
+class UObject {
+public:
+    __declspec(dllimport) static UObject * __cdecl StaticAllocateObject(
+        UClass *Class, UObject *InOuter, FName Name, unsigned long Flags,
+        UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, int);
+};
+__declspec(dllimport) extern FOutputDeviceError *GError;
+extern UClass D_101E5CC0;
+
+UObject *func_101B1D60(u32 Size, UObject *InOuter, FName Name, unsigned long Flags) {
+    return UObject::StaticAllocateObject(&D_101E5CC0, InOuter, Name, Flags, NULL, GError, NULL, 0);
+}
