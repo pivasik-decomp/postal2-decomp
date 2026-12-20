@@ -5,9 +5,7 @@ struct C {
     int x, y;
     void func_11012A20(V *out, const V *b);
 };
-#pragma optimize("s", on)
 void C::func_11012A20(V *out, const V *b) {
-    out->x = x + b->x;
-    out->y = y + b->y;
+    out->x = b->x + x;
+    out->y = b->y + y;
 }
-#pragma optimize("s", off)
