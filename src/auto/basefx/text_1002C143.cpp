@@ -69,6 +69,11 @@ void func_1002C8F8(void) {
     func_1002BF14(13);
 }
 
+void func_1002CCD0(void) {
+    extern u32 D_100446A8;
+    D_100446A8 = 0;
+}
+
 extern "C" long __stdcall InterlockedIncrement(long*);
 extern "C" int _D_100408B4;
 extern "C" long __cdecl _InterlockedIncrement(long volatile*);
