@@ -77,6 +77,15 @@ void* __fastcall func_10002C90(void* self, void* edx, unsigned int flags) {
   return self;
 }
 
+extern "C" __declspec(dllimport) void __fastcall __imp___1USound__UAE_XZ(void* self);
+void* __fastcall func_10002CC0(void* self, void* edx, unsigned int flags) {
+  __imp___1USound__UAE_XZ(self);
+  if (flags & 1) {
+    __imp___3UObject__SAXPAXI_Z(self, 0x64);
+  }
+  return self;
+}
+
 void func_100029CB(void) {
     appUnwindf(D_1000D568, D_1000D940);
     func_1000B830(0, 0);
