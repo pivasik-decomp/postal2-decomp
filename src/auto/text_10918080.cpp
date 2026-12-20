@@ -2,6 +2,6 @@
 #include "common.h"
 
 int func_10918080(int c) {
-    if ((unsigned short)(c - 0x61) <= 0x19) return c - 0x20;
-    return c;
+    if ((unsigned short)(c - 0x61) <= 0x19) return (unsigned short)c - 0x20;
+    return (unsigned short)c;
 }
