@@ -21,3 +21,8 @@ public:
     int Index;
     bool func_10905C90(void);
 };
+
+bool C_10905C90::func_10905C90(void) {
+    int idx = Index;
+    return idx < UObject::GObjObjects.Num;
+}
