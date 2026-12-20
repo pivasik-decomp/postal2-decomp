@@ -1,2 +1,13 @@
-/* 1 function from 0x1025ECF0 to 0x1025ED18, found by Ghidra. */
 #include "common.h"
+
+struct C {
+    int *Data;
+    int Num;
+    int func_1025ECF0(int *p);
+};
+int C::func_1025ECF0(int *p) {
+    for (int i = 0; i < Num; i++) {
+        if (Data[i] == *p) return i;
+    }
+    return -1;
+}
