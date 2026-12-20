@@ -45,6 +45,13 @@ void func_1015444E(void) {
     ((C_1015444E*)&D_1015E060)->func_101541F1((int)func_10141B31);
 }
 
+void func_1015445E(void) {
+    void func_10154468(void);
+    void func_10154469(void);
+    func_10154468();
+    func_10154469();
+}
+
 void func_10154468(void) {
 }
 
