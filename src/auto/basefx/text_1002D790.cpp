@@ -13,7 +13,21 @@ void C_1002D81B::func_1002D81B(void) {
     func_1002D8BC();
 }
 
-#pragma optimize("s", on)
+extern "C" int _D_1018DE10;
+extern "C" void __fastcall func_1002D8BC(void* self, void* edx);
+extern "C" void __cdecl func_100223D0(void* self);
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+void *__fastcall func_1002D859(void **self, void *, unsigned flags) {
+    extern void *D_10037424[];
+    void __fastcall func_1002D8BC(void *);
+    void func_100223D0(void *);
+    *self = D_10037424;
+    func_1002D8BC(self);
+    if (flags & 1) func_100223D0(self);
+    return self;
+}
+#pragma optimize("",on)
 extern int D_1004368C;
 extern u16 *D_10040AB0;
 extern "C" int func_1002D9FB(int, int);
