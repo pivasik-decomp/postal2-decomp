@@ -37,3 +37,8 @@ void func_10147A70(int a0, int a1) {
     func_10147880(a0, a1, (int)&D_1015D148);
 }
 
+int func_10142630(int);
+int func_10147D00(void) {
+    return func_10142630(2);
+}
+
