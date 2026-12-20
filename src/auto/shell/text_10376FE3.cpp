@@ -62,6 +62,23 @@ void func_10377B7D(void) {
     D_1038B468 = 0;
 }
 
+extern "C" long __stdcall InterlockedIncrement(long*);
+extern "C" int _D_100408B4;
+extern "C" long __cdecl _InterlockedIncrement(long volatile*);
+void func_10377B85(int* p) {
+  _InterlockedIncrement((long*)p);
+  if (p[0x1e]) _InterlockedIncrement((long*)p[0x1e]);
+  if (p[0x20]) _InterlockedIncrement((long*)p[0x20]);
+  if (p[0x1f]) _InterlockedIncrement((long*)p[0x1f]);
+  if (p[0x22]) _InterlockedIncrement((long*)p[0x22]);
+  for (int i = 0; i < 6; i++) {
+    int* s = p + 4 + i * 4;
+    if (s[1] != (int)&_D_100408B4 && s[3]) _InterlockedIncrement((long*)s[3]);
+    if (s[0] != 0 && s[2]) _InterlockedIncrement((long*)s[2]);
+  }
+  _InterlockedIncrement((long*)(p[0x27] + 0xb0));
+}
+
 #pragma optimize("s",on)
 #pragma optimize("y",off)
 void func_10377C1A(int param_1)
