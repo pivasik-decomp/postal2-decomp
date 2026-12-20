@@ -5,3 +5,7 @@ class C_1090CD60 {
 public:
     __int64 func_1090CD60(int x);
 };
+
+__int64 C_1090CD60::func_1090CD60(int x) {
+    return 0;
+}
