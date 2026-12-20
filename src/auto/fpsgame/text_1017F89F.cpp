@@ -10,6 +10,13 @@ void func_1017FC19(undefined4 param_1)
   return;
 }
 
+void func_1017FCAA(undefined4 param_1, undefined4 param_2, undefined4 param_3)
+{
+  int func_1017FCC2(...);
+  func_1017FCC2(param_1,param_2,param_3,0);
+  return;
+}
+
 extern "C" void func_1017FD15(int, int);
 void func_1017FD04(undefined4 param_1)
 {
