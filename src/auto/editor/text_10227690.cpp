@@ -5,3 +5,9 @@ struct C_10227690 {
     int unk0;
     C_10227690* func_10227690(void);
 };
+
+C_10227690* C_10227690::func_10227690(void) {
+    extern int D_102BFBFC;
+    unk0 = (int)&D_102BFBFC;
+    return this;
+}
