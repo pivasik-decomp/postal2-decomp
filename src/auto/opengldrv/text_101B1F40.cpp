@@ -156,3 +156,7 @@ UShader *func_101B2850(UObject *src) {
     return src && src->IsA(UShader::StaticClass()) ? (UShader *)src : NULL;
 }
 
+UTexModifier *func_101B2880(UObject *src) {
+    return src && src->IsA(UTexModifier::StaticClass()) ? (UTexModifier *)src : NULL;
+}
+
