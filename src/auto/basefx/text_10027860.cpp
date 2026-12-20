@@ -19,6 +19,17 @@ u32 *func_10027CB8(u32 *param_1, u32 param_2) {
     return param_1;
 }
 
+int func_10027D32(int param_1) {
+    int *p = *(int **)(func_10028B6C() + 0x98);
+    if (p != 0) {
+        do {
+            if (*p == param_1) return 0;
+            p = (int *)p[1];
+        } while (p != 0);
+    }
+    return 1;
+}
+
 void C_10027D91::func_10027D91(void) {
     extern int D_10036184;
     int func_10029BEC(...);
