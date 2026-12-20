@@ -6,3 +6,6 @@ struct C__1024DD90 {
     u32 func_1024DD90(void);
 };
 
+u32 C__1024DD90::func_1024DD90(void) {
+    return *field0 + field4 * 4;
+}
