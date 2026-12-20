@@ -68,13 +68,12 @@ void func_10141460(int a0, int a1, short* a2, short* a3) {
 }
 
 void __stdcall func_10141970(char* p) {
-  int v = 0x77777777;
   *(short*)p = 0x700;
   p += 2;
-  *(int*)p = v;
-  *(int*)(p + 4) = v;
-  *(int*)(p + 8) = v;
-  *(short*)(p + 12) = v;
+  *(int*)p = 0x77777777;
+  *(int*)(p + 4) = 0x77777777;
+  *(int*)(p + 8) = 0x77777777;
+  *(short*)(p + 12) = 0x77777777;
 }
 
 void* __fastcall func_10141A5B(void* self) {
@@ -117,6 +116,15 @@ int* __fastcall func_10141D22(void** self, void* edx, int* out, int x, int y, co
   out[0] = (short)r;
   out[1] = (short)((unsigned long)r >> 16);
   return out;
+}
+
+extern "C" void __fastcall func_10141C3D(void* self, void* edx);
+void* __fastcall func_10141DEC(void* self, void* edx, unsigned int flags) {
+  func_10141C3D(self, edx);
+  if (flags & 1) {
+    func_1014C899(self);
+  }
+  return self;
 }
 
 extern "C" void __fastcall func_10141FE1(void* self, void* edx);
