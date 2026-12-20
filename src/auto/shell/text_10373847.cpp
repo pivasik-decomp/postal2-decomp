@@ -72,8 +72,3 @@ void func_10373F9D(void) {
     func_10376DB4(12);
 }
 
-#pragma optimize("s", on)
-extern int D_10387030;
-extern "C" void func_103763F4(int);
-extern "C" void func_10376C7E(void);
-
