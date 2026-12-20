@@ -17,6 +17,12 @@ struct C_10141050 {
     void func_10141050();
 };
 
+extern "C" void __fastcall func_10141C8A(void* self, void* edx);
+extern "C" int __cdecl func_1014C899(void* self);
+void func_10141090(void);
+extern "C" int func_10142310(void*);
+void func_101414D0(void* a0, void* a1, double a2);
+void func_101416C0(void* a0, void* a1, short* a2, short* a3);
 void func_10141890(void* a0, int a1, short a2, short a3);
 
 
