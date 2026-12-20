@@ -36,6 +36,16 @@ void func_103772C9(int a0) {
     D_1038A3AC = a0;
 }
 
+int func_10377633(int);
+int func_103772D6(void) {
+    extern int D_1038B514;
+    if (D_1038B514 == 0) {
+        func_10377633(-3);
+        D_1038B514 = 1;
+    }
+    return 0;
+}
+
 void func_1037762A(void) {
     int func_10376DB4(...);
     func_10376DB4(13);
