@@ -6,3 +6,6 @@ struct C__10276CE0 {
     u32 func_10276CE0(void);
 };
 
+u32 C__10276CE0::func_10276CE0(void) {
+    return *field0 + field4 * 4;
+}
