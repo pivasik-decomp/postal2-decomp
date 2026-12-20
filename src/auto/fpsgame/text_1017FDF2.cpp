@@ -15,6 +15,8 @@ undefined * func_10180052(void)
   return (undefined *)(iVar1 + 0xc);
 }
 
+#pragma optimize("s",on)
+#pragma optimize("y",off)
 void func_10180065(undefined4 param_1)
 {
   int func_10180052(...);
@@ -30,7 +32,7 @@ void func_10180065(undefined4 param_1)
   *puVar1 = uVar2;
   return;
 }
-
+#pragma optimize("",on)
 undefined * func_10180086(void)
 {
   int func_1017E254(...);
