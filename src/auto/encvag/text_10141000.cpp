@@ -38,13 +38,13 @@ void __stdcall func_101410C0(short a0) {
 }
 
 extern "C" void __fastcall func_10141C8A(void* self, void* edx);
-extern "C" void __cdecl func_1014C899(void* self);
+extern "C" int __cdecl func_1014C899(void* self);
 extern "C" void func_10141090(void);
 extern "C" int func_10142310(void*);
 void func_101414D0(void* a0, void* a1, double a2);
 void func_101416C0(void* a0, void* a1, short* a2, short* a3);
 void func_10141890(void* a0, int a1, short a2, short a3);
-#pragma optimize("gty", on)
+#pragma optimize("ty", on)
 void func_10141460(int a0, int a1, short* a2, short* a3) {
   char buf1[224];
   char buf2[224];
@@ -68,6 +68,16 @@ void C_10141C3D::func_10141C3D(void) {
     extern int D_101562AC;
     unk0 = (int)&D_101562AC;
 }
+
+#pragma optimize("gty", on)
+void* __fastcall func_10141C6E(void* self, void* edx, unsigned int flags) {
+  func_10141C8A(self, edx);
+  if (flags & 1) {
+    func_1014C899(self);
+  }
+  return self;
+}
+#pragma optimize("", on)
 
 #pragma optimize("s", on)
 extern "C" __declspec(dllimport) long __stdcall TabbedTextOutA(void*, int, int, const char*, int, int, int*, int);
