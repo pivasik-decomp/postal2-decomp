@@ -53,3 +53,8 @@ void func_10180903(void) {
     func_101821C7(13);
 }
 
+extern "C" void func_10180BD5(int, int);
+void func_10180C0F(int a0) {
+    func_10180BD5(a0, 0);
+}
+
