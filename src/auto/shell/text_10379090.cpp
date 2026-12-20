@@ -3,6 +3,17 @@
 #include "ghidra.h"
 
 #pragma optimize("s", on)
+extern "C" void func_10376C4A(int);
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
+void func_103791EE(int a0, u8 *a1) {
+    if (a0 < 0x14) {
+        func_10376C4A(a0 + 0x10);
+        *(u32 *)(a1 + 0xc) |= 0x8000;
+        return;
+    }
+    EnterCriticalSection(a1 + 0x20);
+}
+
 void func_103792DF(int param_1) {
     int func_10379285(...);
     func_10379285(0, param_1, 0, 4);
