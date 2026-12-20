@@ -147,7 +147,7 @@ int __cdecl func_10181865(void *cs, unsigned spin, unsigned reserved) {
     return 1;
 }
 
-#pragma optimize("s", off)
+#pragma optimize("s", on)
 int __cdecl func_10181893(void) {
     int r = D_1019A9C0;
     if (r < 0) {
@@ -156,7 +156,7 @@ int __cdecl func_10181893(void) {
         r = 0;
         if (fn) {
             if (fn(&len, 0) == 0x7a)
-                r++;
+                r = 1;
         }
     }
     D_1019A9C0 = r;
@@ -192,8 +192,8 @@ void __cdecl func_10181BB7(void) {
 
 #pragma optimize("s", on)
 void __cdecl func_101816BE(void) {
-    unsigned cookie = D_1019A070;
     unsigned ft[2] = {0, 0};
+    unsigned cookie = D_1019A070;
     if (cookie == 0xbb40e64e || (cookie & 0xffff0000) == 0) {
         GetSystemTimeAsFileTime(ft);
         cookie = ft[0] ^ ft[1];
@@ -217,25 +217,23 @@ void __cdecl func_101816BE(void) {
 char * __cdecl func_1018175A(void) {
     wchar_t *env = (wchar_t *)GetEnvironmentStringsW();
     if (!env) return 0;
-    wchar_t *p = env;
-    if (*p) {
-        do {
-            do { ++p; } while (*p);
-            ++p;
-        } while (*p);
+    wchar_t *end = env;
+    while (*end) {
+        while (*end) ++end;
+        ++end;
     }
-    int count = (int)(p - env) + 1;
-    int len = WideCharToMultiByte(0, 0, env, count, 0, 0, 0, 0);
-    if (!len) {
+    int count = (int)(end - env) + 1;
+    int cb = WideCharToMultiByte(0, 0, env, count, 0, 0, 0, 0);
+    if (cb == 0) {
         FreeEnvironmentStringsW(env);
         return 0;
     }
-    char *buf = (char *)func_1017DF08(len);
-    if (!buf) {
+    char *buf = (char *)func_1017DF08(cb);
+    if (buf == 0) {
         FreeEnvironmentStringsW(env);
         return 0;
     }
-    if (!WideCharToMultiByte(0, 0, env, count, buf, len, 0, 0)) {
+    if (WideCharToMultiByte(0, 0, env, count, buf, cb, 0, 0) == 0) {
         func_10181686(buf);
         buf = 0;
     }
