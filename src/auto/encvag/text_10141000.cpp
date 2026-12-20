@@ -69,12 +69,18 @@ void func_10141460(int a0, int a1, short* a2, short* a3) {
   func_10141890(buf2, a1, *a2, *a3);
 }
 
-void __stdcall func_10141970(short* p) {
-  p[0] = 0x700;
-  *(int*)(p + 1) = 0x77777777;
-  *(int*)(p + 3) = 0x77777777;
-  *(int*)(p + 5) = 0x77777777;
-  p[7] = 0x7777;
+void __stdcall func_10141970(char* p) {
+  *(short*)p = 0x700;
+  p += 2;
+  *(int*)p = 0x77777777;
+  *(int*)(p + 4) = 0x77777777;
+  *(int*)(p + 8) = 0x77777777;
+  *(short*)(p + 12) = 0x7777;
+}
+
+void* __fastcall func_10141A5B(void* self) {
+  func_10154373();
+  return self;
 }
 
 #pragma optimize("", on)
