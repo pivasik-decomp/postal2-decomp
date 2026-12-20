@@ -77,7 +77,7 @@ int __cdecl func_10181893(void) {
         r = 0;
         if (fn) {
             if (fn(&len, 0) == 0x7a)
-                r = 1;
+                ++r;
         }
         D_1019A9C0 = r;
     }
