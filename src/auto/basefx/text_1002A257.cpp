@@ -3,6 +3,14 @@
 
 extern "C" int func_1002D970(int);
 extern "C" void func_1002D180(int, int, int);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+int func_1002A5D1(int x) {
+    int func_1002A5E2(int, int);
+    return func_1002A5E2(x, 0);
+}
+#pragma optimize("", on)
+
 void func_1002A75B(int param_1, int param_2) {
   if (param_2 != 0) {
     int iVar1 = func_1002D970(param_1);
