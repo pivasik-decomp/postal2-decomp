@@ -64,3 +64,9 @@ void* func_101B27F0(void* Src) {
 }
 class UClass;
 class __declspec(dllimport) UObject { public: int IsA(UClass*) const; };
+struct C_101B2320 {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    u64 func_101B2320(void);
+};
