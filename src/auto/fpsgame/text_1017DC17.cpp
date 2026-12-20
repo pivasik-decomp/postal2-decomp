@@ -28,6 +28,23 @@ void func_1017DD57(void) {
     func_101821C7(8);
 }
 
+__declspec(dllimport) int __cdecl ext0(...);
+void func_1017DF99(int param_1)
+{
+  extern int D_1019F99C;
+  int func_10182818(...);
+  int func_10181B81(...);
+  int func_10181B6C(...);
+  D_1019F99C = ext0();
+  func_10182818(1);
+  func_10181B81(param_1);
+  if (D_1019F99C == 0) {
+    func_10182818(1);
+  }
+  func_10181B6C(0xc0000409);
+  return;
+}
+
 void func_1017E1F1(void) {
     int func_101821C7(...);
     func_101821C7(13);
