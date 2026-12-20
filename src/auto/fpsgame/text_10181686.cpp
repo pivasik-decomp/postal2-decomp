@@ -25,6 +25,7 @@ extern void *D_1019F9D4;
 extern "C" void * __cdecl func_10180086(void);
 extern "C" int __cdecl func_10180099(unsigned);
 
+#pragma optimize("s", on)
 void __cdecl func_10181686(void *p) {
     if (p) {
         if (!HeapFree(D_1019F9D4, 0, p)) {
@@ -34,6 +35,7 @@ void __cdecl func_10181686(void *p) {
     }
 }
 
+#pragma optimize("s", off)
 unsigned __cdecl func_101817E7(unsigned x) {
     unsigned (__stdcall *fn)(unsigned) = (unsigned (__stdcall *)(unsigned))(D_1019A070 ^ D_101A1420);
     if (fn) return fn(x);
@@ -58,6 +60,7 @@ int __cdecl func_10181843(unsigned idx, void *val) {
     return TlsSetValue(idx, val);
 }
 
+#pragma optimize("s", on)
 int __cdecl func_10181865(void *cs, unsigned spin, unsigned reserved) {
     int (__stdcall *fn)(void *, unsigned, unsigned) = (int (__stdcall *)(void *, unsigned, unsigned))(D_1019A070 ^ D_101A1430);
     if (fn) return fn(cs, spin, reserved);
@@ -65,6 +68,7 @@ int __cdecl func_10181865(void *cs, unsigned spin, unsigned reserved) {
     return 1;
 }
 
+#pragma optimize("s", on)
 int __cdecl func_10181893(void) {
     int r = D_1019A9C0;
     if (r < 0) {
@@ -80,6 +84,7 @@ int __cdecl func_10181893(void) {
     return r > 0;
 }
 
+#pragma optimize("s", off)
 void __cdecl func_10181B5E(unsigned ms) {
     Sleep(ms);
 }
