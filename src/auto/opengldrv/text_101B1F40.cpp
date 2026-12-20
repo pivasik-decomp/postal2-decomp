@@ -147,3 +147,8 @@ UFinalBlend *func_101B27C0(UObject *src) {
 void* func_101B27F0(void* Src) {
     return Src && ((UObject *)Src)->IsA(UModifier::StaticClass()) ? Src : NULL;
 }
+
+UOpacityModifier *func_101B2820(UObject *src) {
+    return src && src->IsA(UOpacityModifier::StaticClass()) ? (UOpacityModifier *)src : NULL;
+}
+
