@@ -72,3 +72,13 @@ void func_10373F9D(void) {
     func_10376DB4(12);
 }
 
+#pragma optimize("s", on)
+void func_1037401C(void) {
+  int v = D_10387030;
+  if (v != -1) {
+    func_103763F4(v);
+    D_10387030 = -1;
+  }
+  func_10376C7E();
+}
+
