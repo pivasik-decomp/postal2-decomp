@@ -20,3 +20,9 @@ public:
     int Index;
     UObject *func_10905EF0(void);
 };
+
+UObject *C_10905EF0::func_10905EF0(void) {
+    int idx = Index;
+    UObject **objs = UObject::GObjObjects.Data;
+    return objs[idx];
+}
