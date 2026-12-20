@@ -1,6 +1,7 @@
 /* 26 functions from 0x101C1520 to 0x101C246D, found by Ghidra. */
 #include "common.h"
 #include "material_state.h"
+#include "transfer_malloc.h"
 
 class UClass;
 class UMaterial {
@@ -182,6 +183,13 @@ C_101C1EE0* C_101C1EE0::func_101C1EE0(void) {
 void func_101C1EF0(void) {
     int func_101C7600(...);
     func_101C7600();
+}
+
+void *__fastcall func_101C1F70(void *self, void *, unsigned flags) {
+    void __fastcall func_101C73C0(void *);
+    func_101C73C0(self);
+    if (flags & 1) GMalloc->Free(self);
+    return self;
 }
 
 int C_101C2060::func_101C2060(void) {
