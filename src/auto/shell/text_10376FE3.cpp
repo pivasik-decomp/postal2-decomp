@@ -23,10 +23,11 @@ void func_10376FF6(u32 param_1) {
 
 #pragma optimize("y", on)
 u32 *func_10377017(void) {
+    int func_10373E84(...);
     extern u32 D_10387338;
-    char *func_10373E84(void);
-    char *data = func_10373E84();
-    return data ? (u32 *)(data + 12) : &D_10387338;
+    int data = func_10373E84();
+    if (!data) return &D_10387338;
+    return (u32 *)(data + 8);
 }
 #pragma optimize("",on)
 
