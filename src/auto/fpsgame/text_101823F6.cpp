@@ -22,6 +22,8 @@ void func_10182443(int a0) {
     D_101A037C = a0;
 }
 
+struct R{int a,key,c;};extern unsigned D_1018D0B8; R* func_1018261A(int key,R* first){R* p=first;unsigned n=D_1018D0B8;do{if(p->key==key)goto done;++p;}while(p<first+n);done:if(p>=first+n||p->key!=key)return 0;return p;}
+
 void func_10182654(int a0) {
     extern int D_101A0384;
     D_101A0384 = a0;
