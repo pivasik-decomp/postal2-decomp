@@ -52,6 +52,8 @@ void func_103770B8(int a0) {
     D_1038A3A4 = a0;
 }
 
+struct R{int a,key,c;};extern unsigned D_1037F9D0; R* func_1037728F(int key,R* first){R* p=first;unsigned n=D_1037F9D0;do{if(p->key==key)goto done;++p;}while(p<first+n);done:if(p>=first+n||p->key!=key)return 0;return p;}
+
 void func_103772C9(int a0) {
     extern int D_1038A3AC;
     D_1038A3AC = a0;
@@ -171,3 +173,115 @@ void func_10377E8B(void) {
     func_10376DB4(12);
 }
 
+extern void* D_1038A390;
+extern "C" void* (__stdcall* _imp__DecodePointer)(void*);
+int func_1037706B(unsigned int arg) {
+    typedef int (__cdecl* Handler)(unsigned int);
+    Handler callback=reinterpret_cast<Handler>(_imp__DecodePointer(D_1038A390));
+    return callback && callback(arg)!=0;
+}
+
+extern unsigned int D_10380730,D_1038072C,D_10380728,D_10380724;
+unsigned int func_103772F4(unsigned int codepage) {
+    switch(codepage) {
+        case 950: return D_10380730;
+        case 949: return D_1038072C;
+        case 936: return D_10380728;
+        case 932: return D_10380724;
+        default: return 0;
+    }
+}
+
+void func_10377B85(unsigned int*);
+unsigned int* func_10377D74(unsigned int*);
+extern unsigned int D_103879D0[];
+void func_10377C1A(unsigned int*);
+unsigned int* func_10377E94(unsigned int** slot,unsigned int* value) {
+    if(!value||!slot) return 0;
+    unsigned int* old=*slot;
+    if(old!=value) {
+        *slot=value;
+        func_10377B85(value);
+        if(old) {
+            func_10377D74(old);
+            if(!*old && old!=D_103879D0) func_10377C1A(old);
+        }
+    }
+    return value;
+}
+
+extern int D_1038A3A0;
+#pragma optimize("y",on)
+void* func_103770AB() { return _imp__DecodePointer(reinterpret_cast<void*>(D_1038A3A0)); }
+#pragma optimize("y",off)
+
+extern "C" int _D_10387864;
+extern "C" long __cdecl _InterlockedDecrement(long volatile*);
+#pragma intrinsic(_InterlockedDecrement)
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+unsigned* func_10377D74(unsigned* p) {
+ if(p) {
+  _InterlockedDecrement(reinterpret_cast<long*>(p));
+  if(p[0x1e])_InterlockedDecrement(reinterpret_cast<long*>(p[0x1e]));
+  if(p[0x20])_InterlockedDecrement(reinterpret_cast<long*>(p[0x20]));
+  if(p[0x1f])_InterlockedDecrement(reinterpret_cast<long*>(p[0x1f]));
+  if(p[0x22])_InterlockedDecrement(reinterpret_cast<long*>(p[0x22]));
+  unsigned* s=p+7;
+  unsigned count=6;
+  do {
+   long* ref;
+   if(s[-2]!=reinterpret_cast<unsigned>(&_D_10387864)&&(ref=reinterpret_cast<long*>(*s)))_InterlockedDecrement(ref);
+   if(s[-3]&&(ref=reinterpret_cast<long*>(s[-1])))_InterlockedDecrement(ref);
+   s+=4;
+  }while(--count);
+  _InterlockedDecrement(reinterpret_cast<long*>(p[0x27]+0xb0));
+ }
+ return p;
+}
+#pragma optimize("",on)
+
+extern unsigned D_103871D0[];
+extern int D_103871D4[];
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+u32 func_1037702A(u32 code) {
+ for(unsigned i=0;i<45;++i)if(code==D_103871D0[i*2])return D_103871D4[i*2];
+ if(code>=19&&code<=36)return 13;
+ return code>=188&&code<=202?8:22;
+}
+#pragma optimize("",on)
+
+
+extern "C" int (__stdcall* _imp__GetCPInfo)(unsigned int,void*);
+extern "C" int func_1037A196(void*,int,const unsigned char*,int,unsigned short*,int,int);
+extern "C" int func_1037A058(void*,int,unsigned int,const unsigned char*,int,unsigned char*,int,int,int);
+struct DotCPInfo_func_103773FB { unsigned int MaxCharSize; unsigned char DefaultChar[2],LeadByte[12]; };
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+void func_103773FB(unsigned char* obj) {
+ DotCPInfo_func_103773FB cp;
+ unsigned short types[256];
+ unsigned char upper[256],lower[256],src[256];
+ if(_imp__GetCPInfo(*reinterpret_cast<unsigned int*>(obj+4),&cp)) {
+   for(unsigned int i=0;i<256;++i)src[i]=(unsigned char)i;
+   src[0]=0x20;
+   for(unsigned char *p=cp.LeadByte;*p;p+=2)
+     for(unsigned int i=*p;i<=p[1] && i<256;++i)src[i]=0x20;
+   func_1037A196(0,1,src,256,types,*reinterpret_cast<int*>(obj+4),0);
+   func_1037A058(0,*reinterpret_cast<int*>(obj+0x21c),0x100,src,256,lower,256,*reinterpret_cast<int*>(obj+4),0);
+   func_1037A058(0,*reinterpret_cast<int*>(obj+0x21c),0x200,src,256,upper,256,*reinterpret_cast<int*>(obj+4),0);
+   for(unsigned int i=0;i<256;++i) {
+     if(types[i]&1) {obj[0x19+i]|=0x10;obj[0x119+i]=lower[i];}
+     else if(types[i]&2) {obj[0x19+i]|=0x20;obj[0x119+i]=upper[i];}
+     else obj[0x119+i]=0;
+   }
+ } else {
+   for(unsigned int i=0;i<256;++i) {
+     if(i-'A'<=25) {obj[0x19+i]|=0x10;obj[0x119+i]=(unsigned char)(i+0x20);}
+     else if(i-'a'<=25) {obj[0x19+i]|=0x20;obj[0x119+i]=(unsigned char)(i-0x20);}
+     else obj[0x119+i]=0;
+   }
+ }
+}
+#pragma optimize("",on)
