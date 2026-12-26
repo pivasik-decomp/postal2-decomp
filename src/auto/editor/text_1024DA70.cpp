@@ -9,3 +9,19 @@ public:
     __declspec(dllimport) int Add(int Count, int ElementSize);
 };
 struct Element12 { unsigned int a,b,c; };
+
+FArray* __fastcall func_1024DA70(FArray* self, void*, const FArray* other)
+{
+    if (self != other)
+    {
+        self->Empty(sizeof(Element12), other->ArrayNum);
+        for (int i = 0; i < other->ArrayNum; ++i)
+        {
+            int idx = self->Add(1, sizeof(Element12));
+            Element12* dest = static_cast<Element12*>(self->Data) + idx;
+            if (dest)
+                *dest = static_cast<const Element12*>(other->Data)[i];
+        }
+    }
+    return self;
+}
