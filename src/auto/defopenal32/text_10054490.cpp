@@ -20,3 +20,8 @@ bool func_10054A40(u8 *arg0) {
     return true;
 }
 
+extern void* D_1007342C;
+extern "C" int (__stdcall* _imp__FreeLibrary)(void*);
+void func_100548C0() {
+ if(D_1007342C) _imp__FreeLibrary(D_1007342C);
+}
