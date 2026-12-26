@@ -11,21 +11,16 @@ public:
 
 void* func_10178EA0(void* object)
 {
-    if (object)
+    struct ClassTest
     {
-        UClass* cls = *reinterpret_cast<UClass**>(static_cast<char*>(object) + 0x24);
-        UClass* target = &USkeletalMeshInstance::PrivateStaticClass;
-        int isa = 0;
-        for (; cls; cls = *reinterpret_cast<UClass**>(reinterpret_cast<char*>(cls) + 0x28))
+        static __forceinline int IsA(UClass* cls, UClass* target)
         {
-            if (cls == target)
-            {
-                isa = 1;
-                break;
-            }
+            for (; cls; cls = *reinterpret_cast<UClass**>(reinterpret_cast<char*>(cls) + 0x28))
+                if (cls == target) return 1;
+            return target == 0;
         }
-        if (!cls) isa = target == 0;
-        if (isa) return object;
-    }
+    };
+    if (object && ClassTest::IsA(*reinterpret_cast<UClass**>(static_cast<char*>(object) + 0x24), USkeletalMeshInstance::StaticClass()))
+        return object;
     return 0;
 }
