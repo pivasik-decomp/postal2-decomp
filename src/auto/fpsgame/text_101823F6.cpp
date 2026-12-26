@@ -36,3 +36,15 @@ void _func_10182954(void (*p)(void)) {
     p();
 }
 
+extern void* D_101A0368;
+extern "C" void* (__stdcall* _imp__DecodePointer)(void*);
+int func_101823F6(unsigned int arg) {
+    typedef int (__cdecl* Handler)(unsigned int);
+    Handler callback=reinterpret_cast<Handler>(_imp__DecodePointer(D_101A0368));
+    return callback && callback(arg)!=0;
+}
+
+extern int D_101A0378;
+#pragma optimize("y",on)
+void* func_10182436() { return _imp__DecodePointer(reinterpret_cast<void*>(D_101A0378)); }
+#pragma optimize("y",off)
