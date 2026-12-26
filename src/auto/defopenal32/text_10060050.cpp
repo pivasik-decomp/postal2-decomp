@@ -21,3 +21,11 @@ void func_10060FE0(void)
 {
   return;
 }
+
+extern unsigned char D_1012EE80[];
+extern "C" void (__stdcall* _imp__EnterCriticalSection)(void*);
+void func_10060FC0() { _imp__EnterCriticalSection(D_1012EE80); }
+
+extern unsigned char D_1012EE80[];
+extern "C" void (__stdcall* _imp__LeaveCriticalSection)(void*);
+void func_10060FD0() { _imp__LeaveCriticalSection(D_1012EE80); }
