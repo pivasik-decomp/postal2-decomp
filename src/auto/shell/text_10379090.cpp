@@ -19,6 +19,8 @@ void func_103792DF(int param_1) {
     func_10379285(0, param_1, 0, 4);
 }
 
+int func_103793BD(const unsigned short* s){const unsigned short* p=s;while(*p++);return p-s-1;}
+
 void func_103796BA(int param_1)
 {
   int func_10376275(...);
