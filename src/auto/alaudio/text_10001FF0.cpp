@@ -85,6 +85,22 @@ void* func_10002270(void* object)
     return 0;
 }
 
+void* func_100022B0(void* object)
+{
+    struct ClassTest
+    {
+        static __forceinline int IsA(UClass* cls, UClass* target)
+        {
+            for (; cls; cls = *reinterpret_cast<UClass**>(reinterpret_cast<char*>(cls) + 0x28))
+                if (cls == target) return 1;
+            return target == 0;
+        }
+    };
+    if (object && ClassTest::IsA(*reinterpret_cast<UClass**>(static_cast<char*>(object) + 0x24), ASceneManager::StaticClass()))
+        return object;
+    return 0;
+}
+
 longdouble func_100023E0(float *param_1, float *param_2, float param_3)
 {
   return (longdouble)((*param_2 - *param_1) * param_3 + *param_1);
