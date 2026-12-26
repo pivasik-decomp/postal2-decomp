@@ -1,5 +1,7 @@
 /* 59 functions from 0x1014D026 to 0x1014DFFE, found by Ghidra. */
 #include "common.h"
+struct Legacy7MapLookup_1014FE87 { int func_1014B73A(int); };
+
 struct Legacy7MapClear_1014FDED { void func_1014CAD2(); };
 
 struct S_1015E060 { u8 *func_101541F1(void *); };
@@ -88,6 +90,14 @@ void __stdcall func_1014D272(int a0, int a1, int a2, int a3) {
 
 extern "C" void* __cdecl func_1014D488(int);
 void func_1014D474() { void* map=func_1014D488(0); if(map) reinterpret_cast<Legacy7MapClear_1014FDED*>(map)->func_1014CAD2(); }
+
+extern "C" int __stdcall func_1014D520(int);
+extern "C" int __stdcall func_1014D520(int h) {
+    Legacy7MapLookup_1014FE87* map=static_cast<Legacy7MapLookup_1014FE87*>(func_1014D488(0));
+    int result=0;
+    if(map) result=map->func_1014B73A(h);
+    return result;
+}
 
 void func_1014D5A3(void) {
 }
