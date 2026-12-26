@@ -1,6 +1,7 @@
 /* 33 functions from 0x10002800 to 0x10003521, found by Ghidra. */
 #include "common.h"
 #include "transfer_property.h"
+#include "ghidra.h"
 #if _MSC_VER < 1400
 typedef unsigned short wchar_t;
 #endif
@@ -111,38 +112,29 @@ void* __fastcall func_10002800(void* self, void*, float value, unsigned int id)
     return self;
 }
 
-void func_100029CB(void) {
-    appUnwindf(D_1000D568, D_1000D940);
-    func_1000B830(0, 0);
-    __assume(0);
+
+
+
+
+
+
+int __fastcall func_10002C20(int* self, void*, int i) {
+    return i*0x10 + *self;
 }
 
-void func_10002E2F(void) {
-    appUnwindf(D_1000D568, D_1000E540);
-    func_1000B830(0, 0);
-    __assume(0);
+extern float D_1000F6B8;
+int func_10002E50(int param_1, int param_2)
+{
+  return (uint)(D_1000F6B8 <= *(float *)(param_2 + 4) - *(float *)(param_1 + 4)) * 2 + -1;
 }
 
-void func_10003026(void) {
-    appUnwindf(D_1000D568, D_1000DC14);
-    func_1000B830(0, 0);
-    __assume(0);
+__declspec(dllimport) double __cdecl appSqrt(double);
+float func_100032A0(const float* first, const float* second) {
+    float dx=second[0]-first[0], dy=second[1]-first[1], dz=second[2]-first[2];
+    return (float)appSqrt((double)(dy*dy+dx*dx+dz*dz));
 }
 
-void func_10003281(void) {
-    appUnwindf(D_1000D568, D_1000EC40);
-    func_1000B830(0, 0);
-    __assume(0);
-}
-
-void func_100033FB(void) {
-    appUnwindf(D_1000D568, D_1000F100);
-    func_1000B830(0, 0);
-    __assume(0);
-}
-
-void func_10003505(void) {
-    appUnwindf(D_1000D568, D_1000F160);
-    func_1000B830(0, 0);
-    __assume(0);
+float func_10003300(const float* first, const float* second) {
+    float dx=second[0]-first[0], dy=second[1]-first[1], dz=second[2]-first[2];
+    return dy*dy+dx*dx+dz*dz;
 }
