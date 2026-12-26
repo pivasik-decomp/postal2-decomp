@@ -65,3 +65,79 @@ int func_101CBCA0(void *p) {
     return *(unsigned short*)(pe + 0x18) == 0x10b;
 }
 
+void* func_101CBB90(unsigned char* base,unsigned int rva) {
+    unsigned char* pe=base+*reinterpret_cast<unsigned int*>(base+0x3c);
+    unsigned int n=*reinterpret_cast<unsigned short*>(pe+6);
+    unsigned char* hdr=pe+0x18+*reinterpret_cast<unsigned short*>(pe+0x14);
+    for(unsigned int i=0;i<n;++i,hdr+=0x28) {
+        unsigned int begin=*reinterpret_cast<unsigned int*>(hdr+0xc);
+        if(rva>=begin && rva<begin+*reinterpret_cast<unsigned int*>(hdr+8)) return hdr;
+    }
+    return 0;
+}
+
+extern "C" int* (__cdecl* _imp___calloc_crt)(unsigned int,unsigned int);
+extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
+extern void* D_101E6518;
+extern void* D_101E6514;
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+int func_101CB508() {
+ if (D_101E6518) return 0;
+ int* table=_imp___calloc_crt(32,4);
+ D_101E6514=D_101E6518=_imp__EncodePointer(table);
+ if (!table) return 24;
+ *table=0;
+ return 0;
+}
+#pragma optimize("",on)
+
+extern "C" int* (__cdecl* _imp___malloc_crt)(unsigned int);
+extern "C" void func_101CBD6D();
+extern "C" void func_101CBDBA();
+extern char D_101CBD8D[];
+#pragma optimize("s",on)
+#pragma optimize("y",on)
+int func_101CB608() {
+ int* t=_imp___malloc_crt(128);
+ D_101E6514=D_101E6518=_imp__EncodePointer(t);
+ if(!t) return 1;
+ *t=0;
+ func_101CBD6D();
+ func_101CB5ED(reinterpret_cast<int>(D_101CBD8D));
+ func_101CB5ED(reinterpret_cast<int>(func_101CBDBA));
+ return 0;
+}
+#pragma optimize("y",off)
+
+extern unsigned D_101E5018, D_101E501C;
+#pragma optimize("s",on)
+extern "C" int (__stdcall* _imp__QueryPerformanceCounter)(void *);
+extern "C" unsigned (__stdcall* _imp__GetCurrentProcessId)(void);
+extern "C" unsigned (__stdcall* _imp__GetCurrentThreadId)(void);
+extern "C" void (__stdcall* _imp__GetSystemTimeAsFileTime)(void *);
+void __cdecl func_101CBCD1(void) {
+    unsigned ft[2] = {0, 0};
+    unsigned existing = D_101E5018;
+    if (existing == 0xbb40e64e || (existing & 0xffff0000) == 0) {
+        unsigned cookie;
+        _imp__GetSystemTimeAsFileTime(ft);
+        cookie = ft[0] ^ ft[1];
+        cookie ^= _imp__GetCurrentThreadId();
+        cookie ^= _imp__GetCurrentProcessId();
+        unsigned perf[2];
+        _imp__QueryPerformanceCounter(perf);
+        cookie ^= perf[0] ^ perf[1];
+        cookie ^= (unsigned)&cookie;
+        if (cookie == 0xbb40e64e)
+            cookie = 0xbb40e64f;
+        else if ((cookie & 0xffff0000) == 0)
+            cookie |= ((cookie | 0x4711) << 16);
+        D_101E5018 = cookie;
+        D_101E501C = ~cookie;
+    } else {
+        D_101E501C = ~existing;
+    }
+}
+
+#pragma optimize("",on)
