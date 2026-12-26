@@ -1,5 +1,6 @@
 /* 31 functions from 0x101C6E50 to 0x101C7D18, found by Ghidra. */
 #include "common.h"
+#include "transfer_malloc.h"
 #if _MSC_VER < 1400
 typedef unsigned short wchar_t;
 #endif
