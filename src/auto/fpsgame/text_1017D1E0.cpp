@@ -49,17 +49,19 @@ extern void* D_1019A0AC;
 extern void* D_1019A0B0;
 extern void* D_1019A0B4;
 #pragma optimize("y",on)
-void func_1017D26D() {
- D_1019A094=reinterpret_cast<void*>(func_1017FC19);
- D_1019A090=reinterpret_cast<void*>(func_1017F32D);
- D_1019A098=reinterpret_cast<void*>(func_1017FCAA);
- D_1019A09C=reinterpret_cast<void*>(func_1017FD04);
- D_1019A0A0=reinterpret_cast<void*>(func_1017FD89);
- D_1019A0A4=reinterpret_cast<void*>(func_1017F32D);
- D_1019A0A8=reinterpret_cast<void*>(func_1017F34E);
- D_1019A0AC=reinterpret_cast<void*>(func_1017FCC2);
- D_1019A0B0=reinterpret_cast<void*>(func_1017FC2A);
- D_1019A0B4=reinterpret_cast<void*>(func_1017FD15);
+void func_1017D26D(void)
+{
+  D_1019A094 = &func_1017FC19;
+  D_1019A090 = &func_1017F32D;
+  D_1019A098 = &func_1017FCAA;
+  D_1019A09C = &func_1017FD04;
+  D_1019A0A0 = &func_1017FD89;
+  D_1019A0A4 = &func_1017F32D;
+  D_1019A0A8 = &func_1017F34E;
+  D_1019A0AC = &func_1017FCC2;
+  D_1019A0B0 = &func_1017FC2A;
+  D_1019A0B4 = &func_1017FD15;
+  return;
 }
 #pragma optimize("y",off)
 
