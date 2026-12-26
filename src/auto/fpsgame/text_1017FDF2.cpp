@@ -152,8 +152,130 @@ void func_10180903(void) {
     func_101821C7(13);
 }
 
-extern "C" void func_10180BD5(int, int);
+extern "C" int func_10180BD5(int, int);
 void func_10180C0F(int a0) {
     func_10180BD5(a0, 0);
 }
 
+extern unsigned int D_1018CC18,D_1018CC14,D_1018CC10,D_1018CC0C;
+unsigned int func_10180452(unsigned int codepage) {
+    switch(codepage) {
+        case 950: return D_1018CC18;
+        case 949: return D_1018CC14;
+        case 936: return D_1018CC10;
+        case 932: return D_1018CC0C;
+        default: return 0;
+    }
+}
+
+void func_101800DA(unsigned int*);
+unsigned int* func_101802C9(unsigned int*);
+extern unsigned int D_1019A8C0[];
+void func_1018016F(unsigned int*);
+unsigned int* func_101803E9(unsigned int** slot,unsigned int* value) {
+    if(!value||!slot) return 0;
+    unsigned int* old=*slot;
+    if(old!=value) {
+        *slot=value;
+        func_101800DA(value);
+        if(old) {
+            func_101802C9(old);
+            if(!*old && old!=D_1019A8C0) func_1018016F(old);
+        }
+    }
+    return value;
+}
+
+extern void* D_1019A090[10];
+extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
+#pragma optimize("y",on)
+void func_1017FDF2() {
+ for(unsigned i=0;i<10;++i) D_1019A090[i]=_imp__EncodePointer(D_1019A090[i]);
+}
+#pragma optimize("y",off)
+
+extern unsigned D_1019A0C0[];
+extern int D_1019A0C4[];
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+int func_10180099(unsigned code) {
+ for(unsigned i=0;i<45;++i)if(code==D_1019A0C0[i*2])return D_1019A0C4[i*2];
+ if(code>=19&&code<=36)return 13;
+ return code>=188&&code<=202?8:22;
+}
+#pragma optimize("",on)
+
+extern "C" int _D_1019A754;
+extern "C" long __cdecl _InterlockedDecrement(long volatile*);
+#pragma intrinsic(_InterlockedDecrement)
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+unsigned* func_101802C9(unsigned* p) {
+ if(p) {
+  _InterlockedDecrement(reinterpret_cast<long*>(p));
+  if(p[0x1e])_InterlockedDecrement(reinterpret_cast<long*>(p[0x1e]));
+  if(p[0x20])_InterlockedDecrement(reinterpret_cast<long*>(p[0x20]));
+  if(p[0x1f])_InterlockedDecrement(reinterpret_cast<long*>(p[0x1f]));
+  if(p[0x22])_InterlockedDecrement(reinterpret_cast<long*>(p[0x22]));
+  unsigned* s=p+7;
+  unsigned count=6;
+  do {
+   long* ref;
+   if(s[-2]!=reinterpret_cast<unsigned>(&_D_1019A754)&&(ref=reinterpret_cast<long*>(*s)))_InterlockedDecrement(ref);
+   if(s[-3]&&(ref=reinterpret_cast<long*>(s[-1])))_InterlockedDecrement(ref);
+   s+=4;
+  }while(--count);
+  _InterlockedDecrement(reinterpret_cast<long*>(p[0x27]+0xb0));
+ }
+ return p;
+}
+#pragma optimize("",on)
+
+struct DotLocale_func_10180BD5 {
+ unsigned char* info;int mbinfo;unsigned char* thread;unsigned char changed;unsigned char pad[3];
+ DotLocale_func_10180BD5* func_1017D360(int*);
+ __forceinline void Close(){if(changed)*reinterpret_cast<unsigned int*>(thread+0x70)&=~2u;}
+};
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+extern "C" __declspec(safebuffers) int func_10180BD5(int c,int locale) {
+ DotLocale_func_10180BD5 ctx;
+ ctx.func_1017D360(reinterpret_cast<int*>(locale));
+ int result=(*reinterpret_cast<unsigned short**>(ctx.info+0x90))[(unsigned char)c]&0x8000;
+ if(ctx.changed)*reinterpret_cast<unsigned*>(ctx.thread+0x70)&=~2u;return result;
+}
+#pragma optimize("",on)
+
+
+extern "C" int (__stdcall* _imp__GetCPInfo)(unsigned int,void*);
+extern "C" int func_10183FB0(void*,int,const unsigned char*,int,unsigned short*,int,int);
+extern "C" int func_10180E24(void*,int,unsigned int,const unsigned char*,int,unsigned char*,int,int,int);
+struct DotCPInfo_func_10180559 { unsigned int MaxCharSize; unsigned char DefaultChar[2],LeadByte[12]; };
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+void func_10180559(unsigned char* obj) {
+ DotCPInfo_func_10180559 cp;
+ unsigned short types[256];
+ unsigned char upper[256],lower[256],src[256];
+ if(_imp__GetCPInfo(*reinterpret_cast<unsigned int*>(obj+4),&cp)) {
+   for(unsigned int i=0;i<256;++i)src[i]=(unsigned char)i;
+   src[0]=0x20;
+   for(unsigned char *p=cp.LeadByte;*p;p+=2)
+     for(unsigned int i=*p;i<=p[1] && i<256;++i)src[i]=0x20;
+   func_10183FB0(0,1,src,256,types,*reinterpret_cast<int*>(obj+4),0);
+   func_10180E24(0,*reinterpret_cast<int*>(obj+0x21c),0x100,src,256,lower,256,*reinterpret_cast<int*>(obj+4),0);
+   func_10180E24(0,*reinterpret_cast<int*>(obj+0x21c),0x200,src,256,upper,256,*reinterpret_cast<int*>(obj+4),0);
+   for(unsigned int i=0;i<256;++i) {
+     if(types[i]&1) {obj[0x19+i]|=0x10;obj[0x119+i]=lower[i];}
+     else if(types[i]&2) {obj[0x19+i]|=0x20;obj[0x119+i]=upper[i];}
+     else obj[0x119+i]=0;
+   }
+ } else {
+   for(unsigned int i=0;i<256;++i) {
+     if(i-'A'<=25) {obj[0x19+i]|=0x10;obj[0x119+i]=(unsigned char)(i+0x20);}
+     else if(i-'a'<=25) {obj[0x19+i]|=0x20;obj[0x119+i]=(unsigned char)(i-0x20);}
+     else obj[0x119+i]=0;
+   }
+ }
+}
+#pragma optimize("",on)
