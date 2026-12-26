@@ -226,3 +226,31 @@ undefined4 func_10183FF0(undefined4 param_1)
 }
 #pragma optimize("",on)
 
+extern "C" unsigned int func_10186CFE(unsigned int,unsigned int);
+extern "C" int* func_10180086();
+extern "C" void func_10182022();
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+int func_1018396F(unsigned int* result,unsigned int value,unsigned int mask) {
+ mask &= 0xfff7ffffu;
+ if ((value & mask) & 0xfcf0fce0u) {
+  if (result) *result=func_10186CFE(0,0);
+  *func_10180086()=22; func_10182022(); return 22;
+ }
+ if (result) *result=func_10186CFE(value,mask); else func_10186CFE(value,mask);
+ return 0;
+}
+#pragma optimize("",on)
+
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+extern unsigned int D_101A1490, D_1019A070;
+extern "C" int func_1018403E(int);
+extern "C" int (__stdcall* _imp__LCMapStringW)(int,int,int,int,int,int);
+int func_10184068(int loc,int flags,int src,int len,int dst,int count) {
+ typedef int (__stdcall* Mapper)(int,int,int,int,int,int,int,int,int);
+ Mapper f=reinterpret_cast<Mapper>(D_1019A070^D_101A1490);
+ if(f) return f(loc,flags,src,len,dst,count,0,0,0);
+ return _imp__LCMapStringW(func_1018403E(loc),flags,src,len,dst,count);
+}
+#pragma optimize("",on)
