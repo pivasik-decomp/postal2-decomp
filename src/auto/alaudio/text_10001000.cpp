@@ -16,6 +16,11 @@ public:
     __declspec(dllimport) void __thiscall Remove(int Index, int Count, int ElementSize);
 };
 
+struct ArrayCleanup {
+    FArray* target;
+    ~ArrayCleanup() { target->~FArray(); }
+};
+
 class C_10001770 : public FArray {
 public:
     ~C_10001770(void);
@@ -35,6 +40,18 @@ __declspec(dllimport) extern FOutputDeviceError *GError;
 extern UClass D_100151C8;
 
 #pragma optimize("t", off)
+void __fastcall func_10001670(FArray *self) {
+    struct ArrayCleanup {
+        FArray* target;
+        ~ArrayCleanup() { target->~FArray(); }
+    };
+    ArrayCleanup cleanup = {self};
+    int count = self->ArrayNum;
+    if (count < 0) appFailAssert(D_1000D504, D_1000D3FC, 529);
+    if (count > self->ArrayNum) appFailAssert(D_1000D514, D_1000D3FC, 530);
+    self->Remove(0, count, 4);
+}
+
 C_10001770::~C_10001770(void) {
     int Count = ArrayNum;
     if (Count < 0) {
