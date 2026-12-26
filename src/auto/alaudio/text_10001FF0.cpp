@@ -1,5 +1,32 @@
 /* 23 functions from 0x10001FF0 to 0x100027F0, found by Ghidra. */
 #include "common.h"
+
+class UClass;
+class APlayerController {
+    __declspec(dllimport) static UClass PrivateStaticClass;
+public:
+    static UClass* StaticClass() { return &PrivateStaticClass; }
+};
+class ASceneManager {
+    __declspec(dllimport) static UClass PrivateStaticClass;
+public:
+    static UClass* StaticClass() { return &PrivateStaticClass; }
+};
+class ASongThing {
+    __declspec(dllimport) static UClass PrivateStaticClass;
+public:
+    static UClass* StaticClass() { return &PrivateStaticClass; }
+};
+class AVolume {
+    __declspec(dllimport) static UClass PrivateStaticClass;
+public:
+    static UClass* StaticClass() { return &PrivateStaticClass; }
+};
+class AZoneInfo {
+    __declspec(dllimport) static UClass PrivateStaticClass;
+public:
+    static UClass* StaticClass() { return &PrivateStaticClass; }
+};
 #include "ghidra.h"
 #if _MSC_VER < 1400
 typedef unsigned short wchar_t;
@@ -54,14 +81,17 @@ float func_10002410(float x, float y) {
 }
 #pragma optimize("", on)
 
-__declspec(noreturn) void func_1000268B(void) {
-    appUnwindf(D_1000D568, D_1000F6AC);
+#pragma optimize("y", on)
+#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
+#pragma comment(linker, "/alternatename:___CxxThrowException@8=__CxxThrowException@8")
+extern "C" void __stdcall __CxxThrowException(void *, void *);
+#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
+#pragma comment(linker, "/alternatename:___CxxThrowException@8=__CxxThrowException@8")
+void __stdcall func_1000B830(void *, void *);
+void func_1000268B(void) {
+    appUnwindf(D_1000F6AC, D_1000D568);
     func_1000B830(0, 0);
-    __assume(0);
 }
-
-#pragma optimize("s", on)
-#pragma optimize("y", off)
 float func_100026B0(float x) {
     return x * x;
 }
