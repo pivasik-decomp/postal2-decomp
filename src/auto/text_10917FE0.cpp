@@ -3,7 +3,6 @@
 
 extern __declspec(dllimport) unsigned long GCRCTable[];
 
-extern "C" __declspec(dllimport) unsigned int __imp__GCRCTable__3PAKA[];
 unsigned long func_10917FE0(const unsigned short* data)
 {
     struct Character {
