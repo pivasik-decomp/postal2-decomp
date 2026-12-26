@@ -15,3 +15,23 @@ void func_1017DA80(void)
   func_1017DA4C();
   return;
 }
+
+extern "C" int func_1017DA4C(...);
+extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
+extern void* D_1019F644;
+#pragma optimize("y",on)
+void func_1017DA93() { D_1019F644=_imp__EncodePointer(reinterpret_cast<void*>(func_1017DA4C)); }
+#pragma optimize("y",off)
+
+extern wchar_t D_1018CBB4[];
+extern char D_1018CBCC[];
+extern "C" int (__stdcall* _imp__GetModuleHandleExW)(unsigned,const wchar_t*,void**);
+extern "C" void* (__stdcall* _imp__GetProcAddress)(void*,const char*);
+void func_1017DAA4(int arg) {
+ void* mod;
+ if(_imp__GetModuleHandleExW(0,D_1018CBB4,&mod)) {
+  typedef void (__stdcall* Callback)(int);
+  Callback callback=reinterpret_cast<Callback>(_imp__GetProcAddress(mod,D_1018CBCC));
+  if(callback) callback(arg);
+ }
+}
