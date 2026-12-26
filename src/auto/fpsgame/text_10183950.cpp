@@ -195,6 +195,8 @@ void func_10183B38(undefined4 *param_1)
   return;
 }
 
+struct LocaleContext{unsigned char* info,*mbinfo,*thread;unsigned char changed;LocaleContext* func_1017D360(void*);__forceinline void Close(){if(changed)*reinterpret_cast<unsigned*>(thread+0x70)&=~2u;}};extern int func_10183EB8(LocaleContext*,int,int,int,int,int,int);__declspec(safebuffers) int func_10183FB0(void* locale,int a0,int a1,int a2,int a3,int a4,int a5){LocaleContext ctx;ctx.func_1017D360(locale);int result=func_10183EB8(&ctx,a0,a1,a2,a3,a4,a5);ctx.Close();return result;}
+
 #pragma optimize("s",on)
 #pragma optimize("y",off)
 undefined4 func_10183FF0(undefined4 param_1)
