@@ -216,3 +216,62 @@ void __cdecl func_103764C2(void) {
     D_1038B4FC = (unsigned)GetProcAddress(h, D_1037FC84) ^ D_1038701C;
     D_1038B500 = (unsigned)GetProcAddress(h, D_1037FCA4) ^ D_1038701C;
 }
+
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+extern "C" wchar_t* (__stdcall* _imp__GetEnvironmentStringsW)();
+extern "C" int (__stdcall* _imp__FreeEnvironmentStringsW)(wchar_t*);
+extern "C" int (__stdcall* _imp__WideCharToMultiByte)(unsigned,unsigned,const wchar_t*,int,char*,int,const char*,int*);
+extern "C" char* func_10373B38(unsigned);
+char* func_10376349() {
+ wchar_t* env=_imp__GetEnvironmentStringsW();
+ if(!env)return 0;
+ wchar_t* end=env;
+ if(*end) do { while(*++end){} ++end; } while(*end);
+ int n=(int)(end-env)+1;
+ int bytes=_imp__WideCharToMultiByte(0,0,env,n,0,0,0,0);
+ if(bytes) {
+  char* copy=func_10373B38(bytes);
+  if(copy) {
+   if(!_imp__WideCharToMultiByte(0,0,env,n,copy,bytes,0,0)) { func_10376275(copy);copy=0; }
+   _imp__FreeEnvironmentStringsW(env);
+   if(copy)return copy;
+   return 0;
+  }
+ }
+ _imp__FreeEnvironmentStringsW(env);
+ return 0;
+}
+#pragma optimize("",on)
+
+extern unsigned D_1038701C, D_10387020;
+#pragma optimize("s",on)
+extern "C" int (__stdcall* _imp__QueryPerformanceCounter)(void *);
+extern "C" unsigned (__stdcall* _imp__GetCurrentProcessId)(void);
+extern "C" unsigned (__stdcall* _imp__GetCurrentThreadId)(void);
+extern "C" void (__stdcall* _imp__GetSystemTimeAsFileTime)(void *);
+void __cdecl func_103762AD(void) {
+    unsigned ft[2] = {0, 0};
+    unsigned existing = D_1038701C;
+    if (existing == 0xbb40e64e || (existing & 0xffff0000) == 0) {
+        unsigned cookie;
+        _imp__GetSystemTimeAsFileTime(ft);
+        cookie = ft[0] ^ ft[1];
+        cookie ^= _imp__GetCurrentThreadId();
+        cookie ^= _imp__GetCurrentProcessId();
+        unsigned perf[2];
+        _imp__QueryPerformanceCounter(perf);
+        cookie ^= perf[0] ^ perf[1];
+        cookie ^= (unsigned)&cookie;
+        if (cookie == 0xbb40e64e)
+            cookie = 0xbb40e64f;
+        else if ((cookie & 0xffff0000) == 0)
+            cookie |= ((cookie | 0x4711) << 16);
+        D_1038701C = cookie;
+        D_10387020 = ~cookie;
+    } else {
+        D_10387020 = ~existing;
+    }
+}
+
+#pragma optimize("",on)
