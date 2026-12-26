@@ -200,3 +200,14 @@ extern "C" void** __cdecl func_1014BC00();
 struct L15Printer {void func_1014BB53(int);};
 void __fastcall func_1014F482(void** self,void*,int arg){if(func_1014BC00()&&func_1014BC00()[7]==self){L15Printer* p=*reinterpret_cast<L15Printer**>(func_101547A1()+4);p->func_1014BB53(arg);}if(!(func_1014CEBE(self)&0x40000000)){int* p=func_1014D418();func_1014EC98(self[7],p[1],p[2],p[3],1,1);}}
 #pragma optimize("", on)
+
+#pragma optimize("s", on)
+extern "C" void* __cdecl func_10142D50(void*,int,unsigned int);
+extern "C" int (__stdcall *_imp__DefWindowProcA)(void*,unsigned int,unsigned int,int);
+extern "C" void (__stdcall *_imp__COMCTL32_17)();
+extern void* D_1015FE20;
+extern char D_10156978[],D_101569C8[],D_10156988[],D_101569A0[],D_101569B0[];
+int __stdcall func_1014E0DA(void*);
+int __stdcall func_1014FA28(void*,void*,unsigned int);
+int __stdcall func_1014F8EE(int kind){unsigned int wc[10];int success=0;func_10142D50(wc,0,40);wc[1]=(unsigned int)_imp__DefWindowProcA;wc[4]=*(unsigned int*)(func_101547A1()+8);wc[6]=(unsigned int)D_1015FE20;unsigned char* state=func_101547A1();if(kind&1){wc[0]=0xb;wc[9]=(unsigned int)D_10156978;success=func_1014E0DA(wc);if(success)state[0x18]|=1;}else if(kind&0x20){wc[0]|=0x8b;wc[9]=(unsigned int)D_101569C8;success=func_1014E0DA(wc);if(success)state[0x18]|=0x20;}else if(kind&2){wc[0]=0;wc[9]=(unsigned int)D_10156988;wc[7]=0x10;success=func_1014E0DA(wc);if(success)state[0x18]|=2;}else if(kind&4){wc[7]=0;wc[0]=8;success=func_1014FA28(wc,D_101569A0,0x7a01);if(success)state[0x18]|=4;}else if(kind&8){wc[0]=0xb;wc[7]=6;success=func_1014FA28(wc,D_101569B0,0x7a02);if(success)state[0x18]|=8;}else if(kind&0x10){_imp__COMCTL32_17();state[0x18]|=0x10;success=1;}return success;}
+#pragma optimize("", on)
