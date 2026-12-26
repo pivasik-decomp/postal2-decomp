@@ -193,3 +193,58 @@ void __cdecl func_1002B947(void) {
     }
 }
 
+extern "C" wchar_t* (__stdcall* _imp__GetEnvironmentStringsW)();
+extern "C" int (__stdcall* _imp__FreeEnvironmentStringsW)(wchar_t*);
+extern "C" int (__stdcall* _imp__WideCharToMultiByte)(unsigned,unsigned,const wchar_t*,int,char*,int,const char*,int*);
+extern "C" char* func_10028838(unsigned);
+char* func_1002B4EA() {
+ wchar_t* env=_imp__GetEnvironmentStringsW();
+ if(!env)return 0;
+ wchar_t* end=env;
+ if(*end) do { while(*++end){} ++end; } while(*end);
+ int n=(int)(end-env)+1;
+ int bytes=_imp__WideCharToMultiByte(0,0,env,n,0,0,0,0);
+ if(bytes) {
+  char* copy=func_10028838(bytes);
+  if(copy) {
+   if(!_imp__WideCharToMultiByte(0,0,env,n,copy,bytes,0,0)) { func_1002B416(copy);copy=0; }
+   _imp__FreeEnvironmentStringsW(env);
+   if(copy)return copy;
+   return 0;
+  }
+ }
+ _imp__FreeEnvironmentStringsW(env);
+ return 0;
+}
+
+extern unsigned D_10040054, D_10040058;
+#pragma optimize("s",on)
+extern "C" int (__stdcall* _imp__QueryPerformanceCounter)(void *);
+extern "C" unsigned (__stdcall* _imp__GetCurrentProcessId)(void);
+extern "C" unsigned (__stdcall* _imp__GetCurrentThreadId)(void);
+extern "C" void (__stdcall* _imp__GetSystemTimeAsFileTime)(void *);
+void __cdecl func_1002B44E(void) {
+    unsigned ft[2] = {0, 0};
+    unsigned existing = D_10040054;
+    if (existing == 0xbb40e64e || (existing & 0xffff0000) == 0) {
+        unsigned cookie;
+        _imp__GetSystemTimeAsFileTime(ft);
+        cookie = ft[0] ^ ft[1];
+        cookie ^= _imp__GetCurrentThreadId();
+        cookie ^= _imp__GetCurrentProcessId();
+        unsigned perf[2];
+        _imp__QueryPerformanceCounter(perf);
+        cookie ^= perf[0] ^ perf[1];
+        cookie ^= (unsigned)&cookie;
+        if (cookie == 0xbb40e64e)
+            cookie = 0xbb40e64f;
+        else if ((cookie & 0xffff0000) == 0)
+            cookie |= ((cookie | 0x4711) << 16);
+        D_10040054 = cookie;
+        D_10040058 = ~cookie;
+    } else {
+        D_10040058 = ~existing;
+    }
+}
+
+#pragma optimize("",on)
