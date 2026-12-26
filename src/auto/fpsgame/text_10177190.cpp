@@ -13,3 +13,8 @@ public:
     __declspec(dllimport) UFunction* FindFunctionChecked(FName Name, int Global);
 };
 extern FName D_1019CDD4;
+
+void __fastcall func_10177190(UObject* self, void*)
+{
+    self->ProcessEvent(self->FindFunctionChecked(D_1019CDD4, 0), 0, 0);
+}
