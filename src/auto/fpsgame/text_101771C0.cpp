@@ -16,7 +16,5 @@ extern FName D_1019C8CC;
 
 void __fastcall func_101771C0(UObject* self, void*)
 {
-    typedef void (__thiscall *ProcessEventFn)(UObject*, UFunction*, void*, void*);
-    ProcessEventFn* table = *reinterpret_cast<ProcessEventFn**>(self);
-    table[4](self, self->FindFunctionChecked(D_1019C8CC, 0), 0, 0);
+    self->ProcessEvent(self->FindFunctionChecked(D_1019C8CC, 0), 0, 0);
 }
