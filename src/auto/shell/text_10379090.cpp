@@ -60,6 +60,9 @@ undefined4 func_103796D8(undefined4 param_1)
   } while (iVar4 <= iVar2);
   return 0xffffffff;
 }
+
+extern int func_103796D8(const void*); extern unsigned D_103812A8[]; unsigned func_10379726(const void* x){if(x){int i=func_103796D8(x);if(i>=0&&(unsigned)i<228)return D_103812A8[i*2];}return 0;}
+
 #pragma optimize("",on)
 
 #pragma optimize("s",on)
