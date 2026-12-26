@@ -48,6 +48,7 @@ void __fastcall func_10001670(FArray *self) {
     self->Remove(0, count, 4);
 }
 
+#pragma optimize("t", off)
 C_10001770::~C_10001770(void) {
     int Count = ArrayNum;
     if (Count < 0) {
