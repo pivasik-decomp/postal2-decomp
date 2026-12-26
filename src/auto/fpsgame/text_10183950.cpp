@@ -224,6 +224,9 @@ undefined4 func_10183FF0(undefined4 param_1)
   } while (iVar4 <= iVar2);
   return 0xffffffff;
 }
+
+extern int func_10183FF0(const void*); extern unsigned D_1018E578[]; unsigned func_1018403E(const void* x){if(x){int i=func_10183FF0(x);if(i>=0&&(unsigned)i<228)return D_1018E578[i*2];}return 0;}
+
 #pragma optimize("",on)
 
 extern "C" unsigned int func_10186CFE(unsigned int,unsigned int);
