@@ -15,3 +15,24 @@ void func_1006AE08(void) {
     }
 }
 
+unsigned int func_1006AC27(unsigned int cp) {
+    switch(cp) {
+        case 932: return 0x411;
+        case 936: return 0x804;
+        case 949: return 0x412;
+        case 950: return 0x404;
+        default: return 0;
+    }
+}
+
+extern int D_1012EE40,D_1012EE74;
+extern "C" int (__stdcall* _imp__GetOEMCP)();
+extern "C" int (__stdcall* _imp__GetACP)();
+int func_1006ABDD(int cp) {
+ int result=cp;
+ D_1012EE40=0;
+ if(result==-2) { D_1012EE40=1; return _imp__GetOEMCP(); }
+ if(result==-3) { D_1012EE40=1; return _imp__GetACP(); }
+ if(result==-4) { result=D_1012EE74; D_1012EE40=1; }
+ return result;
+}
