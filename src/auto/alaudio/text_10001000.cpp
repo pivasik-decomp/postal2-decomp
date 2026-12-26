@@ -39,12 +39,8 @@ public:
 __declspec(dllimport) extern FOutputDeviceError *GError;
 extern UClass D_100151C8;
 
-#pragma optimize("t", off)
+#pragma optimize("t", on)
 void __fastcall func_10001670(FArray *self) {
-    struct ArrayCleanup {
-        FArray* target;
-        ~ArrayCleanup() { target->~FArray(); }
-    };
     ArrayCleanup cleanup = {self};
     int count = self->ArrayNum;
     if (count < 0) appFailAssert(D_1000D504, D_1000D3FC, 529);
