@@ -6,6 +6,8 @@ extern "C" void func_1018205D(int);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
 extern "C" void (__stdcall *_imp__EnterCriticalSection)(void *);
 #pragma optimize("s", on)
+int func_1018486C(const unsigned short* s){const unsigned short* p=s;while(*p++);return p-s-1;}
+
 void func_10184A1C(int a0, u8 *a1) {
     if (a0 < 0x14) {
         func_1018205D(a0 + 0x10);
