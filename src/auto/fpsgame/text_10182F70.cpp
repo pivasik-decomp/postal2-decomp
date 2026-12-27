@@ -25,6 +25,8 @@ struct DotException_func_10182FB3 {
  void* func_10182FB3(void* a);
 };
 #pragma optimize("s",on)
+extern "C" int __cdecl func_10182FA4(int x) { return (x ? -1 : 0) & 1; }
+
 void* DotException_func_10182FB3::func_10182FB3(void* a) {
  text=0;table=D_1018DE10;owned=0;
  func_10183061(*reinterpret_cast<void**>(a));return this;
