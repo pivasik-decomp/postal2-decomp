@@ -81,7 +81,7 @@ struct DotExceptionW6 {
 #pragma optimize("s",on)
 int func_1002D970(const char*);
 char* func_1002CB19(unsigned int);
-void func_1002D91B(char*,unsigned int,const char*);
+extern "C" int __cdecl func_1002D91B(char*,unsigned int,const char*);
 void DotExceptionW6::func_1002D87E(const char* msg) {
     if(msg){unsigned int n=func_1002D970(msg)+1; char* dest=func_1002CB19(n); message=dest;
         if(dest){func_1002D91B(dest,n,msg); owned=1;}}
@@ -104,6 +104,8 @@ struct DotExceptionW6 {
 #endif
 #pragma optimize("s",on)
 extern int D_10037424;
+extern "C" int __cdecl func_1002D7C4(int x) { return (x ? -1 : 0) & 1; }
+
 DotExceptionW6* DotExceptionW6::func_1002D7D3(const char* const* msg) {
     message=0;vptr=&D_10037424;owned=0;func_1002D87E(*msg);
     return this;
@@ -189,3 +191,45 @@ extern "C" __declspec(safebuffers) int func_1002D9FB(int c,int locale) {
  return result;
 }
 #pragma optimize("",on)
+
+extern "C" int D_1004368C;
+extern "C" int __cdecl func_1002DA78(int c, void *locale);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_1002DBBB(int c) {
+    if (D_1004368C == 0) {
+        return (c >= 'A' && c <= 'Z') ? (c + 0x20) : c;
+    }
+    return func_1002DA78(c, 0);
+}
+#pragma optimize("", on)
+
+extern "C" int * __cdecl func_1002C177(void);
+extern "C" void __cdecl func_1002BD6F(void);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_1002D91B(char *dst, unsigned int sizeInBytes, const char *src) {
+    if (!dst || !sizeInBytes) {
+        *func_1002C177() = 0x16;
+        func_1002BD6F();
+        return 0x16;
+    }
+    if (!src) {
+        *dst = 0;
+        *func_1002C177() = 0x16;
+        func_1002BD6F();
+        return 0x16;
+    }
+    char *p = dst;
+    unsigned int available = sizeInBytes;
+    while ((*p++ = *src++) != 0 && --available > 0) {
+    }
+    if (available == 0) {
+        *dst = 0;
+        *func_1002C177() = 0x22;
+        func_1002BD6F();
+        return 0x22;
+    }
+    return 0;
+}
+#pragma optimize("", on)
