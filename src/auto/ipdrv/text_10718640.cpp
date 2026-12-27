@@ -19,3 +19,18 @@ int func_10718FD3(int x) {
 }
 #pragma optimize("", on)
 
+extern "C" int* (__cdecl* _imp___calloc_crt)(unsigned int,unsigned int);
+extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
+extern void* D_1073378C;
+extern void* D_1073377C;
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+int func_10718EEE() {
+ if (D_1073378C) return 0;
+ int* table=_imp___calloc_crt(32,4);
+ D_1073377C=D_1073378C=_imp__EncodePointer(table);
+ if (!table) return 24;
+ *table=0;
+ return 0;
+}
+#pragma optimize("",on)

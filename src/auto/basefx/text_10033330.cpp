@@ -36,3 +36,66 @@ void func_10033848(undefined4 param_1, undefined4 param_2, undefined4 param_3)
   return;
 }
 
+extern unsigned char* D_10042C48[];
+extern "C" void (__stdcall* _imp__LeaveCriticalSection)(void*);
+void func_100336BA(int fd) {
+    _imp__LeaveCriticalSection(D_10042C48[fd>>5]+(fd&31)*64+12);
+}
+
+extern int D_10041230;
+void func_10033AA0();
+extern "C" int (__stdcall* _imp__WriteConsoleW)(void*,const void*,unsigned int,unsigned int*,void*);
+unsigned short func_10033860(unsigned short c) {
+    if(D_10041230==-2) func_10033AA0();
+    if(D_10041230==-1) return 0xffff;
+    unsigned int wrote;
+    if(!_imp__WriteConsoleW(reinterpret_cast<void*>(D_10041230),&c,1,&wrote,0)) return 0xffff;
+    return c;
+}
+
+struct DotIoInfo10{int handle;unsigned char flags;unsigned char rest[59];};
+extern unsigned int D_10044744;
+extern unsigned char* D_10042C48[];
+extern int D_10042FA8;
+extern "C" int (__stdcall* _imp__SetStdHandle)(int,void*);
+extern "C" int* func_1002C177();
+extern "C" int* func_1002C143();
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+int func_100335CD(int fd) {
+ if(fd>=0 && static_cast<unsigned int>(fd)<D_10044744) {
+  int block=fd>>5, offset=(fd&31)*64;
+  DotIoInfo10* p=reinterpret_cast<DotIoInfo10*>(D_10042C48[block]);
+  if((p[fd&31].flags&1)&&p[fd&31].handle!=-1) {
+   if(D_10042FA8==1) {
+    switch(fd) {case 0:_imp__SetStdHandle(-10,0);break; case 1:_imp__SetStdHandle(-11,0);break; case 2:_imp__SetStdHandle(-12,0);break;}
+   }
+   *reinterpret_cast<int*>(D_10042C48[block]+offset)=-1;
+   return 0;
+  }
+ }
+ *func_1002C177()=9; *func_1002C143()=0; return -1;
+}
+#pragma optimize("",on)
+
+extern "C" int* func_1002C177();
+extern "C" void func_1002BD6F();
+extern "C" int func_1002F504(int*);
+extern "C" void func_10033A59(int*);
+extern "C" int func_1002F446(int*);
+extern "C" int func_100338E4(int);
+extern "C" void func_1002B416(void*);
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+int func_1003345C(int* fp) {
+ int ret=-1;
+ if(!fp){*func_1002C177()=22;func_1002BD6F();return -1;}
+ if(*(unsigned char*)(fp+3)&0x83) {
+  ret=func_1002F504(fp);
+  func_10033A59(fp);
+  if(func_100338E4(func_1002F446(fp))<0)ret=-1;
+  else if(fp[7]){func_1002B416((void*)fp[7]);fp[7]=0;}
+ }
+ fp[3]=0;return ret;
+}
+#pragma optimize("",on)

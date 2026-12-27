@@ -31,3 +31,13 @@ class C_10225EC0 : public FArray {
 public:
     void func_10225EC0(int Index, int Count);
 };
+
+void C_10225EC0::func_10225EC0(int Index, int Count) {
+    if (Index < 0) appFailAssert(D_102BAEF4, D_102B98E0, 0x210);
+    if (Index > ArrayNum) appFailAssert(D_102BAF00, D_102B98E0, 0x211);
+    if (Index + Count > ArrayNum) appFailAssert(D_102BAF14, D_102B98E0, 0x212);
+    for (int i = Index; i < Index + Count; i++) {
+        Data[i].~Elem_10225EC0();
+    }
+    Remove(Index, Count, 0x1c);
+}

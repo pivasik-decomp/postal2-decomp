@@ -1,23 +1,6 @@
-/* 1 function from 0x1020C250 to 0x1020C2AB, found by Ghidra. */
 #include "common.h"
-extern int D_1030A120;
-
-class UObject {
-public:
-    virtual void Dummy(void) {}
-    __declspec(dllimport) int __thiscall ConditionalDestroy(void);
-};
-
-class UFactory : public UObject {
-public:
-    __declspec(dllimport) virtual ~UFactory(void);
-};
-
-class func_1020C250 : public UFactory {
-public:
-    ~func_1020C250(void);
-};
-
-func_1020C250::~func_1020C250(void) {
-    ConditionalDestroy();
-}
+class UObject{public:__declspec(dllimport) int ConditionalDestroy();__declspec(dllimport) virtual ~UObject();__declspec(dllimport) static void operator delete(void*,unsigned int);};
+class UFactory:public UObject{public:__declspec(dllimport) virtual ~UFactory();};
+extern int D_102BA360;
+class __declspec(novtable) Cleanup:public UFactory{public:__forceinline ~Cleanup(){ConditionalDestroy();}};
+void __fastcall func_1020C250(Cleanup* self,void*){*(volatile int*)self=(int)&D_102BA360;self->Cleanup::~Cleanup();}

@@ -270,3 +270,52 @@ void *func_101B35E0(char *device, MaterialNode *src, ModifierState *state, int f
     return result;
 }
 
+#ifndef DOT_W6_GL_OBJECT_FACTORY_DECL
+#define DOT_W6_GL_OBJECT_FACTORY_DECL
+class UStruct { public: __declspec(dllimport) int IsChildOf(const UStruct*) const; };
+class UClass : public UStruct {};
+class FName { public: unsigned int Index; };
+class FOutputDevice {};
+class FOutputDeviceError : public FOutputDevice {};
+class UPackage;
+class UObject {
+public:
+    __declspec(dllimport) static UPackage* GetTransientPackage();
+    __declspec(dllimport) static UObject* StaticConstructObject(UClass*,UObject*,FName,unsigned long,UObject*,FOutputDevice*,int);
+};
+__declspec(dllimport) extern FOutputDeviceError* GError;
+class UOpacityModifier {public: __declspec(dllimport) static UClass* StaticClass();};
+class UTexMatrix {public: __declspec(dllimport) static UClass* StaticClass();};
+extern const char D_101CE634[],D_101CF788[];
+__declspec(dllimport) void appFailAssert(const char*,const char*,int);
+#endif
+UObject* func_101B3870(UClass* kind,UObject* outer,FName name,unsigned long flags) {
+    if(!kind->IsChildOf(UOpacityModifier::StaticClass())) appFailAssert(D_101CF788,D_101CE634,0x20e);
+    if(outer==(UObject*)-1) outer=reinterpret_cast<UObject*>(UObject::GetTransientPackage());
+    return UObject::StaticConstructObject(kind,outer,name,flags,0,GError,0);
+}
+
+#ifndef DOT_W6_GL_OBJECT_FACTORY_DECL
+#define DOT_W6_GL_OBJECT_FACTORY_DECL
+class UStruct { public: __declspec(dllimport) int IsChildOf(const UStruct*) const; };
+class UClass : public UStruct {};
+class FName { public: unsigned int Index; };
+class FOutputDevice {};
+class FOutputDeviceError : public FOutputDevice {};
+class UPackage;
+class UObject {
+public:
+    __declspec(dllimport) static UPackage* GetTransientPackage();
+    __declspec(dllimport) static UObject* StaticConstructObject(UClass*,UObject*,FName,unsigned long,UObject*,FOutputDevice*,int);
+};
+__declspec(dllimport) extern FOutputDeviceError* GError;
+class UOpacityModifier {public: __declspec(dllimport) static UClass* StaticClass();};
+class UTexMatrix {public: __declspec(dllimport) static UClass* StaticClass();};
+extern const char D_101CE634[],D_101CF788[];
+__declspec(dllimport) void appFailAssert(const char*,const char*,int);
+#endif
+UObject* func_101B38D0(UClass* kind,UObject* outer,FName name,unsigned long flags) {
+    if(!kind->IsChildOf(UTexMatrix::StaticClass())) appFailAssert(D_101CF788,D_101CE634,0x20e);
+    if(outer==(UObject*)-1) outer=reinterpret_cast<UObject*>(UObject::GetTransientPackage());
+    return UObject::StaticConstructObject(kind,outer,name,flags,0,GError,0);
+}

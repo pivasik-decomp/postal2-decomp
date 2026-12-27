@@ -20,3 +20,21 @@ undefined4 func_103743E3(int *param_1)
   return 0;
 }
 #pragma optimize("",on)
+
+extern "C" void func_10374996(int,int*,int*,int);
+extern "C" void __stdcall func_10372F8D(int*,int);
+extern "C" void func_10374C34(int*,int,int,int);
+extern "C" int func_10374162(int,int*,int,int,int,int,int);
+extern "C" void __stdcall func_10372F5B(int,int*);
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+void func_10374368(int a,int* frame,int c,int d,int e0,int* data,int match,int* record,int mode,int* outer) {
+ if(match)func_10374996(a,frame,data,match);
+ if(!outer)func_10372F8D(frame,a);
+ else func_10372F8D(outer,a);
+ func_10374C34(frame,d,e0,record[0]);
+ frame[2]=record[1]+1;
+ int rc=func_10374162(a,frame,c,e0,data[3],mode,0x100);
+ if(rc)func_10372F5B(rc,frame);
+}
+#pragma optimize("",on)

@@ -1,2 +1,2 @@
-/* 1 function from 0x11007B50 to 0x11007B94, found by Ghidra. */
 #include "common.h"
+extern __declspec(dllimport) int GUnicodeOS;extern "C" __declspec(dllimport) int __stdcall SendMessageW(void*,unsigned,unsigned,int);extern "C" __declspec(dllimport) int __stdcall SendMessageA(void*,unsigned,unsigned,int);struct C{int vt;void* hwnd;int func_11007B50(int);};struct Item{int mask,st,stMask;void* text;int len,img,param;};int C::func_11007B50(int i){Item x;x.mask=8;if(GUnicodeOS){SendMessageW(hwnd,0x133c,i,(int)&x);return x.param;}else{SendMessageA(hwnd,0x133c,i,(int)&x);return x.param;}}

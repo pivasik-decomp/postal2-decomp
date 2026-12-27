@@ -1,0 +1,2 @@
+#include "common.h"
+extern int D_1050E6C8;struct C{void func_105019B0(const C&);C* func_10501C10(const C&);};C* C::func_10501C10(const C& src){func_105019B0(src);unsigned char* d=(unsigned char*)this;const unsigned char* s=(const unsigned char*)&src;*(volatile int*)d=(int)&D_1050E6C8;*(int*)(d+0x12fc)=*(const int*)(s+0x12fc);*(int*)(d+0x1300)=*(const int*)(s+0x1300);*(int*)(d+0x1304)=*(const int*)(s+0x1304);return this;}

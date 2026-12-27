@@ -57,15 +57,21 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
 {
     int retval;
     int cchWide;
+    char *dest_str;
     u16 *wide_str;
-    u16 *dest_str = NULL;
+    int r;
+    int (__stdcall *pMapStringA)(unsigned int, unsigned long, const char *, int, char *, int);
+
+    pMapStringA = _imp__LCMapStringA;
 
     if (D_101601D4 == 0) {
-        if (_imp__LCMapStringA(0, 0x100, &D_101582F8, 1, NULL, 0) != 0)
+        r = pMapStringA(0, 0x100, &D_101582F8, 1, NULL, 0);
+        if (r != 0)
             D_101601D4 = 2;
         else {
-            if (_imp__LCMapStringW(0, 0x100, &D_101582FC, 1, NULL, 0) == 0)
-                return 0;
+            r = _imp__LCMapStringW(0, 0x100, &D_101582FC, 1, NULL, 0);
+            if (r == 0)
+                goto ret_zero;
             D_101601D4 = 1;
         }
     }
@@ -74,10 +80,12 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
         cchSrc = func_10146F30(lpSrcStr, cchSrc);
 
     if (D_101601D4 == 2)
-        return _imp__LCMapStringA(Locale, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest);
+        return pMapStringA(Locale, dwMapFlags, lpSrcStr, cchSrc, lpDestStr, cchDest);
 
     if (D_101601D4 != 1)
         return D_101601D4;
+
+    dest_str = 0;
 
     if (code_page == 0)
         code_page = D_101601F0;
@@ -105,14 +113,18 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
                 goto error;
         }
     } else {
-        dest_str = (u16 *)func_10142E60(retval * 2);
+        dest_str = (char *)func_10142E60(retval * 2);
         if (dest_str == NULL)
             goto error;
         if (_imp__LCMapStringW(Locale, dwMapFlags, wide_str, cchWide, dest_str, retval) == 0)
             goto error;
-        retval = _imp__WideCharToMultiByte(code_page, 0x220, dest_str, retval, lpDestStr, cchDest, NULL, NULL);
-        if (retval == 0)
-            goto error;
+        if (cchDest == 0) {
+            if ((retval = _imp__WideCharToMultiByte(code_page, 0x220, dest_str, retval, NULL, 0, NULL, NULL)) == 0)
+                goto error;
+        } else {
+            if ((retval = _imp__WideCharToMultiByte(code_page, 0x220, dest_str, retval, lpDestStr, cchDest, NULL, NULL)) == 0)
+                goto error;
+        }
     }
 
     func_10142CE0(wide_str);
@@ -122,5 +134,6 @@ int func_10146D10(unsigned int Locale, unsigned long dwMapFlags, const char *lpS
 error:
     func_10142CE0(wide_str);
     func_10142CE0(dest_str);
+ret_zero:
     return 0;
 }

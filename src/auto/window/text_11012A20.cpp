@@ -1,11 +1,2 @@
 #include "common.h"
-
-struct V { int x, y; };
-struct C {
-    int x, y;
-    void func_11012A20(V *out, const V *b);
-};
-void C::func_11012A20(V *out, const V *b) {
-    out->x = b->x + x;
-    out->y = b->y + y;
-}
+struct V{int x,y;__forceinline V& operator+=(const V& b){x+=b.x;y+=b.y;return *this;}V* func_11012A20(V*,const V*)const;};V* V::func_11012A20(V* out,const V* b)const{V r=*this;r+=*b;*out=r;return out;}

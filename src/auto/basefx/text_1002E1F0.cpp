@@ -58,3 +58,44 @@ int func_1002E71A(wchar_t* dst, unsigned int sizeInWords, const wchar_t* src) {
 
 #pragma optimize("", on)
 
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+void func_1002BF14(int);
+extern "C" void (__stdcall* _imp__LeaveCriticalSection)(void*);
+void func_1002E611(int idx,unsigned char* stream) {
+    if(idx<20) {
+        *reinterpret_cast<unsigned int*>(stream+12)&=~0x8000u;
+        func_1002BF14(idx+16);
+    } else _imp__LeaveCriticalSection(stream+32);
+}
+
+#pragma optimize("",on)
+
+extern "C" unsigned int func_10031C74(unsigned int,unsigned int);
+extern "C" int* func_1002C177();
+extern "C" void func_1002BD6F();
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+int func_1002E20F(unsigned int* result,unsigned int value,unsigned int mask) {
+ mask &= 0xfff7ffffu;
+ if ((value & mask) & 0xfcf0fce0u) {
+  if (result) *result=func_10031C74(0,0);
+  *func_1002C177()=22; func_1002BD6F(); return 22;
+ }
+ if (result) *result=func_10031C74(value,mask); else func_10031C74(value,mask);
+ return 0;
+}
+#pragma optimize("",on)
+
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+extern unsigned int D_10044730, D_10040054;
+extern "C" int func_1002E2E1(int);
+extern "C" int (__stdcall* _imp__LCMapStringW)(int,int,int,int,int,int);
+int func_1002E30B(int loc,int flags,int src,int len,int dst,int count) {
+ typedef int (__stdcall* Mapper)(int,int,int,int,int,int,int,int,int);
+ Mapper f=reinterpret_cast<Mapper>(D_10040054^D_10044730);
+ if(f) return f(loc,flags,src,len,dst,count,0,0,0);
+ return _imp__LCMapStringW(func_1002E2E1(loc),flags,src,len,dst,count);
+}
+#pragma optimize("",on)

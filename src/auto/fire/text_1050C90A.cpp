@@ -35,3 +35,28 @@ int func_1050CC00(void *p) {
     return *(unsigned short*)(pe + 0x18) == 0x10b;
 }
 
+extern void (*D_1050FA90[])();
+extern "C" void (*D_101917D0_end[])();
+void __cdecl func_1050CCCD(void) {
+    for (void (**p)() = D_1050FA90; p < D_101917D0_end; ++p) {
+        if (*p) (*p)();
+    }
+}
+
+extern void (*D_1050FA98[])();
+void __cdecl func_1050CCED(void) {
+    for (void (**p)() = D_1050FA98; p < D_101917D0_end; ++p) {
+        if (*p) (*p)();
+    }
+}
+
+void* func_1050CAF0(unsigned char* base,unsigned int rva) {
+    unsigned char* pe=base+*reinterpret_cast<unsigned int*>(base+0x3c);
+    unsigned int n=*reinterpret_cast<unsigned short*>(pe+6);
+    unsigned char* hdr=pe+0x18+*reinterpret_cast<unsigned short*>(pe+0x14);
+    for(unsigned int i=0;i<n;++i,hdr+=0x28) {
+        unsigned int begin=*reinterpret_cast<unsigned int*>(hdr+0xc);
+        if(rva>=begin && rva<begin+*reinterpret_cast<unsigned int*>(hdr+8)) return hdr;
+    }
+    return 0;
+}

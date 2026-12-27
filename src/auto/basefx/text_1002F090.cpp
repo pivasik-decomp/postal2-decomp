@@ -217,3 +217,23 @@ void func_1002F7B8(undefined4 *param_1)
   return;
 }
 
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+extern "C" int* func_1002C177();
+extern int D_10044744;
+extern char* D_10042C48[];
+extern "C" void func_1002BD6F();
+int func_1002F46A(int fd) {
+    if(fd==-2) {
+        *func_1002C177()=9;
+        goto no;
+    }
+    if(fd<0 || (unsigned int)fd>=(unsigned int)D_10044744) {
+        *func_1002C177()=9; func_1002BD6F();
+        goto no;
+    }
+    return D_10042C48[fd>>5][(fd&31)*64+4]&0x40;
+no: return 0;
+}
+
+#pragma optimize("",on)

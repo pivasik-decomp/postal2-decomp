@@ -1,0 +1,2 @@
+#include "common.h"
+class UTexture{public:char pad[0x40];int USize,VSize;__declspec(dllimport) virtual void PostLoad();};struct C:UTexture{void func_10509990();};void C::func_10509990(){UTexture::PostLoad();unsigned char* p=(unsigned char*)this;*(int*)(p+0xc4)=*(int*)(p+0x40)-1;*(int*)(p+0xc8)=*(int*)(p+0x44)-1;}

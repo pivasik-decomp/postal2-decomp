@@ -1,0 +1,2 @@
+#include "common.h"
+extern int D_1050E3A8;struct C{void func_10501740();};void func_105087E0(C* self){if(self){self->func_10501740();unsigned char* p=(unsigned char*)self;*(volatile int*)p=(int)&D_1050E3A8;*(int*)(p+0xf8)=0;*(int*)(p+0xfc)=0;*(int*)(p+0x100)=0;*(int*)(p+0x104)=-1;p[0xd9]=0;p[0x50c]=1;}}

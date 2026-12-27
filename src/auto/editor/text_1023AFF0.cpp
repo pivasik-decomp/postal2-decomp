@@ -1,6 +1,6 @@
 #include "common.h"
 
-class UClass;
+class UClass;class UObject;extern "C" UClass* (__cdecl* _imp__UEnum_StaticClass)();extern "C" int (__thiscall* _imp__UObject_IsA)(const UObject*,UClass*);
 class UEnum {
 public:
     __declspec(dllimport) static UClass * __cdecl StaticClass(void);
@@ -50,7 +50,7 @@ void C::func_1023AFF0() {
     if (!field0) return;
     for (;;) {
         while (field4) {
-            if (field4->IsA(UEnum::StaticClass())) return;
+            if (_imp__UObject_IsA(field4,_imp__UEnum_StaticClass())) return;
             field4 = *(UObject**)((char*)field4 + 0x2c);
         }
         field0 = (UObject*)field0->v31();

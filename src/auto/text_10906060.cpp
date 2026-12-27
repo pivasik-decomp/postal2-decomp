@@ -9,3 +9,7 @@ struct C_10906060 {
     Elem_10906060 *data;
     Elem_10906060 *func_10906060(int i);
 };
+
+Elem_10906060 *C_10906060::func_10906060(int i) {
+    return i + data;
+}

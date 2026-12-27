@@ -49,22 +49,32 @@ void func_10147EA0(void)
     if (D_1016034C == 0)
       func_10142630(0x1a);
   }
-  for (i = 0, src = D_1015D160; (int)src < (int)D_1015D3E0; src += 0x20, i += 4)
+  i = 0;
+  src = D_1015D160;
+  do {
     *(int *)((char *)D_1016034C + i) = (int)src;
-  for (i = 0, dst = D_1015D170; (int)dst < (int)D_1015D1D0; dst += 8, i++) {
+    src += 0x20;
+    i += 4;
+  } while ((int)src < (int)D_1015D3E0);
+  i = 0;
+  dst = D_1015D170;
+  do {
     v = D_10161380[i >> 5][(i & 0x1f) * 9];
     if (v == -1 || v == 0)
       *dst = -1;
-  }
+    dst += 8;
+    i++;
+  } while ((int)dst < (int)D_1015D1D0);
 }
 
 int func_10147F80(const void *ptr, unsigned int size)
 {
-  int bad = _imp__IsBadReadPtr(ptr, size);
   int ok = TRUE;
 
-  if (bad)
-    ok = FALSE;
+  if (!_imp__IsBadReadPtr(ptr, size))
+    goto out;
+  ok = FALSE;
+out:
   return ok;
 }
 

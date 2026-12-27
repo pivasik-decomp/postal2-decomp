@@ -1,0 +1,2 @@
+#include "common.h"
+struct AudioHolder29{void func_1005CD00(int,int,int*,int);};struct AudioState1005D7A0{char a[8];int type;AudioHolder29* holder;char b[0x248];unsigned dirty;char c[4];int value;int func_1005D7F0();int func_1005D7A0();};int AudioState1005D7A0::func_1005D7A0(){if(type==1){int temp;AudioHolder29* p=holder;int v=value;temp=0;p->func_1005CD00(9,32,&temp,v);}dirty|=0x80000000u;return func_1005D7F0();}

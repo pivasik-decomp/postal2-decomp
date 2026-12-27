@@ -6,3 +6,9 @@ void func_101CBDBA(void) {
     int func_101CBDDE(...);
     func_101CBDDE((int)&D_101E6500);
 }
+
+void func_101CCCA0(void) {
+    extern volatile unsigned int D_101E61D4;
+    unsigned int value=D_101E61D4;
+    D_101E61D4=value & ~1u;
+}

@@ -1,8 +1,6 @@
 /* 61 functions from 0x103729A8 to 0x1037347C, found by Ghidra. */
 #include "common.h"
 #include "ghidra.h"
-struct DotThreadChainW7_func_10027CE2 { void* value; DotThreadChainW7_func_10027CE2* next; };
-
 struct C_103730BB {
     int unk0;
     void func_103730BB(void);
@@ -80,8 +78,8 @@ int func_10373420(void* module,int reason,void* reserved,void* arg4,int arg5) {
 extern "C" unsigned char* func_10373E6C();
 void func_10373445();
 struct DotThreadChainW7_func_1037300C { void* value; DotThreadChainW7_func_1037300C* next; };
-void func_1037300C(DotThreadChainW7_func_10027CE2* node) {
-    typedef DotThreadChainW7_func_10027CE2 Entry;
+void func_1037300C(DotThreadChainW7_func_1037300C* node) {
+    typedef DotThreadChainW7_func_1037300C Entry;
     if(node==*reinterpret_cast<Entry**>(func_10373E6C()+0x98)) {
         *reinterpret_cast<Entry**>(func_10373E6C()+0x98)=node->next;
         return;
@@ -149,3 +147,60 @@ void func_10373106(int mode) {
  if(mode) func_10375A83();
  __asm fnclex
 }
+
+#include <intrin.h>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+struct DotExceptionRecordW24func_10372C6C {unsigned code,flags,ignored0,ignored1,count,magic,object,info;};
+extern const DotExceptionRecordW24func_10372C6C D_1037F8B4;
+extern "C" void (__stdcall* _imp__RaiseException)(unsigned int,unsigned int,unsigned int,const unsigned*);
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+__declspec(safebuffers) void __stdcall func_10372C6C(void** volatile argument,unsigned char* info) {
+ DotExceptionRecordW24func_10372C6C rec=D_1037F8B4;
+ void** object=argument;
+ if(info&&(*info&0x10)) {
+  void* self=static_cast<char*>(*object)-4;
+  void** vtable=*reinterpret_cast<void***>(self);
+  info=static_cast<unsigned char*>(vtable[6]);
+  typedef void (__stdcall* Call)(void*);
+  reinterpret_cast<Call>(vtable[8])(self);
+ }
+ rec.object=(unsigned)object;rec.info=(unsigned)info;
+ if(info&&(*info&8)){_ReadWriteBarrier();rec.magic=0x1994000;}
+ _imp__RaiseException(rec.code,rec.flags,rec.count,&rec.magic);
+}
+#pragma optimize("",on)
+
+struct DotTryBlockW24func_10372EDD {int a,low,high,x,y;};
+struct DotFuncInfoW24func_10372EDD {unsigned pad[3];unsigned count;DotTryBlockW24func_10372EDD* table;};
+void func_10373445();
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+DotTryBlockW24func_10372EDD* func_10372EDD(DotFuncInfoW24func_10372EDD* info,int depth,int state,unsigned* low,unsigned* high) {
+ DotTryBlockW24func_10372EDD* blocks=info->table;
+ unsigned index=info->count;
+ unsigned older=index,upper=index;
+ while(depth>=0) {
+  if(index==~0u)func_10373445();
+  --index;
+  if((blocks[index].low<state && state<=blocks[index].high)||index==~0u) {
+   upper=older;--depth;older=index;
+  }
+ }
+ ++index;*low=index;*high=upper;
+ if(upper>info->count||index>upper)func_10373445();
+ return blocks+index;
+}
+#pragma optimize("",on)
+
+extern "C" void __fastcall func_10372C5D(unsigned int);
+extern "C" int func_10374D0D(int,int,int,int,int,int,int*,int);
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+int func_10372CCF(int exception,int* frame,int context) {
+ __asm cld
+ func_10372C5D(frame[2]^(unsigned int)frame);
+ return func_10374D0D(exception,frame[4],context,0,frame[3],frame[5],frame,0);
+}
+#pragma optimize("",on)

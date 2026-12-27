@@ -15,3 +15,24 @@ void func_10142390(void)
 {
   return;
 }
+
+
+extern void func_10144740();
+extern void func_101442E0();
+extern void func_10144280();
+extern char D_10144370, D_10144350;
+extern void* D_1015AA20;
+extern void* D_1015AA24;
+extern void* D_1015AA28;
+extern void* D_1015AA2C;
+extern void* D_1015AA30;
+extern void* D_1015AA34;
+void func_101423A0() {
+    void* def=(void*)func_10144740;
+    D_1015AA24=(void*)func_101442E0;
+    D_1015AA20=def;
+    D_1015AA28=&D_10144370;
+    D_1015AA2C=(void*)func_10144280;
+    D_1015AA30=&D_10144350;
+    D_1015AA34=def;
+}

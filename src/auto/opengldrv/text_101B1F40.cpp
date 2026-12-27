@@ -49,6 +49,7 @@ public:
 };
 class UObject {
 public:
+    __declspec(dllimport) static void operator delete(void*,unsigned int);
     __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
 };
 struct C_101B2320 {
@@ -296,3 +297,42 @@ void *func_101B2BA0(char *device, MaterialNode *src, ModifierState *state, int f
     return result;
 }
 
+void __stdcall func_101B23A0(int* out, int) { *out=0; }
+
+class FArray {
+public: void* Data; int ArrayNum,ArrayMax;
+    __declspec(dllimport) void Remove(int Index,int Count,int ElementSize);
+};
+__declspec(dllimport) void appFailAssert(const char*,const char*,int);
+extern const char D_101CE43C[],D_101CE5F4[],D_101CE600[],D_101CE610[];
+void __fastcall func_101B2440(FArray* self,void*,int index,int count) {
+    if(index<0) appFailAssert(D_101CE5F4,D_101CE43C,0x210);
+    if(index>self->ArrayNum) appFailAssert(D_101CE600,D_101CE43C,0x211);
+    if(index+count>self->ArrayNum) appFailAssert(D_101CE610,D_101CE43C,0x212);
+    self->Remove(index,count,4);
+}
+
+template<class T> class TArray { public: __declspec(dllimport) T& operator()(int); };
+void func_101B24E0(void*,void*,int);
+void __fastcall func_101B23E0(void* self,void*,void* dst) {
+    unsigned char* p=static_cast<unsigned char*>(self);
+    int count=*reinterpret_cast<int*>(p+0x10);
+    func_101B24E0(dst,&(*reinterpret_cast<TArray<unsigned char>*>(p+0x1c))(0),count);
+}
+
+#include "transfer_malloc.h"
+class DotNativeDelete_func_101B2280 {
+public: void func_101B1C50(); void* func_101B2280(unsigned int flags);
+};
+void __stdcall func_101CB358(DotNativeDelete_func_101B2280*,unsigned int,int,void (DotNativeDelete_func_101B2280::*)());
+void* DotNativeDelete_func_101B2280::func_101B2280(unsigned int flags) {
+    if(flags&2) {
+        int* base=reinterpret_cast<int*>(this)-1;
+        func_101CB358(this,0x28354,*base,&DotNativeDelete_func_101B2280::func_101B1C50);
+        if(flags&1) GMalloc->Free(base);
+        return base;
+    }
+    func_101B1C50();
+    if(flags&1) UObject::operator delete(this,0x28354);
+    return this;
+}

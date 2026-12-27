@@ -317,3 +317,21 @@ extern "C" int (__stdcall *_imp__GetWindowRect)(void*,int*);
 extern "C" int (__stdcall *_imp__PtInRect)(const int*,int,int);
 void* __stdcall func_1015007B(void* parent,int x,int y){_imp__ClientToScreen(parent,&x);void* (__stdcall *getWindow)(void*,unsigned int)=_imp__GetWindow;for(void* h=getWindow(parent,5);h;h=getWindow(h,2)){if((unsigned short)_imp__GetDlgCtrlID(h)!=0xffff&&(_imp__GetWindowLongA(h,-16)&0x10000000)){int rc[4];_imp__GetWindowRect(h,rc);if(_imp__PtInRect(rc,x,y))return h;}}return 0;}
 #pragma optimize("", on)
+
+#pragma optimize("s", on)
+extern int D_1015FE54,D_1015FE58;
+extern unsigned int D_1015FE5C;
+extern unsigned short D_1015FE60;
+extern char D_10157444[],D_10157458[],D_10157470[],D_10157478[],D_1015748C[];
+extern "C" void* __cdecl func_10142D50(void*,int,unsigned int);
+extern "C" unsigned int (__stdcall *_imp__RegisterWindowMessageA)(const char*);
+extern "C" void* (__stdcall *_imp__FindWindowA)(const char*,const char*);
+extern "C" int (__stdcall *_imp__SendMessageA)(void*,unsigned int,unsigned int,int);
+extern "C" int (__stdcall *_imp__GetVersionExA)(void*);
+extern "C" long (__stdcall *_imp__RegOpenKeyExA)(void*,const char*,unsigned int,unsigned int,void**);
+extern "C" long (__stdcall *_imp__RegQueryValueExA)(void*,const char*,void*,unsigned int*,unsigned char*,unsigned int*);
+extern "C" long (__stdcall *_imp__RegCloseKey)(void*);
+extern "C" int (__stdcall *_imp__SystemParametersInfoA)(unsigned int,unsigned int,void*,unsigned int);
+int func_10143C30(const char*,void*,int);
+int func_10150943(int force){if(force||!D_1015FE54){D_1015FE54=1;if(!D_1015FE60){unsigned int msg=_imp__RegisterWindowMessageA(D_1015748C);D_1015FE5C=msg;D_1015FE60=(unsigned short)((msg!=0)+1);}if(D_1015FE60==2){void* h=_imp__FindWindowA(D_10157470,D_10157478);if(h&&D_1015FE5C){D_1015FE58=_imp__SendMessageA(h,D_1015FE5C,0,0);return D_1015FE58;}}unsigned int version[37];func_10142D50(version,0,0x94);version[0]=0x94;D_1015FE58=3;if(_imp__GetVersionExA(version)&&(version[4]==1||version[4]==2)){if(version[1]<4){if(!_imp__RegOpenKeyExA((void*)0x80000001u,D_10157458,0,1,(void**)&force)){unsigned int len=128,type;unsigned char value[128];if(!_imp__RegQueryValueExA((void*)force,D_10157444,0,&type,value,&len))D_1015FE58=func_10143C30((char*)value,0,10);_imp__RegCloseKey((void*)force);}}else if(version[4]==2&&*(volatile unsigned int*)&version[1]>=4)_imp__SystemParametersInfoA(0x68,0,&D_1015FE58,0);}}return D_1015FE58;}
+#pragma optimize("", on)

@@ -1,0 +1,2 @@
+#include "common.h"
+struct FArray;extern "C" int (__thiscall* _imp_FArray_Add)(FArray*,int,int);struct Entry{unsigned x,y;};struct FArray{Entry* items;int count,capacity;protected:__declspec(dllimport) void Realloc(int);};struct Array:FArray{Array* func_10502270(const Array&);};Array* Array::func_10502270(const Array& other){if(this!=&other){int n=other.count;count=0;capacity=n;Realloc(8);for(int i=0;i<other.count;++i){Entry*p=items+_imp_FArray_Add(this,1,8);if(p)*p=other.items[i];}}return this;}

@@ -1,0 +1,2 @@
+struct Wide{unsigned lo,mid,hi;};extern unsigned char D_1015DC20[],D_1015DD80[];extern void func_1014A820(unsigned short*,const Wide*);void func_1014AAE0(unsigned short* p,int n,int flag){unsigned char* table=D_1015DC20-0x60;if(n){if(n<0){table=D_1015DD80;n=-n;table-=0x60;}if(!flag)*p=0;while(n){unsigned digit=n&7;table+=0x54;n>>=3;if(digit){const Wide* q=(const Wide*)(table+12*digit);Wide temp;if(*(const unsigned short*)q>=0x8000){temp=*q;--*(unsigned*)((char*)&temp+2);q=&temp;}func_1014A820(p,q);}}}}
+

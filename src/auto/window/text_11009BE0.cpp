@@ -1,2 +1,5 @@
-/* 1 function from 0x11009BE0 to 0x11009CEB, found by Ghidra. */
 #include "common.h"
+typedef void* H;struct Rect{int l,t,r,b;};struct DrawItem{char a[0x10];unsigned state;int unused;H dc;Rect r;};
+extern "C"{H (__stdcall *_imp__CreateSolidBrush)(unsigned);int (__stdcall *_imp__FillRect)(H,const Rect*,H);int (__stdcall *_imp__DrawEdge)(H,Rect*,unsigned,unsigned);H (__stdcall *_imp__SelectObject)(H,H);int (__stdcall *_imp__Rectangle)(H,int,int,int,int);int (__stdcall *_imp__DeleteObject)(H);}
+extern H D_11075C80;struct C{char pad[0x94];unsigned red,green,blue;void func_11009BE0(DrawItem*);};
+void C::func_11009BE0(DrawItem* d){Rect r=d->r;unsigned selected=d->state&1;H brush=_imp__CreateSolidBrush(((blue&255)<<16)|((green&255)<<8)|(red&255));_imp__FillRect(d->dc,&d->r,D_11075C80);_imp__DrawEdge(d->dc,&r,selected?10:5,15);H old=_imp__SelectObject(d->dc,brush);int offset=selected?2:0;r.l+=2+offset;r.t+=2+offset;r.r-=2+offset;r.b-=2+offset;_imp__Rectangle(d->dc,r.l,r.t,r.r,r.b);_imp__SelectObject(d->dc,old);_imp__DeleteObject(brush);}

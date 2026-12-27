@@ -1,2 +1,6 @@
 /* 1 function from 0x1028D730 to 0x1028D7AC, found by Ghidra. */
 #include "common.h"
+
+#include "common.h"
+#include <emmintrin.h>
+class UClass;class UObject{public:__declspec(dllimport) UClass* GetClass()const;static __declspec(dllimport) UObject* StaticFindObjectChecked(UClass*,UObject*,const wchar_t*,int);};class UClass:public UObject{public:static __declspec(dllimport) UClass* StaticClass();};class UStruct:public UObject{public:static __declspec(dllimport) UClass* StaticClass();};extern UClass* D_102026D0(UObject*);extern const wchar_t D_102D1C14[],D_102D1C24[],D_102D1C04[];extern const char D_102D1C38[],D_102D1CEC[];__declspec(dllimport) void appFailAssert(const char*,const char*,int);__declspec(dllimport) wchar_t* appStrncpy(wchar_t*,const wchar_t*,int);struct Pair{int a,b;};struct Triple{int a,b,c;};struct Desc{int type,dim,flags;void* cls;void* meta;};struct Token{Desc d;int kind;char pad[0x8c];union{int iv;float fv;unsigned char byte;void* obj;wchar_t str[64];}value;void func_1028D730(const wchar_t*,int);};void Token::func_1028D730(const wchar_t* p,int n){if(n<=0)appFailAssert(D_102D1CEC,D_102D1C38,0x1d7);volatile Desc src;src.type=13;src.dim=1;src.flags=0;src.cls=0;__m128i q=_mm_loadu_si128((const __m128i*)&src);_mm_storeu_si128((__m128i*)&d,q);d.meta=0;if(p!=value.str)appStrncpy(value.str,p,n);kind=3;}

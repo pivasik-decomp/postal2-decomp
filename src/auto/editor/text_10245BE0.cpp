@@ -67,8 +67,3 @@ void func_10245BE0(u8 *arg0, void *arg1, u8 *arg2) {
     }
 }
 
-void func_10245D19(void) {
-    appUnwindf(D_102BAF48, D_102C5B08);
-    func_102A1CBA(0, 0);
-    __assume(0);
-}

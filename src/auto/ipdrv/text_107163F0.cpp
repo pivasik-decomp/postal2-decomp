@@ -1,2 +1,4 @@
 /* 1 function from 0x107163F0 to 0x1071642E, found by Ghidra. */
 #include "common.h"
+
+extern "C" int __stdcall WSOCK32_12(int,unsigned long,unsigned long*);extern "C" int __stdcall WSOCK32_21(int,int,int,const char*,int);extern "C" unsigned long __stdcall WSOCK32_14(unsigned long);extern "C" unsigned short __stdcall WSOCK32_15(unsigned short);extern "C" unsigned long __stdcall WSOCK32_8(unsigned long);extern "C" unsigned short __stdcall WSOCK32_9(unsigned short);extern "C" unsigned long __stdcall WSOCK32_10(const char*);extern "C" int __stdcall WSOCK32_6(int,void*,int*);extern "C" void D_107014AB(void*,unsigned long,int);char* __fastcall func_107163F0(char* self,void*,char* out,int withport){volatile int unused=0;int port=withport?WSOCK32_15(*(unsigned short*)(self+2)):0;unsigned long ip=*(unsigned long*)(self+4);D_107014AB(out,ip,port);return out;}

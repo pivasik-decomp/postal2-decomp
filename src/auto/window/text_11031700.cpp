@@ -1,2 +1,2 @@
-/* 1 function from 0x11031700 to 0x11031736, found by Ghidra. */
 #include "common.h"
+extern int D_1104B7D8,D_11053220,D_11075C38; struct C{void base(int,int,int);void func_11031700();};void C::func_11031700(){base(0,0,D_11075C38);int* p=(int*)this;p[16]=(int)&D_1104B7D8;p[18]=p[17]=0;*(volatile int*)p=(int)&D_11053220;p[19]=0;}

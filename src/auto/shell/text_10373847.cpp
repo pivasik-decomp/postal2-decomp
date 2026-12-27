@@ -107,3 +107,84 @@ void func_1037401C(void) {
   func_10376C7E();
 }
 
+int* func_10377017();
+void func_10376C0F();
+extern void* D_103899FC;
+extern "C" unsigned int (__stdcall* _imp__HeapSize)(void*,unsigned int,const void*);
+unsigned int func_10373ABF(const void* p) {
+    if(!p) {
+        *func_10377017()=22; func_10376C0F();
+        return ~0u;
+    }
+    return _imp__HeapSize(D_103899FC,0,p);
+}
+
+extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
+extern "C" void func_10377091(void*);
+extern "C" void func_10376BD7(void*);
+extern "C" void func_1037709E(void*);
+extern "C" void func_103770B8(void*);
+extern "C" void func_103734C4(void*);
+extern "C" void func_103772C9(void*);
+extern "C" void func_103764C2();
+#pragma optimize("y",on)
+void func_103738EE() {
+ void* encoded=_imp__EncodePointer(0);
+ func_10377091(encoded);
+ func_10376BD7(encoded);
+ func_1037709E(encoded);
+ func_103770B8(encoded);
+ func_103734C4(encoded);
+ func_103772C9(encoded);
+ func_103764C2();
+}
+#pragma optimize("y",off)
+
+extern int D_10387030;
+extern "C" unsigned (__stdcall* _imp__GetLastError)();
+extern "C" void (__stdcall* _imp__SetLastError)(unsigned);
+extern "C" unsigned (__stdcall* _imp__GetCurrentThreadId)();
+extern "C" unsigned* func_10376413(int);
+extern "C" unsigned* func_10373AF0(unsigned,unsigned);
+extern "C" int func_10376432(int,unsigned*);
+extern "C" void func_10373EF3(unsigned*,void*);
+extern "C" void func_10376275(void*);
+#pragma optimize("s",on)
+#pragma optimize("y",on)
+u32* func_10373E84() {
+ unsigned last=_imp__GetLastError();
+ unsigned* p=func_10376413(D_10387030);
+ if(!p) {
+  p=func_10373AF0(1,0x3bc);
+  if(p) {
+   if(func_10376432(D_10387030,p)) {
+    func_10373EF3(p,0);
+    unsigned id=_imp__GetCurrentThreadId();
+    p[1]=0xffffffffu;
+    p[0]=id;
+   }else{func_10376275(p);p=0;}
+  }
+ }
+ _imp__SetLastError(last);
+ return p;
+}
+#pragma optimize("",on)
+
+#include <intrin.h>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+extern unsigned int D_103896CC;
+void* func_103779C6(unsigned int);
+void func_1037674D(unsigned int);
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+void* func_10373B38(unsigned int size) {
+ unsigned budget=D_103896CC,wait=0;void* pointer;
+ do {
+  pointer=func_103779C6(size);if(pointer||!budget)break;
+  func_1037674D(wait);budget=D_103896CC;wait+=1000;
+  if(wait>budget){_ReadWriteBarrier();wait=~0u;}
+ }while(wait!=~0u);
+ return pointer;
+}
+#pragma optimize("",on)

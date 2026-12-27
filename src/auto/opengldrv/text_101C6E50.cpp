@@ -114,6 +114,13 @@ void func_101C7A9B(void) {
     __assume(0);
 }
 
+void *__fastcall func_101C7AC0(void *self, void *, unsigned flags) {
+    void __fastcall func_101C76A0(void *);
+    func_101C76A0(self);
+    if (flags & 1) GMalloc->Free(self);
+    return self;
+}
+
 void func_101C7C05(void) {
     appUnwindf(D_101CE62C, D_101D5E68);
     func_101CB502(0, 0);

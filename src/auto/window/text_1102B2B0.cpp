@@ -1,2 +1,4 @@
-/* 1 function from 0x1102B2B0 to 0x1102B309, found by Ghidra. */
 #include "common.h"
+inline void* operator new(unsigned,void* p){return p;}
+extern int D_1104DCD0,D_11052E68,D_1104B7D8;struct Prefix{char unknown[0x9c];void D_110015D7();__forceinline Prefix(){D_110015D7();}~Prefix();};class FString{public:int data[3];__declspec(dllimport) FString();__declspec(dllimport) FString(const FString&);__declspec(dllimport) FString(const wchar_t*);__declspec(dllimport) ~FString();};struct MemberString {char data[12]; __forceinline MemberString(Prefix* owner){*(volatile int*)owner=(int)&D_11052E68;__assume(this);new(this)FString;} __forceinline MemberString(Prefix* owner,const MemberString& s){*(volatile int*)owner=(int)&D_11052E68;__assume(this);new(this)FString(*(const FString*)&s);} };struct func_1102B2B0:Prefix{MemberString str9C;func_1102B2B0();};
+func_1102B2B0::func_1102B2B0():str9C(this){}

@@ -8,3 +8,9 @@ public:
     virtual void Free(void *Original) = 0;
 };
 __declspec(dllimport) extern FMalloc *GMalloc;
+
+#pragma optimize("s", on)
+void func_100223D0(void *Original) {
+    GMalloc->Free(Original);
+}
+#pragma optimize("", on)

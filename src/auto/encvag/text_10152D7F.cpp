@@ -84,3 +84,39 @@ int func_10153D41(void) {
     return (int)&D_10156460;
 }
 
+#pragma optimize("s",on)
+extern "C" int (__stdcall* _imp__SendMessageA)(int,unsigned int,int,int);
+int __fastcall func_10152EFC(int* self,void*,int value) {return _imp__SendMessageA(self[7],0x362,value,0);}
+#pragma optimize("",on)
+
+#pragma optimize("s",on)
+extern "C" void* (__stdcall* _imp__GetLastActivePopup)(void*);
+extern "C" int (__stdcall* _imp__BringWindowToTop)(void*);
+void __fastcall func_10153825(int* self,void*,int command) {
+ if(command && command!=6 && command!=7 && command!=8 && command!=4) _imp__BringWindowToTop(_imp__GetLastActivePopup(reinterpret_cast<void*>(self[7])));
+}
+#pragma optimize("",on)
+
+#pragma optimize("s",on)
+extern "C" void* __fastcall func_1014EA86(int*);
+void* __fastcall func_10153854(int* self) {void* p=func_1014EA86(self); if(!p) p=reinterpret_cast<void*>(self[0x6c/4]); return p;}
+#pragma optimize("",on)
+
+#pragma optimize("s",on)
+extern "C" void __fastcall func_10154FF5(void*);
+extern "C" void __stdcall func_10153DC3(void*);
+void* __fastcall func_10153898(void* self,void*,unsigned int flags) {
+ func_10154FF5(self); if(flags&1) func_10153DC3(self); return self;
+}
+#pragma optimize("",on)
+
+extern "C" unsigned char* func_101547A1();
+extern void __fastcall func_10153B32(unsigned char*);
+int __fastcall func_10153B6E(unsigned char* self,void*) {
+ unsigned char* flag=*reinterpret_cast<unsigned char**>(self+0xac);
+ if((!flag || *reinterpret_cast<int*>(flag+0x10)!=5) && !func_101547A1()[0x14]) func_10153B32(self);
+ typedef void (__cdecl* Callback)();
+ Callback cb=*reinterpret_cast<Callback*>(self+0xbc);
+ if(cb) cb();
+ return *reinterpret_cast<int*>(self+0x38);
+}

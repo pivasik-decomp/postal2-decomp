@@ -46,8 +46,3 @@ void C_110176F0::func_110176F0(void) {
     }
 }
 
-void func_11017772(void) {
-    appUnwindf(D_1104B774, D_1104EC68);
-    func_1103DB1C(0, 0);
-    __assume(0);
-}

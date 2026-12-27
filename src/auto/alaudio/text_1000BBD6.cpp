@@ -35,11 +35,21 @@ int func_1000BED0(void *p) {
     return *(unsigned short*)(pe + 0x18) == 0x10b;
 }
 
-void func_1000BF9D(void) {
-    typedef void (*Callback)(void);
-    extern Callback D_1000FC8C[];
-    for (Callback *p = D_1000FC8C; p < D_1000FC8C; ++p) {
-        if (*p) (*p)();
-    }
-}
+#pragma optimize("s",on)
+extern void (*D_1000FC8C[])();extern "C" void (*InitializerEnd_1000FC8C[])();void func_1000BF9D(){for(void (**p)()=D_1000FC8C;p<InitializerEnd_1000FC8C;++p){if(*p)(*p)();}}
+#pragma optimize("",on)
 
+#pragma optimize("s",on)
+extern void (*D_1000FC94[])();extern "C" void (*InitializerEnd_1000FC94[])();void func_1000BFBD(){for(void (**p)()=D_1000FC94;p<InitializerEnd_1000FC94;++p){if(*p)(*p)();}}
+#pragma optimize("",on)
+
+void* func_1000BDC0(unsigned char* base,unsigned int rva) {
+    unsigned char* pe=base+*reinterpret_cast<unsigned int*>(base+0x3c);
+    unsigned int n=*reinterpret_cast<unsigned short*>(pe+6);
+    unsigned char* hdr=pe+0x18+*reinterpret_cast<unsigned short*>(pe+0x14);
+    for(unsigned int i=0;i<n;++i,hdr+=0x28) {
+        unsigned int begin=*reinterpret_cast<unsigned int*>(hdr+0xc);
+        if(rva>=begin && rva<begin+*reinterpret_cast<unsigned int*>(hdr+8)) return hdr;
+    }
+    return 0;
+}

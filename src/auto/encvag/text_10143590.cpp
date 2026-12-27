@@ -32,3 +32,23 @@ extern "C" unsigned int (__stdcall *_imp__GetOEMCP)();
 extern "C" unsigned int (__stdcall *_imp__GetACP)();
 unsigned int func_101437B0(int cp){D_10160004=0;if(cp==-2){D_10160004=1;return _imp__GetOEMCP();}if(cp==-3){D_10160004=1;return _imp__GetACP();}if(cp==-4){cp=D_101601F0;D_10160004=1;}return cp;}
 #pragma optimize("", on)
+
+
+#include <string.h>
+extern char D_1015FEE8[257];
+extern int D_1015FFEC, D_1015FFF0, D_1015FFF8, D_1015FFFC, D_10160000;
+void func_10143860() {
+    memset(D_1015FEE8,0,257);
+    D_1015FFEC=0; D_1015FFF0=0; D_1015FFF8=0; D_1015FFFC=0; D_10160000=0;
+}
+
+
+int func_10143800(unsigned codepage) {
+    switch(codepage) {
+    case 932: return 0x411;
+    case 936: return 0x804;
+    case 949: return 0x412;
+    case 950: return 0x404;
+    default: return 0;
+    }
+}

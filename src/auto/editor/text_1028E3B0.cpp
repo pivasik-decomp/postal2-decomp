@@ -1,2 +1,2 @@
-/* 1 function from 0x1028E3B0 to 0x1028E3C6, found by Ghidra. */
 #include "common.h"
+class FVector{public:char data[12];};extern "C" FVector* (__thiscall* _imp__NativeMemberCtor)(FVector*);struct Pair{FVector members[2];};Pair* __fastcall func_1028E3B0(Pair* self,void*){_imp__NativeMemberCtor(self->members);_imp__NativeMemberCtor(self->members+1);return self;}

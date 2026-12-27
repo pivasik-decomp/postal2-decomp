@@ -1,2 +1,2 @@
-/* 1 function from 0x1024D1E0 to 0x1024D1F6, found by Ghidra. */
 #include "common.h"
+class FName{public:char data[4];};extern "C" FName* (__thiscall* _imp__NativeMemberCtor)(FName*);struct Pair{FName members[2];};Pair* __fastcall func_1024D1E0(Pair* self,void*){_imp__NativeMemberCtor(self->members);_imp__NativeMemberCtor(self->members+1);return self;}

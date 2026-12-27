@@ -1,2 +1,4 @@
 /* 1 function from 0x10286240 to 0x102862E8, found by Ghidra. */
 #include "common.h"
+
+struct PropertyHeader{int type,dimension,flags;void* auxiliary;void* detail;};struct PropertyToken{PropertyHeader header;int tokenKind;char opaque[0x8c];union{int intValue;float floatValue;unsigned char byteValue;unsigned long pair[2];wchar_t text[64];void* object;} value;};extern float D_102C0E38,D_102D9B98;int __fastcall func_10286240(const PropertyToken* t,void*,unsigned char* out){if(t->tokenKind==3&&t->header.type==1){*out=t->value.byteValue;return 1;}if(t->tokenKind==3&&t->header.type==2&&t->value.intValue>=0&&t->value.intValue<256){*out=(unsigned char)t->value.intValue;return 1;}if(t->tokenKind==3&&t->header.type==4){float f=t->value.floatValue;if(f>=D_102C0E38&&f<D_102D9B98&&f==(float)(int)f){*out=(unsigned char)f;return 1;}}return 0;}

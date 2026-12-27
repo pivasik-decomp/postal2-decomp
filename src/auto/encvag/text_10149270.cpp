@@ -20,14 +20,14 @@ int func_10149480(int, int);
 void func_10145480(int);
 void func_10145500(int);
 void func_10142BB0(int);
-int func_10149270(int mode)
+int func_10149270(register int mode)
 {
-  int flag = 0;
-  int ctx;
-  int *slot;
-  int fn;
+  register int ctx;
+  register int *slot;
+  register int fn;
+  volatile int flag = 0;
   int save54;
-  int save58;
+  volatile int save58;
   int i;
 
   switch (mode) {
@@ -56,15 +56,7 @@ int func_10149270(int mode)
     flag = 1;
     break;
   case 4:
-    ctx = func_10144890();
-    slot = (int *)(func_10149480(mode, *(int *)(ctx + 0x50)) + 8);
-    fn = *slot;
-    break;
   case 8:
-    ctx = func_10144890();
-    slot = (int *)(func_10149480(mode, *(int *)(ctx + 0x50)) + 8);
-    fn = *slot;
-    break;
   case 0xb:
     ctx = func_10144890();
     slot = (int *)(func_10149480(mode, *(int *)(ctx + 0x50)) + 8);
@@ -77,7 +69,7 @@ int func_10149270(int mode)
     func_10145480(1);
   if (fn == 1) {
     if (!flag)
-      return 0;
+      goto done;
     func_10145500(fn);
     return 0;
   }
@@ -90,8 +82,9 @@ int func_10149270(int mode)
     save54 = *(int *)(ctx + 0x54);
     *(int *)(ctx + 0x54) = 0;
     if (mode == 8) {
-      save58 = *(int *)(ctx + 0x58);
-      *(int *)(ctx + 0x58) = 0x8c;
+      int t = *(int *)(ctx + 0x58);
+      *(volatile int *)(ctx + 0x58) = 0x8c;
+      save58 = t;
     }
   }
   if (mode == 8) {
@@ -111,23 +104,35 @@ int func_10149270(int mode)
     if (mode == 8)
       *(int *)(ctx + 0x58) = save58;
   }
+done:
   return 0;
 }
 
 Entry12 *func_10149480(int key, Entry12 *base)
 {
-  Entry12 *b = base;
   Entry12 *p = base;
   int n = D_1015CC74;
 
-  while (p->key != key) {
+  for (;;) {
+    if (p->key == key)
+      break;
     p++;
-    if (p >= &b[n])
+    if (p >= &base[n])
       break;
   }
-  if (p >= &b[n] || p->key != key)
+  if (p >= &base[n] || p->key != key)
     p = 0;
   return p;
+}
+
+int func_101494C0(unsigned int a, unsigned int b, unsigned int *result)
+{
+  int carry = 0;
+  unsigned int sum = a + b;
+  if (sum < a || sum < b)
+    carry = 1;
+  *result = sum;
+  return carry;
 }
 
 int func_101494C0(unsigned int, unsigned int, unsigned int *);
@@ -140,5 +145,28 @@ void func_101494F0(unsigned int *p, unsigned int *q)
   if (func_101494C0(p[1], q[1], &p[1]))
     p[2]++;
   func_101494C0(p[2], q[2], &p[2]);
+}
+
+void func_10149560(unsigned int *p)
+{
+  unsigned int t0 = p[0];
+  unsigned int t1 = p[1];
+
+  p[0] = t0 * 2;
+  p[1] = t1 * 2 | t0 >> 31;
+  p[2] = p[2] * 2 | t1 >> 31;
+}
+
+void func_10149590(unsigned int *p)
+{
+  unsigned int carry = p[2] << 31;
+  unsigned int t;
+
+  t = p[1];
+  p[1] = t >> 1 | carry;
+  carry = t << 31;
+  t = p[0];
+  p[0] = t >> 1 | carry;
+  p[2] = p[2] >> 1;
 }
 

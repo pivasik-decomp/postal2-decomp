@@ -1,2 +1,4 @@
 /* 1 function from 0x10716330 to 0x10716355, found by Ghidra. */
 #include "common.h"
+
+extern "C" int __stdcall WSOCK32_12(int,unsigned long,unsigned long*);extern "C" int __stdcall WSOCK32_21(int,int,int,const char*,int);extern "C" unsigned long __stdcall WSOCK32_14(unsigned long);extern "C" unsigned short __stdcall WSOCK32_15(unsigned short);extern "C" unsigned long __stdcall WSOCK32_8(unsigned long);extern "C" unsigned short __stdcall WSOCK32_9(unsigned short);extern "C" unsigned long __stdcall WSOCK32_10(const char*);extern "C" int __stdcall WSOCK32_6(int,void*,int*);struct S{unsigned char v[16];};struct A{unsigned long ip;int port;};A* __fastcall func_10716330(A* self,void*,S a){self->ip=WSOCK32_14(*(unsigned long*)(a.v+4));self->port=WSOCK32_15(*(unsigned short*)(a.v+2));return self;}

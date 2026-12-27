@@ -29,3 +29,6 @@ public:
     FArray Arr;
     C_10276540(void);
 };
+
+C_10276540::C_10276540(void) {
+}

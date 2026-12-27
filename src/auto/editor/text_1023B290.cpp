@@ -1,2 +1,4 @@
 /* 1 function from 0x1023B290 to 0x1023B31A, found by Ghidra. */
 #include "common.h"
+
+class UObject;extern "C" unsigned long (__thiscall* _imp__UObject_GetFlags)(const UObject*);class UObject{public:__declspec(dllimport) unsigned long GetFlags()const;__declspec(dllimport) UObject* GetOuter()const;};struct It{UObject* owner;char* field;void D_102036BB();};extern "C" void D_1020320B();bool func_1023B290(UObject* o,UObject* owner){if((_imp__UObject_GetFlags(o)&0x4000000)&&(_imp__UObject_GetFlags(o)&0x10))return true;if((_imp__UObject_GetFlags(o)&0x4000000)&&*(int*)((char*)o+0x34)&&o->GetOuter()==owner){It i;reinterpret_cast<void (__thiscall*)(void*,UObject*)>(&D_1020320B)(&i,o);while(i.field&&i.owner==o){if(*(int*)(i.field+0x70)&0x400)return true;i.field=*(char**)(i.field+0x2c);i.D_102036BB();}}return false;}

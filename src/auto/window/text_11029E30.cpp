@@ -1,2 +1,3 @@
-/* 1 function from 0x11029E30 to 0x11029EA2, found by Ghidra. */
 #include "common.h"
+extern int D_1104B900,D_11052024,D_11075C18;struct Prefix{char unknown[0x44];void D_11001712();__forceinline Prefix(){D_11001712();}~Prefix();};class FArray{public:void* Data;int Num,Max;__declspec(dllimport) FArray();__declspec(dllimport) ~FArray();};inline void* operator new(unsigned,void* p){return p;}struct Array44{char unknown[0xc];void D_11001122(const Array44&);void D_110012D5();__forceinline Array44(Prefix* owner){*(volatile int*)(owner)=(int)&D_11052024;__assume(this);new(this)FArray;}__forceinline Array44(const Array44& b){D_11001122(b);}__forceinline ~Array44(){D_110012D5();}};struct func_11029E30:Prefix{Array44 array44;int a50,b54,c58;func_11029E30();};
+func_11029E30::func_11029E30():array44(this){*(int*)((char*)this+0x40)=0;a50=0;b54=0;c58=0;}

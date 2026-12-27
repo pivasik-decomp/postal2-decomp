@@ -14,3 +14,18 @@ int func_102A1CA5(int x) {
 }
 #pragma optimize("", on)
 
+extern "C" int* (__cdecl* _imp___calloc_crt)(unsigned int,unsigned int);
+extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
+extern void* D_10347094;
+extern void* D_10347084;
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+int func_102A1BC0() {
+ if (D_10347094) return 0;
+ int* table=_imp___calloc_crt(32,4);
+ D_10347084=D_10347094=_imp__EncodePointer(table);
+ if (!table) return 24;
+ *table=0;
+ return 0;
+}
+#pragma optimize("",on)

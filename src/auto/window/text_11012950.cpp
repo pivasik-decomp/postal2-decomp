@@ -1,24 +1,2 @@
 #include "common.h"
-
-class UClass;
-class UObject;
-template <class T> class TArray { public: T *Data; int Num; };
-class UObject {
-public:
-    __declspec(dllimport) static TArray<UObject*> GObjObjects;
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
-};
-struct C {
-    UClass *cls;
-    int Index;
-    void func_11012950();
-};
-void C::func_11012950() {
-    for (;;) {
-        ++Index;
-        int idx = Index;
-        if (idx >= UObject::GObjObjects.Num) return;
-        UObject *obj = UObject::GObjObjects.Data[idx];
-        if (obj && obj->IsA(cls)) return;
-    }
-}
+class UClass;class UObject;template<class T> class TArray{public:T* Data;int Num,Max;};class UObject{private:static __declspec(dllimport) TArray<UObject*> GObjObjects;friend struct C;};extern "C" int (__thiscall* _imp__UObject_IsA)(const UObject*,UClass*);struct C{UClass* cls;int index;void func_11012950();};void C::func_11012950(){int i;UObject* volatile* p;do{++index;i=index;if(i>=UObject::GObjObjects.Num)break;p=UObject::GObjObjects.Data;}while(!p[i]||!_imp__UObject_IsA(p[i],cls));}

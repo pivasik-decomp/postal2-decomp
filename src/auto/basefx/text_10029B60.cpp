@@ -46,3 +46,28 @@ void func_1002A0E8(undefined4 param_1, undefined4 param_2, undefined4 param_3, u
   return;
 }
 
+extern "C" unsigned char* func_10028B6C();
+extern "C" int func_1002CF67();
+extern "C" int func_1002C6E0();
+extern int D_10040A1C,D_10040AF0,D_100407BC;
+#ifndef DOT_LOCALE_CONTEXT_func_10029C5D
+#define DOT_LOCALE_CONTEXT_func_10029C5D
+struct DotLocale_func_10029C5D {
+ int info,mbinfo; unsigned char* thread; unsigned char changed; unsigned char pad[3];
+ DotLocale_func_10029C5D* func_10029C5D(int*);
+};
+#endif
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+DotLocale_func_10029C5D* DotLocale_func_10029C5D::func_10029C5D(int* loc) {
+ changed=0;
+ if (!loc) {
+  unsigned char* t=func_10028B6C();thread=t;
+  int localInfo=*reinterpret_cast<int*>(t+0x6c);info=localInfo;mbinfo=*reinterpret_cast<int*>(t+0x68);
+  if(localInfo!=D_10040A1C && !(*reinterpret_cast<int*>(t+0x70)&D_10040AF0)) info=func_1002CF67();
+  if(mbinfo!=D_100407BC && !(*reinterpret_cast<int*>(thread+0x70)&D_10040AF0)) mbinfo=func_1002C6E0();
+  if(!(*reinterpret_cast<int*>(thread+0x70)&2)) {*reinterpret_cast<int*>(thread+0x70)|=2;changed=1;}
+ } else {info=loc[0];mbinfo=loc[1];}
+ return this;
+}
+#pragma optimize("",on)

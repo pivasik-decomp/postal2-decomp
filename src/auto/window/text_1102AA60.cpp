@@ -1,2 +1,2 @@
-/* 1 function from 0x1102AA60 to 0x1102AB3B, found by Ghidra. */
 #include "common.h"
+extern int D_11052688,D_1104B7D8;struct B{char pad[0x3c];B(const B&);};struct Rec{char x[24];};struct func_1102AA60:B{int tag;int f0;int f1;int f2;int f3;int f4;int f5;int f6;int f7;int f8;int f9;int f10;Rec r0,r1,r2,r3;func_1102AA60(const func_1102AA60&);};func_1102AA60::func_1102AA60(const func_1102AA60& s):B(s){*(volatile int*)this=(int)&D_11052688;tag=(int)&D_1104B7D8;f0=s.f0;f1=s.f1;f2=s.f2;f3=s.f3;f4=s.f4;f5=s.f5;f6=s.f6;f7=s.f7;f8=s.f8;f9=s.f9;f10=s.f10;r0=s.r0;r1=s.r1;r2=s.r2;r3=s.r3;}

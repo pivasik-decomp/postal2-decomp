@@ -1,7 +1,6 @@
 /* 33 functions from 0x10002800 to 0x10003521, found by Ghidra. */
 #include "common.h"
 #include "transfer_property.h"
-#include "ghidra.h"
 #if _MSC_VER < 1400
 typedef unsigned short wchar_t;
 #endif
@@ -123,9 +122,8 @@ int __fastcall func_10002C20(int* self, void*, int i) {
 }
 
 extern float D_1000F6B8;
-int func_10002E50(int param_1, int param_2)
-{
-  return (uint)(D_1000F6B8 <= *(float *)(param_2 + 4) - *(float *)(param_1 + 4)) * 2 + -1;
+int func_10002E50(const float* first, const float* second) {
+    return ((second[1]-first[1]) >= D_1000F6B8)*2-1;
 }
 
 __declspec(dllimport) double __cdecl appSqrt(double);

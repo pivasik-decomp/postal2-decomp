@@ -21,7 +21,7 @@ public:
 void *C_102696C0::func_102696C0(u32 Flags) {
     D_102019C9();
     if (Flags & 1) {
-        appFree(this);
+        C_102696C0::operator delete(this);
     }
     return this;
 }

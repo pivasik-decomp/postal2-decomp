@@ -1,2 +1,2 @@
-/* 1 function from 0x110349F0 to 0x11034A3B, found by Ghidra. */
 #include "common.h"
+extern wchar_t D_11076A08[];const wchar_t* func_110349F0(const wchar_t* s){wchar_t* d=D_11076A08;while(wchar_t c=*s){++s;if(c==92&&*s++==110)c=10;else c=s[-1];*d++=c;}*d=0;return D_11076A08;}

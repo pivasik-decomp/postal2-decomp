@@ -33,3 +33,18 @@ void __fastcall func_1091B068(int cookie) {
     if (cookie != D_1092B0A0) func_1091AD7B();
 }
 
+extern "C" int* (__cdecl* _imp___calloc_crt)(unsigned int,unsigned int);
+extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
+extern void* D_10953C1C;
+extern void* D_10953C0C;
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+int func_1091AC44() {
+ if (D_10953C1C) return 0;
+ int* table=_imp___calloc_crt(32,4);
+ D_10953C0C=D_10953C1C=_imp__EncodePointer(table);
+ if (!table) return 24;
+ *table=0;
+ return 0;
+}
+#pragma optimize("",on)

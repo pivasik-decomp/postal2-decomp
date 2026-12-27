@@ -171,7 +171,7 @@ def main() -> int:
         return code
     if args.no_rename:
         return 0
-    return subprocess.run([sys.executable, str(Path(__file__).with_name("names.py")), args.config, args.output],
+    return subprocess.run([sys.executable, str(Path(__file__).with_name("names.py")), args.config, args.output, args.source],
                           timeout=COMPILE_SECONDS, creationflags=NO_WINDOW).returncode
 
 

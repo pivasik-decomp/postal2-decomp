@@ -1,2 +1,2 @@
-/* 1 function from 0x11010E90 to 0x11010EEE, found by Ghidra. */
 #include "common.h"
+class UClass;class UObject;template<class T> class TArray{public:T* Data;int Num,Max;};class UObject{private:static __declspec(dllimport) TArray<UObject*> GObjObjects;friend struct C;};extern "C" int (__thiscall* _imp__UObject_IsA)(const UObject*,UClass*);extern const char D_1104DB34[],D_1104DB68[];__declspec(dllimport) void appFailAssert(const char*,const char*,int);struct C{UClass* cls;int index;C* func_11010E90(UClass*);};C* C::func_11010E90(UClass* c){int i;UObject* volatile* p;cls=c;index=-1;if(!c)appFailAssert(D_1104DB68,D_1104DB34,0x498);do{++index;i=index;if(i>=UObject::GObjObjects.Num)break;p=UObject::GObjObjects.Data;}while(!p[i]||!_imp__UObject_IsA(p[i],cls));return this;}

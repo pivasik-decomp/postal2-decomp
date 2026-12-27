@@ -1,0 +1,2 @@
+#include "common.h"
+extern float D_10516AA4,D_10516AA8;struct C{char pad[0xf4];float x,y,u,v;void func_10508A10(int,float,float);};void C::func_10508A10(int flags,float mx,float my){if(flags&1){float nx=(D_10516AA4-mx)+x,ny=(D_10516AA8-my)+y;x=nx;y=ny;u=nx;v=ny;}D_10516AA4=mx;D_10516AA8=my;}

@@ -1,7 +1,7 @@
 #include "common.h"
 
-class UClass;
-class UState {
+class UClass;class UObject;extern "C" UClass* (__cdecl* _imp__UState_StaticClass)();extern "C" int (__thiscall* _imp__UObject_IsA)(const UObject*,UClass*);
+class UProperty {
 public:
     __declspec(dllimport) static UClass * __cdecl StaticClass(void);
 };
@@ -50,7 +50,7 @@ void C::func_1101AE70() {
     if (!field0) return;
     for (;;) {
         while (field4) {
-            if (field4->IsA(UState::StaticClass())) return;
+            if (_imp__UObject_IsA(field4,_imp__UState_StaticClass())) return;
             field4 = *(UObject**)((char*)field4 + 0x2c);
         }
         field0 = (UObject*)field0->v31();

@@ -1,2 +1,2 @@
-/* 1 function from 0x11009D30 to 0x11009D5A, found by Ghidra. */
 #include "common.h"
+struct V{virtual void v0();virtual void Set(int);virtual void v2();virtual void Enable(int);};struct C{char a[0x10];int flags;int gap;int value;char pad[0x10];V* peer;};void __stdcall func_11009D30(C* p){if(p->peer){p->peer->Enable(p->flags&1);p->peer->Set(p->value);}}

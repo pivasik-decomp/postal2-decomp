@@ -1,2 +1,5 @@
 /* 1 function from 0x11019AE0 to 0x11019B21, found by Ghidra. */
 #include "common.h"
+
+class UClass;class UObject{public:__declspec(dllimport) int IsA(UClass*)const;};class UArrayProperty{public:__declspec(dllimport) static UClass* StaticClass();};class FArray{public:__declspec(dllimport) void* GetData();};struct W{virtual void Slot0()=0;virtual void Slot1()=0;virtual void Slot2()=0;virtual void Slot3()=0;virtual void Slot4()=0;virtual void Slot5()=0;virtual void Slot6()=0;virtual void Slot7()=0;virtual void Slot8()=0;virtual void Slot9()=0;virtual void Slot10()=0;virtual void Slot11()=0;virtual void Slot12()=0;virtual void Slot13()=0;virtual void Slot14()=0;virtual void Slot15()=0;virtual void Slot16()=0;virtual void Slot17()=0;virtual void Slot18()=0;virtual void Slot19()=0;virtual void Slot20()=0;virtual void Slot21()=0;virtual void Slot22()=0;virtual void Slot23()=0;virtual void* Access(int)=0;};
+void* __fastcall func_11019AE0(W* self,void*,int idx){void* p=self->Access(idx);UObject* prop=*(UObject**)((char*)self+0x3c);if(!prop)return p;if(prop->IsA(UArrayProperty::StaticClass()))return ((FArray*)p)->GetData();return p;}

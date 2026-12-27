@@ -1,2 +1,2 @@
-/* 1 function from 0x110115F0 to 0x11011607, found by Ghidra. */
 #include "common.h"
+extern int D_1104DB84,D_1104E1C8,D_1104E1E0;struct C{C* func_110115F0();};C* C::func_110115F0(){volatile int* p=(volatile int*)this;p[1]=(int)&D_1104DB84;p[0]=(int)&D_1104E1C8;p[1]=(int)&D_1104E1E0;return this;}

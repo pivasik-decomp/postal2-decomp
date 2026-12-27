@@ -332,3 +332,13 @@ extern "C" void* __cdecl D_1015473F();
 struct L14TlsC {void** func_101541F1(void* (*)());void* func_101542B3(void* (*)());};
 unsigned char* func_101547A1(){void** state=reinterpret_cast<L14TlsC*>(D_1015E060)->func_101541F1(func_10141B31);void* p=state[1];if(!p)p=reinterpret_cast<L14TlsC*>(D_1015E064)->func_101542B3(D_1015473F);return (unsigned char*)p;}
 #pragma optimize("", on)
+
+#pragma optimize("s", on)
+struct V11_54110 {
+virtual void destroy(int);
+};
+struct L16TlsList {int func_10153D5A(void*);};
+extern "C" void* (__stdcall *_imp__LocalFree)(void*);
+extern "C" int (__stdcall *_imp__TlsSetValue)(unsigned int,void*);
+void __fastcall func_10154110(void** self,void*,int* node,int module){int empty=1;int i=1;if(i<node[2])do{if(module&&((int*)self[4])[i*2+1]!=module){if(((V11_54110**)node[3])[i])empty=0;}else{V11_54110* entry=((V11_54110**)node[3])[i];if(entry)entry->destroy(1);((V11_54110**)node[3])[i]=0;}}while(++i<node[2]);if(*(volatile int*)&empty){reinterpret_cast<L16TlsList*>(self+5)->func_10153D5A(node);_imp__LocalFree((void*)node[3]);if(node)reinterpret_cast<V11_54110*>(node)->destroy(1);_imp__TlsSetValue((unsigned int)self[0],0);}}
+#pragma optimize("", on)

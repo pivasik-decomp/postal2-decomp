@@ -18,3 +18,6 @@ public:
     TArray<u8> Data;
     ~C_102209E0(void);
 };
+
+C_102209E0::~C_102209E0(void) {
+}

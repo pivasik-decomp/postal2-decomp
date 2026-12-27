@@ -8,9 +8,9 @@ struct S_1006CBAC {
     u32 b2 : 1;
 };
 
-u32 func_1006CBAC(u8 *arg0, u32 arg1, u32 arg2, u32 *arg3) {
+u32 func_1006CBAC(S_1006CBAC *arg0, u32 arg1, u32 arg2, u32 *arg3) {
     u32 ret = 1;
-    if ((*(u32 *)(arg0 + 4) & 6) != 0) {
+    if (arg0->b1 || arg0->b2) {
         *arg3 = arg1;
         ret = 3;
     }

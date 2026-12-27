@@ -12,3 +12,10 @@ public:
     void *vtbl;
     C_102275D0(int arg0);
 };
+
+#pragma optimize("s", on)
+C_102275D0::C_102275D0(int arg0) {
+    vtbl = &D_102C07B8;
+    D_1030B7D8.D_1020116D(arg0, this);
+}
+#pragma optimize("", on)

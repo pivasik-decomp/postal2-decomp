@@ -2,7 +2,7 @@
   "created": "from scratch",
   "platform": "pc",
   "version": "postal2",
-  "compiler": "MSVC/10.0SP1",
+  "compiler": "MSVC/own-18.0.21005",
   "analysis": 7,
   "tools": "901f411efb21",
   "game": {

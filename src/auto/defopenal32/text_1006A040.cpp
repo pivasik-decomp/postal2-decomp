@@ -17,3 +17,10 @@ void func_1006A6BA(int a0, int a1) {
 #pragma optimize("",on)
 
 #pragma optimize("",on)
+
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+#pragma optimize("s",on)
+#pragma optimize("y",on)
+void func_1006A484(unsigned int* dst){memset(dst,0,12);}
+#pragma optimize("",on)

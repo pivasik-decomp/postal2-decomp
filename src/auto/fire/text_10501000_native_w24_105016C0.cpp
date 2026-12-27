@@ -1,0 +1,2 @@
+#include "common.h"
+extern int D_1050E2E0;class UTexture{public:char data[0xc4];__declspec(dllimport) UTexture(const UTexture&);};struct func_105016C0:UTexture{int a,b,c,d,e;unsigned char f,g;func_105016C0(const func_105016C0&);};func_105016C0::func_105016C0(const func_105016C0& s):UTexture(s){*(volatile int*)this=(int)&D_1050E2E0;a=s.a;b=s.b;c=s.c;d=s.d;e=s.e;f=s.f;g=s.g;}

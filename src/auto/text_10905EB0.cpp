@@ -23,5 +23,7 @@ public:
 };
 
 UObject *C_10905EB0::func_10905EB0(void) {
-    return UObject::GObjObjects.Data[Index];
+    int idx = Index;
+    UObject **objs = UObject::GObjObjects.Data;
+    return objs[idx];
 }

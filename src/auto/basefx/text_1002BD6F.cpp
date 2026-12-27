@@ -37,3 +37,11 @@ void func_1002BF29(void)
 }
 #pragma optimize("",on)
 
+extern int D_10040100[];
+extern "C" void (__stdcall* _imp__LeaveCriticalSection)(int);
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+void func_1002BF14(int idx) {
+ _imp__LeaveCriticalSection(D_10040100[idx*2]);
+}
+#pragma optimize("",on)

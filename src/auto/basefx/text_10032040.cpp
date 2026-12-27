@@ -17,3 +17,20 @@ void func_10032702(void) {
     func_1002BF14(1);
 }
 
+#pragma optimize("y",off)
+int func_1003265E() {
+ short state;
+ __asm fwait
+ __asm fnstsw state
+ 
+ return state;
+}
+
+#pragma optimize("y",off)
+int func_100325CA() {
+ short state;
+ 
+ __asm fnstsw state
+ __asm fnclex
+ return state;
+}

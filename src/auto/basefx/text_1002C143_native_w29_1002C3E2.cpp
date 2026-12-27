@@ -1,0 +1,1 @@
+struct R{int a,key,c;};extern unsigned D_10036330; R* func_1002C3E2(int key,R* first){R* p=first;unsigned n=D_10036330;do{if(p->key==key)goto done;++p;}while(p<first+n);done:if(p>=first+n||p->key!=key)return 0;return p;}

@@ -26,7 +26,7 @@ from pathlib import Path
 import ninja_syntax
 
 # Settings (decompdecomp wrote these for this game; change them if the game was built differently)
-MSVC_VERSION = "10.0SP1"  # every file's, unless config/<version>/file_compilers.json names another for it
+MSVC_VERSION = "own-18.0.21005"  # every file's, unless config/<version>/file_compilers.json names another for it
 CL_FLAGS = ["/nologo", "/c", "/O2", "/W3", "/EHsc"]  # /EHsc (/GX before 2005): C++ exceptions, as games of the time were built
 # Link-time code generation (games built with /GL and /LTCG, many Xbox games): a unit whose driver in harness/ defines
 # HarnessEntry compiles with CL_FLAGS plus /GL and links in harness mode (tools/ltcg.py, run through wine); the rest
@@ -197,6 +197,8 @@ def main() -> None:
                 headers=headers)
             objs += [(BUILD / Path(s).with_suffix(".obj")).as_posix() for s in sorted(harness)]
         # ---- end of harness mode
+        aliases_path = CONFIG.parent / "source_aliases.json"
+        aliases = json.loads(aliases_path.read_text(encoding="utf-8")) if aliases_path.exists() else {}
         for src in files("src", (".c", ".cpp")):
             if src.as_posix() in harness:
                 continue
@@ -204,7 +206,15 @@ def main() -> None:
             src_posix = src.as_posix()
             version = versions.get(src_posix, MSVC_VERSION)
             cl, includes = msvc(version)
-            n.build(obj, "cl", src_posix, implicit=[*headers, CONFIG.as_posix(), "tools/compile.py", "tools/names.py"],
+            # Source-scoped aliases verify a target hash, so build the target first.
+            deps = [*headers, CONFIG.as_posix(), "tools/compile.py", "tools/names.py"]
+            if "/Itools/dot_crt" in more.get(src_posix, []):
+                deps.extend(sorted(h.as_posix() for h in Path("tools/dot_crt").glob("*.h")))
+            if src_posix in aliases:
+                if aliases[src_posix].get("generated_aliases") or aliases[src_posix].get("generated_literal"):
+                    deps.extend(["tools/verified_generated_eh.py", "tools/verified_generated_literal.py"])
+                deps.extend([aliases_path.as_posix(), aliases[src_posix]["target_path"]])
+            n.build(obj, "cl", src_posix, implicit=deps,
                     variables={"cl": q([cl]).replace("$", "$$"),
                                "includes": q([a for d in includes for a in ("--include", d)]).replace("$", "$$"),
                                "runner": q(runner(version)).replace("$", "$$"),
@@ -235,7 +245,7 @@ def main() -> None:
         n.build(FACTS.as_posix(), "facts", looked_at, implicit=["tools/configure.py"])
         # (the harness files stay: configure reads what's in them, a driver's HarnessEntry and HARNESS-LINK lines)
         n.build("build.ninja", "configure", ["tools/configure.py", CONFIG.as_posix(), FACTS.as_posix(),
-                                             *[p.as_posix() for p in (FILE_COMPILERS, FILE_FLAGS) if p.exists()],
+                                             *[p.as_posix() for p in (FILE_COMPILERS, FILE_FLAGS, aliases_path) if p.exists()],
                                              *harness_files])
         n.default(["prepare"])
     os.replace("build.ninja.tmp", "build.ninja")

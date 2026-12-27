@@ -15,3 +15,10 @@ void func_100281B6(void)
   func_10028182();
   return;
 }
+
+extern "C" int func_10028182(...);
+extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
+extern void* D_100428D0;
+#pragma optimize("y",on)
+void func_100281C9() { D_100428D0=_imp__EncodePointer(reinterpret_cast<void*>(func_10028182)); }
+#pragma optimize("y",off)

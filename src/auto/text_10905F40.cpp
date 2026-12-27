@@ -1,22 +1,2 @@
 #include "common.h"
-
-class UClass;
-class UObject;
-template <class T> class TArray { public: T *Data; int Num; };
-class UObject {
-public:
-    __declspec(dllimport) static TArray<UObject*> GObjObjects;
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
-};
-struct C {
-    UClass *cls;
-    int Index;
-    void func_10905F40();
-};
-void C::func_10905F40() {
-    do {
-        ++Index;
-    } while (Index < UObject::GObjObjects.Num &&
-             (UObject::GObjObjects.Data[Index] == 0 ||
-              !UObject::GObjObjects.Data[Index]->IsA(cls)));
-}
+class UClass;class UObject;template<class T> class TArray{public:T* Data;int Num,Max;};class UObject{private:static __declspec(dllimport) TArray<UObject*> GObjObjects;friend struct ObjectIterator;};extern "C" int (__thiscall* _imp__UObject_IsA)(const UObject*,UClass*);struct ObjectIterator{UClass* cls;int index;void func_10905F40();};void ObjectIterator::func_10905F40(){int i;UObject* volatile* p;do{++index;i=index;if(i>=UObject::GObjObjects.Num)break;p=UObject::GObjObjects.Data;}while(!p[i]||!_imp__UObject_IsA(p[i],cls));}

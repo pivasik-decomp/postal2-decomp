@@ -26,3 +26,40 @@ void* __fastcall func_1018303C(int* self, void* edx, unsigned int flags) {
   return self;
 }
 
+struct DotExc_10183009 { void* vptr; const char* message; unsigned char owned; };
+extern "C" void __fastcall func_1018309F(void*,void*);
+void __fastcall func_10183061(void*,void*,const char*);
+DotExc_10183009* __fastcall func_10183009(DotExc_10183009* self,void*,const DotExc_10183009* other) {
+    if(self!=other) {
+        reinterpret_cast<void (__thiscall*)(void*)>(&func_1018309F)(self);
+        if(other->owned) reinterpret_cast<void (__thiscall*)(void*,const char*)>(&func_10183061)(self,other->message);
+        else self->message=other->message;
+    }
+    return self;
+}
+
+int func_10183160(const char*);
+char* func_10182661(unsigned int);
+void func_101830FE(char*,unsigned int,const char*);
+void __fastcall func_10183061(void* raw,void*,const char* msg) {
+    unsigned char* self=static_cast<unsigned char*>(raw);
+    if(msg) {
+        unsigned int n=func_10183160(msg)+1;
+        char* dest=func_10182661(n);
+        *reinterpret_cast<char**>(self+4)=dest;
+        if(dest) {
+            func_101830FE(dest,n,msg);
+            self[8]=1;
+        }
+    }
+}
+
+extern "C" void func_10181686(void*);
+#pragma optimize("s",on)
+extern "C" void __fastcall func_1018309F(void* obj,void*) {
+ unsigned char* self=static_cast<unsigned char*>(obj);
+ if(self[8]) func_10181686(*reinterpret_cast<void**>(self+4));
+ *reinterpret_cast<void**>(self+4)=0;
+ self[8]=0;
+}
+#pragma optimize("",on)

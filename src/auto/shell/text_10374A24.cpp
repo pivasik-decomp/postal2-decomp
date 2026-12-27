@@ -13,3 +13,26 @@ void func_10374CF3(void)
   }
   return;
 }
+
+extern "C" unsigned char* func_10373E6C();
+extern "C" void func_10374C34(int,int,unsigned*,int);
+extern "C" void func_10374430(unsigned*,int,int,int,unsigned*,unsigned,int,int);
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+int func_10374D0D(unsigned* ex,int estab,int context,int dispatch,unsigned* info,int depth,int marker,unsigned flags) {
+ unsigned char* tls=func_10373E6C();
+ if(!*reinterpret_cast<int*>(tls+0x3ac) && ex[0]!=0xe06d7363u && ex[0]!=0x80000026u && (info[0]&0x1fffffff)>=0x19930522u && (info[8]&1))return 1;
+ if(ex[1]&0x66) {
+  if(info[1] && !depth)func_10374C34(estab,dispatch,info,-1);
+  return 1;
+ }
+ if(!info[3] && ((info[0]&0x1fffffff)<0x19930521u || !info[7]))return 1;
+ if(ex[0]==0xe06d7363u && ex[4]>=3 && ex[5]>0x19930522u) {
+  typedef int (__cdecl* Handler)(unsigned*,int,int,int,unsigned*,int,int,unsigned int);
+  Handler h=*reinterpret_cast<Handler*>(ex[7]+8);
+  if(h)return h(ex,estab,context,dispatch,info,depth,marker,(unsigned char)flags);
+ }
+ func_10374430(ex,estab,context,dispatch,info,flags,depth,marker);
+ return 1;
+}
+#pragma optimize("",on)

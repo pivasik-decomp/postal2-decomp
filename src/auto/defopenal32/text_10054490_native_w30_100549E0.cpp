@@ -1,0 +1,3 @@
+#include "common.h"
+#include "ghidra.h"
+struct DriverInit30{char pad[0x414];DriverInit30* func_10058870(int);};struct DeviceDriver30{char pad[0x130];DriverInit30* driver;};extern void* func_10061850();extern DeviceDriver30* func_10061870(void*);extern void* func_10066063(unsigned);extern int D_10073434;inline void* operator new(unsigned,void* p){return p;}bool func_100549E0(){bool result=false;DeviceDriver30* d=func_10061870(func_10061850());if(d&&!d->driver){void* p=func_10066063(sizeof(DriverInit30));d->driver=p?((DriverInit30*)p)->func_10058870(D_10073434):0;if(d->driver)result=true;}return result;}

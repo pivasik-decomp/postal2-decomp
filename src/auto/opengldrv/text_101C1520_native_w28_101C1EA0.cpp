@@ -1,0 +1,2 @@
+#include "common.h"
+typedef void (__thiscall *Init)(void*);extern void __fastcall func_101C1EE0(void*);extern void __stdcall func_101B22F0(void*,int,int,Init);struct State{char fields[64];int count;};struct RenderStateList{State states[16];int count;RenderStateList* func_101C1EA0();};RenderStateList* RenderStateList::func_101C1EA0(){State* p=states;for(int i=15;i>=0;--i,++p){func_101B22F0(p,8,8,(Init)func_101C1EE0);p->count=0;}count=0;return this;}

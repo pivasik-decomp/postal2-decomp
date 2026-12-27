@@ -24,3 +24,14 @@ public:
     void *Owner;
     int func_10228110(int Count);
 };
+
+#pragma optimize("s", on)
+int C_10228110::func_10228110(int Count) {
+    int Index = Add(Count, 8);
+    if (GUndo) {
+        GUndo->SaveArray(Owner, this, Index, Count, 1, 8, &D_102021FD, &D_10202577);
+        return Index;
+    }
+    return Index;
+}
+#pragma optimize("", on)

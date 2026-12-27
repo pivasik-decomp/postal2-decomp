@@ -21,3 +21,11 @@ public:
     FString Str;
     void *func_1023D8C0(u32 Flags);
 };
+
+void *C_1023D8C0::func_1023D8C0(u32 Flags) {
+    Str.~FString();
+    if (Flags & 1) {
+        GMalloc->Free(this);
+    }
+    return this;
+}

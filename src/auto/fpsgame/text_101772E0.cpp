@@ -1,2 +1,4 @@
 /* 1 function from 0x101772E0 to 0x10177374, found by Ghidra. */
 #include "common.h"
+
+struct FVector{float X,Y,Z;};struct MovementController{int func_1017B0A0(const FVector&,int,float);};struct NativeObject{char pad[0x28];int value;};struct MovementState{char pad0[0xC];NativeObject* obj;char pad10[0x258];MovementController* controller;char pad26C[0xc];union{unsigned flags;struct{unsigned flagsLow:6;unsigned pending:1;unsigned flagsHigh:25;};};char pad27C[8];FVector primary;char pad290[8];float timer;char pad29C[4];FVector secondary;char pad2AC[0x14c];float tolerance;};void __fastcall func_101772E0(MovementState* self,void*,int,int){MovementController* c=self->controller;if(c && !(0.f>self->timer)){if(self->flags&64){self->pending=!c->func_1017B0A0(self->primary,0,self->tolerance);if(self->flags&64)return;}if(!c->func_1017B0A0(self->secondary,0,self->tolerance))return;}self->obj->value=0;}

@@ -168,17 +168,36 @@ extern "C" void __stdcall __CxxThrowException(void *, void *);
 #pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
 #pragma comment(linker, "/alternatename:___CxxThrowException@8=__CxxThrowException@8")
 void __stdcall func_1000B830(void *, void *);
-void func_1000268B(void) {
-    appUnwindf(D_1000F6AC, D_1000D568);
-    func_1000B830(0, 0);
-}
 float func_100026B0(float x) {
     return x * x;
 }
 #pragma optimize("", on)
 
-void func_100027D4(void) {
-    appUnwindf(D_1000D568, D_1000EF9C);
-    func_1000B830(0, 0);
-    __assume(0);
+
+class USound { __declspec(dllimport) static UClass PrivateStaticClass; public: static __forceinline UClass* StaticClass(){return &PrivateStaticClass;} };
+extern const char D_1000D570[],D_1000D59C[];
+__declspec(dllimport) void appFailAssert(const char*,const char*,int);
+void __fastcall func_10002BD0(void*);
+void* __fastcall func_10002720(void* self) {
+    UClass* cls=USound::StaticClass();
+    *reinterpret_cast<UClass**>(self)=cls;
+    reinterpret_cast<int*>(self)[1]=-1;
+    if(!cls) appFailAssert(D_1000D59C,D_1000D570,0x498);
+    func_10002BD0(self);
+    return self;
 }
+
+#include <xmmintrin.h>
+extern __m128 D_1000F710;
+float func_10002250(float value) {
+ return _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(value),D_1000F710));
+}
+
+extern "C" double __cdecl log(double);
+#pragma intrinsic(log)
+#pragma optimize("s",on)
+#pragma optimize("y",off)
+float func_10002230(float v){return (float)log((double)v);}
+#pragma optimize("",on)
+
+float func_100023B0(float x,float lo,float hi){return x<lo?lo:x<hi?x:hi;}

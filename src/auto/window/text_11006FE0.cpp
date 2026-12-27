@@ -1,2 +1,2 @@
-/* 1 function from 0x11006FE0 to 0x11007061, found by Ghidra. */
 #include "common.h"
+extern __declspec(dllimport) int GUnicodeOS;extern "C" {int (__stdcall *_imp__SendMessageW)(void*,unsigned,unsigned,int);int (__stdcall *_imp__SendMessageA)(void*,unsigned,unsigned,int);};struct R{int l,t,r,b;};struct C{int vt;void* hwnd;R* func_11006FE0(R*,int);};R* C::func_11006FE0(R* out,int i){R r;r.b=0;r.t=0;r.r=0;r.l=0;if(GUnicodeOS)_imp__SendMessageW(hwnd,0x198,i,(int)&r);else _imp__SendMessageA(hwnd,0x198,i,(int)&r);out->l=r.l;out->t=r.t;out->r=r.r;out->b=r.b;return out;}

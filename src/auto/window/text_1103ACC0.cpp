@@ -1,2 +1,3 @@
-/* 1 function from 0x1103ACC0 to 0x1103AD46, found by Ghidra. */
 #include "common.h"
+#include <emmintrin.h>
+typedef void* H;struct Rect{int l,t,r,b;};extern "C"{int (__stdcall *_imp__GetWindowRect)(H,Rect*);int (__stdcall *_imp__MoveWindow)(H,int,int,int,int,int);int (__stdcall *_imp__SetWindowPos)(H,H,int,int,int,int,unsigned);}struct C{int vt;H hwnd;char pad[0xc];C* owner;Rect* D_11001A32(Rect*,const Rect&);void func_1103ACC0(int w,int h,int paint);};void C::func_1103ACC0(int w,int h,int paint){struct Frame{Rect tmp,q,r;};Frame f;_imp__GetWindowRect(hwnd,&f.r);f.q.l=f.r.l;f.q.t=f.r.t;f.q.r=f.r.r;f.q.b=f.r.b;Rect* p=&f.q;if(owner)p=owner->D_11001A32(&f.tmp,f.q);__m128i v=_mm_loadu_si128((const __m128i*)p);int y=_mm_cvtsi128_si32(_mm_srli_si128(v,4));int x=_mm_cvtsi128_si32(v);_imp__MoveWindow(hwnd,x,y,w,h,paint);}

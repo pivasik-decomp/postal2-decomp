@@ -191,16 +191,21 @@ void __cdecl func_10181BB7(void) {
 }
 
 #pragma optimize("s", on)
+extern "C" int (__stdcall* _imp__QueryPerformanceCounter)(void *);
+extern "C" unsigned (__stdcall* _imp__GetCurrentProcessId)(void);
+extern "C" unsigned (__stdcall* _imp__GetCurrentThreadId)(void);
+extern "C" void (__stdcall* _imp__GetSystemTimeAsFileTime)(void *);
 void __cdecl func_101816BE(void) {
     unsigned ft[2] = {0, 0};
-    unsigned cookie = D_1019A070;
-    if (cookie == 0xbb40e64e || (cookie & 0xffff0000) == 0) {
-        GetSystemTimeAsFileTime(ft);
+    unsigned existing = D_1019A070;
+    if (existing == 0xbb40e64e || (existing & 0xffff0000) == 0) {
+        unsigned cookie;
+        _imp__GetSystemTimeAsFileTime(ft);
         cookie = ft[0] ^ ft[1];
-        cookie ^= GetCurrentThreadId();
-        cookie ^= GetCurrentProcessId();
+        cookie ^= _imp__GetCurrentThreadId();
+        cookie ^= _imp__GetCurrentProcessId();
         unsigned perf[2];
-        QueryPerformanceCounter(perf);
+        _imp__QueryPerformanceCounter(perf);
         cookie ^= perf[0] ^ perf[1];
         cookie ^= (unsigned)&cookie;
         if (cookie == 0xbb40e64e)
@@ -210,7 +215,7 @@ void __cdecl func_101816BE(void) {
         D_1019A070 = cookie;
         D_1019A074 = ~cookie;
     } else {
-        D_1019A074 = ~cookie;
+        D_1019A074 = ~existing;
     }
 }
 

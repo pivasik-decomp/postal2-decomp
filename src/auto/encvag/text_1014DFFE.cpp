@@ -162,3 +162,11 @@ struct L16Reflect {int func_1014F133(void*);};
 int __fastcall func_1014D44D(void*);
 void __fastcall func_1014DFFE(void** self,void*,int,int* info){if(info[0]==1){void** state=reinterpret_cast<L16TLS*>(D_1015E060)->func_101541F1(func_10141B31);void* h=self[7];void* menu;if(state[20]==h)menu=func_1014FE71(state[21]);else menu=func_1014FE71(_imp__GetMenu(h));V12_DFFE* item=(V12_DFFE*)func_1014E077(menu,info[2]);if(item)item->notify(info);}else{void* wnd=func_1014EC1F(self[7],info[1],1);if(wnd&&reinterpret_cast<L16Reflect*>(wnd)->func_1014F133(0))return;}func_1014D44D(self);}
 #pragma optimize("", on)
+
+#pragma optimize("s", on)
+extern "C" int (__stdcall *_imp__GetMenuItemCount)(void*);
+extern "C" void* (__stdcall *_imp__GetSubMenu)(void*,int);
+extern "C" unsigned int (__stdcall *_imp__GetMenuItemID)(void*,int);
+void* __stdcall func_1014FE87(void*);
+extern "C" void* __cdecl func_1014E077(void* ptr,unsigned int id){void** menu=static_cast<void**>(ptr);int n=_imp__GetMenuItemCount(menu[1]);for(int i=0;i<n;++i){void* child=func_1014FE71(_imp__GetSubMenu(menu[1],i));if(child){void* found=func_1014E077(child,id);if(found)return found;}else if(_imp__GetMenuItemID(menu[1],i)==id)return func_1014FE87(menu[1]);}return 0;}
+#pragma optimize("", on)

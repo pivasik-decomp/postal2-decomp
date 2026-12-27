@@ -4,19 +4,24 @@
 class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
-    __declspec(dllimport) const wchar_t * __thiscall GetFullName(wchar_t *Str) const;
-    __declspec(dllimport) const wchar_t * __thiscall GetName(void) const;
+    __declspec(dllimport) int IsA(UClass*) const;
+    __declspec(dllimport) const wchar_t* GetName() const;
+    __declspec(dllimport) const wchar_t* GetFullName(wchar_t*) const;
 };
-class UClass : public UObject {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
+class UClass : public UObject {public: __declspec(dllimport) static UClass* StaticClass();};
 class FOutputDevice {
-public:
-    __declspec(dllimport) void __cdecl Logf(const wchar_t *Fmt, ...);
+public: __declspec(dllimport) void Logf(const wchar_t*,...);
 };
 class FOutputDeviceError : public FOutputDevice {};
-__declspec(dllimport) extern FOutputDeviceError *GError;
-extern const wchar_t D_102C23C4[];
-extern const wchar_t D_102C23D0[];
+extern __declspec(dllimport) FOutputDeviceError* GError;
+extern const wchar_t D_102C23C4[],D_102C23D0[];
+UObject* func_102367D0(UObject* object) {
+    const wchar_t* objectName;
+    if(object) {
+        int valid=object->IsA(UClass::StaticClass());
+        if(valid) return object;
+        objectName=object->GetFullName(reinterpret_cast<wchar_t*>(valid));
+    } else objectName=D_102C23C4;
+    GError->Logf(D_102C23D0,objectName,(UClass::StaticClass())->GetName());
+    return object;
+}

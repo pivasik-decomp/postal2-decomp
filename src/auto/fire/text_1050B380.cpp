@@ -45,3 +45,32 @@ int __stdcall func_1050C210(int a0, int a1, int a2) {
     return 1;
 }
 
+void __fastcall func_1050B780(void* obj, void*, unsigned int x,unsigned int y,unsigned char color) {
+    unsigned char* self=static_cast<unsigned char*>(obj);
+    unsigned int sy=*reinterpret_cast<unsigned int*>(self+0xc8)&y;
+    unsigned int sx=*reinterpret_cast<unsigned int*>(self+0xc4)&x;
+    unsigned int index=(sy<<self[0x3b])+sx;
+    unsigned char* texture=*reinterpret_cast<unsigned char**>(self+0xa8);
+    (*reinterpret_cast<unsigned char**>(texture+0x1c))[index]=color;
+}
+
+void __fastcall func_1050B880(void* obj,void*,unsigned int x,unsigned int y,float color) {
+    unsigned char* self=static_cast<unsigned char*>(obj);
+    int c=(int)color;
+    unsigned char* texture=*reinterpret_cast<unsigned char**>(self+0xa8);
+    unsigned char* base=*reinterpret_cast<unsigned char**>(texture+0x1c);
+    base[(y<<self[0x3b])+x]=(unsigned char)c;
+}
+
+class FArray {
+public: void* Data; int ArrayNum,ArrayMax;
+    __declspec(dllimport) void Remove(int Index,int Count,int ElementSize);
+};
+__declspec(dllimport) void appFailAssert(const char*,const char*,int);
+extern const char D_1050E23C[],D_1050F3D4[],D_1050F3E0[],D_1050F3F0[];
+void __fastcall func_1050B380(FArray* self,void*,int index,int count) {
+    if(index<0) appFailAssert(D_1050F3D4,D_1050E23C,0x210);
+    if(index>self->ArrayNum) appFailAssert(D_1050F3E0,D_1050E23C,0x211);
+    if(index+count>self->ArrayNum) appFailAssert(D_1050F3F0,D_1050E23C,0x212);
+    self->Remove(index,count,8);
+}

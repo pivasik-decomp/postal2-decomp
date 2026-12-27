@@ -1,16 +1,24 @@
-/* 2 functions from 0x1021D5D0 to 0x1021D685, found by Ghidra. */
 #include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_102BAF48[];
-extern const wchar_t D_102BD778[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+extern const wchar_t D_102BAF48[], D_102BD778[]; __declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+extern "C" __declspec(noreturn) void __stdcall func_102A1CBA(void*,const void*); extern unsigned char D_102E55CC[];
 
-void func_1021D669(void) {
-    appUnwindf(D_102BAF48, D_102BD778);
-    func_102A1CBA(0, 0);
-    __assume(0);
+void __fastcall func_1021D5D0(unsigned char* self) {
+    try {
+        
+        *reinterpret_cast<unsigned int*>(self+0x1d8) &= ~1u;
+        unsigned int bits = *reinterpret_cast<unsigned int*>(self+0x1d8);
+        bits |= 4u;
+        *reinterpret_cast<unsigned int*>(self+0x1d8) = bits;
+        bits |= 8u;
+        *reinterpret_cast<unsigned int*>(self+0x1d8) = bits;
+        bits |= 2u;
+        *reinterpret_cast<unsigned int*>(self+0x1d8) = bits;
+        bits |= 0x10u;
+        *reinterpret_cast<unsigned int*>(self+0x1d8) = bits;
+        bits |= 0x20u;
+        *reinterpret_cast<unsigned int*>(self+0x1d8) = bits;
+    } catch (wchar_t* error) { wchar_t* temp=error; func_102A1CBA(&temp,D_102E55CC); } catch (...) {
+        appUnwindf(D_102BAF48, D_102BD778);
+        func_102A1CBA(0,0);
+    }
 }
