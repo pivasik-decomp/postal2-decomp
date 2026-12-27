@@ -391,3 +391,37 @@ int* __cdecl func_1014D418() {
  int* t=reinterpret_cast<int*>(D_1015E060.func_101541F1((void*)func_10141B31)); t[17]=_imp__GetMessageTime();unsigned long xy=_imp__GetMessagePos();struct L16XY{int x,y;};L16XY pos;pos.x=(short)xy;pos.y=(short)(xy>>16);*reinterpret_cast<L16XY*>(t+18)=pos;return t+13;
 }
 #pragma optimize("", on)
+
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __stdcall func_1014F160(int h, void* pp);
+struct B4_Obj_3 { int func_1014D44D(); };
+struct B4_P3 { int pad0; int pad1; int h; };
+int __fastcall func_1014DF5E(B4_Obj_3* self, int, int, B4_P3* a) {
+    if (func_1014F160(a->h, &a))
+        return (int)a;
+    return self->func_1014D44D();
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+struct B4_Obj_4 { int func_1014D44D(); };
+struct B4_Target_4 { int func_1014F133(void* p); };
+int __fastcall func_1014DFA8(B4_Obj_4* self, int, int, int a, int) {
+    if (a && ((B4_Target_4*)a)->func_1014F133(&a))
+        return a;
+    return self->func_1014D44D();
+}
+
+int __fastcall func_1014DFD3(B4_Obj_4* self, int, int, int a, int) {
+    if (a && ((B4_Target_4*)a)->func_1014F133(&a))
+        return a;
+    return self->func_1014D44D();
+}
+
+#pragma optimize("", on)
+
