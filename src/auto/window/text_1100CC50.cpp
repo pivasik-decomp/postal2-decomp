@@ -1,6 +1,14 @@
-/* 1 function from 0x1100CC50 to 0x1100CC84, found by Ghidra. */
 #include "common.h"
-
-extern "C" int (__stdcall *_imp__InvalidateRect)(int,int,int);
-extern "C" int (__stdcall *_imp__SendMessageA)(int,int,int,int);
-void __fastcall func_1100CC50(char* self,void*,int value){_imp__SendMessageA(*(int*)(self+4),0xf7,0,value);*(int*)(self+0x88)=value;_imp__InvalidateRect(*(int*)(self+4),0,1);}
+extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hWnd, unsigned int Msg, unsigned int wParam, long lParam);
+extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hWnd, const void* lpRect, int bErase);
+struct WB_1100CC50 {
+    void* vftable;
+    void* hWnd;
+    char pad[0x80];
+    void* hBitmap;
+};
+extern "C" void __fastcall func_1100CC50(WB_1100CC50* self, int, void* hBitmap) {
+    SendMessageA(self->hWnd, 0xF7, 0, (long)hBitmap);
+    self->hBitmap = hBitmap;
+    InvalidateRect(self->hWnd, 0, 1);
+}

@@ -1,14 +1,9 @@
-/* 1 function from 0x1090DF60 to 0x1090DF7E, found by Ghidra. */
-#include "common.h"
 
-extern void __cdecl D_109010F5(int arg, const void *ptr);
-extern char D_109220A8;
-
-class C_1090DF60 {
-public:
-    void func_1090DF60(int arg);
+extern "C" const wchar_t D_109220A8[];
+extern "C" int __cdecl CheckCls_1090DF60(void* p, const wchar_t* Name);
+struct MyW1090DF60 {
+    int IsA(void* p);
 };
-
-void C_1090DF60::func_1090DF60(int arg) {
-    D_109010F5(arg, &D_109220A8);
+int MyW1090DF60::IsA(void* p) {
+    return CheckCls_1090DF60(p, D_109220A8);
 }

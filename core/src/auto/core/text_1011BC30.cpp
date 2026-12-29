@@ -1,2 +1,8 @@
-/* 1 function from 0x1011BC30 to 0x1011BC38, found by Ghidra. */
-#include "common.h"
+typedef unsigned int size_t;
+enum EInternal { EC_InternalConstructor };
+struct UFactory {
+    static void* operator new(const size_t Size, EInternal* Mem);
+};
+void* UFactory::operator new(const size_t Size, EInternal* Mem) {
+    return (void*)Mem;
+}

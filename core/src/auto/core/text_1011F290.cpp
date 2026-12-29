@@ -1,2 +1,11 @@
-/* 1 function from 0x1011F290 to 0x1011F2A5, found by Ghidra. */
-#include "common.h"
+struct UObject {
+    int Pad[10];
+    UObject& operator=(const UObject& Other);
+};
+struct USubsystem : public UObject {
+    USubsystem& operator=(const USubsystem& Other);
+};
+USubsystem& USubsystem::operator=(const USubsystem& Other) {
+    UObject::operator=(Other);
+    return *this;
+}

@@ -1,13 +1,10 @@
-/* 1 function from 0x10902920 to 0x10902941, found by Ghidra. */
-#include "common.h"
 
 class FArray {
 public:
-    int Data;
+    unsigned char* Data; int ArrayNum; int ArrayMax;
     __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-
-extern "C" int func_10902920(int unused, FArray *arr) {
-    int i = arr->Add(1, 0x2c);
-    return arr->Data + i * 0x2c;
+extern "C" void* __cdecl OpNew_2920(unsigned int Size, FArray& Arr) {
+    int Idx = Arr.Add(1, 44);
+    return Arr.Data + Idx * 44;
 }

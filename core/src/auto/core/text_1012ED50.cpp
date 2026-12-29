@@ -1,2 +1,9 @@
-/* 1 function from 0x1012ED50 to 0x1012ED62, found by Ghidra. */
-#include "common.h"
+typedef unsigned int size_t;
+inline void* operator new(size_t, void* P) { return P; }
+struct UTextBufferFactory {
+    UTextBufferFactory();
+    static void InternalConstructor(void* X);
+};
+void UTextBufferFactory::InternalConstructor(void* X) {
+    new(X) UTextBufferFactory();
+}

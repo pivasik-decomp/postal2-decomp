@@ -1,2 +1,4 @@
-/* 1 function from 0x10139C60 to 0x10139C7C, found by Ghidra. */
-#include "common.h"
+extern "C" double cos(double);
+extern "C" double appCos(double Value) {
+    return cos(Value);
+}

@@ -1,5 +1,37 @@
-/* 1 function from 0x10226000 to 0x1022607F, found by Ghidra. */
-#include "common.h"
-
-class FString{public:int v[3];__declspec(dllimport) FString(const wchar_t*);__declspec(dllimport) FString(const FString&);__declspec(dllimport) FString& operator=(const FString&);__declspec(dllimport) int operator==(const FString&)const;__declspec(dllimport) int operator==(const wchar_t*)const;__declspec(dllimport) const wchar_t* operator*()const;};
-struct Pair{int next;FString key,value;};struct Map{Pair* data;int num,max;int* hash;int count;void D_10202428(int,int);void D_1020151E();int func_10226000(const wchar_t*);};int Map::func_10226000(const wchar_t* name){int n=0;for(int i=num-1;i>=0;--i){if(data[i].key==name){D_10202428(i,1);++n;}}if(n){int desired=num*2+8;int c=count;if(c>desired){do{c/=2;}while(c>desired);count=c;}D_1020151E();}return n;}
+struct __declspec(dllimport) FS_6000 {
+    char Pad[12];
+    int operator==(const wchar_t* S) const;
+};
+struct Pair_6000 {
+    int HashNext;
+    FS_6000 Key;
+    char Val[12];
+};
+struct Map_6000 {
+    Pair_6000* Data;
+    int ArrayNum;
+    int ArrayMax;
+    int* Hash;
+    int HashCount;
+    void RemovePair(int i, int Count);
+    void Rehash();
+    int Remove(const wchar_t* Key);
+};
+int Map_6000::Remove(const wchar_t* Key) {
+    int Count = 0;
+    for (int i = ArrayNum - 1; i >= 0; --i) {
+        if (Data[i].Key == Key) {
+            RemovePair(i, 1);
+            ++Count;
+        }
+    }
+    if (Count) {
+        int Relax = 2 * ArrayNum + 8;
+        if (HashCount > Relax) {
+            while (HashCount > Relax)
+                HashCount /= 2;
+        }
+        Rehash();
+    }
+    return Count;
+}

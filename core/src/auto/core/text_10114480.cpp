@@ -1,2 +1,1 @@
-/* 1 function from 0x10114480 to 0x10114483, found by Ghidra. */
-#include "common.h"
+struct FQuat { float X,Y,Z,W; FQuat(); }; FQuat::FQuat() {}

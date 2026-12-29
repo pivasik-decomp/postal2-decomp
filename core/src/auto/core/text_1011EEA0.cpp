@@ -1,2 +1,11 @@
-/* 1 function from 0x1011EEA0 to 0x1011EEB5, found by Ghidra. */
-#include "common.h"
+struct UProperty {
+    int Pad[10];
+    UProperty& operator=(const UProperty& Other);
+};
+struct UNameProperty : public UProperty {
+    UNameProperty& operator=(const UNameProperty& Other);
+};
+UNameProperty& UNameProperty::operator=(const UNameProperty& Other) {
+    UProperty::operator=(Other);
+    return *this;
+}

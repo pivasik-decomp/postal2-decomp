@@ -1,2 +1,8 @@
-/* 1 function from 0x1011D9C0 to 0x1011D9DA, found by Ghidra. */
-#include "common.h"
+struct Raw12 { int A, B, C; };
+struct FMemMark : public Raw12 {
+    FMemMark& operator=(const FMemMark& Other);
+};
+FMemMark& FMemMark::operator=(const FMemMark& Other) {
+    Raw12::operator=(Other);
+    return *this;
+}

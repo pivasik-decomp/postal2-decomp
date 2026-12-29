@@ -1,8 +1,9 @@
-/* 1 function from 0x1103AD70 to 0x1103AD9D, found by Ghidra. */
 #include "common.h"
-
-extern __declspec(dllimport) int GUnicodeOS;
-extern "C" int (__stdcall *_imp__LoadCursorW)(int,int);
-extern "C" int (__stdcall *_imp__LoadCursorA)(int,int);
-extern "C" int (__stdcall *_imp__SetCursor)(int);
-void func_1103AD70(){if(GUnicodeOS)_imp__SetCursor(_imp__LoadCursorW(0,0x7f02));else _imp__SetCursor(_imp__LoadCursorA(0,0x7f02));}
+extern "C" __declspec(dllimport) void* __stdcall LoadCursorW(void* hInstance, const wchar_t* lpCursorName);
+extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* hInstance, const char* lpCursorName);
+extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* hCursor);
+__declspec(dllimport) extern int GUnicodeOS;
+extern "C" void __cdecl func_1103AD70() {
+    SetCursor(GUnicodeOS ? LoadCursorW(0, (const wchar_t*)0x7F02)
+                         : LoadCursorA(0, (const char*)0x7F02));
+}

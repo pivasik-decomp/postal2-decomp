@@ -1,2 +1,8 @@
-/* 1 function from 0x10131570 to 0x10131597, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FRange {
+    float Min, Max;
+    INT IsZero() const;
+};
+INT FRange::IsZero() const {
+    return Min == 0.f && Max == 0.f;
+}

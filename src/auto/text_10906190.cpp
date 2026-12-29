@@ -1,13 +1,18 @@
-/* 1 function from 0x10906190 to 0x109061CB, found by Ghidra. */
-#include "common.h"
 
-class FMalloc { public: virtual void* Malloc(unsigned, const wchar_t*)=0; virtual void* Realloc(void*,unsigned,const wchar_t*)=0; virtual void Free(void*)=0; };
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned int, const wchar_t*) = 0;
+    virtual void* Realloc(void*, unsigned int, const wchar_t*) = 0;
+    virtual void Free(void*) = 0;
+};
 extern __declspec(dllimport) FMalloc* GMalloc;
-class C { public: void D_109015D7(); void* func_10906190(unsigned flags); };
-#pragma optimize("",off)
-void* C::func_10906190(unsigned flags) {
-    D_109015D7();
-    if(flags&1) GMalloc->Free(this);
+struct S6190 {
+    void Dtor();
+    void* ScalarDeletingDtor(unsigned int Flags);
+};
+void* S6190::ScalarDeletingDtor(unsigned int Flags) {
+    Dtor();
+    if (Flags & 1)
+        GMalloc->Free(this);
     return this;
 }
-#pragma optimize("",on)

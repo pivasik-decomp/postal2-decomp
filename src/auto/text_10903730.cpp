@@ -1,20 +1,13 @@
-/* 1 function from 0x10903730 to 0x1090374D, found by Ghidra. */
-#include "common.h"
 
 class UClass;
 class UCombiner {
 public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+    __declspec(dllimport) static UClass* StaticClass();
 };
-struct Inner {
-    void D_10901569(int arg);
+struct W10903730 {
+    void Init(UClass* C);
+    W10903730();
 };
-class C_10903730 {
-public:
-    C_10903730 *func_10903730(void);
-};
-
-C_10903730 *C_10903730::func_10903730(void) {
-    ((Inner *)this)->D_10901569((int)UCombiner::StaticClass());
-    return this;
+W10903730::W10903730() {
+    Init(UCombiner::StaticClass());
 }

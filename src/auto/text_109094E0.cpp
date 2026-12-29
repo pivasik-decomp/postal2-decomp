@@ -1,10 +1,24 @@
-/* 1 function from 0x109094E0 to 0x10909541, found by Ghidra. */
-#include "common.h"
 
-#pragma optimize("",off)
-struct E{void D_109011F4();};
-class FArray{public:__declspec(dllimport) void Empty(int,int);};
-extern "C" int D_10901046();
-struct Arr{void* data;int num,max;E* D_1090138E(int,int);void func_109094E0(int slack);};
-void Arr::func_109094E0(int slack){if(D_10901046()){if(0){}else{for(int i=0;i<num;++i)D_1090138E(i,0)->D_109011F4();}}((FArray*)this)->Empty(28,slack);}
-#pragma optimize("",on)
+class FArray {
+public:
+    void* Data; int ArrayNum; int ArrayMax;
+    __declspec(dllimport) void Empty(int ElementSize, int Slack = 0);
+};
+extern "C" int __cdecl NeedsDtor_94E0();
+struct Elem94E0 {
+    char Pad[28];
+    void Destruct(int Flag);
+};
+struct TArr94E0 : public FArray {
+    Elem94E0* Get(int i);
+    void Empty(int Slack = 0);
+};
+void TArr94E0::Empty(int Slack) {
+    if (NeedsDtor_94E0()) {
+        if (0) {} else {
+            for (int i = 0; i < ArrayNum; i++)
+                Get(i)->Destruct(0);
+        }
+    }
+    FArray::Empty(28, Slack);
+}

@@ -1,3 +1,21 @@
-#include "common.h"
-#include "ghidra.h"
-struct AudioParam100606D0{unsigned dirty;char pad1[80];unsigned value;char pad2[152];unsigned work; int func_100606D0(unsigned,unsigned char);};int AudioParam100606D0::func_100606D0(unsigned v,unsigned char clamp){if(v&~7u){if(clamp){v&=7;goto valid;}else goto invalid;}valid:if(value!=v){work=v;value=v;dirty|=4096;}return 0;invalid:return (int)0x80070057u;}
+__forceinline int ClampFlags(int* v, int mask, unsigned char clamp) {
+    if (*v & ~mask) { if (!clamp) return 0x80070057; *v &= mask; }
+    return 0;
+}
+struct S {
+    int f0;
+    char pad_4[0x50];
+    int f_val;
+    char pad_58[0x98];
+    int f_extra;
+    int func_100606D0(int val, unsigned char clamp);
+};
+int S::func_100606D0(int val, unsigned char clamp) {
+    if (ClampFlags(&val, 7, clamp) < 0) return 0x80070057;
+    if (f_val != val) {
+        f_extra = val;
+        f_val = val;
+        f0 |= 0x1000;
+    }
+    return 0;
+}

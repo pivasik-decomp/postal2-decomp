@@ -1,5 +1,8 @@
-/* 1 function from 0x10297FD0 to 0x10298014, found by Ghidra. */
-#include "common.h"
 
-#include "common.h"
-struct BspNodeView{unsigned char pad[0x6e];unsigned char count,flags;int func_10297FD0(int,int,unsigned char)const;};int BspNodeView::func_10297FD0(int front,int back,unsigned char mask)const{if(front){return back||(count>0 && !(flags&(mask|0x21)));}else{return back&&(count<=0||(flags&(mask|0x21)));}}
+struct S { char pad[0x6E]; unsigned char f6e; unsigned char f6f; };
+extern "C" int __fastcall func_10297FD0(S* self, int, int a, int b, unsigned int c) {
+    if (a)
+        return b || (self->f6e > 0 && !(self->f6f & (unsigned char)(c | 0x21)));
+    else
+        return b && (self->f6e <= 0 || (self->f6f & (unsigned char)(c | 0x21)));
+}

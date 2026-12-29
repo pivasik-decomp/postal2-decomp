@@ -1,2 +1,8 @@
-/* 1 function from 0x1011FDE0 to 0x1011FE0B, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FVertexHit {
+    INT iSurf, iVertex, iIndex;
+    INT operator!=(const FVertexHit& V) const;
+};
+INT FVertexHit::operator!=(const FVertexHit& V) const {
+    return iSurf != V.iSurf || iVertex != V.iVertex || iIndex != V.iIndex;
+}

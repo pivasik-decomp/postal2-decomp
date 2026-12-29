@@ -1,2 +1,3 @@
-/* 1 function from 0x1012D190 to 0x1012D1C7, found by Ghidra. */
-#include "common.h"
+static inline float MaxF(float A, float B) { return A >= B ? A : B; }
+struct FVector { float X, Y, Z; float GetMax() const; };
+float FVector::GetMax() const { return MaxF(MaxF(X, Y), Z); }

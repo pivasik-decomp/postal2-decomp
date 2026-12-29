@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern "C" __declspec(dllimport) void* __stdcall SetCursor(void*);
+extern "C" void* (__stdcall* _imp__SetCursor)(void*);
 struct C {
     void *field0;
     void* func_1102C070();
 };
 void* C::func_1102C070() {
-    return SetCursor(field0);
+    return _imp__SetCursor(field0);
 }

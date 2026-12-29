@@ -1,2 +1,6 @@
-/* 1 function from 0x10114950 to 0x10114970, found by Ghidra. */
-#include "common.h"
+struct FVector { float X, Y, Z; };
+struct FSphere : public FVector {
+    float W;
+    FSphere(const FSphere& Other);
+};
+FSphere::FSphere(const FSphere& Other) : FVector(Other), W(Other.W) {}

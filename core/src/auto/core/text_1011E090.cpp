@@ -1,2 +1,8 @@
-/* 1 function from 0x1011E090 to 0x1011E0A4, found by Ghidra. */
-#include "common.h"
+struct Raw16 { int A, B, C, D; };
+struct FSphere : public Raw16 {
+    FSphere& operator=(const FSphere& Other);
+};
+FSphere& FSphere::operator=(const FSphere& Other) {
+    Raw16::operator=(Other);
+    return *this;
+}

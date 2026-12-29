@@ -1,6 +1,10 @@
-/* 1 function from 0x1029BD20 to 0x1029BD42, found by Ghidra. */
 #include "common.h"
-
-extern "C" void D_1020214E();
-struct A{void D_102012A8(void*);A* func_1029BD20(A* other);};
-A* A::func_1029BD20(A* other){if(this!=other)D_102012A8(reinterpret_cast<void* (__stdcall*)(A*)>(&D_1020214E)(other));return this;}
+struct S_1029BD20 {
+    int f1_1029BD20(const S_1029BD20& a);
+    void f2_1029BD20(int a);
+};
+extern "C" S_1029BD20* __fastcall func_1029BD20(S_1029BD20* self, int, const S_1029BD20* a) {
+    if (self != a)
+        self->f2_1029BD20(self->f1_1029BD20(*a));
+    return self;
+}

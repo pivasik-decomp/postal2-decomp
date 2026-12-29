@@ -1,2 +1,10 @@
-/* 1 function from 0x10012E30 to 0x10012E44, found by Ghidra. */
-#include "common.h"
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+__declspec(dllimport) extern FMalloc* GMalloc;
+extern "C" void __cdecl func_10012E30(void* Original) {
+    GMalloc->Free(Original);
+}

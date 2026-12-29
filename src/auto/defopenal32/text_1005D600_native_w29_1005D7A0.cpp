@@ -1,2 +1,20 @@
-#include "common.h"
-struct AudioHolder29{void func_1005CD00(int,int,int*,int);};struct AudioState1005D7A0{char a[8];int type;AudioHolder29* holder;char b[0x248];unsigned dirty;char c[4];int value;int func_1005D7F0();int func_1005D7A0();};int AudioState1005D7A0::func_1005D7A0(){if(type==1){int temp;AudioHolder29* p=holder;int v=value;temp=0;p->func_1005CD00(9,32,&temp,v);}dirty|=0x80000000u;return func_1005D7F0();}
+struct Sub { int func_1005CD00(int a, int b, int* c, int d); };
+struct S {
+    char pad00[0x8];
+    int f08;
+    Sub* f0c;
+    char pad10[0x248];
+    int f258;
+    int f25c;
+    int f260;
+    void func_1005D7F0();
+    void func_1005D7A0();
+};
+void S::func_1005D7A0() {
+    if (f08 == 1) {
+        int tmp = 0;
+        f0c->func_1005CD00(9, 0x20, &tmp, f260);
+    }
+    f258 |= 0x80000000;
+    func_1005D7F0();
+}

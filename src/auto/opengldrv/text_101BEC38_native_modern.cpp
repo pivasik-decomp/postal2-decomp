@@ -1,6 +1,41 @@
-#include "common.h"
 
-#pragma optimize("y",off)
-class GLTextureIface {public:virtual void Slot0()=0; virtual void Slot1()=0; virtual void Slot2()=0; virtual void Slot3()=0; virtual void Slot4()=0; virtual void Slot5()=0;virtual int Check()=0;virtual void Slot7()=0; virtual void Slot8()=0; virtual void Slot9()=0; virtual void Slot10()=0;virtual void Action(int,int,int)=0;};
-void __fastcall func_101BFA80(void*,void*,char* data){if(!data)return;char* outer=*reinterpret_cast<char**>(data+0x30);if(!outer)return;char* node=*reinterpret_cast<char**>(outer+0x490);if(!node)return;node=*reinterpret_cast<char**>(node+0x2d4);if(!node)return;void* iface=*reinterpret_cast<void**>(node+0x28);if(!iface)return;if(!reinterpret_cast<GLTextureIface*>(iface)->Check())return;outer=*reinterpret_cast<char**>(data+0x30);iface=*reinterpret_cast<void**>(node+0x28);char* owner=*reinterpret_cast<char**>(outer+0x490);reinterpret_cast<GLTextureIface*>(iface)->Action(0,*reinterpret_cast<int*>(owner+0x2d8),*reinterpret_cast<int*>(owner+0x2dc));}
-#pragma optimize("y",on)
+struct V_101BFA80 {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v3(); virtual void v4(); virtual void v5();
+    virtual int v6();
+    virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10();
+    virtual void v11(int, int, int);
+};
+struct D_101BFA80 {
+    char pad[0x28];
+    V_101BFA80* p28;
+};
+struct C_101BFA80 {
+    char pad[0x2d4];
+    D_101BFA80* p2d4;
+    int f2d8;
+    int f2dc;
+};
+struct B_101BFA80 {
+    char pad[0x490];
+    C_101BFA80* p490;
+};
+struct A_101BFA80 {
+    char pad[0x30];
+    B_101BFA80* p30;
+};
+struct S_101BFA80 {
+    void func_101BFA80(A_101BFA80* a);
+};
+void S_101BFA80::func_101BFA80(A_101BFA80* a) {
+    if (a && a->p30) {
+        C_101BFA80* c = a->p30->p490;
+        if (c) {
+            D_101BFA80* d = c->p2d4;
+            if (d && d->p28 && d->p28->v6()) {
+                d->p28->v11(0, a->p30->p490->f2d8, a->p30->p490->f2dc);
+            }
+        }
+    }
+}

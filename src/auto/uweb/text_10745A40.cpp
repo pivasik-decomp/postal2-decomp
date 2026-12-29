@@ -8,11 +8,10 @@ public:
     virtual void Free(void *Original) = 0;
 };
 __declspec(dllimport) extern FMalloc *GMalloc;
-extern "C" __declspec(dllimport) void __fastcall __imp___1FString__QAE_XZ(void* self);
-
+class FString { public: __declspec(dllimport) ~FString(); };
 #pragma optimize("s", on)
 void* __fastcall func_10745A40(void* self, void* edx, unsigned int flags) {
-    __imp___1FString__QAE_XZ(self);
+    ((FString*)(self))->~FString();
     if (flags & 1) {
         GMalloc->Free(self);
     }

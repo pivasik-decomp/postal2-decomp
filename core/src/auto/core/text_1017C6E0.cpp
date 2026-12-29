@@ -1,2 +1,11 @@
-/* 1 function from 0x1017C6E0 to 0x1017C6F7, found by Ghidra. */
-#include "common.h"
+struct FScriptDelegate {
+    void* Object;
+    int FunctionName;
+};
+struct UObject;
+struct UDelegateProperty {
+    void CopySingleValue(void* Dest, void* Src, UObject* SuperObject) const;
+};
+void UDelegateProperty::CopySingleValue(void* Dest, void* Src, UObject* SuperObject) const {
+    *(FScriptDelegate*)Dest = *(FScriptDelegate*)Src;
+}

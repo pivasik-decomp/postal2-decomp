@@ -1,17 +1,11 @@
-#include "common.h"
-
-extern "C" char D_10923CF4[];
 
 class FFileManager {
 public:
-    void* vptr;
     __declspec(dllimport) FFileManager();
+    virtual void v0();
 };
-
-struct func_10903DF0 : FFileManager {
-    func_10903DF0();
+class MyFMG3DF0 : public FFileManager {
+public:
+    MyFMG3DF0();
 };
-
-func_10903DF0::func_10903DF0() {
-    vptr = D_10923CF4;
-}
+MyFMG3DF0::MyFMG3DF0() {}

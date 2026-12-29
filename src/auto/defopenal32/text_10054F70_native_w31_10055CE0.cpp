@@ -1,4 +1,29 @@
-#include "common.h"
-#include "ghidra.h"
-extern "C" void* func_10061850();extern "C" void func_10060FC0(void*);extern "C" void func_10060FD0(void*);extern "C" void func_100557B0(int);
-struct Context31{float coords[12];float gain;};void func_10055CE0(int property,float* out){Context31* c=(Context31*)func_10061850();if(c){func_10060FC0(c);if(out){switch(property){default:func_100557B0(0xa002);break;case 0x100a:*out=c->gain;break;}}else func_100557B0(0xa003);func_10060FD0(c);}else func_100557B0(0xa004);}
+
+struct Ctx_10055CE0 { char pad[0x30]; int f30; };
+extern "C" {
+    Ctx_10055CE0* get_ctx();
+    void lock_ctx(Ctx_10055CE0*);
+    void unlock_ctx(Ctx_10055CE0*);
+    void set_err(int);
+    void func_10055CE0(int param, int* val) {
+        Ctx_10055CE0* ctx = get_ctx();
+        if (ctx) {
+            lock_ctx(ctx);
+            if (val) {
+                switch (param) {
+                case 0x100a:
+                    *val = ctx->f30;
+                    break;
+                default:
+                    set_err(0xa002);
+                    break;
+                }
+            } else {
+                set_err(0xa003);
+            }
+            unlock_ctx(ctx);
+        } else {
+            set_err(0xa004);
+        }
+    }
+}

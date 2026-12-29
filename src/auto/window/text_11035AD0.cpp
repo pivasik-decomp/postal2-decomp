@@ -1,28 +1,23 @@
 /* 1 function from 0x11035AD0 to 0x11035B01, found by Ghidra. */
 #include "common.h"
 
-extern "C" int D_1105C0C4;
-extern "C" int D_1104DAFC;
-extern "C" void __stdcall func_1103DB1C(void*, void*);
+struct Sub_35AD0 {
+    void* pad[0x3A];
+    virtual void vf_E8(int);
+};
 
-extern "C" __declspec(naked) void __fastcall func_11035AD0(void* self, int edx, int code) {
-    __asm {
-        push ebp
-        mov ebp, esp
-        mov edx, [ebp+8]
-        cmp dx, 3
-        jne short do_throw
-        pop ebp
-        ret 4
-    do_throw:
-        mov ecx, [ecx+0x4c]
-        push edx
-        mov eax, [ecx]
-        call dword ptr [eax+0xe8]
-        push offset D_1105C0C4
-        lea eax, [ebp+8]
-        mov dword ptr [ebp+8], offset D_1104DAFC
-        push eax
-        call func_1103DB1C
+extern "C" int D_1104DAFC;
+
+class Obj_11035AD0 {
+public:
+    unsigned char pad[0x4C];
+    Sub_35AD0* f4C;
+    void func_11035AD0(int code);
+};
+
+void Obj_11035AD0::func_11035AD0(int code) {
+    if ((short)code != 3) {
+        f4C->vf_E8(code);
+        throw (const wchar_t*)&D_1104DAFC;
     }
 }

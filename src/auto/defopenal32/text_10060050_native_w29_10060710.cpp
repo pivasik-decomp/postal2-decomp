@@ -1,3 +1,27 @@
-#include "common.h"
-#include "ghidra.h"
-struct ParamBlock10060710{int p00;int p04;int p08;int p0c;float p10;int p14;float p18;int p1c;float p20;float p24;int p28;float p2c;int p30;};struct AudioDispatch10060710{unsigned dirty;int func_10060810(int,int);int func_10060880(int,int);int func_100608D0(int,int);int func_10060930(int,int);int func_10060980(float,int);int func_100609E0(int,int);int func_10060A30(float,int);int func_10060A90(int,int);int func_10060AE0(float,int);int func_10060B40(float,int);int func_10060BA0(int,int);int func_10060C00(float,int);int func_10060C60(int,int);int func_10060710(const ParamBlock10060710*);};int AudioDispatch10060710::func_10060710(const ParamBlock10060710* p){int result;result=func_10060810(p->p00,0);if(result<0)goto done;result=func_10060880(p->p04,0);if(result<0)goto done;result=func_100608D0(p->p08,0);if(result<0)goto done;result=func_10060930(p->p0c,0);if(result<0)goto done;result=func_10060980(p->p10,0);if(result<0)goto done;result=func_100609E0(p->p14,0);if(result<0)goto done;result=func_10060A30(p->p18,0);if(result<0)goto done;result=func_10060A90(p->p1c,0);if(result<0)goto done;result=func_10060AE0(p->p20,0);if(result<0)goto done;result=func_10060B40(p->p24,0);if(result<0)goto done;result=func_10060BA0(p->p28,0);if(result<0)goto done;result=func_10060C00(p->p2c,0);if(result<0)goto done;result=func_10060C60(p->p30,0);done:return result;}
+
+struct P_10060710 {
+    int f00, f04, f08, f0c, f10, f14, f18, f1c, f20, f24, f28, f2c, f30;
+};
+struct S_10060710 {
+    int m00(int, int); int m04(int, int); int m08(int, int); int m0c(int, int);
+    int m10(int, int); int m14(int, int); int m18(int, int); int m1c(int, int);
+    int m20(int, int); int m24(int, int); int m28(int, int); int m2c(int, int);
+    int m30(int, int);
+    int func_10060710(P_10060710* p);
+};
+int S_10060710::func_10060710(P_10060710* p) {
+    int hr;
+    if ((hr = m00(p->f00, 0)) < 0) return hr;
+    if ((hr = m04(p->f04, 0)) < 0) return hr;
+    if ((hr = m08(p->f08, 0)) < 0) return hr;
+    if ((hr = m0c(p->f0c, 0)) < 0) return hr;
+    if ((hr = m10(p->f10, 0)) < 0) return hr;
+    if ((hr = m14(p->f14, 0)) < 0) return hr;
+    if ((hr = m18(p->f18, 0)) < 0) return hr;
+    if ((hr = m1c(p->f1c, 0)) < 0) return hr;
+    if ((hr = m20(p->f20, 0)) < 0) return hr;
+    if ((hr = m24(p->f24, 0)) < 0) return hr;
+    if ((hr = m28(p->f28, 0)) < 0) return hr;
+    if ((hr = m2c(p->f2c, 0)) < 0) return hr;
+    return m30(p->f30, 0);
+}

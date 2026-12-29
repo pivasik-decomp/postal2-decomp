@@ -1,11 +1,6 @@
-/* 1 function from 0x102120F0 to 0x1021210E, found by Ghidra. */
 #include "common.h"
-#include "ghidra.h"
-
-void __stdcall func_102120F0(undefined4 *param_1)
-{
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  return;
+struct FV_102120F0 { int X, Y, Z; };
+extern "C" FV_102120F0* __stdcall func_102120F0(FV_102120F0* out) {
+    out->X = 0; out->Y = 0; out->Z = 0;
+    return out;
 }

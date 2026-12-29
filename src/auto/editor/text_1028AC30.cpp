@@ -1,4 +1,12 @@
-/* 1 function from 0x1028AC30 to 0x1028AC63, found by Ghidra. */
 #include "common.h"
-
-struct TokenText{int unknown[5];int kind;char pad[12];wchar_t text[80];};__declspec(dllimport) int appStricmp(const wchar_t*,const wchar_t*);int __fastcall func_1028AC30(TokenText* self,void*,const wchar_t* cmp){if(self->kind==1||self->kind==2){if(!appStricmp(self->text,cmp))return 1;}return 0;}
+__declspec(dllimport) int __cdecl appStricmp(const wchar_t* s1, const wchar_t* s2);
+struct S_1028AC30 {
+    char pad1[0x14];
+    int Type;
+    char pad2[0x0c];
+    wchar_t Name[1];
+};
+extern "C" int __fastcall func_1028AC30(S_1028AC30* self, int, const wchar_t* s) {
+    int t = self->Type;
+    return (t == 1 || t == 2) && appStricmp(self->Name, s) == 0;
+}

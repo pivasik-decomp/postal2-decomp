@@ -1,18 +1,13 @@
-/* 1 function from 0x109028F0 to 0x10902914, found by Ghidra. */
-#include "common.h"
 
 class FArray {
 public:
-    int Data;
+    void* Data; int ArrayNum; int ArrayMax;
     __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-struct Inner {
-    int D_1090138E(int x);
+struct TArr28F0 : public FArray {
+    void* Get(int i);
 };
-
-#pragma optimize("", off)
-int func_109028F0(int unused, FArray *arr) {
-    int i = arr->Add(1, 0x1c);
-    return ((Inner *)arr)->D_1090138E(i);
+extern "C" void* __cdecl OpNew28F0(unsigned int Size, TArr28F0& Arr) {
+    int Idx = Arr.Add(1, 28);
+    return Arr.Get(Idx);
 }
-#pragma optimize("", on)

@@ -1,2 +1,13 @@
-/* 1 function from 0x10181E00 to 0x10181E19, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct UPackageMap;
+struct FArchive {
+    virtual ~FArchive();
+    virtual FArchive& ByteOrderSerialize(void* V, INT Length);
+};
+struct UIntProperty {
+    INT NetSerializeItem(FArchive& Ar, UPackageMap* Map, void* Data) const;
+};
+INT UIntProperty::NetSerializeItem(FArchive& Ar, UPackageMap* Map, void* Data) const {
+    Ar.ByteOrderSerialize(Data, 4);
+    return 1;
+}

@@ -1,22 +1,12 @@
-#include "common.h"
-#include "ghidra.h"
-struct GenericSource30;
-struct ParamDriver30 {
- int func_10059360(unsigned,void*,unsigned,int*);
- int func_10059890(unsigned,void*,unsigned,int*);
- int func_10058B70(unsigned,void*,int*);
- int func_1005F770(unsigned,void*,unsigned,int*);
- int func_1005F0C0(unsigned,void*,unsigned,int*,int);
- int func_1005FAC0(unsigned,void*,unsigned,int*);
- int func_1005EA10(unsigned,void*,int*);
- int func_1005E9A0(unsigned,int*);
- void func_1005D790();
-};
-struct Device30 {char a[0x130];ParamDriver30* driver;};
-struct Context30 {char a[0xcf0];ParamDriver30* driver;};
-extern void* func_10061850();
-extern Device30* func_10061870(void*);
-extern bool func_10056830(Context30*);
-extern void func_10054F70(int,int);
-extern "C" void func_10066071(void*);
-extern int D_10073434;bool func_10054D00(Context30* c){if(func_10056830(c)&&c->driver){ParamDriver30* d=c->driver;d->func_1005D790();func_10066071(d);c->driver=0;}return true;}
+extern "C" { char __cdecl func_10056830(void* ctx); void __cdecl func_10066071(void* p); }
+struct Obj { void func_1005D790(); };
+struct Ctx { char pad[0xCF0]; Obj* obj; };
+extern "C" char __cdecl func_10054D00(Ctx* ctx) {
+    if (func_10056830(ctx) && ctx->obj) {
+        Obj* p = ctx->obj;
+        p->func_1005D790();
+        func_10066071(p);
+        ctx->obj = 0;
+    }
+    return 1;
+}

@@ -1,21 +1,30 @@
-/* 1 function from 0x11011640 to 0x110116F9, found by Ghidra. */
-#include "common.h"
-
-extern "C" int _D_11075C34;
-extern "C" int _D_1104DB9C;
-extern "C" int _D_1104B7D8;
-extern "C" void _D_11001505();
-void* __fastcall func_11011640(int* self, void* edx, int a0, int a1, int a2, int a3, int a4, int a5) {
-  reinterpret_cast<void (__thiscall*)(void*,int,int,int)>(&_D_11001505)(self,a0,a1,a5 ? a5 : _D_11075C34);
-  *reinterpret_cast<volatile int*>(self) = (int)&_D_1104DB9C;
-  self[0x11] = a3;
-  self[0x12] = a4;
-  self[0x10] = (int)&_D_1104B7D8;
-  self[0x13] = (int)&_D_1104B7D8; self[0x14] = 0; self[0x15] = 0;
-  self[0x16] = (int)&_D_1104B7D8; self[0x17] = 0; self[0x18] = 0;
-  self[0x19] = (int)&_D_1104B7D8; self[0x1a] = 0; self[0x1b] = 0;
-  self[0x1c] = (int)&_D_1104B7D8; self[0x1d] = 0; self[0x1e] = 0;
-  self[0x1f] = (int)&_D_1104B7D8; self[0x20] = 0; self[0x21] = 0;
-  self[0x23] = 0;
-  return self;
+typedef long (__stdcall *WNDPROC)(void*, unsigned, unsigned, long);
+extern "C" {
+    extern WNDPROC D_11075C34;
+    extern void* D_1104B7D8[];
+}
+struct WW_1640;
+struct FD_1640 {
+    void* V; void* Obj; void* Func;
+    FD_1640() : V(D_1104B7D8), Obj(0), Func(0) {}
+    FD_1640(const FD_1640& o) : V(D_1104B7D8), Obj(o.Obj), Func(o.Func) {}
+};
+struct WC_1640 {
+    char Pad[60];
+    WC_1640(WW_1640* InOwner, int InId, WNDPROC InSuperProc);
+    virtual void V0() {}
+};
+struct WB_1640 : WC_1640 {
+    FD_1640 ClickDelegate;
+    FD_1640 D1, D2, D3, D4, D5;
+    int Extra0;
+    int Extra1;
+    WB_1640(WW_1640* InOwner, int InId, FD_1640 InClicked, WNDPROC InSuperProc);
+    virtual void V0();
+};
+WB_1640::WB_1640(WW_1640* InOwner, int InId, FD_1640 InClicked, WNDPROC InSuperProc)
+    : WC_1640(InOwner, InId, InSuperProc ? InSuperProc : D_11075C34)
+    , ClickDelegate(InClicked)
+    , Extra1(0)
+{
 }

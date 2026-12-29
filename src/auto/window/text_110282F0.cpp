@@ -1,9 +1,15 @@
-/* 1 function from 0x110282F0 to 0x11028327, found by Ghidra. */
-#include "common.h"
-
-extern int D_11052164,D_11075C28,D_11075C58;
-struct P8{u32 a[2];};struct P16{u32 a[4];};
-struct W{void D_11001505(int,int,int);W* func_110282F0(int first,int second,int third);};
-W* W::func_110282F0(int first,int second,int third){int d=third?third:D_11075C28;int fallback=*reinterpret_cast<volatile int*>(&D_11075C58);D_11001505(first,second,d?d:fallback);
-*(u32*)((char*)this+0)=(int)&D_11052164;
-return this;}
+typedef long (__stdcall *WNDPROC)(void*, unsigned, unsigned, long);
+extern "C" { extern WNDPROC D_11075C28; extern WNDPROC D_11075C58; }
+struct WW_82F0;
+struct WC_82F0 { char Pad[60]; WC_82F0(WW_82F0* InOwner, int InId, WNDPROC InSuperProc); virtual void V0() {} };
+struct WL_82F0 : WC_82F0 {
+    WL_82F0(WW_82F0* InOwner, int InId, WNDPROC InSuperProc)
+        : WC_82F0(InOwner, InId, InSuperProc ? InSuperProc : D_11075C58) {}
+    virtual void V0() {}
+};
+struct WCL_82F0 : WL_82F0 {
+    WCL_82F0(WW_82F0* InOwner, int InId, WNDPROC InSuperProc);
+    virtual void V0();
+};
+WCL_82F0::WCL_82F0(WW_82F0* InOwner, int InId, WNDPROC InSuperProc)
+    : WL_82F0(InOwner, InId, InSuperProc ? InSuperProc : D_11075C28) {}

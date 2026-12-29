@@ -1,2 +1,11 @@
-/* 1 function from 0x10183460 to 0x10183474, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FArchive {
+    virtual ~FArchive();
+    virtual FArchive& ByteOrderSerialize(void* V, INT Length);
+};
+struct UFloatProperty {
+    void SerializeItem(FArchive& Ar, void* Value, INT MaxReadBytes) const;
+};
+void UFloatProperty::SerializeItem(FArchive& Ar, void* Value, INT MaxReadBytes) const {
+    Ar.ByteOrderSerialize(Value, 4);
+}

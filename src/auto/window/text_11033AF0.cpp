@@ -1,7 +1,15 @@
-/* 1 function from 0x11033AF0 to 0x11033B1F, found by Ghidra. */
 #include "common.h"
-
-extern __declspec(dllimport) int GUnicodeOS;
-extern "C" int (__stdcall *_imp__Shell_NotifyIconA)(int,void*);
-extern int D_11075CB4;extern char D_11075CC0[],D_11076080[];extern int (__stdcall *D_11075C5C)(int,void*);
-void func_11033AF0(){if(D_11075CB4){if(GUnicodeOS)D_11075C5C(2,D_11075CC0);else _imp__Shell_NotifyIconA(2,D_11076080);}}
+extern "C" int g_notify_11033AF0;
+extern "C" char nidw_11033AF0[];
+extern "C" char nida_11033AF0[];
+extern "C" int (__stdcall* fn_w_11033AF0)(unsigned int, void*);
+extern "C" __declspec(dllimport) int __stdcall Shell_NotifyIconA(unsigned int, void*);
+__declspec(dllimport) extern int GUnicodeOS;
+extern "C" void __cdecl func_11033AF0() {
+    if (g_notify_11033AF0) {
+        if (GUnicodeOS)
+            fn_w_11033AF0(2, nidw_11033AF0);
+        else
+            Shell_NotifyIconA(2, nida_11033AF0);
+    }
+}

@@ -1,2 +1,8 @@
-/* 1 function from 0x10134D10 to 0x10134D16, found by Ghidra. */
-#include "common.h"
+struct UClass;
+struct UEnum {
+    static UClass PrivateStaticClass;
+    static UClass* StaticClass();
+};
+UClass* UEnum::StaticClass() {
+    return &PrivateStaticClass;
+}

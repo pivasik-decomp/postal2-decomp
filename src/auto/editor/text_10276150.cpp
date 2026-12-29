@@ -1,13 +1,6 @@
-/* 1 function from 0x10276150 to 0x1027617A, found by Ghidra. */
 #include "common.h"
-
-#pragma optimize("y", off)
-int * __fastcall func_10276150(int *self, int unused, int a0) {
-    self[0] = a0;
-    self[1] = 1;
-    self[2] = 0;
-    self[3] = 0;
-    self[4] = 0;
+struct S_10276150 { int a, b, c, d, e; };
+extern "C" S_10276150* __fastcall func_10276150(S_10276150* self, int, int x) {
+    self->a = x; self->b = 1; self->c = 0; self->d = 0; self->e = 0;
     return self;
 }
-#pragma optimize("", on)

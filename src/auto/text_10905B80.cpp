@@ -1,7 +1,14 @@
-/* 1 function from 0x10905B80 to 0x10905BB0, found by Ghidra. */
-#include "common.h"
 
-#pragma optimize("",off)
-struct W{void D_1090113B(const W&);void D_109012D5();W* func_10905B80(const W&);};
-W* W::func_10905B80(const W& other){D_1090113B(other);*(int*)((char*)this+16)=*(const int*)((char*)&other+16);D_109012D5();return this;}
-#pragma optimize("",on)
+struct S5B80 {
+    char Pad[16];
+    int B;
+    void CopyFrom(const S5B80& Other);
+    void Finish();
+    S5B80& operator=(const S5B80& Other);
+};
+S5B80& S5B80::operator=(const S5B80& Other) {
+    CopyFrom(Other);
+    B = Other.B;
+    Finish();
+    return *this;
+}

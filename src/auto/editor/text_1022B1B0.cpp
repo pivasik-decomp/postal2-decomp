@@ -1,4 +1,5 @@
-/* 1 function from 0x1022B1B0 to 0x1022B1D2, found by Ghidra. */
 #include "common.h"
-
-int __fastcall func_1022B1B0(const u8* self,void*,u8 flags){return self[0x6e]>0&&(self[0x6f]&(flags|0x21))==0;}
+struct S_1022B1B0 { char pad[0x6e]; unsigned char b6e; unsigned char b6f; };
+extern "C" int __fastcall func_1022B1B0(S_1022B1B0* self, int, unsigned char a) {
+    return self->b6e > 0 && ((a | 0x21) & self->b6f) == 0;
+}

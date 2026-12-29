@@ -1,8 +1,39 @@
-#include "common.h"
-#include "ghidra.h"
-extern "C" void* func_10061850();
-extern "C" void func_10060FC0(void*);
-extern "C" void func_10060FD0(void*);
-extern "C" void func_100557B0(int);
-struct Context31 {float coords[12]; float gain;};
-void func_10055D60(int property,float* x,float* y,float* z){Context31* c=(Context31*)func_10061850();if(c){func_10060FC0(c);if(x&&y&&z){switch(property){default:func_100557B0(0xa002);break;case 0x1006:*x=c->coords[3];*y=c->coords[4];*z=c->coords[5];break;case 0x1004:*x=c->coords[0];*y=c->coords[1];*z=c->coords[2];break;}}else func_100557B0(0xa003);func_10060FD0(c);}else func_100557B0(0xa004);}
+
+struct Ctx_10055D60 {
+    int pos[3];
+    int vel[3];
+};
+extern "C" {
+    Ctx_10055D60* get_ctx();
+    void lock_ctx(Ctx_10055D60*);
+    void unlock_ctx(Ctx_10055D60*);
+    void set_err(int);
+    void func_10055D60(int param, int* v1, int* v2, int* v3) {
+        Ctx_10055D60* ctx = get_ctx();
+        if (ctx) {
+            lock_ctx(ctx);
+            if (v1 && v2 && v3) {
+                switch (param) {
+                case 0x1004:
+                    *v1 = ctx->pos[0];
+                    *v2 = ctx->pos[1];
+                    *v3 = ctx->pos[2];
+                    break;
+                case 0x1006:
+                    *v1 = ctx->vel[0];
+                    *v2 = ctx->vel[1];
+                    *v3 = ctx->vel[2];
+                    break;
+                default:
+                    set_err(0xa002);
+                    break;
+                }
+            } else {
+                set_err(0xa003);
+            }
+            unlock_ctx(ctx);
+        } else {
+            set_err(0xa004);
+        }
+    }
+}

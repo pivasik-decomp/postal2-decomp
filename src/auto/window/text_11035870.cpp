@@ -1,6 +1,6 @@
-/* 1 function from 0x11035870 to 0x1103588F, found by Ghidra. */
 #include "common.h"
-
-struct Window { int VTable, HWND; };
-extern "C" int (__stdcall *_imp__MoveWindow)(int,int,int,int,int,int);
-void __fastcall func_11035870(Window* self,void*,int x,int y,int w,int h,int redraw) {_imp__MoveWindow(self->HWND,x,y,w,h,redraw);}
+extern "C" __declspec(dllimport) int __stdcall MoveWindow(void* hWnd, int X, int Y, int nWidth, int nHeight, int bRepaint);
+struct WW_11035870 { void* vt; void* hWnd; };
+extern "C" void __fastcall func_11035870(WW_11035870* self, int, int X, int Y, int W, int H, int bRepaint) {
+    MoveWindow(self->hWnd, X, Y, W, H, bRepaint);
+}

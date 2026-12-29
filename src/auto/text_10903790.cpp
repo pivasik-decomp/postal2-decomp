@@ -1,20 +1,13 @@
-/* 1 function from 0x10903790 to 0x109037AD, found by Ghidra. */
-#include "common.h"
 
 class UClass;
 class UModifier {
 public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+    __declspec(dllimport) static UClass* StaticClass();
 };
-struct Inner {
-    void D_10901569(int arg);
+struct W10903790 {
+    void Init(UClass* C);
+    W10903790();
 };
-class C_10903790 {
-public:
-    C_10903790 *func_10903790(void);
-};
-
-C_10903790 *C_10903790::func_10903790(void) {
-    ((Inner *)this)->D_10901569((int)UModifier::StaticClass());
-    return this;
+W10903790::W10903790() {
+    Init(UModifier::StaticClass());
 }

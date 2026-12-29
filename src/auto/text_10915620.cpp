@@ -1,71 +1,62 @@
-/* 1 function from 0x10915620 to 0x109157B2, found by Ghidra. */
-#include "common.h"
 
-
-class FOutputDevice {public: __declspec(dllimport) void Logf(const wchar_t*,...);};
-extern "C" int (__stdcall *_imp__ReadFile)(void*,void*,unsigned long,unsigned long*,void*);
-__declspec(dllimport) const wchar_t* appGetSystemErrorMessage(int);
-extern const wchar_t D_109241E0[],D_1092424C[];
-extern "C" int D_10901145(int,int);
-extern "C" void* D_1090160E(void*,const void*,unsigned int);
-class Reader {
+class FOutputDevice {
 public:
-    virtual void Slot0()=0;
-    virtual void Slot1()=0;
-    virtual void Slot2()=0;
-    virtual void Slot3()=0;
-    virtual void Slot4()=0;
-    virtual void Slot5()=0;
-    virtual void Slot6()=0;
-    virtual void Slot7()=0;
-    virtual void Slot8()=0;
-    virtual void Slot9()=0;
-    virtual void Slot10()=0;
-    virtual void Slot11()=0;
-    virtual void Slot12()=0;
-    virtual void Slot13()=0;
-    virtual void Slot14()=0;
-    virtual void Slot15()=0;
-    virtual void Slot16()=0;
-    virtual void Slot17()=0;
-    virtual void Precache(int)=0;
-    char padding[0x28];
-    int IsError;
-    char pad2[0xc];
-    void* Handle;
-    FOutputDevice* Error;
-    int FileSize,Pos,BufferBase,BufferCount;
-    unsigned char Buffer[1024];
-    void func_10915620(void*,int);
+    __declspec(dllimport) void __cdecl Logf(const wchar_t* Fmt, ...);
 };
-#pragma optimize("",off)
-void Reader::func_10915620(void* dest,int len) {
-    while(len>0) {
-        int count=D_10901145(len,BufferBase+BufferCount-Pos);
-        if(count==0) {
-            if((unsigned int)len>=1024) {
-                unsigned long actual=0;
-                _imp__ReadFile(Handle,dest,len,&actual,0);
-                if(actual!=(unsigned int)len) {
-                    IsError=1;
-                    Error->Logf(D_109241E0,actual,len,appGetSystemErrorMessage(0));
+extern __declspec(dllimport) const wchar_t* __cdecl appGetSystemErrorMessage(int Error);
+extern "C" __declspec(dllimport) int __stdcall ReadFile_imp(void* hFile, void* lpBuffer, unsigned long nBytes, unsigned long* lpRead, void* lpOverlapped);
+extern "C" int __cdecl Min_5620(int A, int B);
+extern "C" void __cdecl appMemcpy_5620(void* Dest, const void* Src, int Count);
+extern "C" const wchar_t D_109241E0[];
+extern "C" const wchar_t D_1092424C[];
+
+class MyArchReader5620 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17();
+    virtual void Precache(int HintCount);
+    char Pad0[0x2c - 4];
+    int ArIsError;
+    char Pad1[0x3c - 0x30];
+    void* File;
+    FOutputDevice* Error;
+    int Size;
+    int Pos;
+    int BufferBase;
+    int BufferCount;
+    unsigned char Buffer[1024];
+    void Serialize(void* V, int Length);
+};
+void MyArchReader5620::Serialize(void* V, int Length) {
+    while (Length > 0) {
+        int Copy = Min_5620(Length, BufferBase + BufferCount - Pos);
+        if (Copy == 0) {
+            if ((unsigned int)Length >= sizeof(Buffer)) {
+                unsigned long Count = 0;
+                ReadFile_imp(File, V, Length, &Count, 0);
+                if (Count != (unsigned long)Length) {
+                    ArIsError = 1;
+                    Error->Logf(D_109241E0, Count, Length, appGetSystemErrorMessage(0));
                 }
-                Pos+=len;
-                BufferBase+=len;
+                Pos += Length;
+                BufferBase += Length;
                 return;
             }
             Precache(0x7fffffff);
-            count=D_10901145(len,BufferBase+BufferCount-Pos);
-            if(count<=0) {
-                IsError=1;
-                Error->Logf(D_1092424C,Pos,len,FileSize);
+            Copy = Min_5620(Length, BufferBase + BufferCount - Pos);
+            if (Copy <= 0) {
+                ArIsError = 1;
+                Error->Logf(D_1092424C, Pos, Length, Size);
             }
-            if(IsError) return;
+            if (ArIsError)
+                return;
         }
-        D_1090160E(dest, Buffer+Pos-BufferBase,count);
-        Pos+=count;
-        len-=count;
-        dest=(char*)dest+count;
+        appMemcpy_5620(V, Buffer + Pos - BufferBase, Copy);
+        Pos += Copy;
+        Length -= Copy;
+        V = (unsigned char*)V + Copy;
     }
 }
-#pragma optimize("",on)

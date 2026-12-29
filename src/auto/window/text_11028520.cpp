@@ -1,58 +1,31 @@
-#include "common.h"
-
-extern "C" char D_1104B7E4[];
-enum EName { NAME_None = 0 };
-enum EFindName { FNAME_Find = 0, FNAME_Add = 1 };
-
-class __declspec(dllimport) FName {
-public:
+enum EName_8520 { NAME_None_8520 = 0 };
+struct __declspec(dllimport) FN_8520 {
     int Index;
-    FName(EName);
-    FName(const wchar_t*, EFindName);
+    FN_8520(EName_8520 N);
 };
-
-class __declspec(dllimport) FArray {
-public:
-    int Data, ArrayNum, ArrayMax;
-    FArray();
+struct __declspec(dllimport) FA_8520 {
+    void* Data; int ArrayNum; int ArrayMax;
+    FA_8520();
 };
-
-struct WWindow {
-    void* vftable;
-    int hWnd;
-    FName PersistentName;
-    int ControlId;
-    unsigned int TopLevelWindow : 1;
-    unsigned int MdiChild : 1;
-    int OwnerWindow;
-    int m_18;
-    int m_1C;
-    FArray Controls;
-    char pad_2C[0x0C];
-    int m_38;
-
-    __forceinline WWindow(FName InName, int InOwner)
-        : vftable(D_1104B7E4)
-        , hWnd(0)
-        , PersistentName(InName)
-        , ControlId(0x20000000)
-        , TopLevelWindow(0)
-        , MdiChild(0)
-        , OwnerWindow(InOwner)
-        , m_18(0)
-        , m_1C(0)
-        , Controls()
-        , m_38(0)
-    {}
+struct WW_8520 {
+    void* hWnd;
+    FN_8520 PersistentName;
+    unsigned ControlId;
+    unsigned bShow : 1;
+    unsigned bPersistent : 1;
+    WW_8520* OwnerWindow;
+    int Top, Left;
+    FA_8520 Controls;
+    char Pad2C[12];
+    int Pad38;
+    WW_8520(FN_8520 InName, WW_8520* InOwner)
+        : hWnd(0), PersistentName(InName), ControlId(0x20000000), bShow(0), bPersistent(0), OwnerWindow(InOwner), Top(0), Left(0), Pad38(0) {}
+    virtual void V0() {}
 };
-
-__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
-
-extern "C" char D_1104E1F8[];
-struct Sub : public WWindow {
-    __forceinline Sub() : WWindow(NAME_None, 0) { vftable = D_1104E1F8; }
+struct Sub_8520 : WW_8520 {
+    
+    Sub_8520();
+    virtual void V0();
 };
-extern "C" void* __fastcall func_11028520(void* self) {
-    __assume(self != 0);
-    return new (self) Sub();
-}
+static inline FN_8520 make_none_8520() { FN_8520 n(NAME_None_8520); return n; }
+Sub_8520::Sub_8520() : WW_8520(make_none_8520(), 0) {}

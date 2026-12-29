@@ -1,2 +1,8 @@
-/* 1 function from 0x1011B9B0 to 0x1011B9B8, found by Ghidra. */
-#include "common.h"
+typedef unsigned int size_t;
+enum EInternal { EC_InternalConstructor };
+struct UArrayProperty {
+    static void* operator new(const size_t Size, EInternal* Mem);
+};
+void* UArrayProperty::operator new(const size_t Size, EInternal* Mem) {
+    return (void*)Mem;
+}

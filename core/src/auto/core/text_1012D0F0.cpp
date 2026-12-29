@@ -1,2 +1,7 @@
-/* 1 function from 0x1012D0F0 to 0x1012D11A, found by Ghidra. */
-#include "common.h"
+struct FRange {
+    float Min, Max;
+    float GetMax() const;
+};
+float FRange::GetMax() const {
+    return Min >= Max ? Min : Max;
+}

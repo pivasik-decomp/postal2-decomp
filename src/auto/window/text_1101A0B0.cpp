@@ -1,4 +1,5 @@
-/* 1 function from 0x1101A0B0 to 0x1101A0CB, found by Ghidra. */
 #include "common.h"
-
-int __fastcall func_1101A0B0(char* self,void*,int index){if(index<*(int*)(self+0x60))return (*(int**)(self+0x5c))[index];return 0;}
+struct FOI_1101A0B0 { char pad[0x5c]; void** Data; int Num; };
+extern "C" void* __fastcall func_1101A0B0(FOI_1101A0B0* self, int, int idx) {
+    return idx < self->Num ? self->Data[idx] : 0;
+}

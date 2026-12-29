@@ -1,14 +1,12 @@
-/* 1 function from 0x1026F850 to 0x1026F876, found by Ghidra. */
 #include "common.h"
-
-class FArray {public:
-    void* Data; int ArrayNum,ArrayMax;
-    __declspec(dllimport) int Add(int Count,int ElementSize);
+class __declspec(dllimport) FArray {
+public:
+    void* Data; int ArrayNum; int ArrayMax;
+    int Add(int Count, int ElementSize);
 };
-struct Elem {u32 v0; u32 v1; };
-int __fastcall func_1026F850(FArray* self,void*,const Elem* value) {
-    int idx=self->Add(1,sizeof(Elem));
-    Elem* dest=static_cast<Elem*>(self->Data)+idx;
-    *dest=*value;
+struct E_1026F850 { int a; int b; };
+extern "C" int __fastcall func_1026F850(FArray* self, int, const E_1026F850* Item) {
+    int idx = self->Add(1, 8);
+    ((E_1026F850*)self->Data)[idx] = *Item;
     return idx;
 }

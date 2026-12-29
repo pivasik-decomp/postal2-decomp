@@ -1,8 +1,15 @@
-/* 1 function from 0x10907020 to 0x10907069, found by Ghidra. */
-#include "common.h"
 
-extern "C" int (__stdcall *_imp__CloseHandle)(int);
-#pragma optimize("",off)
-struct A{int pad[15];int handle;int func_10907020();};
-int A::func_10907020(){if(handle){_imp__CloseHandle(handle);}handle=0;return !*(int*)((char*)this+0x2c);}
-#pragma optimize("",on)
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
+struct MyArch7020 {
+    char Pad0[44];
+    int ArIsError;
+    char Pad1[60 - 48];
+    void* File;
+    int Close();
+};
+int MyArch7020::Close() {
+    if (File)
+        CloseHandle(File);
+    File = 0;
+    return !ArIsError;
+}

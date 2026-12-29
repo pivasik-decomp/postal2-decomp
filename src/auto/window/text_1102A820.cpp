@@ -1,19 +1,22 @@
-#include "common.h"
-extern "C" int D_1104B7E4;
-extern "C" int D_110530D8;
-class FArray { public: int d[3]; __declspec(dllimport) FArray(); };
-struct WWin {
-    void* vptr; void* hWnd; int Name; int ControlId;
-    unsigned int b0:1, b1:1; void* OwnerWindow; int f18; int f1c;
-    FArray f20; int f2c, f30, f34; int f38;
-    __forceinline WWin(int InName, void* InOwner)
-        : vptr(&D_1104B7E4), hWnd(0), Name(InName), ControlId(0x20000000),
-          b0(0), b1(0), OwnerWindow(InOwner), f18(0), f1c(0), f38(0) {
-        vptr = &D_110530D8;
-    }
+struct FN_A820 { int Index; };
+struct __declspec(dllimport) FA_A820 { void* Data; int ArrayNum; int ArrayMax; FA_A820(); };
+struct WW_A820 {
+    void* hWnd;
+    FN_A820 PersistentName;
+    unsigned ControlId;
+    unsigned bShow : 1;
+    unsigned bPersistent : 1;
+    WW_A820* OwnerWindow;
+    int Top, Left;
+    FA_A820 Controls;
+    char Pad2C[12];
+    int Pad38;
+    WW_A820(FN_A820 InName, WW_A820* InOwner)
+        : hWnd(0), PersistentName(InName), ControlId(0x20000000), bShow(0), bPersistent(0), OwnerWindow(InOwner), Top(0), Left(0), Pad38(0) {}
+    virtual void V0() {}
 };
-__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
-extern "C" WWin* __fastcall func_1102A820(WWin* self, int, int InName, void* InOwner) {
-    __assume(self != 0);
-    return new (self) WWin(InName, InOwner);
-}
+struct WTB_A820 : WW_A820 {
+    WTB_A820(FN_A820 InName, WW_A820* InOwner);
+    virtual void V0();
+};
+WTB_A820::WTB_A820(FN_A820 InName, WW_A820* InOwner) : WW_A820(InName, InOwner) {}

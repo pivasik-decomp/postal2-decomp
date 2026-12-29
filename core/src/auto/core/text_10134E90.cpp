@@ -1,2 +1,8 @@
-/* 1 function from 0x10134E90 to 0x10134E96, found by Ghidra. */
-#include "common.h"
+struct UClass;
+struct UTextBuffer {
+    static UClass PrivateStaticClass;
+    static UClass* StaticClass();
+};
+UClass* UTextBuffer::StaticClass() {
+    return &PrivateStaticClass;
+}

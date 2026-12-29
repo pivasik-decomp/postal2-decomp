@@ -1,2 +1,1 @@
-/* 1 function from 0x101145C0 to 0x101145C3, found by Ghidra. */
-#include "common.h"
+class FRange { public: float Min,Max; FRange() {} }; class FRangeVector { public: FRange X,Y,Z; FRangeVector(); }; FRangeVector::FRangeVector() {}

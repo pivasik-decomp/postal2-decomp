@@ -1,24 +1,15 @@
-/* 1 function from 0x110242E0 to 0x11024343, found by Ghidra. */
-#include "common.h"
-
-extern __declspec(dllimport) unsigned long GCRCTable[];
-
-unsigned long func_110242E0(const unsigned short* data)
-{
-    struct Character {
-        static __forceinline unsigned short Upper(unsigned short ch)
-        {
-            return (unsigned short)(ch - 'a') <= 25 ? (unsigned short)(ch - 32) : ch;
-        }
-    };
-    unsigned long hash = 0;
-    while (*data)
-    {
-        unsigned short ch = Character::Upper(*data++);
-        unsigned char b = (unsigned char)ch;
-        hash = ((hash >> 8) & 0x00ffffff) ^ GCRCTable[(hash ^ b) & 0xff];
-        b = (unsigned char)(ch >> 8);
-        hash = ((hash >> 8) & 0x00ffffff) ^ GCRCTable[(hash ^ b) & 0xff];
+__declspec(dllimport) extern unsigned long GCRCTable[256];
+static inline unsigned short to_upper(unsigned short c) {
+    return (c < 'a' || c > 'z') ? c : (c - 32);
+}
+extern "C" unsigned __cdecl strihash_42e0(const wchar_t* Data) {
+    unsigned Hash = 0;
+    while (*Data) {
+        unsigned short Ch = to_upper(*Data++);
+        unsigned char B = (unsigned char)Ch;
+        Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
+        B = (unsigned char)(Ch >> 8);
+        Hash = ((Hash >> 8) & 0x00FFFFFF) ^ GCRCTable[(Hash ^ B) & 0x000000FF];
     }
-    return hash;
+    return Hash;
 }

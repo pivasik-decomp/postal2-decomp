@@ -1,2 +1,5 @@
-/* 1 function from 0x10139BC0 to 0x10139BE2, found by Ghidra. */
-#include "common.h"
+extern "C" __declspec(dllimport) double atof(const char*);
+extern "C" const char* appToAnsi(const wchar_t* Str, char* ACh);
+extern "C" float appAtof(const wchar_t* String) {
+    return (float)atof(appToAnsi(String, 0));
+}

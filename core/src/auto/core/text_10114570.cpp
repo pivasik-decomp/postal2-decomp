@@ -1,2 +1,11 @@
-/* 1 function from 0x10114570 to 0x101145A5, found by Ghidra. */
-#include "common.h"
+struct FVector { float X, Y, Z; };
+struct FRange {
+    float Min, Max;
+    FRange() {}
+    FRange(float A) : Min(A), Max(A) {}
+};
+struct FRangeVector {
+    FRange X, Y, Z;
+    FRangeVector(FVector V);
+};
+FRangeVector::FRangeVector(FVector V) : X(V.X), Y(V.Y), Z(V.Z) {}

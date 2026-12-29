@@ -1,2 +1,8 @@
-/* 1 function from 0x10134D20 to 0x10134D26, found by Ghidra. */
-#include "common.h"
+struct UClass;
+struct UExporter {
+    static UClass PrivateStaticClass;
+    static UClass* StaticClass();
+};
+UClass* UExporter::StaticClass() {
+    return &PrivateStaticClass;
+}

@@ -1,2 +1,12 @@
-/* 1 function from 0x1014A5E0 to 0x1014A5F8, found by Ghidra. */
-#include "common.h"
+typedef unsigned char BYTE;
+typedef int INT;
+struct FFrame {
+    BYTE Pad0[0x0C];
+    BYTE* Code;
+};
+struct UObject {
+    void execIntConstByte(FFrame& Stack, void* const Result);
+};
+void UObject::execIntConstByte(FFrame& Stack, void* const Result) {
+    *(INT*)Result = *Stack.Code++;
+}

@@ -1,60 +1,31 @@
-#include "common.h"
-
-extern "C" char D_1104B7E4[];
-enum EName { NAME_None = 0 };
-enum EFindName { FNAME_Find = 0, FNAME_Add = 1 };
-
-class __declspec(dllimport) FName {
-public:
+extern "C" extern const wchar_t D_11052AB4[];
+enum EFind_B0A0 { FNAME_Add_B0A0 = 1 };
+struct __declspec(dllimport) FN_B0A0 {
     int Index;
-    FName(EName);
-    FName(const wchar_t*, EFindName);
+    FN_B0A0(const wchar_t* S, EFind_B0A0 F);
 };
-
-class __declspec(dllimport) FArray {
-public:
-    int Data, ArrayNum, ArrayMax;
-    FArray();
+struct __declspec(dllimport) FA_B0A0 {
+    void* Data; int ArrayNum; int ArrayMax;
+    FA_B0A0();
 };
-
-struct WWindow {
-    void* vftable;
-    int hWnd;
-    FName PersistentName;
-    int ControlId;
-    unsigned int TopLevelWindow : 1;
-    unsigned int MdiChild : 1;
-    int OwnerWindow;
-    int m_18;
-    int m_1C;
-    FArray Controls;
-    char pad_2C[0x0C];
-    int m_38;
-
-    __forceinline WWindow(FName InName, int InOwner)
-        : vftable(D_1104B7E4)
-        , hWnd(0)
-        , PersistentName(InName)
-        , ControlId(0x20000000)
-        , TopLevelWindow(0)
-        , MdiChild(0)
-        , OwnerWindow(InOwner)
-        , m_18(0)
-        , m_1C(0)
-        , Controls()
-        , m_38(0)
-    {}
+struct WW_B0A0 {
+    void* hWnd;
+    FN_B0A0 PersistentName;
+    unsigned ControlId;
+    unsigned bShow : 1;
+    unsigned bPersistent : 1;
+    WW_B0A0* OwnerWindow;
+    int Top, Left;
+    FA_B0A0 Controls;
+    char Pad2C[12];
+    int Pad38;
+    WW_B0A0(FN_B0A0 InName, WW_B0A0* InOwner)
+        : hWnd(0), PersistentName(InName), ControlId(0x20000000), bShow(0), bPersistent(0), OwnerWindow(InOwner), Top(0), Left(0), Pad38(0) {}
+    virtual void V0() {}
 };
-
-__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
-
-extern "C" wchar_t D_11052AB4[];
-extern "C" char D_11052980[];
-struct Sub : public WWindow {
-    __forceinline Sub(FName n, int Owner) : WWindow(n, Owner) { vftable = D_11052980; }
+struct Sub_B0A0 : WW_B0A0 {
+    Sub_B0A0(WW_B0A0* InOwner);
+    virtual void V0();
 };
-extern "C" void* __fastcall func_1102B0A0(void* self, int, int Owner) {
-    __assume(self != 0);
-    FName n(D_11052AB4, FNAME_Add);
-    return new (self) Sub(n, Owner);
-}
+static inline FN_B0A0 make_name_B0A0() { FN_B0A0 n(D_11052AB4, FNAME_Add_B0A0); return n; }
+Sub_B0A0::Sub_B0A0(WW_B0A0* InOwner) : WW_B0A0(make_name_B0A0(), InOwner) {}

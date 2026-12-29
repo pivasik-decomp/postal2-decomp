@@ -1,4 +1,28 @@
-/* 1 function from 0x102945E0 to 0x1029463C, found by Ghidra. */
 #include "common.h"
-
-extern int D_103448F4;extern "C" void D_10201D39();__declspec(dllimport) int appStrlen(const wchar_t*);__declspec(dllimport) wchar_t* appStrcpy(wchar_t*,const wchar_t*);struct Node{int n;wchar_t name[64];Node* next;};void __fastcall func_102945E0(Node** self,void*,const wchar_t* name,Node* p){if(!D_103448F4){D_10201D39();D_103448F4=1;}if(name&&*name&&appStrlen(name)<64){appStrcpy(p->name,name);p->next=*self;*self=p;}}
+__declspec(dllimport) int __cdecl appStrlen(const wchar_t* String);
+__declspec(dllimport) wchar_t* __cdecl appStrcpy(wchar_t* Dest, const wchar_t* Src);
+extern "C" int g_inited_102945E0;
+struct TH_102945E0 {
+    void* vftable;
+    wchar_t Name[64];
+    TH_102945E0* Next;
+};
+class GTT_102945E0 {
+public:
+    TH_102945E0* First;
+    void Init();
+    void Register(const wchar_t* Name, TH_102945E0* Handler) {
+        if (!g_inited_102945E0) {
+            Init();
+            g_inited_102945E0 = 1;
+        }
+        if (Name && *Name && appStrlen(Name) < 64) {
+            appStrcpy(Handler->Name, Name);
+            Handler->Next = First;
+            First = Handler;
+        }
+    }
+};
+extern "C" void __fastcall func_102945E0(GTT_102945E0* self, int, const wchar_t* Name, TH_102945E0* Handler) {
+    self->Register(Name, Handler);
+}

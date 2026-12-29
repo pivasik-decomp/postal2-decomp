@@ -1,5 +1,17 @@
-/* 1 function from 0x10227B80 to 0x10227BDC, found by Ghidra. */
-#include "common.h"
 
+struct P { int v[4]; };
 extern "C" void D_10201550();
-struct P{int v[4];};char* __fastcall func_10227B80(char* self,void*,const char* b){*(int*)(self+0)=*(const int*)(b+0);*(int*)(self+4)=*(const int*)(b+4);*(int*)(self+8)=*(const int*)(b+8);*(int*)(self+12)=*(const int*)(b+12);*(int*)(self+16)=*(const int*)(b+16);*(int*)(self+20)=*(const int*)(b+20);*(int*)(self+24)=*(const int*)(b+24);*(int*)(self+28)=*(const int*)(b+28);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_10201550)(self+0x20,b+0x20);*(P*)(self+0x2c)=*(const P*)(b+0x2c);*(int*)(self+0x3c)=*(const int*)(b+0x3c);return self;}
+struct S227B80 {
+    int f0[8];
+    int s20[3];
+    P f2c;
+    int f3c;
+    S227B80& func_10227B80(const S227B80& o);
+};
+S227B80& S227B80::func_10227B80(const S227B80& o) {
+    for (int i = 0; i < 8; i++) f0[i] = o.f0[i];
+    reinterpret_cast<void (__thiscall*)(void*, const void*)>(&D_10201550)(s20, o.s20);
+    f2c = o.f2c;
+    f3c = o.f3c;
+    return *this;
+}

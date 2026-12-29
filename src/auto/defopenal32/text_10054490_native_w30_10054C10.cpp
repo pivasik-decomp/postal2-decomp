@@ -1,22 +1,17 @@
-#include "common.h"
-#include "ghidra.h"
-struct GenericSource30;
-struct ParamDriver30 {
- int func_10059360(unsigned,void*,unsigned,int*);
- int func_10059890(unsigned,void*,unsigned,int*);
- int func_10058B70(unsigned,void*,int*);
- int func_1005F770(unsigned,void*,unsigned,int*);
- int func_1005F0C0(unsigned,void*,unsigned,int*,int);
- int func_1005FAC0(unsigned,void*,unsigned,int*);
- int func_1005EA10(unsigned,void*,int*);
- int func_1005E9A0(unsigned,int*);
- void func_1005D790();
-};
-struct Device30 {char a[0x130];ParamDriver30* driver;};
-struct Context30 {char a[0xcf0];ParamDriver30* driver;};
-extern void* func_10061850();
-extern Device30* func_10061870(void*);
-extern bool func_10056830(Context30*);
-extern void func_10054F70(int,int);
-extern "C" void func_10066071(void*);
-extern int D_10073434;bool func_10054C10(unsigned prop,void* data){bool result=false;int out;Device30* d=func_10061870(func_10061850());if(d->driver&&d->driver->func_10058B70(prop,data,&out)>=0){func_10054F70(out,0);result=true;}return result;}
+extern "C" {
+    void* __cdecl func_10061850();
+    struct Dev* __cdecl func_10061870(void* p);
+    void __cdecl func_10054F70(unsigned int err, void* ctx);
+}
+struct Obj { int func_10058B70(int a, int b, unsigned int* outErr); };
+struct Dev { char pad[0x130]; Obj* p130; };
+extern "C" char __cdecl func_10054C10(int a, int b) {
+    char ok = 0;
+    unsigned int innerErr;
+    Dev* dev = func_10061870(func_10061850());
+    if (dev->p130 && dev->p130->func_10058B70(a, b, &innerErr) >= 0) {
+        func_10054F70(innerErr, 0);
+        ok = 1;
+    }
+    return ok;
+}

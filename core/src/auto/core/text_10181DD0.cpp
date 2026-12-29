@@ -1,2 +1,9 @@
-/* 1 function from 0x10181DD0 to 0x10181DD8, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FArchive;
+struct UPackageMap;
+struct UFixedArrayProperty {
+    INT NetSerializeItem(FArchive& Ar, UPackageMap* Map, void* Data) const;
+};
+INT UFixedArrayProperty::NetSerializeItem(FArchive& Ar, UPackageMap* Map, void* Data) const {
+    return 1;
+}

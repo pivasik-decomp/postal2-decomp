@@ -1,4 +1,9 @@
-/* 1 function from 0x1026FFC0 to 0x1026FFF7, found by Ghidra. */
 #include "common.h"
-
-int func_1026FFC0(const int* a,const int* b){if(a[0]>b[0])return 1;if(a[0]<b[0])return -1;if(a[1]>b[1])return 1;return a[1]>=b[1]?0:-1;}
+struct S_1026FFC0 { int a; int b; };
+extern "C" int __cdecl func_1026FFC0(const S_1026FFC0* x, const S_1026FFC0* y) {
+    if (x->a > y->a) return 1;
+    if (x->a < y->a) return -1;
+    if (x->b > y->b) return 1;
+    if (x->b < y->b) return -1;
+    return 0;
+}

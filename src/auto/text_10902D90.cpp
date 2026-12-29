@@ -1,13 +1,1 @@
-#include "common.h"
-
-class FArray {
-public:
-    int v[3];
-    __declspec(dllimport) FArray();
-};
-
-struct func_10902D90 : FArray {
-    func_10902D90();
-};
-
-func_10902D90::func_10902D90() {}
+class FArray { public: __declspec(dllimport) FArray(); }; struct S2D90 : public FArray { S2D90(); }; S2D90::S2D90() {}

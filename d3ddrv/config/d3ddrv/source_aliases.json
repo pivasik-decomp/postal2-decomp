@@ -1,0 +1,148 @@
+{
+  "src/auto/d3ddrv/text_10012E50.cpp": {
+    "aliases": {
+      "@func_10012E50@12": "??4TArray42C@@QAEAAV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "596c7a37a2a1c37518e059c5579140d46e3734629138701180d4cbd7c9c37f8e"
+  },
+  "src/auto/d3ddrv/text_10012EE0.cpp": {
+    "aliases": {
+      "@func_10012EE0@12": "??4TArray10@@QAEAAV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "c3af349dcc2ec0347c725f7820e67a764ddc8e006a1d60759083092b06686897"
+  },
+  "src/auto/d3ddrv/text_10012F60.cpp": {
+    "aliases": {
+      "@func_10012F60@12": "??4FD3DRI@@QAEAAV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "2282f148f2ae30db4188a7a0c7f0f729319676a8777da780faa3f09cc4407e74"
+  },
+  "src/auto/d3ddrv/text_10013560.cpp": {
+    "aliases": {
+      "@func_10013560@16": "?Remove@TArrayInt@@QAEXHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "3899e2be74f4b72bca6364de252953871e43806babd6e9b644b52b320ec8b200"
+  },
+  "src/auto/d3ddrv/text_10014A40.cpp": {
+    "aliases": {
+      "@func_10014A40@8": "??0FPassState@@QAE@XZ",
+      "@func_10014AD0@8": "??0FStageState@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "62395ed825cf6dc66c4fbf8c6995a74d9f5847f077d27cb6d8b63c0a48a4b300"
+  },
+  "src/auto/d3ddrv/text_10014AD0.cpp": {
+    "aliases": {
+      "@func_10014AD0@8": "??0FStageState@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "f8370cb305d81864c4c2e70e21806c5bd5ca2e6ba9bd584e81cf8498fbb57828"
+  },
+  "src/auto/d3ddrv/text_10016E60.cpp": {
+    "aliases": {
+      "@func_10016E60@20": "?SetStage@CD3DRI16E60@@QAEXPAUFStage16E60@@PAXH@Z"
+    },
+    "optional": true,
+    "source_sha256": "c99a026845a6bd659e7638f679d47e2548583aa22c73eb819b72e3db74d289f5"
+  },
+  "src/auto/d3ddrv/text_10016EF0.cpp": {
+    "aliases": {
+      "@func_10016EF0@16": "?SetStage@CD3DRI16EF0@@QAEXPAUFStage16EF0@@PAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "80161ac434e8e63b8ac85f351b599fe730a6b5f2ab158b7b3838d086b54f3661"
+  },
+  "src/auto/d3ddrv/text_10016FF0.cpp": {
+    "aliases": {
+      "@func_10016FF0@24": "?SetupStage@CD3DRI16FF0@@QAEXPAUFStage16@@PAXHH@Z",
+      "@func_10017DE0@16": "?SetTexStage@CD3DRI16FF0@@QAEXPAUFStage16@@PAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "2f43846a7e4df81f516833a00b3c25b07fe7f27ca2b51b564410dd452483fce5"
+  },
+  "src/auto/d3ddrv/text_10017080.cpp": {
+    "aliases": {
+      "@func_10017080@12": "?SetStage@CD3DRI17080@@QAEXPAUFStage17080@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "7414baef319cc2be4a00bfbd6eeb7632a20972fbaf49330476543e286b94c5b2"
+  },
+  "src/auto/d3ddrv/text_10017DE0.cpp": {
+    "aliases": {
+      "@func_10017DE0@16": "?SetTextureStage@CD3DRI17DE0@@QAEXPAUFStageDesc@@PAVFBaseMat@@@Z",
+      "@func_10021910@12": "?CacheTexture@CD3DRI17DE0@@QAEPAUFCachedTex@@PAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "79b214092b98e9b87f110cd192163e392def6f1b9afafa73583a1c5f2f4e3240"
+  },
+  "src/auto/d3ddrv/text_1001BDD0.cpp": {
+    "aliases": {
+      "@func_10027CB0@4": "_func_10027CB0"
+    },
+    "optional": true,
+    "source_sha256": "1dd4c53654937671e246d289ef1b92fe148a1e75d290b923605918adfff51350"
+  },
+  "src/auto/d3ddrv/text_1001BE00.cpp": {
+    "aliases": {
+      "@func_10027F70@4": "_func_10027F70"
+    },
+    "optional": true,
+    "source_sha256": "d8145611be2f1e24b7971ab7aaaa6df0ce4fe31fb73ffc4b1496c631afa34b55"
+  },
+  "src/auto/d3ddrv/text_1001BE30.cpp": {
+    "aliases": {
+      "@func_1001BE30@12": "?func_1001BE30@@YIPAVUBoolProperty@@PAV1@HI@Z"
+    },
+    "optional": true,
+    "source_sha256": "cb8cec5a9ae8d9584e7a4dc48562db6c5f24a925117ca2f04cae4140fadf2fce"
+  },
+  "src/auto/d3ddrv/text_1001BE60.cpp": {
+    "aliases": {
+      "@func_1001BE60@12": "?func_1001BE60@@YIPAVUFloatProperty@@PAV1@HI@Z"
+    },
+    "optional": true,
+    "source_sha256": "f1aef3efddbfd8c4ee13ed6bcfcff8f48733f0aecc1a3cc781dd71cc958b8224"
+  },
+  "src/auto/d3ddrv/text_1001BE90.cpp": {
+    "aliases": {
+      "@func_1001BE90@12": "?func_1001BE90@@YIPAVUIntProperty@@PAV1@HI@Z"
+    },
+    "optional": true,
+    "source_sha256": "5f2f433806e1c6eed84efc03d3c863dfffeb81bb8812d0ccd5c0aac345af0d58"
+  },
+  "src/auto/d3ddrv/text_100281D0.cpp": {
+    "aliases": {
+      "@func_10027D80@4": "_func_10027D80"
+    },
+    "optional": true,
+    "source_sha256": "b05994a3196e9236b385572f30acb135368b8e1c2059a2aa909e2635084f8cbd"
+  },
+  "src/auto/d3ddrv/text_10028200.cpp": {
+    "aliases": {
+      "@func_10027E80@8": "?Inner@CDtor10028200@@QAEXXZ",
+      "@func_10028200@12": "?ScalarDelete@CDtor10028200@@QAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "cf644451cc2691743ae8763c439ab5896c5348b8907927da8b25d97c1ee5f121"
+  },
+  "src/auto/d3ddrv/text_10028230.cpp": {
+    "aliases": {
+      "@func_10027ED0@8": "?Inner@CDtor10028230@@QAEXXZ",
+      "@func_10028230@12": "?ScalarDelete@CDtor10028230@@QAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "1fb641de6301b1bed2529b46a1906ecd89a74480abd54921c354dad04705ae6f"
+  },
+  "src/auto/d3ddrv/text_10028260.cpp": {
+    "aliases": {
+      "@func_10028070@8": "?Inner@CDtor10028260@@QAEXXZ",
+      "@func_10028260@12": "?ScalarDelete@CDtor10028260@@QAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "ea2d9afb95243be8cdbae9be447515508431026f6d4e906e76a4d030f56e9d5f"
+  }
+}

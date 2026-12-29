@@ -1,2 +1,8 @@
-/* 1 function from 0x10134DE0 to 0x10134DE6, found by Ghidra. */
-#include "common.h"
+struct UClass;
+struct UObjectExporterT3D {
+    static UClass PrivateStaticClass;
+    static UClass* StaticClass();
+};
+UClass* UObjectExporterT3D::StaticClass() {
+    return &PrivateStaticClass;
+}

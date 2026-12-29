@@ -1,4 +1,7 @@
-/* 1 function from 0x1028DEE0 to 0x1028DF1E, found by Ghidra. */
 #include "common.h"
-
-struct P{int words[65];};void func_1028DEE0(P* a,P* b){P t=*a;*a=*b;*b=t;}
+struct Big_1028DEE0 { char d[260]; };
+extern "C" void __cdecl func_1028DEE0(Big_1028DEE0* a, Big_1028DEE0* b) {
+    Big_1028DEE0 tmp = *a;
+    *a = *b;
+    *b = tmp;
+}

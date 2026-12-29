@@ -1,2 +1,1 @@
-/* 1 function from 0x101148E0 to 0x101148E3, found by Ghidra. */
-#include "common.h"
+struct FRotator { int P,Y,R; FRotator(); }; FRotator::FRotator() {}

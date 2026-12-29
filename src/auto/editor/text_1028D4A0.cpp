@@ -1,6 +1,17 @@
-/* 1 function from 0x1028D4A0 to 0x1028D4E8, found by Ghidra. */
-#include "common.h"
 
-#include "common.h"
-#include <emmintrin.h>
-struct Desc{int type,dim,flags;void* cls;void* meta;};struct Token{Desc d;int kind;char pad[0x8c];union{int iv;float fv;unsigned char byte;void* obj;wchar_t str[64];}value;void func_1028D4A0(int);};void Token::func_1028D4A0(int v){volatile Desc src;src.type=2;src.dim=1;src.flags=0;src.cls=0;__m128i q=_mm_loadu_si128((const __m128i*)&src);value.iv=v;kind=3;_mm_storeu_si128((__m128i*)&d,q);d.meta=0;}
+struct Q16 { int a, b, c; void* d; };
+struct Q20 {
+    int a, b, c; void* d; int e;
+    Q20(int x) : a(x), b(0), c(0), d(0), e(0) {}
+};
+struct FProp { Q16 q; int f10; int f14; char pad[0xA4 - 0x18]; int val; };
+extern "C" void __fastcall func_1028D4A0(FProp* self, int, int v) {
+    Q20 q(2);
+    q.b = 1;
+    q.c = 0;
+    self->val = v;
+    q.d = 0;
+    self->f14 = 3;
+    self->q = *(Q16*)&q;
+    self->f10 = 0;
+}

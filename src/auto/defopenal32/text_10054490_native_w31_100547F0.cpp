@@ -1,3 +1,1 @@
-#include "common.h"
-#include "ghidra.h"
-int func_100547F0(int value,int low,int high){if(value>=low && value<=high)return 1;return 0;}
+extern "C" int __cdecl func_100547F0(int val, int lo, int hi) { return (val >= lo && val <= hi); }

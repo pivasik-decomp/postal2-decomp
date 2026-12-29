@@ -1,2 +1,8 @@
-/* 1 function from 0x1011E070 to 0x1011E086, found by Ghidra. */
-#include "common.h"
+struct Raw8 { int A, B; };
+struct FScriptDelegate : public Raw8 {
+    FScriptDelegate& operator=(const FScriptDelegate& Other);
+};
+FScriptDelegate& FScriptDelegate::operator=(const FScriptDelegate& Other) {
+    Raw8::operator=(Other);
+    return *this;
+}

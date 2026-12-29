@@ -1,16 +1,19 @@
-/* 1 function from 0x1024DDE0 to 0x1024DE5D, found by Ghidra. */
-#include "common.h"
-
-class FArray {public:
-    void* Data; int ArrayNum,ArrayMax;
-    __declspec(dllimport) int Add(int Count,int ElementSize);
+struct Big_DDE0 { char Data[260]; };
+struct __declspec(dllimport) FA_DDE0 {
+    void* Data; int ArrayNum; int ArrayMax;
+    int Add(int Count, int ElementSize);
 };
-struct Elem { unsigned int v[65]; };
-FArray* __fastcall func_1024DDE0(FArray* self,void*,const FArray* other) {
-    if (self!=other) for(int i=0;i<other->ArrayNum;++i) {
-        int idx=self->Add(1,sizeof(Elem));
-        Elem* dest=static_cast<Elem*>(self->Data)+idx;
-        if(dest) *dest=static_cast<const Elem*>(other->Data)[i];
+struct TA_DDE0 : FA_DDE0 {
+    TA_DDE0& CopyFrom(const TA_DDE0& Other);
+};
+inline void* operator new(unsigned, void* p) { return p; }
+TA_DDE0& TA_DDE0::CopyFrom(const TA_DDE0& Other) {
+    if (this != &Other) {
+        for (int i = 0; i < Other.ArrayNum; ++i) {
+            int idx = Add(1, 260);
+            Big_DDE0* p = (Big_DDE0*)Data + idx;
+            if (p) new(p) Big_DDE0(((Big_DDE0*)Other.Data)[i]);
+        }
     }
-    return self;
+    return *this;
 }

@@ -1,2 +1,8 @@
-/* 1 function from 0x1011E340 to 0x1011E35A, found by Ghidra. */
-#include "common.h"
+struct Raw12 { int A, B, C; };
+struct FVector : public Raw12 {
+    FVector& operator=(const FVector& Other);
+};
+FVector& FVector::operator=(const FVector& Other) {
+    Raw12::operator=(Other);
+    return *this;
+}

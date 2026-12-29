@@ -1,18 +1,14 @@
-/* 1 function from 0x109163C0 to 0x109163D3, found by Ghidra. */
-#include "common.h"
 
 class FString {
 public:
-    __declspec(dllimport) FString &operator+=(const wchar_t *s);
+    int Data; int ArrayNum; int ArrayMax;
+    __declspec(dllimport) FString& operator+=(const wchar_t* S);
 };
-
-class C_109163C0 {
-public:
-    int pad0;
-    FString field;
-    void func_109163C0(const wchar_t *s, int extra);
+struct S63C0 {
+    int A;
+    FString Str;
+    void Append(const wchar_t* S, int Unused);
 };
-
-void C_109163C0::func_109163C0(const wchar_t *s, int extra) {
-    field += s;
+void S63C0::Append(const wchar_t* S, int Unused) {
+    Str += S;
 }

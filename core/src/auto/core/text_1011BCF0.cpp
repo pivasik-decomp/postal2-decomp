@@ -1,2 +1,8 @@
-/* 1 function from 0x1011BCF0 to 0x1011BCF8, found by Ghidra. */
-#include "common.h"
+typedef unsigned int size_t;
+enum EInternal { EC_InternalConstructor };
+struct UFloatProperty {
+    static void* operator new(const size_t Size, EInternal* Mem);
+};
+void* UFloatProperty::operator new(const size_t Size, EInternal* Mem) {
+    return (void*)Mem;
+}

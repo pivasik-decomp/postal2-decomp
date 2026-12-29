@@ -1,2 +1,4 @@
-/* 1 function from 0x1013A0E0 to 0x1013A101, found by Ghidra. */
-#include "common.h"
+extern "C" __declspec(dllimport) int _isnan(double);
+extern "C" int appIsNan(double A) {
+    return _isnan(A) == 1;
+}

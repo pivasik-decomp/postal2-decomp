@@ -1,2 +1,8 @@
-/* 1 function from 0x1017F180 to 0x1017F1B1, found by Ghidra. */
-#include "common.h"
+typedef unsigned char BYTE;
+typedef int INT;
+struct UByteProperty {
+    INT Identical(const void* A, const void* B) const;
+};
+INT UByteProperty::Identical(const void* A, const void* B) const {
+    return *(BYTE*)A == (B ? *(BYTE*)B : 0);
+}

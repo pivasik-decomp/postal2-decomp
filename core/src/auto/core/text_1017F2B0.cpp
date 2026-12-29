@@ -1,2 +1,7 @@
-/* 1 function from 0x1017F2B0 to 0x1017F2DA, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct UIntProperty {
+    INT Identical(const void* A, const void* B) const;
+};
+INT UIntProperty::Identical(const void* A, const void* B) const {
+    return *(INT*)A == (B ? *(INT*)B : 0);
+}

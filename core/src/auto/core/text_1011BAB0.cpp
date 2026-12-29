@@ -1,2 +1,8 @@
-/* 1 function from 0x1011BAB0 to 0x1011BAB8, found by Ghidra. */
-#include "common.h"
+typedef unsigned int size_t;
+enum EInternal { EC_InternalConstructor };
+struct UClassProperty {
+    static void* operator new(const size_t Size, EInternal* Mem);
+};
+void* UClassProperty::operator new(const size_t Size, EInternal* Mem) {
+    return (void*)Mem;
+}

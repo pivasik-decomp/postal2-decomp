@@ -1,2 +1,8 @@
-/* 1 function from 0x1011D920 to 0x1011D936, found by Ghidra. */
-#include "common.h"
+struct Raw8 { int A, B; };
+struct FLabelEntry : public Raw8 {
+    FLabelEntry& operator=(const FLabelEntry& Other);
+};
+FLabelEntry& FLabelEntry::operator=(const FLabelEntry& Other) {
+    Raw8::operator=(Other);
+    return *this;
+}

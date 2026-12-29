@@ -1,2 +1,11 @@
-/* 1 function from 0x1011F480 to 0x1011F495, found by Ghidra. */
-#include "common.h"
+struct UFactory {
+    int Pad[10];
+    UFactory& operator=(const UFactory& Other);
+};
+struct UTextBufferFactory : public UFactory {
+    UTextBufferFactory& operator=(const UTextBufferFactory& Other);
+};
+UTextBufferFactory& UTextBufferFactory::operator=(const UTextBufferFactory& Other) {
+    UFactory::operator=(Other);
+    return *this;
+}

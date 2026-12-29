@@ -1,2 +1,5 @@
-/* 1 function from 0x10131510 to 0x10131532, found by Ghidra. */
-#include "common.h"
+struct FNameEntry;
+extern FNameEntry** GNamesData;
+extern int GNamesNum;
+struct FName { int Index; int IsValid(); };
+int FName::IsValid() { return Index >= 0 && Index < GNamesNum && GNamesData[Index] != 0; }

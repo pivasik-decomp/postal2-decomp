@@ -1,2 +1,4 @@
-/* 1 function from 0x10139E20 to 0x10139E58, found by Ghidra. */
-#include "common.h"
+extern "C" double floor(double);
+extern "C" int appFloor(float Value) {
+    return (int)(float)floor(Value);
+}

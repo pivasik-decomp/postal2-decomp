@@ -1,0 +1,3131 @@
+{
+  "src/auto/core/text_10112500.cpp": {
+    "aliases": {
+      "@func_10112500": "??0FArchive@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "8533a69ead0117136f76eb63b551128652e678c7046e947ab0a53e377bcdb13d"
+  },
+  "src/auto/core/text_101128B0.cpp": {
+    "aliases": [
+      "FArray::FArray"
+    ],
+    "optional": true,
+    "source_sha256": "2e1b5a5eb29795bab99bdae3b0c8f74b9be7d70d4439475f64ddc63d3f2be818"
+  },
+  "src/auto/core/text_10112B80.cpp": {
+    "aliases": {
+      "@func_10112B80": "??0FBox@@QAE@ABUFVector@@0@Z"
+    },
+    "optional": true,
+    "source_sha256": "e993047b09b11d03c0257367f27b74d7f4ce19cb6d6ebc8381951b1a6642e5b9"
+  },
+  "src/auto/core/text_10112BC0.cpp": {
+    "aliases": {
+      "@func_10112BC0": "??0FBox@@QAE@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "60863a42886b5289ffe0af4b4af5513db12d05d56c4c45f416b1dab0606f7b09"
+  },
+  "src/auto/core/text_10112C00.cpp": {
+    "aliases": {
+      "@func_10112C00": "??0FBox@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "97f28994049d6c8af29051d22782ab286770843e48350080212a391792077169"
+  },
+  "src/auto/core/text_10113390.cpp": {
+    "aliases": {
+      "@func_10113390@16": "??0FCoords@@QAE@ABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "67718ac50bff207b785881f62670d25ca146761531868a4d5dd966975987c4d3"
+  },
+  "src/auto/core/text_10113730.cpp": {
+    "aliases": {
+      "@func_10113730": "??0FFrame@@QAE@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "bdedebd4c9f87bd546902c2bc18a0854ff2cfdb9f95df65ec283755345b7c0d7"
+  },
+  "src/auto/core/text_10113770.cpp": {
+    "aliases": {
+      "@func_10113770": "??0FFrame@@QAE@PAUUObject@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "55320bd2a74bfdd003e458eff8690391a75aabb331713a313df7bd16ce593eea"
+  },
+  "src/auto/core/text_101137B0.cpp": {
+    "aliases": {
+      "@func_101137B0": "??0FFrame@@QAE@PAUUObject@@PAUUStruct@@HPAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "8d05f80fd1b1489dd44a85fda981bdf592f5a499d8eaf5503fd483c7d015ae18"
+  },
+  "src/auto/core/text_101137F0.cpp": {
+    "aliases": {
+      "@func_101137F0": "??0FGuid@@QAE@IIII@Z"
+    },
+    "optional": true,
+    "source_sha256": "8f85026452cd52742803c81b61771d9748005fa27be61603d20dfa95fc851859"
+  },
+  "src/auto/core/text_10113820.cpp": {
+    "aliases": {
+      "@func_10113820": "??0FGuid@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "af7796e6d3ea353f74e9c6eba3a7564cf3cd8adfc9589c65277d41025adf841f"
+  },
+  "src/auto/core/text_10113920.cpp": {
+    "aliases": {
+      "@func_10113920": "??0FMatrix@@QAE@UFPlane@@000@Z"
+    },
+    "optional": true,
+    "source_sha256": "e0928988c35fb863989f946400e24453d7e05d9d93de156067186e38eb215573"
+  },
+  "src/auto/core/text_10113B70.cpp": {
+    "aliases": {
+      "@func_10113B70": "??0FMatrix@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "f5c2f846bb5780818b45286f6f565ca540c5b527d384a496263061ffc2d6b6cb"
+  },
+  "src/auto/core/text_10113BD0.cpp": {
+    "aliases": {
+      "@func_10113BD0": "??0FModelCoords@@QAE@ABUFCoords@@0@Z"
+    },
+    "optional": true,
+    "source_sha256": "d80d7b610ddf6364c6a25e0f6875f63b3ea9e78fbff15329165236263938ec8a"
+  },
+  "src/auto/core/text_10113EF0.cpp": {
+    "aliases": [
+      "FPlane::FPlane(FVector const &)"
+    ],
+    "optional": true,
+    "source_sha256": "0d164d49cfe4941912a4242d0c942c773aeeed545f2be9e0c9e1a83631b21e95"
+  },
+  "src/auto/core/text_10113F20.cpp": {
+    "aliases": {
+      "@func_10113F20": "??0FPlane@@QAE@MMMM@Z"
+    },
+    "optional": true,
+    "source_sha256": "9e41f977bf16bdd1fc624f37c86b098b1d73016c90e3e43db1d3e42086e99a4f"
+  },
+  "src/auto/core/text_10114100.cpp": {
+    "aliases": {
+      "@func_10114100": "??0FPlane@@QAE@UFVector@@ABU1@@Z"
+    },
+    "optional": true,
+    "source_sha256": "2efceb8639b8868df954bfd916afb7143fdc7ec0a37b4f6c9d89d6ba81a58ed0"
+  },
+  "src/auto/core/text_10114160.cpp": {
+    "aliases": [
+      "FPlane::FPlane(FVector,float)"
+    ],
+    "optional": true,
+    "source_sha256": "9e97c98b832ffe449b3486a359025fc03314582b22ea8139226b5edaee3be017"
+  },
+  "src/auto/core/text_10114190.cpp": {
+    "aliases": {
+      "@func_10114190": "??0FPlane@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "332b50bb8606f13b76d71c204db0329286239d2652fa939487243db1e677c26a"
+  },
+  "src/auto/core/text_101141A0.cpp": {
+    "aliases": {
+      "@func_101141A0": "??0FPosition@@QAE@UFVector@@UFCoords@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "8263e3c1a9b56b43d9bbba9b55a46d9162c629805e3f737637266f02a9c2f4ab"
+  },
+  "src/auto/core/text_10114480.cpp": {
+    "aliases": {
+      "@func_10114480": "??0FQuat@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "2ae7d907a554345c919613c71cbbe881c2815f4b88ff4c6b24055fdea2f4ea63"
+  },
+  "src/auto/core/text_101144C0.cpp": {
+    "aliases": [
+      "FRange::FRange(float)"
+    ],
+    "optional": true,
+    "source_sha256": "748045f1243e3368ea48ac0d9a89b090c299e9157979761b2973339073f96049"
+  },
+  "src/auto/core/text_101144E0.cpp": {
+    "aliases": {
+      "@func_101144E0": "??0FRange@@QAE@MM@Z"
+    },
+    "optional": true,
+    "source_sha256": "fc8e21cfff8c3f5dc991efb8827e932c0238425ee1b942a8be8d2d46e418dc15"
+  },
+  "src/auto/core/text_10114520.cpp": {
+    "aliases": {
+      "@func_10114520": "??0FRange@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "4c5900acd32e7ad400f04ee8cf24987650ae41481e048d8b45d6813dd9644e2d"
+  },
+  "src/auto/core/text_10114530.cpp": {
+    "aliases": {
+      "@func_10114530": "??0FRangeVector@@QAE@UFRange@@00@Z"
+    },
+    "optional": true,
+    "source_sha256": "996bddb2b865f1159915dd4d20f755f93b3c9f63706e8df8e50a275fb38b0c1b"
+  },
+  "src/auto/core/text_10114570.cpp": {
+    "aliases": {
+      "@func_10114570": "??0FRangeVector@@QAE@UFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "63c9070f1e5901598e9d675c786a1a5f7054bcab59db068fae714d7bee419dfe"
+  },
+  "src/auto/core/text_101145C0.cpp": {
+    "aliases": {
+      "@func_101145C0": "??0FRangeVector@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "f2e38155c5d61cf01f0d726c1dd5c013ec282cb0b628f6c536911d0c81da745f"
+  },
+  "src/auto/core/text_101148E0.cpp": {
+    "aliases": {
+      "@func_101148E0": "??0FRotator@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "3d348de7ad120a6a3d3a5c455afd8b1bfa9e453d679239183df33cfaaf368b4c"
+  },
+  "src/auto/core/text_101148F0.cpp": {
+    "aliases": {
+      "@func_101148F0": "??0FScale@@QAE@ABUFVector@@MW4ESheerAxis@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "fab9fe8e53b8b386ffeb0d07c09e05ed7367e3ff5ba7f015528f67ca68893b88"
+  },
+  "src/auto/core/text_10114950.cpp": {
+    "aliases": [
+      "FSphere::FSphere(FSphere const &)"
+    ],
+    "optional": true,
+    "source_sha256": "e47c2f0be2bad1d33b5e3aba9f5178e620817a8984e629a1ef9a46f4d757472f"
+  },
+  "src/auto/core/text_10114980.cpp": {
+    "aliases": [
+      "FSphere::FSphere(int)"
+    ],
+    "optional": true,
+    "source_sha256": "be71a1637ea232816a4562e2d2277ff5bf0776d28071a07eee15ba65a406d910"
+  },
+  "src/auto/core/text_101149B0.cpp": {
+    "aliases": [
+      "FSphere::FSphere(FVector,float)"
+    ],
+    "optional": true,
+    "source_sha256": "5e214b52b9147db8e7beb5baf1c8c8e14b9e24d57a01392f5329d8c177a5437e"
+  },
+  "src/auto/core/text_10114A60.cpp": {
+    "aliases": {
+      "@func_10114A60": "??0FStateFrame@@QAE@PAUUObject@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "2e99ce245b24e28509a718053227b1eaec4e222a5f9c20353a4a179ba344505a"
+  },
+  "src/auto/core/text_10115020.cpp": {
+    "aliases": {
+      "@func_10115020": "??0FVector@@QAE@MMM@Z"
+    },
+    "optional": true,
+    "source_sha256": "da03c7bf94f31e7f436c2749f1017dbdfef2333368a1942cdf2edcd9c3fc19de"
+  },
+  "src/auto/core/text_10115050.cpp": {
+    "aliases": {
+      "@func_10115050": "??0FVector@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "9a7c2da800d7291882b12ef458727edb73bcf5626cfff8015ffbb69eb2a4c10a"
+  },
+  "src/auto/core/text_1011B9B0.cpp": {
+    "aliases": [
+      "UArrayProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "4bc0fc71f9f9a34c12df3a53e50163b5175c0faf004d23f9ff6e8462e7df4c15"
+  },
+  "src/auto/core/text_1011B9C0.cpp": {
+    "aliases": [
+      "UBoolProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "cb9b32b2fb2b73c23a55cb8939dfd5dbe3a9b5d3968b35c882fd1ad81e769d80"
+  },
+  "src/auto/core/text_1011B9F0.cpp": {
+    "aliases": [
+      "UBoolProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "13431937454052d1b5ad628223cbf0332820ecaf0fcbc7a2d4781a23802c8647"
+  },
+  "src/auto/core/text_1011BA00.cpp": {
+    "aliases": [
+      "UByteProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "9eb131cb9772ead698b43b2f3f12c2d68299b4888ae6a7a6e3bbdd72005444f0"
+  },
+  "src/auto/core/text_1011BA30.cpp": {
+    "aliases": [
+      "UByteProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "fa27755b0e077233a251b629bd88fa879abe70b45df4487dd2df7e9bd6e543b6"
+  },
+  "src/auto/core/text_1011BA40.cpp": {
+    "aliases": [
+      "UClass::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "4277c46553438f161ddd9fcd5dcb053a9f48050050e691bc704499a72c40eb3c"
+  },
+  "src/auto/core/text_1011BA70.cpp": {
+    "aliases": [
+      "UClass::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "be0a4657c529671d238d53cb292e956c90b3006c923958d60f8687132df579a7"
+  },
+  "src/auto/core/text_1011BA80.cpp": {
+    "aliases": [
+      "UClassProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "18f3d8f3f6d232a0fd0c69e2ff49bfc9286a92e445ccbc1a6f77e87900e48f51"
+  },
+  "src/auto/core/text_1011BAB0.cpp": {
+    "aliases": [
+      "UClassProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "77bccbd908684d4f0037be20dd59c5f10975dcc324cbaaeec1babebbe05c5efa"
+  },
+  "src/auto/core/text_1011BAC0.cpp": {
+    "aliases": [
+      "UCommandlet::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "ca9df2550c7f9ca00432a11e48e9dd02d192c55814a983e6d7aa255a9540de37"
+  },
+  "src/auto/core/text_1011BAF0.cpp": {
+    "aliases": [
+      "UCommandlet::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "41e6a9dbb77e59d164636281dac8a1412c6000f680a85fe97804a5c1813a7cce"
+  },
+  "src/auto/core/text_1011BB00.cpp": {
+    "aliases": [
+      "UConst::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "13094d0f4dfc7186d87c2c825bd23162ddd20129bb418c3c127cb146fb7c86cc"
+  },
+  "src/auto/core/text_1011BB30.cpp": {
+    "aliases": [
+      "UConst::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "733f6edf36e6549de7d7e11f7f222f0b3f35f83f969c6b71dfed3d2df73623d4"
+  },
+  "src/auto/core/text_1011BB40.cpp": {
+    "aliases": [
+      "UDelegateProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "ef7c218d2704a859c607ac888f3e1bae8cae0c974dbbcca114bc045e878230b5"
+  },
+  "src/auto/core/text_1011BB70.cpp": {
+    "aliases": [
+      "UDelegateProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "245009cf1abec011897e212ec0de5da2c661116eda0c5482f3a9e355cde69115"
+  },
+  "src/auto/core/text_1011BB80.cpp": {
+    "aliases": [
+      "UEnum::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "afe5bdb73f9149f32268886e2c9b67a44d8bbb25b61dc802514912960c513455"
+  },
+  "src/auto/core/text_1011BBB0.cpp": {
+    "aliases": [
+      "UEnum::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "a18ce80b6a3f91acb21a22b6f1867117b82d152f794f9f759ad257294397c01b"
+  },
+  "src/auto/core/text_1011BBC0.cpp": {
+    "aliases": [
+      "UExporter::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "699713b605e4a545196e4543ada91d7b6d8db33583201420b48c84ea90029c34"
+  },
+  "src/auto/core/text_1011BBF0.cpp": {
+    "aliases": [
+      "UExporter::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "7219ed40fe96c1ebde0dbb6e4ca5d3dc9d0bea0ff57de518175e8cddd54c3739"
+  },
+  "src/auto/core/text_1011BC00.cpp": {
+    "aliases": [
+      "UFactory::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "7faf4f3bcf7270e103e4af29dc15e04f19973062359d886106aef228e88b989c"
+  },
+  "src/auto/core/text_1011BC30.cpp": {
+    "aliases": [
+      "UFactory::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "b725331f36ec34c88b265449f7196c34c60d8687899b0f4da1e4b69275067df5"
+  },
+  "src/auto/core/text_1011BC40.cpp": {
+    "aliases": [
+      "UField::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "bc9dadb9a7c64a641c262438322b29d5134fd1433ae3dd791ddc5678d9226472"
+  },
+  "src/auto/core/text_1011BC70.cpp": {
+    "aliases": [
+      "UField::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "53a93a527ca5a4ce9b0ee23a45b12ebf190477f7a622976205a059e7d6f27ba5"
+  },
+  "src/auto/core/text_1011BC80.cpp": {
+    "aliases": [
+      "UFixedArrayProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "1ca58926406e98c4ed315ec397f1b2f72bdb463c9c131f5b28937337bbd79b31"
+  },
+  "src/auto/core/text_1011BCB0.cpp": {
+    "aliases": [
+      "UFixedArrayProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "90fa0eabec48444e902bd523e24c94f876b8e079c60cfb2d6385a1898b19100f"
+  },
+  "src/auto/core/text_1011BCC0.cpp": {
+    "aliases": [
+      "UFloatProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "b4a5d0329a3e55ef586aa0feff042d3c1a343bdee276684d2c3315801f2df43a"
+  },
+  "src/auto/core/text_1011BCF0.cpp": {
+    "aliases": [
+      "UFloatProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "a573bf14a1b7eb4426c3b4faee6d212d10826e92ecdf3d9e3f0bd8e4dfe61900"
+  },
+  "src/auto/core/text_1011BD00.cpp": {
+    "aliases": [
+      "UFunction::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "bcc79016bdbe5286e86f7c0f9b8dc675888aa748566e01d66faa8d8f02af9d6b"
+  },
+  "src/auto/core/text_1011BD30.cpp": {
+    "aliases": [
+      "UFunction::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "9c0b6f14048891794cdb2270d6616eb90013eb59017f968f777b7dfa88a3c161"
+  },
+  "src/auto/core/text_1011BD40.cpp": {
+    "aliases": [
+      "UIntProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "a10279ff958c04da6a3d6e7f362b2961eb2ae6bd451f3b2bf35b0e63b4786036"
+  },
+  "src/auto/core/text_1011BD70.cpp": {
+    "aliases": [
+      "UIntProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "2e7d0b55eb114b43e48d337f39739fd5b62be8f85a3f2c647b4047ede7094732"
+  },
+  "src/auto/core/text_1011BD80.cpp": {
+    "aliases": [
+      "ULanguage::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "0acb2e6658b901dd92fa7a5478aa3035b97673d4684f52ab58754f62d229c9ab"
+  },
+  "src/auto/core/text_1011BDB0.cpp": {
+    "aliases": [
+      "ULanguage::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "0de13322f0072544a0ade66bc7439a62bfb5d0e6066ef20b44027d3f59a9f644"
+  },
+  "src/auto/core/text_1011BDC0.cpp": {
+    "aliases": [
+      "ULinker::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "52173de131acf9c670cb6d4f5568bf5f65c71024dc52a358ffae525e47ce9d56"
+  },
+  "src/auto/core/text_1011BDF0.cpp": {
+    "aliases": [
+      "ULinker::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "f55f37d0368766c2571e8acb83f52aeedea907fcd1c1e6dfc2b8298ec45051fb"
+  },
+  "src/auto/core/text_1011BE00.cpp": {
+    "aliases": [
+      "UMapProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "a5a6d8dd36cd278451774163b796353125cdde16e866199b920a1ec43bd74db5"
+  },
+  "src/auto/core/text_1011BE30.cpp": {
+    "aliases": [
+      "UMapProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "a0e587f8407ccc0cb6b6729233c57c30dd48c444bddb87c8320a41eedb96427a"
+  },
+  "src/auto/core/text_1011BE40.cpp": {
+    "aliases": [
+      "UNameProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "38eb4d4f9695950ea43fbcf0bc8a53d7770ad096fbd8a8f7948ca2f706c03734"
+  },
+  "src/auto/core/text_1011BE70.cpp": {
+    "aliases": [
+      "UNameProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "8f9d4ce3bef0c896c2f9e5e01ea5e28f71e2f02a88d45efbdce5d803ec47a48f"
+  },
+  "src/auto/core/text_1011BE80.cpp": {
+    "aliases": [
+      "UObject::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "7b98067cb0c78128e47b9f28c9f72af051faf3759625e9413a485e8d9fb49921"
+  },
+  "src/auto/core/text_1011BEB0.cpp": {
+    "aliases": [
+      "UObject::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "ff5402d5e8b8fab2d0888116b1bcdf9eeef006f99810e33c49bc13cdf2eb517b"
+  },
+  "src/auto/core/text_1011BEC0.cpp": {
+    "aliases": [
+      "UObjectExporterT3D::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "d98dbf1aab480a454e76ddc6257b3248081a15759dd6b9f8e65c092025f3f2e6"
+  },
+  "src/auto/core/text_1011BEF0.cpp": {
+    "aliases": [
+      "UObjectExporterT3D::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "dacf45e0af4eff3fb1049e0f1a6bf9f5ecdc04909655519ad72c9f25d9a2664e"
+  },
+  "src/auto/core/text_1011BF00.cpp": {
+    "aliases": [
+      "UObjectProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "ba993f7c7c3f7098b826f7d1e0d8cf6d74bd4982a1ad8cc838e5430b042a5736"
+  },
+  "src/auto/core/text_1011BF30.cpp": {
+    "aliases": [
+      "UObjectProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "aacbb39f402572b6a9bf4b5d4b463adf01b7a76199ba23b8291c835d571413c9"
+  },
+  "src/auto/core/text_1011BF40.cpp": {
+    "aliases": [
+      "UPackage::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "73110543c72a62b1cc0eede85a7d3946c9207d99483ec215ac13dc1469429fc6"
+  },
+  "src/auto/core/text_1011BF70.cpp": {
+    "aliases": [
+      "UPackage::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "33d7aabaeeccf2d65edca7fdd7689bc244d12aa40827a04878c04d2101bdc892"
+  },
+  "src/auto/core/text_1011BF80.cpp": {
+    "aliases": [
+      "UPackageMap::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "c2db05b4eb82c460735c70beb491f35891e99fd62c1e26e9f68c9fd229e0a7be"
+  },
+  "src/auto/core/text_1011BFB0.cpp": {
+    "aliases": [
+      "UPackageMap::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "365b15c74cea06083993c73473f027c31b8efd6a149657fa02881c45532e244b"
+  },
+  "src/auto/core/text_1011BFC0.cpp": {
+    "aliases": [
+      "UProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "ae1a06e25ce99befe75a0f9568aa2a5a07ecbdf62f40940195941f60052164f7"
+  },
+  "src/auto/core/text_1011BFF0.cpp": {
+    "aliases": [
+      "UProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "8b699b166d441c6fe0bb4ea1f1356bc1d9fb13df369f4ee381b859be0477c682"
+  },
+  "src/auto/core/text_1011C000.cpp": {
+    "aliases": [
+      "UState::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "5fd0bdb2a0ad320c200df6fc50604931c5ca6a14be81c4ad344698db7a13d947"
+  },
+  "src/auto/core/text_1011C030.cpp": {
+    "aliases": [
+      "UState::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "60a6e2720c02757ea01e2e1863c1f7c4a0012881190725f4d1b4feefa46adf3e"
+  },
+  "src/auto/core/text_1011C040.cpp": {
+    "aliases": [
+      "UStrProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "415660f63f2f2a3b0c5ecfd2c6918564393ed956e4ddd67478d0d7dd74401b7b"
+  },
+  "src/auto/core/text_1011C070.cpp": {
+    "aliases": [
+      "UStrProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "4ff7816a0f6a56f904efa075f8656e8c8114ae4ed173227c5bd4fef117daef98"
+  },
+  "src/auto/core/text_1011C080.cpp": {
+    "aliases": [
+      "UStruct::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "de0a58f4dd19ebed80f31646ed936139a6f2035232ecbe778004bc0104b4720b"
+  },
+  "src/auto/core/text_1011C0B0.cpp": {
+    "aliases": [
+      "UStruct::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "e439f1744ab3a08727f4b34bd0c54b064e30c0c3dee8aed83ad23273362c25db"
+  },
+  "src/auto/core/text_1011C0C0.cpp": {
+    "aliases": [
+      "UStructProperty::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "cfdf39889879fbde18520c089443b5c5d814cf4f6dce2b9216f40cd140adf369"
+  },
+  "src/auto/core/text_1011C0F0.cpp": {
+    "aliases": [
+      "UStructProperty::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "a9cc737c070eac588022c06d6d08460173d02b78df6b9089b588d0c157a9bc5a"
+  },
+  "src/auto/core/text_1011C100.cpp": {
+    "aliases": [
+      "USubsystem::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "4235e346b63d832375dbb53c5afe8b2326c7122ac0c1af62d9e0ddd14325ee2c"
+  },
+  "src/auto/core/text_1011C130.cpp": {
+    "aliases": [
+      "USubsystem::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "25c7c37a70a902f7a6558b376306bb4bb841457999770e0ea995d1590221ef00"
+  },
+  "src/auto/core/text_1011C140.cpp": {
+    "aliases": [
+      "USystem::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "fccdbb3ab9c51e46aee37b61820a98ef27b538643568a4ceccb2524a60f83d0f"
+  },
+  "src/auto/core/text_1011C170.cpp": {
+    "aliases": [
+      "USystem::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "5186228038ae5fc93d174910ee3318469ca1066daecc6201174a5db3858eac5c"
+  },
+  "src/auto/core/text_1011C180.cpp": {
+    "aliases": [
+      "UTextBuffer::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "2eb3d6d1fdfda8f188f289715b0aff862b67131c63e343ac1a49f08d60ad80ac"
+  },
+  "src/auto/core/text_1011C1B0.cpp": {
+    "aliases": [
+      "UTextBuffer::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "15dae67a6d564b18492fc39494eafb8f4b9445ea8f8697211d1fb8c1631efa90"
+  },
+  "src/auto/core/text_1011C1C0.cpp": {
+    "aliases": [
+      "UTextBufferFactory::operator new(uint,UObject*,FName,ulong)"
+    ],
+    "optional": true,
+    "source_sha256": "c98344d6f5f25236acfefe0b10488bb4e4455c53939d1e3b0ee38796b7a24b29"
+  },
+  "src/auto/core/text_1011C1F0.cpp": {
+    "aliases": [
+      "UTextBufferFactory::operator new(uint,EInternal *)"
+    ],
+    "optional": true,
+    "source_sha256": "b67c4e59108ac9eab14ec0ffef91f4ecaee34d37a81883247553d24dd1fa73f1"
+  },
+  "src/auto/core/text_1011D260.cpp": {
+    "aliases": {
+      "@func_1011D260": "??4FArchive@@QAEAAU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "fa00b5d4a6c7c31e4cf68c8596011564fdd7924987dca03db3727738a2b6920b"
+  },
+  "src/auto/core/text_1011D2E0.cpp": {
+    "aliases": {
+      "@func_1011D2E0": "??4FArchiveCountMem@@QAEAAU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "321378a698aa9698cbef8604a76961bf0cb1410a5f30c397937b8211960824d1"
+  },
+  "src/auto/core/text_1011D370.cpp": {
+    "aliases": {
+      "@func_1011D370": "??4FArchiveDummySave@@QAEAAU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "e536878fa99e7183ffa58457f42a724789c08d9fafe1ce920921d255ea91b980"
+  },
+  "src/auto/core/text_1011D3F0.cpp": {
+    "aliases": [
+      "FArray::operator="
+    ],
+    "optional": true,
+    "source_sha256": "6e1df8b2508cb8663bed3a166c770e22f4105ae0276788fb796142bd3aa38984"
+  },
+  "src/auto/core/text_1011D550.cpp": {
+    "aliases": [
+      "FBitWriterMark::operator="
+    ],
+    "optional": true,
+    "source_sha256": "ec85c158892ab56519a8c0fa8d4a777678e3f1a21cdbb56d53aec6cb0d17f4e4"
+  },
+  "src/auto/core/text_1011D680.cpp": {
+    "aliases": [
+      "FCoords::operator="
+    ],
+    "optional": true,
+    "source_sha256": "7670f56327335dbfff04c7636967a5722584233c4f69ad4541b3eccddaee6884"
+  },
+  "src/auto/core/text_1011D6E0.cpp": {
+    "aliases": [
+      "FDependency::operator="
+    ],
+    "optional": true,
+    "source_sha256": "0e011b1c62ae593fefb834e9f08f9670c9f1348333d9d5478e5d0402119c8e36"
+  },
+  "src/auto/core/text_1011D850.cpp": {
+    "aliases": [
+      "FFieldNetCache::operator="
+    ],
+    "optional": true,
+    "source_sha256": "8f33be056ab2459bbca967cb36ec2b0fac9456fc5b73e4d634a17f44f6e10e45"
+  },
+  "src/auto/core/text_1011D890.cpp": {
+    "aliases": {
+      "@func_1011D890": "??4FFrame@@QAEAAU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "0ccf52c59559ec2ffe4ece412d10d90784f46a88beabb5d2eae64494d7014e41"
+  },
+  "src/auto/core/text_1011D8D0.cpp": {
+    "aliases": [
+      "FGuid::operator="
+    ],
+    "optional": true,
+    "source_sha256": "4d92938a3e3a3228ee796624dd0615e09900f16216d891e317351c2c34933647"
+  },
+  "src/auto/core/text_1011D900.cpp": {
+    "aliases": [
+      "FInterpCurvePoint::operator="
+    ],
+    "optional": true,
+    "source_sha256": "3eebf805badf0f12e72fd2ba7e02c744a4c00c5de9e249b0abfe7e58be4e4a9e"
+  },
+  "src/auto/core/text_1011D920.cpp": {
+    "aliases": [
+      "FLabelEntry::operator="
+    ],
+    "optional": true,
+    "source_sha256": "3a82928c6364f6d83f8a7a64e2528ce3dec22106f5d0c9e2c28f7ca867bd9f2f"
+  },
+  "src/auto/core/text_1011D9C0.cpp": {
+    "aliases": [
+      "FMemMark::operator="
+    ],
+    "optional": true,
+    "source_sha256": "c8c98b2354b6feb96c741b10f302b04ab4e0162cd65f9baa7b67ee08b8fa54ae"
+  },
+  "src/auto/core/text_1011D9E0.cpp": {
+    "aliases": [
+      "FMemStack::operator="
+    ],
+    "optional": true,
+    "source_sha256": "6a1004657b1cbb358fa1e4385a41b5b0124a296a16977730c44fb6faf54d6fa8"
+  },
+  "src/auto/core/text_1011DA00.cpp": {
+    "aliases": {
+      "@func_1011DA00": "??4FModelCoords@@QAEAAU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "1552b638324a2faf94d26af8343e65ee01d04ccaff85ccc0c6fe3d9cc941ba54"
+  },
+  "src/auto/core/text_1011DC50.cpp": {
+    "aliases": [
+      "FPlane::operator="
+    ],
+    "optional": true,
+    "source_sha256": "982bc6e70efa621e8ce1a4a47b7ce9e1932a86f444323ffe0b5d66633b14a29f"
+  },
+  "src/auto/core/text_1011DC70.cpp": {
+    "aliases": {
+      "@func_1011DC70": "??4FPosition@@QAEAAU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "11dcaca75baa06de8478734f535ff5414d591138e31353b009c12f1af4c5badb"
+  },
+  "src/auto/core/text_1011DDD0.cpp": {
+    "aliases": [
+      "FQuat::operator="
+    ],
+    "optional": true,
+    "source_sha256": "0e7ae0ef737b7b79cebf90b14e3885ff0a40f1208bd1ab5ad63757d0225986a1"
+  },
+  "src/auto/core/text_1011DE10.cpp": {
+    "aliases": [
+      "FRange::operator="
+    ],
+    "optional": true,
+    "source_sha256": "47529c1dfb1ad370ea84196bd3e545cb942e55f03b61f5541c9dd615cbbd746c"
+  },
+  "src/auto/core/text_1011E010.cpp": {
+    "aliases": [
+      "FRotator::operator="
+    ],
+    "optional": true,
+    "source_sha256": "87510b2e082e6d21fdbd15526e64471495d73401a148665c2d22ff020d2a6270"
+  },
+  "src/auto/core/text_1011E070.cpp": {
+    "aliases": [
+      "FScriptDelegate::operator="
+    ],
+    "optional": true,
+    "source_sha256": "15f10066bd20859813edb0bc65d289fda3bb1f74860e4410b3fdaaf7b24d18b4"
+  },
+  "src/auto/core/text_1011E090.cpp": {
+    "aliases": [
+      "FSphere::operator="
+    ],
+    "optional": true,
+    "source_sha256": "32a1b5f37cb98e25cd4b11cb23de1a692415310c609bd4b9f406ff99464d7df9"
+  },
+  "src/auto/core/text_1011E0B0.cpp": {
+    "aliases": {
+      "@func_1011E0B0": "??4FStateFrame@@QAEAAU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "bf2896b58ac7ec3fc243c7d582cc5cecd346cb1597156e8299910c246c06fae6"
+  },
+  "src/auto/core/text_1011E340.cpp": {
+    "aliases": [
+      "FVector::operator="
+    ],
+    "optional": true,
+    "source_sha256": "440e0c5a74502e4df15f3c5ae02a5e5f7fe95ad5748ccbea2aef5ad690854872"
+  },
+  "src/auto/core/text_1011E360.cpp": {
+    "aliases": [
+      "FVertexHit::operator="
+    ],
+    "optional": true,
+    "source_sha256": "6e464f1a5dcab8e654ea0ec0f9fbee4f795f83832f274ff74e2139b257dad38d"
+  },
+  "src/auto/core/text_1011E380.cpp": {
+    "aliases": [
+      "UArrayProperty::operator="
+    ],
+    "optional": true,
+    "source_sha256": "132a39c39ba3794ca9c333598c519f9f3a60d40f3d07d38b52a40805e2155481"
+  },
+  "src/auto/core/text_1011E3B0.cpp": {
+    "aliases": [
+      "UBoolProperty::operator="
+    ],
+    "optional": true,
+    "source_sha256": "b586406152b3d33ac28ca1be76c7dcd5b886bd258dd4c1e6136caf8441cdf0f0"
+  },
+  "src/auto/core/text_1011E3E0.cpp": {
+    "aliases": [
+      "UByteProperty::operator="
+    ],
+    "optional": true,
+    "source_sha256": "73cca76a3ec202d8a634d0f61d09c605639b52380dcc6ef9badb1779d6b6049c"
+  },
+  "src/auto/core/text_1011E970.cpp": {
+    "aliases": [
+      "UDelegateProperty::operator="
+    ],
+    "optional": true,
+    "source_sha256": "e9eb8b89636701affa00b8f7c6769a1f9d0fcee9865ad5e0a3cd0052fe06ba6d"
+  },
+  "src/auto/core/text_1011E9A0.cpp": {
+    "aliases": [
+      "UEnum::operator="
+    ],
+    "optional": true,
+    "source_sha256": "f767adc64d84d81ccec6b8740a30e67076d38318570460420718e9ef3228a85c"
+  },
+  "src/auto/core/text_1011EC50.cpp": {
+    "aliases": [
+      "UFloatProperty::operator="
+    ],
+    "optional": true,
+    "source_sha256": "45597a877bd7f1136414b9f437c1883a7f57401302f6900c576e9885260a5c5d"
+  },
+  "src/auto/core/text_1011ECE0.cpp": {
+    "aliases": [
+      "UIntProperty::operator="
+    ],
+    "optional": true,
+    "source_sha256": "832af03f93158299565ced0b74bb10a8d72c63c6b37f0ae5036d78f530a4a55c"
+  },
+  "src/auto/core/text_1011EEA0.cpp": {
+    "aliases": [
+      "UNameProperty::operator="
+    ],
+    "optional": true,
+    "source_sha256": "da97b59e66c476e9052c38feebdaa3cec4f101fb2fa96d89b2da19cd1a81b346"
+  },
+  "src/auto/core/text_1011EF20.cpp": {
+    "aliases": [
+      "UObjectProperty::operator="
+    ],
+    "optional": true,
+    "source_sha256": "353e1cf47596b1ed04e204328e298120b019424940ae2a8f41a010f822a22b43"
+  },
+  "src/auto/core/text_1011EF50.cpp": {
+    "aliases": [
+      "UPackage::operator="
+    ],
+    "optional": true,
+    "source_sha256": "599e952261d08a7ad5e3db63518754550d6228ed460baa421377b9a5c9344d66"
+  },
+  "src/auto/core/text_1011F1A0.cpp": {
+    "aliases": [
+      "UStrProperty::operator="
+    ],
+    "optional": true,
+    "source_sha256": "86934718c6561e5f940520e83c872b747faecc75ea152db5f4a4d168572c4607"
+  },
+  "src/auto/core/text_1011F260.cpp": {
+    "aliases": [
+      "UStructProperty::operator="
+    ],
+    "optional": true,
+    "source_sha256": "1cac3540f0e88c56464fbe72b506ec1e53cb77ef602de306ce49ace41ce4120c"
+  },
+  "src/auto/core/text_1011F290.cpp": {
+    "aliases": [
+      "USubsystem::operator="
+    ],
+    "optional": true,
+    "source_sha256": "fb7c0b385611975f76a52678c6c2a59cfb7f22973e8d979261518f6017c657bd"
+  },
+  "src/auto/core/text_1011F480.cpp": {
+    "aliases": [
+      "UTextBufferFactory::operator="
+    ],
+    "optional": true,
+    "source_sha256": "a56ae3af693900af50053d398c6ce19d5e3f883b93cb83b67ac769bd93abef3e"
+  },
+  "src/auto/core/text_1011F680.cpp": {
+    "aliases": {
+      "@func_1011F680": "??8FInterpCurvePoint@@QAEHABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "5bc7b60636fc28af18a64e9abaa416858afa5bd6816b6fbf349f3bcb4041617b"
+  },
+  "src/auto/core/text_1011F6C0.cpp": {
+    "aliases": {
+      "@func_1011F6C0": "??8FMatrix@@QBEHAAU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "78710aaf2b287c2ac4e1801812f6243731f88ba0b2c539f5f66b7a5a5eb18f62"
+  },
+  "src/auto/core/text_1011F790.cpp": {
+    "aliases": {
+      "@func_1011F790": "??8FPlane@@QBEHABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "0542056e560b1b91059424b1114930dd2bda77b0b554ba78a53db6ca6355a65e"
+  },
+  "src/auto/core/text_1011F800.cpp": {
+    "aliases": {
+      "@func_1011F800": "??8FRange@@QBEHABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "4a838dc442d85c84e125b925c7a532279f99ff7aeee2726fb0e325699504a2be"
+  },
+  "src/auto/core/text_1011F840.cpp": {
+    "aliases": {
+      "@func_1011F840@12": "??8FRangeVector@@QBEHABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "7a7667b856a159d3112f6338d9f971f676588cea1e5120704d0101266483deef"
+  },
+  "src/auto/core/text_1011F8D0.cpp": {
+    "aliases": {
+      "@func_1011F8D0": "??8FRotator@@QBEHABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ef3263ed4926b7929d14cc5973f868dc12277219c7024ee2c10697b0fcd0a9ab"
+  },
+  "src/auto/core/text_1011F910.cpp": {
+    "aliases": {
+      "@func_1011F910@16": "??8FScale@@QBEHABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "9ef38244bedf8645bf5f5b2c00c1a29ab3e1a816589da6357fa99756139d1591"
+  },
+  "src/auto/core/text_1011FA10.cpp": {
+    "aliases": {
+      "@func_1011FA10": "??8FVector@@QBEHABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "acb41938549088d79f08467951b13fa38806ff616c1e50218a973e01499b139e"
+  },
+  "src/auto/core/text_1011FA60.cpp": {
+    "aliases": {
+      "@func_1011FA60": "??8FVertexHit@@QBEHABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ce66b6f756409ded93612c1289bf60147a23da8a75f208e65e8ac2ff42f14b4a"
+  },
+  "src/auto/core/text_1011FAA0.cpp": {
+    "aliases": [
+      "FMatrix::operator!="
+    ],
+    "optional": true,
+    "source_sha256": "c46df6429cc716bca025f2b58794a0f7356652860ec1050d0fd319861f39fadc"
+  },
+  "src/auto/core/text_1011FB00.cpp": {
+    "aliases": {
+      "@func_1011FB00": "??9FPlane@@QBEHABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "7e14972e034c9d03fb8e138e9aebc91c83d4578363a2d5a42950783c2a152102"
+  },
+  "src/auto/core/text_1011FB70.cpp": {
+    "aliases": {
+      "@func_1011FB70": "??9FQuat@@QBEHABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "dc2a66fb027e2461e7ef4aee029098ae8690542d8e0661a4a51e215ac0d824a3"
+  },
+  "src/auto/core/text_1011FBE0.cpp": {
+    "aliases": {
+      "@func_1011FBE0": "??9FRange@@QBEHABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "902912d1229800e8c65b06e845292d46ab8672c954110f866bfdd6e4f48e4483"
+  },
+  "src/auto/core/text_1011FC20.cpp": {
+    "aliases": {
+      "@func_1011FC20@12": "??9FRangeVector@@QBEHABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "58d958a19b9b7972f4c545d48e54cc902907911f065e781c23c8a211923f6cf9"
+  },
+  "src/auto/core/text_1011FCB0.cpp": {
+    "aliases": {
+      "@func_1011FCB0": "??9FRotator@@QBEHABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "239f6f2681bccef7488b8a8b94fcb5732ec1fe36c75c253ea3fc674d630d4692"
+  },
+  "src/auto/core/text_1011FD50.cpp": {
+    "aliases": [
+      "FString::operator!="
+    ],
+    "optional": true,
+    "source_sha256": "b9a9dfe7a282368f12699422a1b0e6c1f864410d970580ada0e43310e229a94e"
+  },
+  "src/auto/core/text_1011FD90.cpp": {
+    "aliases": {
+      "@func_1011FD90": "??9FVector@@QBEHABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ac6ab80f34d20f9dd18d9f91c881b88cdd0be730fd9bb309cceffdc5225c31ff"
+  },
+  "src/auto/core/text_1011FDE0.cpp": {
+    "aliases": {
+      "@func_1011FDE0": "??9FVertexHit@@QBEHABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "2be15da58a9778f3fea0ccf0809de0e21a491567be702322dc23125afd0c02ec"
+  },
+  "src/auto/core/text_10120120.cpp": {
+    "aliases": {
+      "@func_10120120": "??DFCoords@@QBE?AU0@ABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "6a6a1ac3b0b72ecc972f3ca2808368e5695c51b7f1d7fd239c0ac67e8da522d7"
+  },
+  "src/auto/core/text_10121440.cpp": {
+    "aliases": {
+      "@func_10121440": "??DFPlane@@QAE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "6ca6e65adeb9c946b3adc9129a1b8715cb50482af2fe2fef3d8023389aa90887"
+  },
+  "src/auto/core/text_10121500.cpp": {
+    "aliases": {
+      "@func_10121500@16": "??DFQuat@@QBE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "28107c0e601fbd9578623926e44166bbd101a5b58720131e4fbd5ed55aea2521"
+  },
+  "src/auto/core/text_10121610.cpp": {
+    "aliases": {
+      "@func_10121610": "??DFRange@@QBE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "2bb4bf3be6fcd5d4c87145ad82a36e96684101d424e248a152c86c7da1cb86dc"
+  },
+  "src/auto/core/text_10121660.cpp": {
+    "aliases": {
+      "@func_10121660": "??DFRange@@QBE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "8888d3d9f5d032f0585fe33bf81be66f5355b1377833f82ddc0adbc8c2d4cd4e"
+  },
+  "src/auto/core/text_101216B0.cpp": {
+    "aliases": {
+      "@func_101216B0@16": "??DFRangeVector@@QBE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "af13a23a27a8e55778bb86709b35a972240097f2e53718c26f6c661aa730441c"
+  },
+  "src/auto/core/text_101217C0.cpp": {
+    "aliases": {
+      "@func_101217C0@16": "??DFRangeVector@@QBE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "34071a79597fcf6b1e38c67f939ed327d481e5443194b6b8ab7edaa1ec9121f3"
+  },
+  "src/auto/core/text_101218D0.cpp": {
+    "aliases": {
+      "@func_101218D0": "??DFRotator@@QBE?AU0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "fa66a7097cae1c94a43e47bc0ccdd9486854a3ce5b16cd1960749f51db7c61b7"
+  },
+  "src/auto/core/text_10121B40.cpp": {
+    "aliases": {
+      "@func_10121B40": "??DFVector@@QBE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "7b50dedc659874775557f3bc0647e643760b51e8271865f1f0bdc1cf986a6104"
+  },
+  "src/auto/core/text_10121B90.cpp": {
+    "aliases": {
+      "@func_10121B90": "??DFVector@@QBE?AU0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "688206fff367e6286cdadc97101d8be69859497363a887312ccdf183220fa0e4"
+  },
+  "src/auto/core/text_10121C00.cpp": {
+    "aliases": {
+      "@func_10121C00": "??GFPlane@@QBE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "903654ee9384044795dec5ef08dd5b85a9fd5f9e42760d5291036da497ebc969"
+  },
+  "src/auto/core/text_10121C60.cpp": {
+    "aliases": {
+      "@func_10121C60": "??GFQuat@@QBE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ba6bc7b92ebe2b792d8f8c774e3c7d0a740a3132cbb1cbb051824d3e5113f7a7"
+  },
+  "src/auto/core/text_10121CC0.cpp": {
+    "aliases": {
+      "@func_10121CC0": "??GFQuat@@QBE?AU0@XZ"
+    },
+    "optional": true,
+    "source_sha256": "10f50c6b710278b1f1e32bb90321f6389b8c5a096b2285e62e1b7be6df0f7dd1"
+  },
+  "src/auto/core/text_10121D00.cpp": {
+    "aliases": {
+      "@func_10121D00": "??GFRange@@QBE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "11af5b3fc606a321dd7c4966dc3698a953cf3b2caa2e783909a0bf946ed0a7ab"
+  },
+  "src/auto/core/text_10121D50.cpp": {
+    "aliases": {
+      "@func_10121D50": "??GFRange@@QBE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "3c844ba7a0848a0b1e812c5c7159c9a60e4098ff5510919411b08801fed4208a"
+  },
+  "src/auto/core/text_10121DA0.cpp": {
+    "aliases": {
+      "@func_10121DA0": "??GFRange@@QBE?AV0@XZ"
+    },
+    "optional": true,
+    "source_sha256": "fbcf8d06fad6d861de0e6e6da85cdac87e8b6bb4f80e189eaad4272e7f8e7aad"
+  },
+  "src/auto/core/text_10121DF0.cpp": {
+    "aliases": {
+      "@func_10121DF0@16": "??GFRangeVector@@QBE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "d6229489cb00a50b17a143c9e688dd5946cd95d205c3503bca298e7c01ea059b"
+  },
+  "src/auto/core/text_10121F00.cpp": {
+    "aliases": {
+      "@func_10121F00@16": "??GFRangeVector@@QBE?AV0@ABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "23c0048fcda219b83c8500a3a116f45b435fd8c1b2c0bf76d8fc433414ba824c"
+  },
+  "src/auto/core/text_10122010.cpp": {
+    "aliases": {
+      "@func_10122010@16": "??GFRangeVector@@QBE?AV0@XZ"
+    },
+    "optional": true,
+    "source_sha256": "cf979c649e9de2985ea8eb2a8676bce6e80c5552ccd881c636e9d2ca580baf92"
+  },
+  "src/auto/core/text_10122120.cpp": {
+    "aliases": {
+      "@func_10122120": "??GFRotator@@QBE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "72c7dc3c52a55b89ccf46f06473480434624cbe27da1af20e82e8bea99f47ac2"
+  },
+  "src/auto/core/text_10122150.cpp": {
+    "aliases": {
+      "@func_10122150": "??GFVector@@QBE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "464b84ca677db6ed054cd7245d5d0a0b6d9800c1d73064a401a1937ef525f131"
+  },
+  "src/auto/core/text_101221A0.cpp": {
+    "aliases": {
+      "@func_101221A0": "??GFVector@@QBE?AU0@XZ"
+    },
+    "optional": true,
+    "source_sha256": "9e608d27f973649c585571db0dc416fc2f71b60fbb978ae82a221d9f691ee24b"
+  },
+  "src/auto/core/text_10122280.cpp": {
+    "aliases": {
+      "@func_10122280@16": "??HFBox@@QBE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "6a9d88a1fd35635479034acca5d465b9bfcd849647805a209b5635f537f6741e"
+  },
+  "src/auto/core/text_101223B0.cpp": {
+    "aliases": {
+      "@func_101223B0@16": "??HFBox@@QBE?AV0@ABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "eaaaaf5ef7119a8fc203fef6086839c7a4b9d3449b736584f50c34530179bda2"
+  },
+  "src/auto/core/text_101224D0.cpp": {
+    "aliases": {
+      "@func_101224D0": "??HFPlane@@QBE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "312ca9cbc2b12484b0d595e3ca0f0b176176148be689cb8c826cc9f8c92d832a"
+  },
+  "src/auto/core/text_10122530.cpp": {
+    "aliases": {
+      "@func_10122530": "??HFQuat@@QBE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "5bbce55ab15c621eb4358a52f3b27fed44eebc3a9a64074813eab7bc3f22cbdb"
+  },
+  "src/auto/core/text_10122590.cpp": {
+    "aliases": {
+      "@func_10122590": "??HFRange@@QBE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "08d7f827b55031262ade6483a03465c7e174db9ba9b754c26b322ccd418c2f4f"
+  },
+  "src/auto/core/text_101225E0.cpp": {
+    "aliases": {
+      "@func_101225E0": "??HFRange@@QBE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "467c9f64891270def697293c3fb2a8a701423fdbb2770f2764fbbfd914368fa4"
+  },
+  "src/auto/core/text_10122630.cpp": {
+    "aliases": {
+      "@func_10122630@16": "??HFRangeVector@@QBE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "fdd46c9ab1d40ac884010874dc0aaa388f68fdcd6f323d0b0fc67c01f7b267fa"
+  },
+  "src/auto/core/text_10122740.cpp": {
+    "aliases": {
+      "@func_10122740@16": "??HFRangeVector@@QBE?AV0@ABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "e4fd56a355836529f0662cc9da50a76ef99f46a03f063d0b4f5de0aaf7f150e3"
+  },
+  "src/auto/core/text_10122850.cpp": {
+    "aliases": {
+      "@func_10122850": "??HFRotator@@QBE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "3be9768e93c9e742b76f03081494662a2edb0bad95c58bf970f89e2252a81868"
+  },
+  "src/auto/core/text_10122B80.cpp": {
+    "aliases": {
+      "@func_10122B80": "??KFCoords@@QBE?AU0@ABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "27040e72d0e1d0e71bc223403e7bc13652bd1a20f02d8a3513dda4bd98f679db"
+  },
+  "src/auto/core/text_10122C30.cpp": {
+    "aliases": {
+      "@func_10122C30@16": "??KFRange@@QBE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "27108af15aefb0d56e6b795504f74a61d8c67468ef5788ead6f94c4c6168b551"
+  },
+  "src/auto/core/text_10122CA0.cpp": {
+    "aliases": {
+      "@func_10122CA0@16": "??KFRangeVector@@QBE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "db30adf8f8fb075a6aa7f019fa7f749dad9f9a88ac9c428f77c9eda39ab2614b"
+  },
+  "src/auto/core/text_10122DC0.cpp": {
+    "aliases": {
+      "@func_10122DC0": "??KFVector@@QBE?AU0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "d121d530b518dae20a699dab8253699ccf2a6636212629635120f853b9f50b74"
+  },
+  "src/auto/core/text_10122E10.cpp": {
+    "aliases": [
+      "FString::operator<(FString const &)"
+    ],
+    "optional": true,
+    "source_sha256": "d25314dc5564268312149661ab3fa0310670e7f3ad870d67b82a6363ffcfed38"
+  },
+  "src/auto/core/text_10122E60.cpp": {
+    "aliases": [
+      "FString::operator<"
+    ],
+    "optional": true,
+    "source_sha256": "8c59dddcb665648f290db6c718eb8c2ff9180cca59112954f5346f090efd2c3e"
+  },
+  "src/auto/core/text_10122EA0.cpp": {
+    "aliases": [
+      "FString::operator<=(FString const &)"
+    ],
+    "optional": true,
+    "source_sha256": "420831f76b5e83f9734645e5aaa004704d9f9d2a2e9f132deb8a179335437294"
+  },
+  "src/auto/core/text_10122EF0.cpp": {
+    "aliases": [
+      "FString::operator<="
+    ],
+    "optional": true,
+    "source_sha256": "fbfdb38c046c39da46433f88a31dea79e21c57f68ecdb83364d550f00c2e7880"
+  },
+  "src/auto/core/text_10122F30.cpp": {
+    "aliases": [
+      "FString::operator>(FString const &)"
+    ],
+    "optional": true,
+    "source_sha256": "2df41c1b2b5707f7d8fd09292777f2d834442da6dd4d649df9600db6a16362fb"
+  },
+  "src/auto/core/text_10122F80.cpp": {
+    "aliases": [
+      "FString::operator>"
+    ],
+    "optional": true,
+    "source_sha256": "ffa805d6edd7998701ab883538a0e9107843a4603682f40f33138764d3fa5353"
+  },
+  "src/auto/core/text_10122FC0.cpp": {
+    "aliases": [
+      "FString::operator>=(FString const &)"
+    ],
+    "optional": true,
+    "source_sha256": "9cb561e7139af9ef6272362fb7d40b2a004f5a617fb1d3a9452e5e4bb1833910"
+  },
+  "src/auto/core/text_10123010.cpp": {
+    "aliases": [
+      "FString::operator>="
+    ],
+    "optional": true,
+    "source_sha256": "4861d3ebe6340ed5284887690b305ff955a1a558dd8021a13f23e52ecacdaca1"
+  },
+  "src/auto/core/text_101234F0.cpp": {
+    "aliases": {
+      "@func_101234F0@16": "??TFVector@@QBE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "066b4eaf0caf6493b3f7c26b9649e1c34870af7499b11f11ea7aa684cda7ab6a"
+  },
+  "src/auto/core/text_10123C30.cpp": {
+    "aliases": {
+      "@func_10123C30": "??XFCoords@@QAEAAU0@ABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "b8bd78ad569e6b120932fa3a312ee2affc2f05276220d57509b8c9dfedf4660c"
+  },
+  "src/auto/core/text_10124EF0.cpp": {
+    "aliases": {
+      "@func_10124EF0@16": "??XFPlane@@QAE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "db436a33f83ea407e2a5657b331ed7421e7e1037007020151dc399202177c1ac"
+  },
+  "src/auto/core/text_10124F60.cpp": {
+    "aliases": {
+      "@func_10124F60@16": "??XFPlane@@QAE?AU0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "c009c385d7b5b771ef0094bc5c73b35e79c858b93eaea274e77b3d4be198b966"
+  },
+  "src/auto/core/text_10124FD0.cpp": {
+    "aliases": {
+      "@func_10124FD0": "??XFRange@@QAE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ef09efdc4e94a588fb731f1a8f496df5cffa59212d5f32558e9df872dac686f5"
+  },
+  "src/auto/core/text_10125020.cpp": {
+    "aliases": {
+      "@func_10125020": "??XFRange@@QAE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "a6e8562517634bb577a95ef5d71bcae5d5f35ab28e23aa07a462ccb1c72904a0"
+  },
+  "src/auto/core/text_10125060.cpp": {
+    "aliases": {
+      "@func_10125060@16": "??XFRangeVector@@QAE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "907a7d0dfbfcd173de6e24929e0c261eb05da487f8e758605e4139c469f6c82d"
+  },
+  "src/auto/core/text_10125100.cpp": {
+    "aliases": {
+      "@func_10125100": "??XFRangeVector@@QAE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "74c690ace71641f27dcadd8752acb88cc2ce20b2d55f4e2b3d8d6b882de9556f"
+  },
+  "src/auto/core/text_10125160.cpp": {
+    "aliases": {
+      "@func_10125160@16": "??XFRotator@@QAE?AU0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "7f313c6350dff12ed4bf88f51c4df7e3db2bf883c517f508dff4518c0ad82e76"
+  },
+  "src/auto/core/text_10125230.cpp": {
+    "aliases": [
+      "FString::operator*="
+    ],
+    "optional": true,
+    "source_sha256": "9f76d72cde0a405d5171800a67dc7dd2189babd119b5d3a484a68a94961f651c"
+  },
+  "src/auto/core/text_10125270.cpp": {
+    "aliases": {
+      "@func_10125270": "??XFVector@@QAE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "e13ddba20a990496a930d5c33374badc926497f5f4cde0833178a7345f502770"
+  },
+  "src/auto/core/text_101252D0.cpp": {
+    "aliases": {
+      "@func_101252D0": "??XFVector@@QAE?AU0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "bdd5dae94ab06cd7f28ec0268e82f300e48f57c583c168bdb5b35393a687c928"
+  },
+  "src/auto/core/text_10125360.cpp": {
+    "aliases": {
+      "@func_10125360@12": "??YFBox@@QAEAAV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "0249581f4fd9dea847ca30ad00b2aa206f3bbec722877af85b5e10f4769c9d30"
+  },
+  "src/auto/core/text_10125460.cpp": {
+    "aliases": {
+      "@func_10125460@12": "??YFBox@@QAEAAV0@ABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ff98c97d4dc1836273f2419f3c3d9dd36709248b574e373025f35bc49c977d07"
+  },
+  "src/auto/core/text_10125560.cpp": {
+    "aliases": {
+      "@func_10125560@16": "??YFPlane@@QAE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "a993aa89643370d4666db6a819f4206924480d35816609e685ba9078281bd7b3"
+  },
+  "src/auto/core/text_101255D0.cpp": {
+    "aliases": {
+      "@func_101255D0": "??YFRange@@QAE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "738ce729ca0ca107dfd6b07d87947f62d315791f562128d571458f37333c7383"
+  },
+  "src/auto/core/text_10125620.cpp": {
+    "aliases": {
+      "@func_10125620": "??YFRange@@QAE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "3a0a620c578c4a5e13f1256018ee3f53cec0608aef9060f52424ea276305bb7c"
+  },
+  "src/auto/core/text_10125660.cpp": {
+    "aliases": {
+      "@func_10125660@16": "??YFRangeVector@@QAE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "d105d5e75320746b7f5aa8e33ad389f4db159f587003eede2cf95a84dc1e7056"
+  },
+  "src/auto/core/text_10125700.cpp": {
+    "aliases": {
+      "@func_10125700@16": "??YFRangeVector@@QAE?AV0@ABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "755226bca9d403f1164a4842396d5ce81029323826a70bd9351bb59b9840e277"
+  },
+  "src/auto/core/text_101257A0.cpp": {
+    "aliases": {
+      "@func_101257A0": "??YFRotator@@QAE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "962319a5d601b258a21267a92ebf3fa54130e6809c0045fa7a89a6922436ac13"
+  },
+  "src/auto/core/text_101258C0.cpp": {
+    "aliases": {
+      "@func_101258C0": "??YFVector@@QAE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "f932c4ad8589f4c598735f02de7929df27095c0c394c2ab4c4cab1a9f3e13546"
+  },
+  "src/auto/core/text_10125920.cpp": {
+    "aliases": {
+      "@func_10125920@16": "??ZFPlane@@QAE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "0e1431b6f4c2f860d4a7a0ca13e67bbbd5597bb665f23181d989bd90498f5184"
+  },
+  "src/auto/core/text_10125990.cpp": {
+    "aliases": {
+      "@func_10125990": "??ZFRange@@QAE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "31c2480ccbed704dfcd371b477fd8bf3c4c123abf350e464dfa2c4834c569fc9"
+  },
+  "src/auto/core/text_101259E0.cpp": {
+    "aliases": {
+      "@func_101259E0": "??ZFRange@@QAE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "9cf6fc15a4474838e9daffdfbb04be5ede0086367335a1da22d25bbb924d9625"
+  },
+  "src/auto/core/text_10125A20.cpp": {
+    "aliases": {
+      "@func_10125A20@16": "??ZFRangeVector@@QAE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "da832c90217c3cd71396a8479604d29d8bb3032d085b913efcd8d4247e6d47e6"
+  },
+  "src/auto/core/text_10125AC0.cpp": {
+    "aliases": {
+      "@func_10125AC0@16": "??ZFRangeVector@@QAE?AV0@ABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "62a9c88b9f12307a145f99dd5a3a1e3334ee28dc4e3744610c9f9113d5b3bb75"
+  },
+  "src/auto/core/text_10125B60.cpp": {
+    "aliases": {
+      "@func_10125B60": "??ZFRotator@@QAE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "c129062bed3f31270bcf069ab0d1da72c20b971ad04a4c46df0f427d10286ad9"
+  },
+  "src/auto/core/text_10125BA0.cpp": {
+    "aliases": {
+      "@func_10125BA0": "??ZFVector@@QAE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "f4685db96ced0e6157eb6531141a5781251d662e2d4bf55212c2b7331b82b3c7"
+  },
+  "src/auto/core/text_101260C0.cpp": {
+    "aliases": {
+      "@func_101260C0": "??_0FCoords@@QAEAAU0@ABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "660eafbe170bdf05d1e0c54d3f5411bfaa095a7f4b57af912885d65997b91f2a"
+  },
+  "src/auto/core/text_10126110.cpp": {
+    "aliases": {
+      "@func_10126110@16": "??_0FPlane@@QAE?AU0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "3f77353d9031d6748f5c38cc2da45ac88479aa2b606ef6cda9758b03653fa397"
+  },
+  "src/auto/core/text_10126180.cpp": {
+    "aliases": {
+      "@func_10126180": "??_0FRange@@QAE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "2547fc661aa5173d4ae08ef21ef8a8b7da6f5e13e7bde4b850f97e3f84e00a49"
+  },
+  "src/auto/core/text_101261D0.cpp": {
+    "aliases": {
+      "@func_101261D0": "??_0FRange@@QAE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "4fbc76ddae73698420ba7cd2d22604e755cb419e47eb99dae708f9f07514f086"
+  },
+  "src/auto/core/text_10126230.cpp": {
+    "aliases": {
+      "@func_10126230@16": "??_0FRangeVector@@QAE?AV0@ABV0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "3ac7027f1ffdfd42cbc9e2f353cc6e42560879e0500a98b19276b54584477d56"
+  },
+  "src/auto/core/text_101262D0.cpp": {
+    "aliases": {
+      "@func_101262D0@16": "??_0FRangeVector@@QAE?AV0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "7091407da452c4f7d83145832b64d6fd78bf214af0a61b47c2b2006064af32cd"
+  },
+  "src/auto/core/text_10126350.cpp": {
+    "aliases": {
+      "@func_10126350": "??_0FVector@@QAE?AU0@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "bfafd242a4ad2d2d71fe5655290debf33903e4f55fca7d5be24e70bb0f2d1844"
+  },
+  "src/auto/core/text_101263B0.cpp": {
+    "aliases": {
+      "@func_101263B0": "??_0FVector@@QAE?AU0@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "54f10f84573630dbe691ee0e11b201ae69a3e09828ca1f461360d2e2eff1988b"
+  },
+  "src/auto/core/text_10129D30.cpp": {
+    "aliases": [
+      "TArray<wchar_t>::Add"
+    ],
+    "optional": true,
+    "source_sha256": "831a37a173e70d382a2cdfc5da26c61396a33dce6feacbb6a52f40a9b1cecd41"
+  },
+  "src/auto/core/text_10129DD0.cpp": {
+    "aliases": {
+      "@func_10129DD0": "?Add@FRotator@@QAE?AU1@HHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "72870cf5aca504ba4dad4a3cbdd89080fa70c91be28df18d4cf6e4653d0ac218"
+  },
+  "src/auto/core/text_1012A390.cpp": {
+    "aliases": {
+      "@func_1012A390": "?AtEnd@FArchive@@QAEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "31b5989d9e39ffd3f942f2882d181b4676e4175b9eb595965e48a88624278e18"
+  },
+  "src/auto/core/text_1012A460.cpp": {
+    "aliases": {
+      "@func_1012A460": "?Booleanize@FVector@@QAEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "757617f39eda39245987d96827ccb0fa1637dece3e9f3adc15d20a3bf7668569"
+  },
+  "src/auto/core/text_1012A4B0.cpp": {
+    "aliases": {
+      "@func_1012A4B0": "?BoundToCube@FVector@@QAE?AU1@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "639e170b5373e46ffdfb1c1f60ef4e84020908c475fa3285adc70d0937646c6d"
+  },
+  "src/auto/core/text_1012ACA0.cpp": {
+    "aliases": {
+      "@func_1012ACA0": "?CosFloat@FGlobalMath@@QAEMM@Z"
+    },
+    "optional": true,
+    "source_sha256": "5cc201c7f5395959c888fba06a29d2059b70f03735168faac9fe6afbb814be33"
+  },
+  "src/auto/core/text_1012B1E0.cpp": {
+    "aliases": {
+      "@func_1012B1E0": "?Determinant@FMatrix@@QBEMXZ"
+    },
+    "optional": true,
+    "source_sha256": "de1d7e8e00cc1b8118793ad33cdcb6805097a1faafaf2b404a2cad991726c778"
+  },
+  "src/auto/core/text_1012C1E0.cpp": {
+    "aliases": {
+      "@func_1012C1E0@16": "?ExpandBy@FBox@@QBE?AU1@M@Z"
+    },
+    "optional": true,
+    "source_sha256": "8fa76d549525bb44e86ead76c4baa0e750a129ffdb7010f885577ec6b8040146"
+  },
+  "src/auto/core/text_1012C610.cpp": {
+    "aliases": {
+      "@func_1012C610": "?FindItemIndex@?$TArray@_W@@QBEHAB_W@Z"
+    },
+    "optional": true,
+    "source_sha256": "b114c78c21c8a0ed802c0cf571fb2e8ac6dc47ec564f15b8a8e1e69dfdc8bbb8"
+  },
+  "src/auto/core/text_1012C6D0.cpp": {
+    "aliases": [
+      "FPlane::Flip"
+    ],
+    "optional": true,
+    "source_sha256": "5eb2a983c781f6590023b461f3fd5e26117f479b9d6ad6a79d869c43ba882035"
+  },
+  "src/auto/core/text_1012CA80.cpp": {
+    "aliases": {
+      "@func_1012CA80": "?GetAbsMax@FVector@@QBEMXZ"
+    },
+    "optional": true,
+    "source_sha256": "3c890e60178543ca39c714f92a33009269a10f62b6fa540236a29e699afe8cd7"
+  },
+  "src/auto/core/text_1012CAE0.cpp": {
+    "aliases": {
+      "@func_1012CAE0@16": "?GetCenter@FBox@@QBE?AUFVector@@XZ"
+    },
+    "optional": true,
+    "source_sha256": "a275e7d740dd57830c7723e9f338d21088bbdeb1a8fc981a29f4a231a3c08aaf"
+  },
+  "src/auto/core/text_1012CB60.cpp": {
+    "aliases": {
+      "@func_1012CB60": "?GetCenter@FRangeVector@@QBE?AUFVector@@XZ"
+    },
+    "optional": true,
+    "source_sha256": "529370939ac7ff73c6cc68e80514784d92f593e1a56433f6bc255cb3d25b7861"
+  },
+  "src/auto/core/text_1012CBC0.cpp": {
+    "aliases": {
+      "@func_1012CBC0@16": "?GetCenterAndExtents@FBox@@QBEXAAUFVector@@0@Z"
+    },
+    "optional": true,
+    "source_sha256": "1b82710427a836347ae6b20768c9d11ad780c50b8eec0b0884a79edc991fbe04"
+  },
+  "src/auto/core/text_1012CE50.cpp": {
+    "aliases": {
+      "@func_1012CE50": "?GetExtent@FBox@@QBE?AUFVector@@XZ"
+    },
+    "optional": true,
+    "source_sha256": "18d102c33f663d67937b650bb755e2c3db6385d4b6f5317711da011ff2876aca"
+  },
+  "src/auto/core/text_1012CFD0.cpp": {
+    "aliases": {
+      "@func_1012CFD0": "?GetFromIndex@FClassNetCache@@QAEPAUFFieldNetCache@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "32cfc54bf1b209232a12862186be4bbccffcba9d6c55f7127e7fa514a9f33344"
+  },
+  "src/auto/core/text_1012D0F0.cpp": {
+    "aliases": {
+      "@func_1012D0F0": "?GetMax@FRange@@QBEMXZ"
+    },
+    "optional": true,
+    "source_sha256": "fdb831dfa5f984ce2d9ac59edd30cde99a9c67aa487e4dad91fb2965ebfebf33"
+  },
+  "src/auto/core/text_1012D130.cpp": {
+    "aliases": {
+      "@func_1012D130": "?GetMax@FRangeVector@@QBE?AUFVector@@XZ"
+    },
+    "optional": true,
+    "source_sha256": "d639a546500b8de6e97ad5950322e191e9db2cc67a3dcfd7c53f02e10dbdfb9a"
+  },
+  "src/auto/core/text_1012D190.cpp": {
+    "aliases": {
+      "@func_1012D190": "?GetMax@FVector@@QBEMXZ"
+    },
+    "optional": true,
+    "source_sha256": "c06898f2de5dbbfce63a49de3876178ea8e0dd4e8e584675eb056b35f9774e0d"
+  },
+  "src/auto/core/text_1012D210.cpp": {
+    "aliases": {
+      "@func_1012D210": "?GetMin@FRange@@QBEMXZ"
+    },
+    "optional": true,
+    "source_sha256": "dacae46377f1d1b7d6a2968a6d06c7f384bf0222a9dfce7e0ab8a7e27880ba80"
+  },
+  "src/auto/core/text_1012D340.cpp": {
+    "aliases": {
+      "@func_1012D340": "?GetNonParallel@FVector@@QAE?AU1@XZ"
+    },
+    "optional": true,
+    "source_sha256": "6020dc8653428b3eb792a919f6854357ebe121c75ba7802a222199784e3db69a"
+  },
+  "src/auto/core/text_1012E1E0.cpp": {
+    "aliases": {
+      "@func_1012E1E0": "?Init@FBox@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "3600ec9090f814db138e151b09f6fcdc4f2c1c867604c5f8c54515d709bd8118"
+  },
+  "src/auto/core/text_1012EB50.cpp": {
+    "aliases": [
+      "UPackageMap::InternalConstructor"
+    ],
+    "optional": true,
+    "source_sha256": "e33d85aeb59cb2930f5425d46fb1a8d7c22301038c3cc74d7c499813f03185dd"
+  },
+  "src/auto/core/text_1012EB70.cpp": {
+    "aliases": [
+      "UState::InternalConstructor"
+    ],
+    "optional": true,
+    "source_sha256": "79fb6dd9dd06d40eba836d0a08aa720bda1a962a18d42e5044b53d4d9ea297d9"
+  },
+  "src/auto/core/text_1012ED50.cpp": {
+    "aliases": [
+      "UTextBufferFactory::InternalConstructor"
+    ],
+    "optional": true,
+    "source_sha256": "b06028b6051a91e9b41cb09e6c7276fbc7f24a2ebfe0a8c85e4f7fe13b858812"
+  },
+  "src/auto/core/text_1012ED70.cpp": {
+    "aliases": {
+      "@func_1012ED70@16": "?Intersect@FBox@@QBE_NABU1@@Z"
+    },
+    "optional": true,
+    "source_sha256": "e6043aef0ccb03048d3011e5e8f4fbae40802afc6a6ee603aa6d3584c153b86c"
+  },
+  "src/auto/core/text_101311C0.cpp": {
+    "aliases": {
+      "@func_101311C0": "?IsA@UClass@@QBEHPAU1@@Z"
+    },
+    "optional": true,
+    "source_sha256": "73fd2548c2bee080c53c6aeaa89dfc355a0a8d0c9255eb869265f5f3226f29c4"
+  },
+  "src/auto/core/text_10131200.cpp": {
+    "aliases": {
+      "@func_10131200": "?IsA@UObject@@QBEHPAUUClass@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "0f955250ff5aecd69cc43577852cf37bc7daf66cd8f58b2a3f6ba3f175de3fc5"
+  },
+  "src/auto/core/text_10131240.cpp": {
+    "aliases": {
+      "@func_10131240": "?IsChildOf@UStruct@@QBEHPBU1@@Z"
+    },
+    "optional": true,
+    "source_sha256": "edeecd32a482e666a7cc2b3ee15e7a344d64da724c6ae0808731e45cf5e2f9a4"
+  },
+  "src/auto/core/text_101312A0.cpp": {
+    "aliases": {
+      "@func_101312A0": "?IsIn@UObject@@QBEHPAU1@@Z"
+    },
+    "optional": true,
+    "source_sha256": "6b572d2fd58d8330af007b972f60391bc9e595e4ba241ce51ca2d2b892c57923"
+  },
+  "src/auto/core/text_10131300.cpp": {
+    "aliases": {
+      "@func_10131300": "?IsNearlyZero@FRange@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "cf54006df7f418b72bb3ec32b19f4567584192e9dd9c47a06dce7e0de518592d"
+  },
+  "src/auto/core/text_10131350.cpp": {
+    "aliases": {
+      "@func_10131350": "?IsNearlyZero@FRangeVector@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "af3632848489094fb5c06b8f88834523ad10ebdc27b587dc1a19d28f2caa345e"
+  },
+  "src/auto/core/text_101313F0.cpp": {
+    "aliases": {
+      "@func_101313F0": "?IsNearlyZero@FVector@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "38271ec3068f180497731a39fb89b79a2d8e94e4f11c3ce791e92ee0c92d66c4"
+  },
+  "src/auto/core/text_10131480.cpp": {
+    "aliases": {
+      "@func_10131480": "?IsProbing@UObject@@QAEHUFName@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "b3f30a90ff6938adb94837b4e4d04dee707a3f6d2925866dc6db64c0b1fbafe6"
+  },
+  "src/auto/core/text_10131510.cpp": {
+    "aliases": {
+      "@func_10131510": "?IsValid@FName@@QAEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "37010163ca54d2632ec44a251d416be96f2727a67d6b640c50df35b201a30edb"
+  },
+  "src/auto/core/text_10131540.cpp": {
+    "aliases": {
+      "@func_10131540": "?IsValidIndex@FArray@@QBEHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "ad0fa9bd451679328266b63cf3d85104c7dfe00d508d9749c00d26166d8c69f0"
+  },
+  "src/auto/core/text_10131570.cpp": {
+    "aliases": {
+      "@func_10131570": "?IsZero@FRange@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "edde93d44d6552999bd25a6114df7b9a64a3b18e88ae0d12ee08f6ed4bac9444"
+  },
+  "src/auto/core/text_101315A0.cpp": {
+    "aliases": {
+      "@func_101315A0@8": "?IsZero@FRangeVector@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "af98ae617510b065420d866792c44b0358553d5ed61e7ec701fd22b6d1a49abc"
+  },
+  "src/auto/core/text_10131620.cpp": {
+    "aliases": {
+      "@func_10131620": "?IsZero@FRotator@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "3dc117aad62ec079a25f3174065f85b3d6754eb29b8f52c4f1118d26a9bdd254"
+  },
+  "src/auto/core/text_10131650.cpp": {
+    "aliases": {
+      "@func_10131650": "?IsZero@FVector@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "e35de75b74a2b84ba11e4daae5763fefed76a91a69fc1c8a776575522697393e"
+  },
+  "src/auto/core/text_10131710.cpp": {
+    "aliases": [
+      "TArray<wchar_t>::Last"
+    ],
+    "optional": true,
+    "source_sha256": "24429230d8ea8ecad9eca48c97cb92cc3c8e2a8b21c25486fa57fd1c5bad7de3"
+  },
+  "src/auto/core/text_10131B50.cpp": {
+    "aliases": {
+      "@func_10131B50": "?Matches@UProperty@@QBEHPBX0H@Z"
+    },
+    "optional": true,
+    "source_sha256": "4167e14def161f475d9f2e7efd4860b6d520951dd6860294ac07d2285740f3fd"
+  },
+  "src/auto/core/text_10131FA0.cpp": {
+    "aliases": {
+      "@func_10131FA0@16": "?MirrorByPlane@FVector@@QBE?AU1@ABUFPlane@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "47f8c952081c8b554fecbad635371b98cec3678609d3939338e5240fdd2f3403"
+  },
+  "src/auto/core/text_101322C0.cpp": {
+    "aliases": {
+      "@func_101322C0@16": "?MirrorByVector@FVector@@QBE?AU1@ABU1@@Z"
+    },
+    "optional": true,
+    "source_sha256": "05bee7e8942f3f47cfa8faddd63083a0cb3989ba1439b8ce4fec56d5ae05579c"
+  },
+  "src/auto/core/text_101326D0.cpp": {
+    "aliases": {
+      "@func_101326D0": "?Orientation@FScale@@QAEMXZ"
+    },
+    "optional": true,
+    "source_sha256": "5ccaec160a30409e52722ee3b52c14dd87544131b99103ba0a359262094d6400"
+  },
+  "src/auto/core/text_10132990.cpp": {
+    "aliases": {
+      "@func_10132990": "?PlaneDot@FPlane@@QBEMABUFVector@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "a0159f7813032757a3ec51d8f1a40687e428dd34158e49d9bad74dd1a3ef010d"
+  },
+  "src/auto/core/text_101329E0.cpp": {
+    "aliases": [
+      "TArray<wchar_t>::Pop"
+    ],
+    "optional": true,
+    "source_sha256": "87c23cf56899cab5141a871ffac2aa260cc569a54bf4685be8dc8e97fa829214"
+  },
+  "src/auto/core/text_10132A80.cpp": {
+    "aliases": {
+      "@func_10132A80": "?Projection@FVector@@QBE?AU1@XZ"
+    },
+    "optional": true,
+    "source_sha256": "4db38949dce60640810cd47bb92dd1708b97eee83d549c472a4f0fca6e9f5980"
+  },
+  "src/auto/core/text_10132B80.cpp": {
+    "aliases": [
+      "FFrame::ReadName"
+    ],
+    "optional": true,
+    "source_sha256": "3bdd353a9a514fdca448db77ed2cfb8463d473de3865bec5cf484de46c3882c7"
+  },
+  "src/auto/core/text_10132BF0.cpp": {
+    "aliases": {
+      "@func_10132BF0": "?Reduce@FRotator@@QBE?AU1@XZ"
+    },
+    "optional": true,
+    "source_sha256": "779ad52eceaea52c9646ab802ff216dcf36022032ef4ca91e7bb33a28b5f7489"
+  },
+  "src/auto/core/text_10134190.cpp": {
+    "aliases": {
+      "@func_10134190": "?SafeString@FName@@SAPB_WW4EName@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "615405fd9e360f62b6b0afb9d069aa2784b207a10c757910d1ce77f1fbab2197"
+  },
+  "src/auto/core/text_101341D0.cpp": {
+    "aliases": {
+      "@func_101341D0": "?SafeSuppressed@FName@@SAHW4EName@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "f22e8ac6d58e9f770adfd91c19de29507d7da2c4bdda84283e5cd7cc49475abd"
+  },
+  "src/auto/core/text_10134400.cpp": {
+    "aliases": {
+      "@func_10134400": "?SerializeBits@FArchive@@QAEXPAXH@Z"
+    },
+    "optional": true,
+    "source_sha256": "986d548e39394a2c28d43219db78c812dfcd179307156615b19e8b6f9227f4f6"
+  },
+  "src/auto/core/text_101344F0.cpp": {
+    "aliases": {
+      "@func_101344F0": "?SetIdentity@FMatrix@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "d462ede2098b9403a97cc4752e1d03d2c831d3a95146725cd2c3ab04a4beb3d1"
+  },
+  "src/auto/core/text_101347B0.cpp": {
+    "aliases": {
+      "@func_101347B0": "?ShouldSerializeValue@UProperty@@QBEHAAUFArchive@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "fcb76e58ddac125977c7a2739e2835342f5f08a4b7a22309e6849b7c7407fdd6"
+  },
+  "src/auto/core/text_10134870.cpp": {
+    "aliases": {
+      "@func_10134870": "?SinFloat@FGlobalMath@@QAEMM@Z"
+    },
+    "optional": true,
+    "source_sha256": "cdbe0170d0b59c3bf6c64617bc6fe2458e40c82aa7445b640df3eefb4aafa04f"
+  },
+  "src/auto/core/text_101348D0.cpp": {
+    "aliases": [
+      "FVector::Size2D"
+    ],
+    "optional": true,
+    "source_sha256": "ebd734dff491221c2a525242bc447d2b237d46f5fb6039943d2e5a2eb7d884c1"
+  },
+  "src/auto/core/text_10134A10.cpp": {
+    "aliases": {
+      "@func_10134A10": "?SizeSquared@FVector@@QBEMXZ"
+    },
+    "optional": true,
+    "source_sha256": "efa79b7a44bfed05bf0454fd469a1b6b381a6f03c63b22a15064815c61b2d4cf"
+  },
+  "src/auto/core/text_10134C90.cpp": {
+    "aliases": [
+      "UArrayProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "139e111941b07b7c76483fe86880b58440125ca7af9b5bb02a5bfcd9863245b9"
+  },
+  "src/auto/core/text_10134CA0.cpp": {
+    "aliases": [
+      "UBoolProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "61d5f4fd515c4c5c20381722de7e19d3ebabfe8f74861052a2d57e5171ae5283"
+  },
+  "src/auto/core/text_10134CB0.cpp": {
+    "aliases": [
+      "UByteProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "e7ab7b79e76d01e86211078aa022b1261d5c2a07e5159d89a1a5ace2c5158ca1"
+  },
+  "src/auto/core/text_10134CC0.cpp": {
+    "aliases": [
+      "UClass::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "9b51d88bea0bd2fb99ea1df01def43a8c3789448c8e16d7e585863fa04708939"
+  },
+  "src/auto/core/text_10134CD0.cpp": {
+    "aliases": [
+      "UClassProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "71ea14023d5239589f884bd3bd1654cf5930e61a4dab7be60b87afa8bdb341a0"
+  },
+  "src/auto/core/text_10134CE0.cpp": {
+    "aliases": [
+      "UCommandlet::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "59b7bf1ade2c2789805674fe3f40aa0261f7dac014b9e4045378b71d19a42991"
+  },
+  "src/auto/core/text_10134CF0.cpp": {
+    "aliases": [
+      "UConst::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "96550dc634260ff5faf83a95df479389a0b58aa5a73a92fdf3c7d7edd73d5218"
+  },
+  "src/auto/core/text_10134D00.cpp": {
+    "aliases": [
+      "UDelegateProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "0a88efbb6d66c733b6a69205696c2aad3ad4a87f2f223550ac40f59c9a0e08b3"
+  },
+  "src/auto/core/text_10134D10.cpp": {
+    "aliases": [
+      "UEnum::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "488f95237e7bc990532357e204832b5d87bd1ca5442130baafc275671a3b3e96"
+  },
+  "src/auto/core/text_10134D20.cpp": {
+    "aliases": [
+      "UExporter::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "733765c4bbecd4f1058b77fb24f7a0e657c1e899a06ce80ab228755d9829a2d9"
+  },
+  "src/auto/core/text_10134D30.cpp": {
+    "aliases": [
+      "UFactory::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "de1c84374f15ea402f5297fbcfc6990c109a9c911af2cb2015e1e43e9d96f3d2"
+  },
+  "src/auto/core/text_10134D40.cpp": {
+    "aliases": [
+      "UField::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "96245b6d0f1ba5cde7a327791bc8c45c4ce1a0ef1544907b1cddc39939cdb4ce"
+  },
+  "src/auto/core/text_10134D50.cpp": {
+    "aliases": [
+      "UFixedArrayProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "73f841e9f7b824dcf160281a3b7e1551751763d9ac807480b97833cbd5b496c0"
+  },
+  "src/auto/core/text_10134D60.cpp": {
+    "aliases": [
+      "UFloatProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "33ff16a5b24450829087ca59c977c58591ebe741cabf78c65fff0c8b289f25c1"
+  },
+  "src/auto/core/text_10134D70.cpp": {
+    "aliases": [
+      "UFunction::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "b851f9c47b22f0b3ca4046307e927ed6588ad1c95668d7b8d2dd8f902efa43c2"
+  },
+  "src/auto/core/text_10134D80.cpp": {
+    "aliases": [
+      "UIntProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "c53508cb9fd7c8530d999ce72ea05f99f3d300b89ed7f80e207a844460751266"
+  },
+  "src/auto/core/text_10134D90.cpp": {
+    "aliases": [
+      "ULanguage::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "afc07cf35b402adfe533b3646ca1fb2cc737d2d318b59e090e5bf55469bf4a92"
+  },
+  "src/auto/core/text_10134DA0.cpp": {
+    "aliases": [
+      "ULinker::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "7561fe4b633dd02fc2162d4fe00be48aedc7d253a3195a7ff03f114e96077e64"
+  },
+  "src/auto/core/text_10134DB0.cpp": {
+    "aliases": [
+      "UMapProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "bb1eec909e1e12533803a1dad70f1898797f7f866967deb1d5bedf506ebcc56b"
+  },
+  "src/auto/core/text_10134DC0.cpp": {
+    "aliases": [
+      "UNameProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "b0d39046b7a18de94f98483448110c0ecb9698680c6f545e592c51d3b7a08bab"
+  },
+  "src/auto/core/text_10134DD0.cpp": {
+    "aliases": [
+      "UObject::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "c8d0817605afab0980bfdb6975b4f9cba89601ab64a4797e4323ebb6a606668d"
+  },
+  "src/auto/core/text_10134DE0.cpp": {
+    "aliases": [
+      "UObjectExporterT3D::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "1030b1c55beb6d9121b88961d21e56e84cb8de0ecd1e762e9221bcc8ff6cb527"
+  },
+  "src/auto/core/text_10134DF0.cpp": {
+    "aliases": [
+      "UObjectProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "563cb43ae78b5f1d24791bcd8f4c4fc5d6263feae3d4713a3ac1a307e08806d5"
+  },
+  "src/auto/core/text_10134E00.cpp": {
+    "aliases": [
+      "UPackage::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "7e850949d77153d6445636b0efc83663b40c150fb2bb7981ecfef41e834930e5"
+  },
+  "src/auto/core/text_10134E10.cpp": {
+    "aliases": [
+      "UPackageMap::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "e44ab14001870970cc4726e82539f54ecaff871bf43cc53aa787132519ee566b"
+  },
+  "src/auto/core/text_10134E20.cpp": {
+    "aliases": [
+      "UProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "eeb251d9d1ab3382ac5d2e7d88997ad512b69e5f28751f4b5a96a1deae9fdca8"
+  },
+  "src/auto/core/text_10134E30.cpp": {
+    "aliases": [
+      "UState::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "c21cfe159f3fad2ca22341e7eb86a4adcc4da2f9fc5d29a246d42b45cc021785"
+  },
+  "src/auto/core/text_10134E40.cpp": {
+    "aliases": [
+      "UStrProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "2180fbed8e745a9fe1b55331b4b35c170e47d89e76120dffedf88b2e4f44b546"
+  },
+  "src/auto/core/text_10134E50.cpp": {
+    "aliases": [
+      "UStruct::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "2a93387cc02acaf3176707e2287acaa4f877e8cf56dffd61c935850f34ce00b9"
+  },
+  "src/auto/core/text_10134E60.cpp": {
+    "aliases": [
+      "UStructProperty::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "44d6796e91b49e29fccaf172d56102078628f5fbb631135ef45a7af2ca462a38"
+  },
+  "src/auto/core/text_10134E70.cpp": {
+    "aliases": [
+      "USubsystem::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "b1c1f50b23c6aa42779f28eebf8d3e3e490024b27d38a4a4c8a237a8397aa0c4"
+  },
+  "src/auto/core/text_10134E80.cpp": {
+    "aliases": [
+      "USystem::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "ae9325ad6e6354a71cb3a5a33ba953a6353b09eec54fb3278bc77d317d9710fe"
+  },
+  "src/auto/core/text_10134E90.cpp": {
+    "aliases": [
+      "UTextBuffer::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "41f84a5f9af1d970e7ebfc667d75472ae7098eb6d32a7799cad52e1b13c05bf5"
+  },
+  "src/auto/core/text_10134EA0.cpp": {
+    "aliases": [
+      "UTextBufferFactory::StaticClass(void)"
+    ],
+    "optional": true,
+    "source_sha256": "7b77e2b31300ab54b7e161c3ee59ab716f49594c7efbc1f2818aabe5dbf122d7"
+  },
+  "src/auto/core/text_10134EF0.cpp": {
+    "aliases": [
+      "FGuid::String"
+    ],
+    "optional": true,
+    "source_sha256": "15cded791638759c03c490200ff7fadd972437e7f7cf1c3f23d73581f0c3b5bd"
+  },
+  "src/auto/core/text_10135F00.cpp": {
+    "aliases": {
+      "@func_10135F00@16": "?TransformVectorByTranspose@FVector@@QBE?AU1@ABUFCoords@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ca75c28f14be49b8b77f1267431a1b312ebe4cd0e0f5502621eecbf2cd96ec2f"
+  },
+  "src/auto/core/text_10139B40.cpp": {
+    "aliases": [
+      "appAsin"
+    ],
+    "optional": true,
+    "source_sha256": "e46be8539e1db3cf52d77c5f9f0d20749a58660094ef7d985bba217a88d1b923"
+  },
+  "src/auto/core/text_10139B90.cpp": {
+    "aliases": [
+      "appAtan"
+    ],
+    "optional": true,
+    "source_sha256": "b42f0ad4ad97d6a4e4fe5588e1a2abd9e2a4b64da45f33c337c8d5cfd8c7f743"
+  },
+  "src/auto/core/text_10139BC0.cpp": {
+    "aliases": [
+      "appAtof"
+    ],
+    "optional": true,
+    "source_sha256": "c6ff962b7d575d18f748360472e8a960ba0130da8888ca32db0bfc1982273694"
+  },
+  "src/auto/core/text_10139C10.cpp": {
+    "aliases": [
+      "appCeil"
+    ],
+    "optional": true,
+    "source_sha256": "aa35e84c852a0406f97ebf5fc19571f0bfa552cbb48deb82791aed58c4632392"
+  },
+  "src/auto/core/text_10139C60.cpp": {
+    "aliases": [
+      "appCos"
+    ],
+    "optional": true,
+    "source_sha256": "d83d2b355b05e0cba6f881b45cdebff52107e30e6debbea47947cea4785bc4f6"
+  },
+  "src/auto/core/text_10139E20.cpp": {
+    "aliases": [
+      "appFloor"
+    ],
+    "optional": true,
+    "source_sha256": "722b9b67114e1cb49603c7226edcb50e62cef70746426eafebd9acccba36143d"
+  },
+  "src/auto/core/text_1013A0E0.cpp": {
+    "aliases": [
+      "appIsNan"
+    ],
+    "optional": true,
+    "source_sha256": "4f834c2ab75f0e5c79683393e2ec221d246b241409227773edb1d11749ea988b"
+  },
+  "src/auto/core/text_1013A140.cpp": {
+    "aliases": [
+      "appLoge"
+    ],
+    "optional": true,
+    "source_sha256": "76c3331873df9726e9c1371445c4a0e820487e9535d87faaa880e1fe2605b9e7"
+  },
+  "src/auto/core/text_1013A170.cpp": {
+    "aliases": {
+      "@func_1013A170": "?appMemIsZero@@YAHPBXH@Z"
+    },
+    "optional": true,
+    "source_sha256": "c315148883684c864176edd9a18916df3c59fb1a2cb6b2b0e07eecb85970898b"
+  },
+  "src/auto/core/text_1013A250.cpp": {
+    "aliases": [
+      "appPow"
+    ],
+    "optional": true,
+    "source_sha256": "40f023fe195e0616e804e529a80baa054272e47b1d49072580440729b6a49e23"
+  },
+  "src/auto/core/text_1013A2B0.cpp": {
+    "aliases": [
+      "appRound"
+    ],
+    "optional": true,
+    "source_sha256": "fc10e1633c44de5b9a56c5a7dddbd3961c69b491e9db252b09a11ff5df0b4c64"
+  },
+  "src/auto/core/text_1013A3B0.cpp": {
+    "aliases": [
+      "appSin"
+    ],
+    "optional": true,
+    "source_sha256": "c077af5845e4c9d3927169f696fb008b440a2dd0bbcd484993d6bb05d0e67aba"
+  },
+  "src/auto/core/text_1013A4C0.cpp": {
+    "aliases": [
+      "appSqrt"
+    ],
+    "optional": true,
+    "source_sha256": "5b5270903a8963d0d5e74655d103bb5b5777dacce99de913b9de814a508d5db7"
+  },
+  "src/auto/core/text_1013A4F0.cpp": {
+    "aliases": {
+      "@func_1013A4F0": "?appStrcat@@YAPA_WPA_WPB_W@Z"
+    },
+    "optional": true,
+    "source_sha256": "b0c1979411391d5f3cd50c539cf9dacc565e924d4847a9ee611eed6738cdd198"
+  },
+  "src/auto/core/text_1013A560.cpp": {
+    "aliases": {
+      "@func_1013A560": "?appStrcmp@@YAHPB_W0@Z"
+    },
+    "optional": true,
+    "source_sha256": "1a92ade049d920d78e5cf9847317ff850c6f7847d6ad0ed73d1fb266a3a02605"
+  },
+  "src/auto/core/text_1013A5B0.cpp": {
+    "aliases": [
+      "appStrcpy"
+    ],
+    "optional": true,
+    "source_sha256": "b84bbe2d05b10a21dd5882c20d4b26be6262cab6f16c80a37d87c1df990e51b5"
+  },
+  "src/auto/core/text_1013A5F0.cpp": {
+    "aliases": [
+      "appStrlen"
+    ],
+    "optional": true,
+    "source_sha256": "9eae0fe383436d8ec1fccb7600b49f4b5ed392afc3740602b608fe72c5b0183b"
+  },
+  "src/auto/core/text_1013A810.cpp": {
+    "aliases": [
+      "appTan"
+    ],
+    "optional": true,
+    "source_sha256": "4956eea2b81f7bad76ebc9fe11dec9daf67a2f74fe8d70d2ee2ad3e3968d6d65"
+  },
+  "src/auto/core/text_1013B090.cpp": {
+    "aliases": {
+      "@func_1013B090": "?SerializeInt@FBitReader@@QAEXAAKK@Z"
+    },
+    "optional": true,
+    "source_sha256": "02531f31a152462d1157dd7e4313489d384770ea7eee0a373571a5245854b424"
+  },
+  "src/auto/core/text_1013B2B0.cpp": {
+    "aliases": {
+      "@func_1013B2B0": "?WriteBit@FBitWriter@@QAEXE@Z"
+    },
+    "optional": true,
+    "source_sha256": "8cdc498b2d94e92b6b833bf4fdf46ca6dc829ba95354e5903bdc72f962369061"
+  },
+  "src/auto/core/text_1013ECE0.cpp": {
+    "aliases": {
+      "@func_1013ECE0": "??6@YAAAUFArchive@@AAU0@AAUFLabelEntry@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "e27ebab7b2caf7a8699d392c16586f8a2beba332c50b263282ee40e95de6f003"
+  },
+  "src/auto/core/text_10140430.cpp": {
+    "aliases": [
+      "UField::GetOwnerClass"
+    ],
+    "optional": true,
+    "source_sha256": "c2da429973bb7d4593bf0b94e986490b75235f304808294909bfb8858499ad3e"
+  },
+  "src/auto/core/text_101462B0.cpp": {
+    "aliases": [
+      "UObject::execHighNative6"
+    ],
+    "optional": true,
+    "source_sha256": "4fd81e37b652fc89238e0dbe6aed8e15e1f3937dcf2b48b602159d59a781720e"
+  },
+  "src/auto/core/text_101462E0.cpp": {
+    "aliases": [
+      "UObject::execHighNative7"
+    ],
+    "optional": true,
+    "source_sha256": "fc462c3bf720d338fd711d912f0da186a4a87f68d476db77de10bc13abca73dd"
+  },
+  "src/auto/core/text_10146310.cpp": {
+    "aliases": [
+      "UObject::execHighNative8"
+    ],
+    "optional": true,
+    "source_sha256": "5a0f543d1538708bc5cf31aadd95590329b9c74ea5e333cbb6607ce1b21bc4ea"
+  },
+  "src/auto/core/text_10146340.cpp": {
+    "aliases": [
+      "UObject::execHighNative9"
+    ],
+    "optional": true,
+    "source_sha256": "dad15780467a64828ef436bcc1b324269c9f1a247949d6e369df57a550f516f0"
+  },
+  "src/auto/core/text_10146370.cpp": {
+    "aliases": [
+      "UObject::execHighNative10"
+    ],
+    "optional": true,
+    "source_sha256": "2a894cd8d50f1b06e031e7615a5fdb96d55849590c31116ccffc3bd16d07e473"
+  },
+  "src/auto/core/text_101463A0.cpp": {
+    "aliases": [
+      "UObject::execHighNative11"
+    ],
+    "optional": true,
+    "source_sha256": "5fa8ddb31073b3b465119d02aea879966fc68aed44e8d7f72c1b52bf1a4e12a8"
+  },
+  "src/auto/core/text_101463D0.cpp": {
+    "aliases": [
+      "UObject::execHighNative12"
+    ],
+    "optional": true,
+    "source_sha256": "0c2de49dbbaca4b8a6d6c84e80d52d85573ab8979067fef8a8b3ab7f37e0d1c9"
+  },
+  "src/auto/core/text_10146400.cpp": {
+    "aliases": [
+      "UObject::execHighNative13"
+    ],
+    "optional": true,
+    "source_sha256": "e469480e070c9be2ad5482c5c65d472f5600f4d799d966654c2276e8c90ffdc5"
+  },
+  "src/auto/core/text_10146430.cpp": {
+    "aliases": [
+      "UObject::execHighNative14"
+    ],
+    "optional": true,
+    "source_sha256": "2250d79ef1eeb507dde1ae175b70f03a2298ddbf5d98d254077c40ebc76df94f"
+  },
+  "src/auto/core/text_10146460.cpp": {
+    "aliases": [
+      "UObject::execHighNative15"
+    ],
+    "optional": true,
+    "source_sha256": "450073b3e00d7f5738ea83939fe2af84aff40c46c709c08f9007351063ccb851"
+  },
+  "src/auto/core/text_101489D0.cpp": {
+    "aliases": {
+      "@func_101489D0": "?execDefaultVariable@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "a6354763123f552b8655326ab1bf79af5120d4590a8467f01f9ee9b2ea32f028"
+  },
+  "src/auto/core/text_10148CC0.cpp": {
+    "aliases": {
+      "@func_10148CC0": "?execDynArrayLength@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "b436c5795f5e373990fe9a1fc449693854ecce993709d8823a54e50321e4673b"
+  },
+  "src/auto/core/text_10149070.cpp": {
+    "aliases": {
+      "@func_10149070": "?execBoolVariable@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "ccd261039533f7032a68b302211b30b1db13ca5d78175331f206de6a8a60e2fe"
+  },
+  "src/auto/core/text_10149CB0.cpp": {
+    "aliases": [
+      "UObject::execVirtualFunction"
+    ],
+    "optional": true,
+    "source_sha256": "2b37bab64f83b78c223d47652f68371274398ff2922924d9f0e1bc4c01eafef6"
+  },
+  "src/auto/core/text_10149D20.cpp": {
+    "aliases": [
+      "UObject::execGlobalFunction"
+    ],
+    "optional": true,
+    "source_sha256": "1c68ff02acc9f4574f322ce5815ace42aaa221f3cc0a7f2f3c777f0b63b77102"
+  },
+  "src/auto/core/text_1014A520.cpp": {
+    "aliases": [
+      "UObject::execByteConst"
+    ],
+    "optional": true,
+    "source_sha256": "605a059e2cc036f98b5772336ffa72bc399a83acdcaec051bacedbada0bae831"
+  },
+  "src/auto/core/text_1014A5E0.cpp": {
+    "aliases": [
+      "UObject::execIntConstByte"
+    ],
+    "optional": true,
+    "source_sha256": "8750d013fd1ad7ef8d126afd2ba95cf48e3502d701063f98ce240fff039fda62"
+  },
+  "src/auto/core/text_1014A600.cpp": {
+    "aliases": {
+      "@func_1014A600": "?execDynamicCast@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "381637934645ddcf2c8d8b55c1a340a8632a49c8414cfd7a3d4922836b573463"
+  },
+  "src/auto/core/text_1014A770.cpp": {
+    "aliases": {
+      "@func_1014A770": "?execByteToInt@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "c3afa755785ff617edf1accbef3b7d97f19d49b69649703af9f375161a94ad37"
+  },
+  "src/auto/core/text_1014A7C0.cpp": {
+    "aliases": {
+      "@func_1014A7C0": "?execByteToBool@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "7115d0e5d36c6790823c9f07d5d5298b3314aee12ac4871849c7b2695eaab9e5"
+  },
+  "src/auto/core/text_1014A810.cpp": {
+    "aliases": {
+      "@func_1014A810": "?execByteToFloat@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "1a30cba628185840da8ef4325ab0fbaecfecd14d5d4b5b95c6565858dbc9f144"
+  },
+  "src/auto/core/text_1014A9D0.cpp": {
+    "aliases": {
+      "@func_1014A9D0": "?execIntToBool@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "4633ccf16d0e2bf8d27e14380f796033fbf606ff8c6791cff43ad80d20baf5e0"
+  },
+  "src/auto/core/text_1014AA20.cpp": {
+    "aliases": {
+      "@func_1014AA20": "?execIntToFloat@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "5da81f211c84a924ca878a6a1ce4991627812d42c2592810620eee54fc9fbdb9"
+  },
+  "src/auto/core/text_1014ABE0.cpp": {
+    "aliases": {
+      "@func_1014ABE0": "?execBoolToInt@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "3acebd9ed2b19aa0d26e98bdbf960e6708964aa2f5fb5316f30a8d77deb0eb8e"
+  },
+  "src/auto/core/text_1014AC30.cpp": {
+    "aliases": {
+      "@func_1014AC30": "?execBoolToFloat@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "e07929cde02f4e14912968e8496dd93169409a93ac6c719f6d911ded299efbfe"
+  },
+  "src/auto/core/text_1014AD40.cpp": {
+    "aliases": {
+      "@func_1014AD40": "?execFloatToByte@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "77dabd91204caae511bdee7059a4f8cc6cc42699a248091ff7eb5cdd7f0fb82c"
+  },
+  "src/auto/core/text_1014AD90.cpp": {
+    "aliases": {
+      "@func_1014AD90": "?execFloatToInt@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "44249e08a1c3348894558267efac6cdf2ee4232eb6d5e95244f5592e76683a45"
+  },
+  "src/auto/core/text_1014ADE0.cpp": {
+    "aliases": {
+      "@func_1014ADE0": "?execFloatToBool@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "dd7010b54700955ec72d2969de4680e9deedbecf13b49c13e6537cfb6fbd1c57"
+  },
+  "src/auto/core/text_1014E030.cpp": {
+    "aliases": {
+      "@func_1014E030": "?execObjectToBool@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "4e8f248764e554a0424b54c6c57a4feff6fe11a814f1ce914f93b5c6cc35d8c0"
+  },
+  "src/auto/core/text_1014E130.cpp": {
+    "aliases": {
+      "@func_1014E130": "?execNameToBool@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "d0f8c9b9cd095e556b84906d6cd0d7d3983f9af3e53dd6667fa15e6cecf12a93"
+  },
+  "src/auto/core/text_1014F090.cpp": {
+    "aliases": {
+      "@func_1014F090": "?execComplement_PreInt@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "c99a92d5e6c1952043672d55389ec15b7998732ddfb69040e5f7c01434d17289"
+  },
+  "src/auto/core/text_1014F100.cpp": {
+    "aliases": {
+      "@func_1014F100": "?execSubtract_PreInt@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "9463fa00ca42f643b590b648a1d7f68b44814285107779836cf17b589a5e171a"
+  },
+  "src/auto/core/text_101504A0.cpp": {
+    "aliases": {
+      "@func_101504A0": "?execSubtract_PreFloat@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "de8ec69f6cde7c43c02e176ed0ece759c096e1a9c102e2dc175b4ec3323e9de1"
+  },
+  "src/auto/core/text_10151230.cpp": {
+    "aliases": {
+      "@func_10151230": "?execAbs@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "ef5ad7ff5b34bccac6e47c6d5ee3c17c08032656043fac45acf15048b003d14c"
+  },
+  "src/auto/core/text_10151A20.cpp": {
+    "aliases": {
+      "@func_10151A20": "?execSquare@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "e60a67bd7cdd055e086a8c3e2bc95d7b56ede3e7baa44faf27459b804ca85273"
+  },
+  "src/auto/core/text_10151AA0.cpp": {
+    "aliases": [
+      "UObject::execFRand"
+    ],
+    "optional": true,
+    "source_sha256": "21b1f5daf7b7e2e16575316fefb8c313abf7d468edff70ce9969f26d811c224e"
+  },
+  "src/auto/core/text_10155DD0.cpp": {
+    "aliases": {
+      "@func_10155DD0": "?execGetStateName@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "5babe5d8ca1af39db967029fcfd39f6accae3e42607c2a53ac1037630ae771f2"
+  },
+  "src/auto/core/text_10155E50.cpp": {
+    "aliases": {
+      "@func_10155E50": "?execHighNative0@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "3152c38590ed973a785031f73f733e260aecf726e1a7817894c2690baebf9134"
+  },
+  "src/auto/core/text_10155E80.cpp": {
+    "aliases": [
+      "UObject::execHighNative1"
+    ],
+    "optional": true,
+    "source_sha256": "06afe39f53b6c92389988359214bd431357370b5db802e3d86f336ac469fa17c"
+  },
+  "src/auto/core/text_10155EB0.cpp": {
+    "aliases": [
+      "UObject::execHighNative2"
+    ],
+    "optional": true,
+    "source_sha256": "df1bab6a6b407eee343fd399fe6162f8866fb134367003c70ba7fee8db45c3b7"
+  },
+  "src/auto/core/text_10155EE0.cpp": {
+    "aliases": [
+      "UObject::execHighNative3"
+    ],
+    "optional": true,
+    "source_sha256": "63cbf46ed5658aae717134d3912782e64aff2290ff07f69efadd6a844a27d82a"
+  },
+  "src/auto/core/text_10155F10.cpp": {
+    "aliases": [
+      "UObject::execHighNative4"
+    ],
+    "optional": true,
+    "source_sha256": "1484e7deebc9148b4c05512fd5a3cc175be6c5bc2bb374e252b274784cd06479"
+  },
+  "src/auto/core/text_10157790.cpp": {
+    "aliases": {
+      "@func_10157790": "??0FObjectExport@@QAE@PAUUObject@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ed52e3863932167337bdf008d87285dabaec1fff98750f77de739532d787ea93"
+  },
+  "src/auto/core/text_10157830.cpp": {
+    "aliases": {
+      "@func_10157830": "??0FObjectImport@@QAE@PAUUObject@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "b2c5a0e5da402baa2a028a88613b8d7a17fcc2bbf51902108af851bfa54d9ba6"
+  },
+  "src/auto/core/text_10160370.cpp": {
+    "aliases": {
+      "@func_10160370": "?Log@FOutputDevice@@QAEXABUFString@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "657e60d9fa429b2cb8eca43e93e631f90ee60c610fa4055bec44a17c6c52ede0"
+  },
+  "src/auto/core/text_101603F0.cpp": {
+    "aliases": {
+      "@func_101603F0": "?Log@FOutputDevice@@QAEXPB_W@Z"
+    },
+    "optional": true,
+    "source_sha256": "94a6c7fe78f6781c3aa550b743033418d637444ce6aa4a160936f49140b1bf72"
+  },
+  "src/auto/core/text_10160440.cpp": {
+    "aliases": {
+      "@func_10160440": "?Log@FOutputDevice@@QAEXW4EName@@ABUFString@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "4da487ce6e2cacdbb698f88c005f49e58df9d2f2c4525abe64a38654c29669b1"
+  },
+  "src/auto/core/text_101604B0.cpp": {
+    "aliases": {
+      "@func_101604B0": "?Log@FOutputDevice@@QAEXW4EName@@PB_W@Z"
+    },
+    "optional": true,
+    "source_sha256": "b4bde1d91832b8471f7b87e3b0e2986fe2f47745bb541dff2689eedbcd138bd2"
+  },
+  "src/auto/core/text_101645F0.cpp": {
+    "aliases": {
+      "@func_101645F0": "?appIsPureAnsi@@YAHPB_W@Z"
+    },
+    "optional": true,
+    "source_sha256": "cf547a5cf1580a862b48857834247ee9e027d73577e312c45fe1c8ef6870eacb"
+  },
+  "src/auto/core/text_10164BF0.cpp": {
+    "aliases": {
+      "@func_10164BF0": "?appMD5Encode@@YAXPAEPAKH@Z"
+    },
+    "optional": true,
+    "source_sha256": "8619722bfdb6cc944fc44c7209f0077b74271bed30fbbbe7f780156fcc5af04f"
+  },
+  "src/auto/core/text_10165760.cpp": {
+    "aliases": {
+      "@func_10165760": "?appMemCrc@@YAKPBXHK@Z"
+    },
+    "optional": true,
+    "source_sha256": "d1645a5a59dfb51c7e050c4e2290b0504d2054abcd2a4a10690d243a81420bac"
+  },
+  "src/auto/core/text_10170200.cpp": {
+    "aliases": [
+      "UObject::FindFunction"
+    ],
+    "optional": true,
+    "source_sha256": "88473d75809bf9ddf84bc6914d250418c061c9979b7b22aaa31ed675e812401e"
+  },
+  "src/auto/core/text_10170320.cpp": {
+    "aliases": {
+      "@func_10170320": "?FindObjectField@UObject@@QAEPAUUField@@UFName@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "9e4f2b35438f5bbcbcbc94487f4de1af9f6e66e92f1d4eb7313b475aa8c60c16"
+  },
+  "src/auto/core/text_1017C360.cpp": {
+    "aliases": [
+      "UByteProperty::CopyCompleteValue"
+    ],
+    "optional": true,
+    "source_sha256": "76f6e89309d902b0fe92ee23bd814c38d136b09860cdc894db7bde1956429758"
+  },
+  "src/auto/core/text_1017C3A0.cpp": {
+    "aliases": {
+      "@func_1017C3A0": "?CopyCompleteValue@UDelegateProperty@@QBEXPAX0PAUUObject@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "463a8a52a5b3da30eb6fcd8b01b5a94f12de679f83de415f8257430e5ae64f69"
+  },
+  "src/auto/core/text_1017C410.cpp": {
+    "aliases": {
+      "@func_1017C410": "?CopyCompleteValue@UFloatProperty@@QBEXPAX0PAUUObject@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "49bbbaaabd9aea0eb384e514abd4d7c7bd7e141309e9d8d98eca9a10c04972b2"
+  },
+  "src/auto/core/text_1017C470.cpp": {
+    "aliases": {
+      "@func_1017C470": "?CopyCompleteValue@UIntProperty@@QBEXPAX0PAUUObject@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "570c39c4ce56f807b5b7f5788647b1ba5f15ba33d7e771988a5b0018bb641b97"
+  },
+  "src/auto/core/text_1017C4D0.cpp": {
+    "aliases": {
+      "@func_1017C4D0": "?CopyCompleteValue@UNameProperty@@QBEXPAX0PAUUObject@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "d5cfc25f9602d91a5f4d2f1345c9e11c50bd33d303a5cf29cf2f48efaac529b0"
+  },
+  "src/auto/core/text_1017C640.cpp": {
+    "aliases": {
+      "@func_1017C640": "?CopyCompleteValue@UProperty@@QBEXPAX0PAUUObject@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "7fbbd9c7db485b3f9c2013c453360de7d6c5e174c036246fa08b84a8efe9923b"
+  },
+  "src/auto/core/text_1017C690.cpp": {
+    "aliases": {
+      "@func_1017C690": "?CopySingleValue@UBoolProperty@@QBEXPAX0PAUUObject@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "c9e08934994b52afaa0649af562cd6a9e788936b3f36554b0529a0970fb373d8"
+  },
+  "src/auto/core/text_1017C6C0.cpp": {
+    "aliases": [
+      "UByteProperty::CopySingleValue"
+    ],
+    "optional": true,
+    "source_sha256": "6df8d2ba0a83c359117fe63c6cb09e928694fabde737d735a6e07d1ba6977f7a"
+  },
+  "src/auto/core/text_1017C6E0.cpp": {
+    "aliases": [
+      "UDelegateProperty::CopySingleValue"
+    ],
+    "optional": true,
+    "source_sha256": "620552a3480d30b866e8742a5f1a06024daf4556b348e320d91f80ed2d957152"
+  },
+  "src/auto/core/text_1017C700.cpp": {
+    "aliases": {
+      "@func_1017C700": "?CopySingleValue@UFixedArrayProperty@@QBEXPAX0PAUUObject@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "4bb04d3b81b4253df6f015403e1b9b6d3c08e759d800b6512c1699c76bb86918"
+  },
+  "src/auto/core/text_1017C760.cpp": {
+    "aliases": [
+      "UFloatProperty::CopySingleValue"
+    ],
+    "optional": true,
+    "source_sha256": "9cd70b41235b8abcf39645eb21da650e0fb923fb96be43453d4efab9d9081472"
+  },
+  "src/auto/core/text_1017C780.cpp": {
+    "aliases": [
+      "UIntProperty::CopySingleValue"
+    ],
+    "optional": true,
+    "source_sha256": "2a7fea98f1b1eac3172d6867bd74bd136b6c745ec9fa18e757581c586320dfdf"
+  },
+  "src/auto/core/text_1017C7B0.cpp": {
+    "aliases": [
+      "UNameProperty::CopySingleValue"
+    ],
+    "optional": true,
+    "source_sha256": "c11e67e305bd9dbbf484fa85d4913336ee684806c200d90b07b104e229a35fdc"
+  },
+  "src/auto/core/text_1017C7D0.cpp": {
+    "aliases": [
+      "UObjectProperty::CopySingleValue"
+    ],
+    "optional": true,
+    "source_sha256": "075e3a66088f0edbc7410ffd2eddab57306a5157fbf91c57e36475fd751baa7d"
+  },
+  "src/auto/core/text_1017F130.cpp": {
+    "aliases": {
+      "@func_1017F130": "?Identical@UBoolProperty@@QBEHPBX0@Z"
+    },
+    "optional": true,
+    "source_sha256": "eccc004a9fd183d3fd8358966625e6ac2dd3e018a3d89af8ba6c4483eaad4aea"
+  },
+  "src/auto/core/text_1017F180.cpp": {
+    "aliases": {
+      "@func_1017F180": "?Identical@UByteProperty@@QBEHPBX0@Z"
+    },
+    "optional": true,
+    "source_sha256": "8177a40feffa7fa7aff3e16fdf25fe58cfc7ae890699f33eba79b0a41634f509"
+  },
+  "src/auto/core/text_1017F1C0.cpp": {
+    "aliases": {
+      "@func_1017F1C0": "?Identical@UDelegateProperty@@QBEHPBX0@Z"
+    },
+    "optional": true,
+    "source_sha256": "0ae7fb4c133aacc85ffc01861f390626018890612b4a183646237d8f1b6e9bf6"
+  },
+  "src/auto/core/text_1017F200.cpp": {
+    "aliases": {
+      "@func_1017F200": "?Identical@UFixedArrayProperty@@QBEHPBX0@Z"
+    },
+    "optional": true,
+    "source_sha256": "5f3ce05e2128b8ee8b1991488a6f1fbc2ba80f5f56fe4aae06fea612b366fc7c"
+  },
+  "src/auto/core/text_1017F270.cpp": {
+    "aliases": {
+      "@func_1017F270": "?Identical@UFloatProperty@@QBEHPBX0@Z"
+    },
+    "optional": true,
+    "source_sha256": "81eeb209d34052fbea7fb162448f5f47d34a352c9dcaca12086def353ed8e2d4"
+  },
+  "src/auto/core/text_1017F2B0.cpp": {
+    "aliases": {
+      "@func_1017F2B0": "?Identical@UIntProperty@@QBEHPBX0@Z"
+    },
+    "optional": true,
+    "source_sha256": "655b59941c85335877fb355bcec51247bd37f55b58ccbdd0a03f0f79c691b190"
+  },
+  "src/auto/core/text_1017F300.cpp": {
+    "aliases": {
+      "@func_1017F300": "?Identical@UNameProperty@@QBEHPBX0@Z"
+    },
+    "optional": true,
+    "source_sha256": "0d2bc6f3f23839433ba4a0eae6161c9c35609a41e5cc5d4a0ba70d015ae09ab7"
+  },
+  "src/auto/core/text_1017F350.cpp": {
+    "aliases": {
+      "@func_1017F350": "?Identical@UObjectProperty@@QBEHPBX0@Z"
+    },
+    "optional": true,
+    "source_sha256": "ebd9ea8a5a24a637df6a56dd27ccf5c39500ec786f07c9dea46a2da9805f5bc5"
+  },
+  "src/auto/core/text_10181CF0.cpp": {
+    "aliases": {
+      "@func_10181CF0": "?NetSerializeItem@UBoolProperty@@QBEHAAUFArchive@@PAUUPackageMap@@PAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "825577e849ad692493b7a814f0dd207556f85ef99c0c34df82fc34dc4dcb6b67"
+  },
+  "src/auto/core/text_10181D50.cpp": {
+    "aliases": [
+      "UByteProperty::NetSerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "82c3460d5a3fe72343ec8826a92fe4e37b3c424264d14b7b3b0bfceab2a6525c"
+  },
+  "src/auto/core/text_10181DA0.cpp": {
+    "aliases": [
+      "UDelegateProperty::NetSerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "4e8abb6ae6a288b1731c3c5e8306a0f6e0520a1bd57149eb8a45a8c5bfd2de2c"
+  },
+  "src/auto/core/text_10181DD0.cpp": {
+    "aliases": [
+      "UFixedArrayProperty::NetSerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "6d9fe1c630cd4b41880609f25a583c9eca49fc36a0991f2cde3e263471637c2b"
+  },
+  "src/auto/core/text_10181DE0.cpp": {
+    "aliases": [
+      "UFloatProperty::NetSerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "50a69827501950a66c3bd1bd3d73fa1c5766d958f9466209a0999434b1d1c32f"
+  },
+  "src/auto/core/text_10181E00.cpp": {
+    "aliases": [
+      "UIntProperty::NetSerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "8971c855e8f446cb5f8d17b86b3fc6247b1a5af4cc673b6b1ed50c700e7ea840"
+  },
+  "src/auto/core/text_10181E20.cpp": {
+    "aliases": [
+      "UMapProperty::NetSerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "f80c27277779de57e95670b9f5a48f95ab30fde30fd755adce3012bb614002bb"
+  },
+  "src/auto/core/text_10181E30.cpp": {
+    "aliases": [
+      "UObjectProperty::NetSerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "c51d99bdbee47f9945ecd9598a89885bfe715b7a4ecd278c856401a664854382"
+  },
+  "src/auto/core/text_10182320.cpp": {
+    "aliases": {
+      "@func_10182320": "?Port@UProperty@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "02c3c0c7c6fbacd94465cb393a65efef1af33c79337db82bcf821b42ff2eb64e"
+  },
+  "src/auto/core/text_10183350.cpp": {
+    "aliases": {
+      "@func_10183350": "?SerializeItem@UBoolProperty@@QBEXAAUFArchive@@PAXH@Z"
+    },
+    "optional": true,
+    "source_sha256": "27647448e4ab05d8fb0fdb4636edfffdf5dbf8140d5027a8b66ae92da639bc36"
+  },
+  "src/auto/core/text_101833A0.cpp": {
+    "aliases": [
+      "UByteProperty::SerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "74378177a8f41a4613ecef81c91edbf9fa39a1abad683f8b216774e85df5a162"
+  },
+  "src/auto/core/text_101833F0.cpp": {
+    "aliases": {
+      "@func_101833F0": "?SerializeItem@UFixedArrayProperty@@QBEXAAUFArchive@@PAXH@Z"
+    },
+    "optional": true,
+    "source_sha256": "31b9d449e0e411121ed8af6bd159f660a35c5925966265e3c799921173a0a090"
+  },
+  "src/auto/core/text_10183460.cpp": {
+    "aliases": [
+      "UFloatProperty::SerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "1f523454f35d79488ec41e71c5d7677ac71ba7d64567941f2686a2809aba4cb7"
+  },
+  "src/auto/core/text_10183480.cpp": {
+    "aliases": [
+      "UIntProperty::SerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "c7fb94d84966cf1b68c172bec5e691c3c28aaa7714b2f63a004649087ee37261"
+  },
+  "src/auto/core/text_101834B0.cpp": {
+    "aliases": [
+      "UNameProperty::SerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "958bd905925efdd79d11a1a3422ea8365e26d9063d9bdce760d9fb356b70a1e5"
+  },
+  "src/auto/core/text_101834D0.cpp": {
+    "aliases": [
+      "UObjectProperty::SerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "c8d8c3d50fa323c22abcf161e73b641b84787acc03bc249d5f95fff1de0dcff2"
+  },
+  "src/auto/core/text_101834F0.cpp": {
+    "aliases": [
+      "UStrProperty::SerializeItem"
+    ],
+    "optional": true,
+    "source_sha256": "a296d0bb4a1c0e2ca7a52f72bac400530a1348d3334261f4276306dcad542afe"
+  },
+  "src/auto/core/text_10183510.cpp": {
+    "aliases": {
+      "@func_10183510": "?SerializeItem@UStructProperty@@QBEXAAUFArchive@@PAXH@Z"
+    },
+    "optional": true,
+    "source_sha256": "e7414a32e2a6aa08d2f87cab2b3039021b4aceacc188f5295ae682b9c077e83d"
+  }
+}

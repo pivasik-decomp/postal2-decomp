@@ -1,6 +1,15 @@
-/* 1 function from 0x110244D0 to 0x11024505, found by Ghidra. */
 #include "common.h"
-
-extern "C" int (__stdcall *_imp__DeleteObject)(int);
-extern "C" int D_110028EC(int,void*,void*);
-int __fastcall func_110244D0(char* self,void*,int arg){int h=*(int*)(self+0xc);if(h)_imp__DeleteObject(h);h=D_110028EC(arg,self,self+4);*(int*)(self+0xc)=h;return h!=0;}
+extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* ho);
+extern "C" void* __cdecl LoadFileToBitmap_110244D0(const wchar_t* Filename, int* SizeX, int* SizeY);
+struct FWB_110244D0 {
+    int SizeX;
+    int SizeY;
+    int pad;
+    void* hBitmap;
+};
+extern "C" int __fastcall func_110244D0(FWB_110244D0* self, int, const wchar_t* Filename) {
+    if (self->hBitmap)
+        DeleteObject(self->hBitmap);
+    self->hBitmap = LoadFileToBitmap_110244D0(Filename, &self->SizeX, &self->SizeY);
+    return self->hBitmap != 0;
+}

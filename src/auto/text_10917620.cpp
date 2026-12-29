@@ -1,18 +1,13 @@
-/* 1 function from 0x10917620 to 0x10917640, found by Ghidra. */
-#include "common.h"
 
-struct Inner {
-    int D_1090138E(int x);
+struct TMap7620 {
+    unsigned char* GetPair(int i);
 };
-
-class C_10917620 {
-public:
-    int pad0;
-    Inner *obj;
-    int arg;
-    int func_10917620(void);
+struct It7620 {
+    int Dummy;
+    TMap7620* Map;
+    int Index;
+    void* GetPtr();
 };
-
-int C_10917620::func_10917620(void) {
-    return obj->D_1090138E(arg) + 0x10;
+void* It7620::GetPtr() {
+    return Map->GetPair(Index) + 16;
 }

@@ -1,4 +1,28 @@
-/* 1 function from 0x1023C2D0 to 0x1023C34C, found by Ghidra. */
-#include "common.h"
-
-__declspec(dllimport) wchar_t* appStrcpy(wchar_t*,const wchar_t*);struct P{wchar_t name[128];int w,h;float sx,sy;int v[6];};P* __fastcall func_1023C2D0(P* self,void*,const wchar_t* name,int w,int h,float sx,float sy,int a,int b,int c,int d,int e,int f){appStrcpy(self->name,name);self->w=w;self->h=h;self->v[0]=a;self->v[1]=b;self->v[2]=c;self->v[3]=d;self->v[4]=e;self->sx=sx;self->v[5]=f;self->sy=sy;return self;}
+__declspec(dllimport) wchar_t* __cdecl appStrcpy(wchar_t*, const wchar_t*);
+struct S {
+    wchar_t Name[0x80];
+    int f100;
+    int f104;
+    float f108;
+    float f10c;
+    int f110;
+    int f114;
+    int f118;
+    int f11c;
+    int f120;
+    int f124;
+};
+extern "C" S* __fastcall func_1023C2D0(S* self, int, const wchar_t* name, int a, int b, float c, float d, int e, int f, int g, int h, int i, int j) {
+    appStrcpy(self->Name, name);
+    self->f100 = a;
+    self->f104 = b;
+    self->f108 = c;
+    self->f10c = d;
+    self->f110 = e;
+    self->f114 = f;
+    self->f118 = g;
+    self->f11c = h;
+    self->f120 = i;
+    self->f124 = j;
+    return self;
+}

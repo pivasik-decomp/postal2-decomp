@@ -1,17 +1,14 @@
-#include "common.h"
+
 __forceinline void* operator new(unsigned int, void* p) { return p; }
 class UMaterial;
 class FArray {
 public:
-    void* Data;
-    int ArrayNum;
-    int ArrayMax;
+    void* Data; int ArrayNum; int ArrayMax;
     __declspec(dllimport) int Add(int Count, int ElementSize);
 };
 class FStaticMeshMaterial {
 public:
-    UMaterial* Material;
-    int pad[2];
+    UMaterial* Material; int pad[2];
     __declspec(dllimport) FStaticMeshMaterial(UMaterial*);
 };
 extern "C" int __cdecl func_10292C30(FArray* arr, UMaterial* mat) {

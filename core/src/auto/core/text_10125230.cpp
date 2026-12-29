@@ -1,2 +1,12 @@
-/* 1 function from 0x10125230 to 0x10125263, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FString {
+    wchar_t* Data;
+    INT ArrayNum;
+    FString& operator+=(const wchar_t* Str);
+    FString& operator*=(const wchar_t* Str);
+};
+FString& FString::operator*=(const wchar_t* Str) {
+    if (ArrayNum > 1 && Data[ArrayNum - 2] != L'\\')
+        *this += L"\\";
+    return *this += Str;
+}

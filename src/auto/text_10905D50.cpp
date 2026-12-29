@@ -1,7 +1,4 @@
-/* 1 function from 0x10905D50 to 0x10905D87, found by Ghidra. */
-#include "common.h"
 
-#pragma optimize("",off)
-struct Iter{int func_10905D50();char pad[4];};
-int Iter::func_10905D50(){int count=*(int*)(*(char**)((char*)this+4)+4);return *(int*)((char*)this+8)<count?1:0;}
-#pragma optimize("",on)
+struct Arr5D50 { int Data; int Num; int GetNum() { return Num; } };
+struct It5D50 { int D; Arr5D50* A; int Idx; int Valid(); };
+int It5D50::Valid() { return Idx < A->GetNum(); }

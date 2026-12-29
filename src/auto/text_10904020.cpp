@@ -1,21 +1,12 @@
-#include "common.h"
-
-extern "C" char D_109235FC[];
 
 class FOutputDeviceError {
 public:
-    void* vptr;
     __declspec(dllimport) FOutputDeviceError();
+    virtual void v0();
 };
-
-struct func_10904020 : FOutputDeviceError {
-    int a;
-    int b;
-    func_10904020();
+class MyOutErr4020 : public FOutputDeviceError {
+public:
+    int A; int B;
+    MyOutErr4020();
 };
-
-func_10904020::func_10904020() {
-    vptr = D_109235FC;
-    a = 0;
-    b = 0;
-}
+MyOutErr4020::MyOutErr4020() : A(0), B(0) {}

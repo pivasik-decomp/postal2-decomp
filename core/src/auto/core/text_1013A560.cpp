@@ -1,2 +1,5 @@
-/* 1 function from 0x1013A560 to 0x1013A59D, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl wcscmp(const wchar_t*, const wchar_t*);
+#pragma intrinsic(wcscmp)
+int appStrcmp(const wchar_t* String1, const wchar_t* String2) {
+    return wcscmp(String1, String2);
+}

@@ -1,7 +1,1 @@
-/* 1 function from 0x1090D570 to 0x1090D580, found by Ghidra. */
-#include "common.h"
-
-extern char D_109220CC;
-char * __fastcall func_1090D570(void *self) {
-    return &D_109220CC;
-}
+extern "C" const wchar_t D_109220CC[]; struct SD570 { const wchar_t* Get(); }; const wchar_t* SD570::Get() { return D_109220CC; }

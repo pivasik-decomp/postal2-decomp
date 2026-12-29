@@ -1,11 +1,31 @@
-#include "common.h"
-class UObject { public: __declspec(dllimport) static void operator delete(void*, unsigned int); };
+struct __declspec(dllimport) UObject {
+    static void operator delete(void* Object, unsigned int Size);
+};
+struct UBoolProperty : public UObject {
+    __declspec(dllimport) void Dtor();
+    void* ScalarDtor(unsigned int f);
+};
+struct UFloatProperty : public UObject {
+    __declspec(dllimport) void Dtor();
+    void* ScalarDtor(unsigned int f);
+};
+struct UIntProperty : public UObject {
+    __declspec(dllimport) void Dtor();
+    void* ScalarDtor(unsigned int f);
+};
 
-class UBoolProperty { public: __declspec(dllimport) virtual ~UBoolProperty(); };
-void* __fastcall func_101BA5A0(UBoolProperty* self, void*, unsigned int flags) { self->UBoolProperty::~UBoolProperty(); if (flags & 1) UObject::operator delete(self, 112); return self; }
-
-class UFloatProperty { public: __declspec(dllimport) virtual ~UFloatProperty(); };
-void* __fastcall func_101BA5D0(UFloatProperty* self, void*, unsigned int flags) { self->UFloatProperty::~UFloatProperty(); if (flags & 1) UObject::operator delete(self, 108); return self; }
-
-class UIntProperty { public: __declspec(dllimport) virtual ~UIntProperty(); };
-void* __fastcall func_101BA600(UIntProperty* self, void*, unsigned int flags) { self->UIntProperty::~UIntProperty(); if (flags & 1) UObject::operator delete(self, 108); return self; }
+void* UBoolProperty::ScalarDtor(unsigned int f) {
+    Dtor();
+    if (f & 1) UObject::operator delete(this, 0x70);
+    return this;
+}
+void* UFloatProperty::ScalarDtor(unsigned int f) {
+    Dtor();
+    if (f & 1) UObject::operator delete(this, 0x6C);
+    return this;
+}
+void* UIntProperty::ScalarDtor(unsigned int f) {
+    Dtor();
+    if (f & 1) UObject::operator delete(this, 0x6C);
+    return this;
+}

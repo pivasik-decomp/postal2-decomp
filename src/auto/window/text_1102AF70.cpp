@@ -1,18 +1,24 @@
-/* 1 function from 0x1102AF70 to 0x1102AFDC, found by Ghidra. */
-#include "common.h"
-
-extern int D_1104B7D8,D_11052D34,D_11076288;
-struct P8{u32 a[2];};struct P16{u32 a[4];};
-struct W{void D_11001505(int,int,int);W* func_1102AF70(int first,int second,int third);};
-W* W::func_1102AF70(int first,int second,int third){int d=third?third:D_11076288;D_11001505(first,second,d);
-*(u32*)((char*)this+0)=(int)&D_11052D34;
-*(u32*)((char*)this+64)=(int)&D_1104B7D8;
-*(u32*)((char*)this+68)=0;
-*(u32*)((char*)this+72)=0;
-*(u32*)((char*)this+76)=(int)&D_1104B7D8;
-*(u32*)((char*)this+80)=0;
-*(u32*)((char*)this+84)=0;
-*(u32*)((char*)this+88)=(int)&D_1104B7D8;
-*(u32*)((char*)this+92)=0;
-*(u32*)((char*)this+96)=0;
-return this;}
+typedef long (__stdcall *WNDPROC)(void*, unsigned, unsigned, long);
+extern "C" {
+    extern WNDPROC D_11076288;
+    extern void* D_1104B7D8[];
+}
+struct WW_AF70;
+struct FD_AF70 {
+    void* V; void* Obj; void* Func;
+    FD_AF70() : V(D_1104B7D8), Obj(0), Func(0) {}
+};
+struct WC_AF70 {
+    char Pad[60];
+    WC_AF70(WW_AF70* InOwner, int InId, WNDPROC InSuperProc);
+    virtual void V0() {}
+};
+struct WTV_AF70 : WC_AF70 {
+    FD_AF70 D[3];
+    WTV_AF70(WW_AF70* InOwner, int InId, WNDPROC InSuperProc);
+    virtual void V0();
+};
+WTV_AF70::WTV_AF70(WW_AF70* InOwner, int InId, WNDPROC InSuperProc)
+    : WC_AF70(InOwner, InId, InSuperProc ? InSuperProc : D_11076288)
+{
+}

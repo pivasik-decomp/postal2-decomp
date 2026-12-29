@@ -1,14 +1,13 @@
-/* 1 function from 0x10266310 to 0x10266339, found by Ghidra. */
 #include "common.h"
-
-template<class T> class TArray { public:
-    T* Data; int ArrayNum,ArrayMax;
-    __declspec(dllimport) int Add(int Count);
-    __declspec(dllimport) T& operator()(int Index);
+template<typename T> class __declspec(dllimport) TArray {
+public:
+    void* Data; int ArrayNum; int ArrayMax;
+    int Add(int Count = 1);
+    T& operator()(int i);
 };
-struct Archive { char pad[60]; TArray<unsigned char>* Bytes; int Pos; };
-Archive* __fastcall func_10266310(Archive* self,void*,const unsigned int* val) {
-    int idx=self->Bytes->Add(4);
-    *reinterpret_cast<unsigned int*>(&(*self->Bytes)(idx))=*val;
+struct S_10266310 { char pad[0x3c]; TArray<unsigned char>* Bytes; };
+extern "C" S_10266310* __fastcall func_10266310(S_10266310* self, int, const int* v) {
+    int idx = self->Bytes->Add(4);
+    *(int*)&(*self->Bytes)(idx) = *v;
     return self;
 }

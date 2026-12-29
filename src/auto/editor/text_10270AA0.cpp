@@ -1,4 +1,5 @@
-/* 1 function from 0x10270AA0 to 0x10270AC4, found by Ghidra. */
 #include "common.h"
-
-int __fastcall func_10270AA0(int* self,void*,int v){return v==self[1]||v==self[2]||v==self[3];}
+struct S_10270AA0 { int pad, i0, i1, i2; };
+extern "C" int __fastcall func_10270AA0(S_10270AA0* self, int, int v) {
+    return v == self->i0 || v == self->i1 || v == self->i2;
+}

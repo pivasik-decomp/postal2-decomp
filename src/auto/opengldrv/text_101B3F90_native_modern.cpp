@@ -1,13 +1,43 @@
-#include "common.h"
 
-#pragma optimize("y",off)
-extern const char D_101CE43C[],D_101CE6D0[];
-extern const wchar_t D_101CE6A8[];
-__declspec(dllimport) void __cdecl appFailAssert(const char*,const char*,int);
-class FMalloc {public: virtual void* Malloc(int,const wchar_t*)=0;};
+extern "C" {
+    extern const char str_CE43C[];
+    extern const char str_CE6D0[];
+    extern const wchar_t str_CE6A8[];
+    void copy_101B24E0(void*, void*, int);
+}
+__declspec(dllimport) void appFailAssert(const char*, const char*, int);
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned long, const wchar_t*) = 0;
+    virtual void* Realloc(void*, unsigned long, const wchar_t*) = 0;
+    virtual void Free(void*) = 0;
+};
 extern __declspec(dllimport) FMalloc* GMalloc;
-struct GLStatePool {char** Data; int Num,Max; void func_101B2440(int,int); };
-struct GLPoolState{char* func_101B3930();};
-extern void func_101B24E0(void*,const void*,int);
-char* __fastcall func_101B4020(GLStatePool* self,void* unused,const char* initial){char* p;if(self->Num){if(self->Num<=0)appFailAssert(D_101CE6D0,D_101CE43C,0x19b);int idx=self->Num;p=self->Data[idx-1];self->func_101B2440(idx-1,1);}else{void* allocated=GMalloc->Malloc(0x5e0,D_101CE6A8);if(allocated)p=reinterpret_cast<GLPoolState*>(allocated)->func_101B3930();else p=0;}if(initial)func_101B24E0(p,initial,0x5e0);*reinterpret_cast<int*>(p+0x5dc)=1;return p;}
-#pragma optimize("y",on)
+struct Item_101B4020 {
+    char pad[0x5dc];
+    int f5dc;
+    Item_101B4020* ctor_101B3930();
+};
+struct Arr_101B4020 {
+    Item_101B4020** Data;
+    int Num;
+    void rem_101B2440(int idx, int cnt);
+    Item_101B4020* func_101B4020(void* src);
+};
+Item_101B4020* Arr_101B4020::func_101B4020(void* src) {
+    Item_101B4020* item;
+    if (Num) {
+        if (!(Num > 0))
+            appFailAssert(str_CE6D0, str_CE43C, 0x19b);
+        item = Data[Num - 1];
+        rem_101B2440(Num - 1, 1);
+    } else {
+        void* p = GMalloc->Malloc(0x5e0, str_CE6A8);
+        item = p ? ((Item_101B4020*)p)->ctor_101B3930() : 0;
+    }
+    if (src) {
+        copy_101B24E0(item, src, 0x5e0);
+    }
+    item->f5dc = 1;
+    return item;
+}

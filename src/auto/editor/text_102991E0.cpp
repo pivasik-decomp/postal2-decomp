@@ -1,5 +1,23 @@
-/* 1 function from 0x102991E0 to 0x10299278, found by Ghidra. */
-#include "common.h"
-
-__declspec(dllimport) void appFailAssert(const char*,const char*,int);
-extern char D_102DB060[],D_102DB13C[],D_102DB070[];int __fastcall func_102991E0(char* self,void*,unsigned i,unsigned j){if(i>=*(unsigned*)(self+0x38)||j>=*(unsigned*)(self+0x38))appFailAssert(D_102DB13C,D_102DB060,0x62);unsigned k=i<=j?((j+1)*j>>1)+i:((i+1)*i>>1)+j;if(k>=*(unsigned*)(self+0x34))appFailAssert(D_102DB070,D_102DB060,0x3a);return (*(unsigned**)(self+0x28))[k>>5]&(1u<<(k&31))?1:0;}
+__declspec(dllimport) void __cdecl appFailAssert(const char*, const char*, int);
+extern "C" const char D_102DB060[] = "";
+extern "C" const char D_102DB13C[] = "";
+extern "C" const char D_102DB070[] = "";
+struct S {
+    char pad[0x28];
+    unsigned int* Bits;
+    char pad2[0x8];
+    unsigned int NumBits;
+    unsigned int Dim;
+};
+extern "C" unsigned int __fastcall func_102991E0(S* self, int, unsigned int a, unsigned int b) {
+    if (a >= self->Dim || b >= self->Dim)
+        appFailAssert(D_102DB13C, D_102DB060, 0x62);
+    unsigned int idx;
+    if (a <= b)
+        idx = ((b + 1) * b) / 2 + a;
+    else
+        idx = ((a + 1) * a) / 2 + b;
+    if (idx >= self->NumBits)
+        appFailAssert(D_102DB070, D_102DB060, 0x3a);
+    return (self->Bits[idx >> 5] & (1u << (idx & 31))) != 0;
+}

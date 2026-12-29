@@ -1,13 +1,6 @@
-/* 1 function from 0x10275D20 to 0x10275D4A, found by Ghidra. */
 #include "common.h"
-
-#pragma optimize("y", off)
-int * __fastcall func_10275D20(int *self, int unused, int a0) {
-    self[3] = a0;
-    self[0] = 1;
-    self[1] = 1;
-    self[2] = 0;
-    self[4] = 0;
+struct S_10275D20 { int a, b, c, d, e; };
+extern "C" S_10275D20* __fastcall func_10275D20(S_10275D20* self, int, int x) {
+    self->d = x; self->a = 1; self->b = 1; self->c = 0; self->e = 0;
     return self;
 }
-#pragma optimize("", on)

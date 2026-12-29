@@ -1,31 +1,14 @@
-/* 1 function from 0x10294A10 to 0x10294A87, found by Ghidra. */
-#include "common.h"
-
-struct Base {
-    int d[0x52];
+struct Inner { int d[0x52]; };
+struct S {
+    Inner in;
+    int f148, f14c, f150, f154, f158, f15c, f160;
+    unsigned char f164, f165;
+    int f168, f16c;
 };
-
-struct Derived {
-    Base base;
-    int a, b, c, d, e, f, g;
-    char h0, h1;
-    short pad;
-    int i, j;
-    Derived* func_10294A10(const Base& src, int _a, int _b, int _c, int _d, int _g, int _e, int _f);
-};
-
-Derived* Derived::func_10294A10(const Base& src, int _a, int _b, int _c, int _d, int _g, int _e, int _f) {
-    base = src;
-    a = _a;
-    b = _b;
-    c = _c;
-    d = _d;
-    e = _e;
-    f = _f;
-    g = _g;
-    h0 = 0;
-    h1 = 0;
-    i = 0;
-    j = -1;
-    return this;
+extern "C" S* __fastcall func_10294A10(S* self, int, const Inner* o, int a, int b, int c, int d, int e, int f, int g) {
+    self->in = *o;
+    self->f148 = a; self->f14c = b; self->f150 = c; self->f154 = d;
+    self->f158 = f; self->f15c = g; self->f160 = e;
+    self->f164 = 0; self->f165 = 0; self->f168 = 0; self->f16c = -1;
+    return self;
 }

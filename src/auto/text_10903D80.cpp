@@ -1,23 +1,14 @@
-#include "common.h"
 
-#pragma optimize("", off)
-extern "C" int D_10923828;
 class FFeedbackContext {
 public:
-    void* vptr;
     __declspec(dllimport) FFeedbackContext();
+    virtual void v0();
 };
-struct Sub : FFeedbackContext {
-    int a, b, c, d, e;
+class MyFeed3D80 : public FFeedbackContext {
+public:
+    int A; int B; int C; int D; int E;
+    MyFeed3D80();
 };
-extern "C" void* __fastcall func_10903D80(Sub* self) {
-    self->FFeedbackContext::FFeedbackContext();
-    self->vptr = &D_10923828;
-    self->a = 0;
-    self->b = 0;
-    self->c = 0;
-    self->d = 0;
-    self->e = 0;
-    return self;
+MyFeed3D80::MyFeed3D80() : FFeedbackContext() {
+    A = 0; B = 0; C = 0; D = 0; E = 0;
 }
-#pragma optimize("", on)

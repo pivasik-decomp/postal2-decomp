@@ -1,2 +1,1 @@
-/* 1 function from 0x10114190 to 0x10114193, found by Ghidra. */
-#include "common.h"
+struct FVector { float X,Y,Z; FVector() {} }; struct FPlane : public FVector { float W; FPlane(); }; FPlane::FPlane() {}

@@ -1,5 +1,10 @@
-/* 1 function from 0x1028AC70 to 0x1028AC99, found by Ghidra. */
 #include "common.h"
-
-enum EName{NAME_None=0}; enum EFindName{FNAME_Find=0,FNAME_Add=1}; class FName {public:int Index;__declspec(dllimport) FName();__declspec(dllimport) FName(EName);__declspec(dllimport) FName(const wchar_t*,EFindName);__declspec(dllimport) int operator==(const FName&) const;__declspec(dllimport) int operator!=(const FName&) const;__declspec(dllimport) int GetIndex() const;};
-int __fastcall func_1028AC70(char* self,void*,FName name){return *(int*)(self+0x14)==1&&*(FName*)(self+0x18)==name;}
+class __declspec(dllimport) FName {
+public:
+    int Index;
+    int operator==(const FName& Other) const;
+};
+struct S_1028AC70 { char pad[0x14]; int Type; FName Name; };
+extern "C" int __fastcall func_1028AC70(S_1028AC70* self, int, FName N) {
+    return self->Type == 1 && self->Name == N;
+}

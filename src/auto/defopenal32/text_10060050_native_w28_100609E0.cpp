@@ -1,3 +1,21 @@
-#include "common.h"
-#include "ghidra.h"
-struct AudioParam100609E0{char pad0[108];int value;char pad1[488];unsigned dirty; int func_100609E0(int,int);};int AudioParam100609E0::func_100609E0(int v,int clamp){if(v<-10000){if(clamp){v=-10000;goto commit;}else goto invalid;}else{if(v>0){if(clamp){v=0;goto commit;}else goto invalid;}}commit:if(v!=value){value=v;dirty|=512;}return 0;invalid:return (int)0x80070057u;}
+__forceinline int Clamp(int* v, int lo, int hi, int clamp) {
+    if (*v < lo) { if (!clamp) return 0x80070057; *v = lo; }
+    else if (*v > hi) { if (!clamp) return 0x80070057; *v = hi; }
+    return 0;
+}
+struct S {
+    int f0;
+    char pad_4[0x68];
+    int f_val;
+    char pad_70[0x1e8];
+    int f_flag;
+    int func_100609E0(int val, int clamp);
+};
+int S::func_100609E0(int val, int clamp) {
+    if (Clamp(&val, -10000, 0, clamp) < 0) return 0x80070057;
+    if (val != f_val) {
+        f_val = val;
+        f_flag |= 0x200;
+    }
+    return 0;
+}

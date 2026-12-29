@@ -1,2 +1,7 @@
-/* 1 function from 0x1017F270 to 0x1017F2A2, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct UFloatProperty {
+    INT Identical(const void* A, const void* B) const;
+};
+INT UFloatProperty::Identical(const void* A, const void* B) const {
+    return *(float*)A == (B ? *(float*)B : 0.f);
+}

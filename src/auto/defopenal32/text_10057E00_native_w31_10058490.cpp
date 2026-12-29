@@ -1,10 +1,26 @@
-#include "common.h"
-#include "ghidra.h"
-extern "C" void* func_10061850();
-extern "C" void func_10060FC0(void*);
-extern "C" void func_10060FD0(void*);
-extern "C" void func_100557B0(int);
-extern "C" void func_10062130(void*,int,int);
-struct Context31 {float coords[12]; float gain; unsigned dirty; char bytes[0xc8]; int model; float scale,velocity;};
-extern float D_1006D1B0;
-void func_10058490(int property,float* out){Context31* c=(Context31*)func_10061850();if(c){func_10060FC0(c);if(out){switch(property){default:func_100557B0(0xa002);break;case 0xd000:*out=(float)c->model;break;case 0xc001:*out=(float)c->velocity;break;case 0xc000:*out=(float)c->scale;break;}}else func_100557B0(0xa003);func_10060FD0(c);}else func_100557B0(0xa004);}
+extern "C" {
+    struct Ctx* __cdecl func_10061850();
+    void __cdecl func_10060FC0(Ctx* c);
+    void __cdecl func_10060FD0(Ctx* c);
+    void __cdecl func_100557B0(int err);
+}
+struct Ctx { char pad[0x100]; int dm; float df; float dv; };
+extern "C" void __cdecl func_10058490(int pname, float* values) {
+    Ctx* c = func_10061850();
+    if (c) {
+        func_10060FC0(c);
+        if (values) {
+            switch (pname) {
+            case 0xC000: *values = c->df; break;
+            case 0xC001: *values = c->dv; break;
+            case 0xD000: *values = (float)c->dm; break;
+            default: func_100557B0(0xA002); break;
+            }
+        } else {
+            func_100557B0(0xA003);
+        }
+        func_10060FD0(c);
+    } else {
+        func_100557B0(0xA004);
+    }
+}

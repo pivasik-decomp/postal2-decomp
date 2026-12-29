@@ -1,2 +1,5 @@
-/* 1 function from 0x1013A4F0 to 0x1013A537, found by Ghidra. */
-#include "common.h"
+extern "C" wchar_t* __cdecl wcscat(wchar_t*, const wchar_t*);
+#pragma intrinsic(wcscat)
+wchar_t* appStrcat(wchar_t* Dest, const wchar_t* Src) {
+    return wcscat(Dest, Src);
+}

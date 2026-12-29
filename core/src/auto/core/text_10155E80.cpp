@@ -1,2 +1,17 @@
-/* 1 function from 0x10155E80 to 0x10155EA5, found by Ghidra. */
-#include "common.h"
+typedef unsigned char BYTE;
+struct UObject;
+struct FFrame {
+    BYTE Pad0[0x0C];
+    BYTE* Code;
+};
+typedef void (__thiscall* Native)(UObject*, FFrame&, void* const);
+extern Native GNativesHigh1[];
+
+struct UObject {
+    void execHighNative1(FFrame& Stack, void* const Result);
+};
+
+void UObject::execHighNative1(FFrame& Stack, void* const Result) {
+    BYTE B = *Stack.Code++;
+    GNativesHigh1[B](this, Stack, Result);
+}

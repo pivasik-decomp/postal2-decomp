@@ -1,5 +1,48 @@
-#include "common.h"
-#include "ghidra.h"
-extern "C" void* func_10061850();extern "C" void func_10060FC0(void*);extern "C" void func_10060FD0(void*);extern "C" void func_100557B0(int);
-struct Context32 {float coords[12];float gain;unsigned dirty;char padding[0xc8];int model;float scale,velocity;};
-void func_10055E10(int property,float* out){Context32* c=(Context32*)func_10061850();if(c){func_10060FC0(c);if(out){switch(property){default:func_100557B0(0xa002);break;case 0x100f:out[3]=c->coords[9];out[4]=c->coords[10];out[5]=c->coords[11];out[0]=c->coords[6];out[1]=c->coords[7];out[2]=c->coords[8];break;case 0x1006:out[0]=c->coords[3];out[1]=c->coords[4];out[2]=c->coords[5];break;case 0x1004:out[0]=c->coords[0];out[1]=c->coords[1];out[2]=c->coords[2];break;}}else func_100557B0(0xa003);func_10060FD0(c);}else func_100557B0(0xa004);}
+
+struct Ctx_10055E10 {
+    int pos[3];
+    int vel[3];
+    int ori[6];
+};
+extern "C" {
+    Ctx_10055E10* get_ctx();
+    void lock_ctx(Ctx_10055E10*);
+    void unlock_ctx(Ctx_10055E10*);
+    void set_err(int);
+    void func_10055E10(int param, int* values) {
+        Ctx_10055E10* ctx = get_ctx();
+        if (ctx) {
+            lock_ctx(ctx);
+            if (values) {
+                switch (param) {
+                case 0x1004:
+                    values[0] = ctx->pos[0];
+                    values[1] = ctx->pos[1];
+                    values[2] = ctx->pos[2];
+                    break;
+                case 0x1006:
+                    values[0] = ctx->vel[0];
+                    values[1] = ctx->vel[1];
+                    values[2] = ctx->vel[2];
+                    break;
+                case 0x100f:
+                    values[3] = ctx->ori[3];
+                    values[4] = ctx->ori[4];
+                    values[5] = ctx->ori[5];
+                    values[0] = ctx->ori[0];
+                    values[1] = ctx->ori[1];
+                    values[2] = ctx->ori[2];
+                    break;
+                default:
+                    set_err(0xa002);
+                    break;
+                }
+            } else {
+                set_err(0xa003);
+            }
+            unlock_ctx(ctx);
+        } else {
+            set_err(0xa004);
+        }
+    }
+}

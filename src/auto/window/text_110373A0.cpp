@@ -1,13 +1,8 @@
 #include "common.h"
-
-extern "C" __declspec(dllimport) int __stdcall ReleaseCapture(void);
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void*, const void*, int);
-struct C {
-    int pad0;
-    void *hwnd;
-    void func_110373A0();
-};
-void C::func_110373A0() {
+extern "C" __declspec(dllimport) int __stdcall ReleaseCapture();
+extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hWnd, const void* lpRect, int bErase);
+struct WTS_110373A0 { void* vt; void* hWnd; };
+extern "C" void __fastcall func_110373A0(WTS_110373A0* self) {
     ReleaseCapture();
-    InvalidateRect(hwnd, 0, 0);
+    InvalidateRect(self->hWnd, 0, 0);
 }

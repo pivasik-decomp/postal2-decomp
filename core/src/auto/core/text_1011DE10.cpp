@@ -1,2 +1,8 @@
-/* 1 function from 0x1011DE10 to 0x1011DE26, found by Ghidra. */
-#include "common.h"
+struct Raw8 { int A, B; };
+struct FRange : public Raw8 {
+    FRange& operator=(const FRange& Other);
+};
+FRange& FRange::operator=(const FRange& Other) {
+    Raw8::operator=(Other);
+    return *this;
+}

@@ -1,16 +1,28 @@
-/* 1 function from 0x102A2B20 to 0x102A2B63, found by Ghidra. */
-#include "common.h"
 
-extern "C" int (__stdcall* _imp__QueryPerformanceCounter)(void *);
-extern "C" unsigned (__stdcall* _imp__GetCurrentProcessId)(void);
-extern "C" void (__stdcall* _imp__GetSystemTimeAsFileTime)(void *);
-void* func_102A2B20(unsigned char* base,unsigned int rva) {
-    unsigned char* pe=base+*reinterpret_cast<unsigned int*>(base+0x3c);
-    unsigned int n=*reinterpret_cast<unsigned short*>(pe+6);
-    unsigned char* hdr=pe+0x18+*reinterpret_cast<unsigned short*>(pe+0x14);
-    for(unsigned int i=0;i<n;++i,hdr+=0x28) {
-        unsigned int begin=*reinterpret_cast<unsigned int*>(hdr+0xc);
-        if(rva>=begin && rva<begin+*reinterpret_cast<unsigned int*>(hdr+8)) return hdr;
+struct IMAGE_SECTION_HEADER {
+    char Name[8];
+    unsigned int VirtualSize;
+    unsigned int VirtualAddress;
+    char pad[0x28 - 0x10];
+};
+struct IMAGE_NT_HEADERS {
+    char pad0[6];
+    unsigned short NumberOfSections;
+    char pad1[0x14 - 0x8];
+    unsigned short SizeOfOptionalHeader;
+    char pad2[0x18 - 0x16];
+};
+struct IMAGE_DOS_HEADER {
+    char pad[0x3C];
+    int e_lfanew;
+};
+extern "C" IMAGE_SECTION_HEADER* __cdecl func_102A2B20(unsigned char* base, unsigned int rva) {
+    IMAGE_DOS_HEADER* dos = (IMAGE_DOS_HEADER*)base;
+    IMAGE_NT_HEADERS* nt = (IMAGE_NT_HEADERS*)(base + dos->e_lfanew);
+    IMAGE_SECTION_HEADER* sec = (IMAGE_SECTION_HEADER*)((unsigned char*)nt + nt->SizeOfOptionalHeader + 0x18);
+    for (unsigned int i = 0; i < nt->NumberOfSections; i++, sec++) {
+        if (rva >= sec->VirtualAddress && rva < sec->VirtualAddress + sec->VirtualSize)
+            return sec;
     }
     return 0;
 }

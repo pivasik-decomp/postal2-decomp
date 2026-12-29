@@ -1,12 +1,6 @@
-/* 1 function from 0x10906080 to 0x10906096, found by Ghidra. */
-#include "common.h"
-
-class C_10906080 {
-public:
-    char *Data;
-    char *func_10906080(int idx);
+struct E { char Pad[12]; };
+struct A {
+    E* Data;
+    E& At(int i);
 };
-
-char *C_10906080::func_10906080(int idx) {
-    return Data + idx * 0xc;
-}
+E& A::At(int i) { return Data[i]; }

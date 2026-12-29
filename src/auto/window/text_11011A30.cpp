@@ -1,16 +1,19 @@
-/* 1 function from 0x11011A30 to 0x11011A8E, found by Ghidra. */
-#include "common.h"
-
-extern int D_1104B7D8,D_1104E094,D_11075C94;
-struct P8{u32 a[2];};struct P16{u32 a[4];};
-struct W{void D_11001505(int,int,int);W* func_11011A30(int first,int second,int third);};
-W* W::func_11011A30(int first,int second,int third){int d=third?third:D_11075C94;D_11001505(first,second,d);
-*(u32*)((char*)this+0)=(int)&D_1104E094;
-*(u32*)((char*)this+64)=0;
-*(u32*)((char*)this+68)=(int)&D_1104B7D8;
-*(u32*)((char*)this+72)=0;
-*(u32*)((char*)this+76)=0;
-*(u32*)((char*)this+80)=(int)&D_1104B7D8;
-*(u32*)((char*)this+84)=0;
-*(u32*)((char*)this+88)=0;
-return this;}
+struct S {
+    void* vtbl; char pad[0x3c]; int f40; void* f44; int f48, f4c; void* f50; int f54, f58;
+    void D_11001505(int, int, void*);
+};
+extern "C" void* D_11075C94;
+extern "C" void* D_1104E094[];
+extern "C" void* D_1104B7D8[];
+extern "C" S* __fastcall func_11011A30(S* self, int, int a, int b, void* c) {
+    self->D_11001505(a, b, c ? c : D_11075C94);
+    self->vtbl = D_1104E094;
+    self->f40 = 0;
+    self->f44 = D_1104B7D8;
+    self->f48 = 0;
+    self->f4c = 0;
+    self->f50 = D_1104B7D8;
+    self->f54 = 0;
+    self->f58 = 0;
+    return self;
+}

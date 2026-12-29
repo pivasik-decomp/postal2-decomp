@@ -1,2 +1,4 @@
-/* 1 function from 0x10139B90 to 0x10139BAC, found by Ghidra. */
-#include "common.h"
+extern "C" double atan(double);
+extern "C" double appAtan(double Value) {
+    return atan(Value);
+}

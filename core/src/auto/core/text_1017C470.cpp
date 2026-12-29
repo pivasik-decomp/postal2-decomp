@@ -1,2 +1,2 @@
-/* 1 function from 0x1017C470 to 0x1017C4B5, found by Ghidra. */
-#include "common.h"
+struct UObject; struct UIntProperty { char pad[0x34]; int ArrayDim; int ElementSize; void CopyCompleteValue(void* Dest, void* Src, UObject* SuperObject) const; };
+void UIntProperty::CopyCompleteValue(void* Dest, void* Src, UObject* SuperObject) const { if (ArrayDim == 1) *(int*)Dest = *(int*)Src; else for (int i = 0; i < ArrayDim; i++) ((int*)Dest)[i] = ((int*)Src)[i]; }

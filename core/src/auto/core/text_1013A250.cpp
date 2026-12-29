@@ -1,2 +1,4 @@
-/* 1 function from 0x1013A250 to 0x1013A271, found by Ghidra. */
-#include "common.h"
+extern "C" double pow(double, double);
+extern "C" double appPow(double Base, double Exponent) {
+    return pow(Base, Exponent);
+}

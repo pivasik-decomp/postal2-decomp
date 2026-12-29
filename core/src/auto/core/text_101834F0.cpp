@@ -1,2 +1,10 @@
-/* 1 function from 0x101834F0 to 0x10183505, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FArchive { int dummy; };
+struct FString { wchar_t* Data; INT ArrayNum; INT ArrayMax; };
+extern "C" FArchive& operator<<(FArchive& Ar, FString& A);
+struct UStrProperty {
+    void SerializeItem(FArchive& Ar, void* Value, INT MaxReadBytes) const;
+};
+void UStrProperty::SerializeItem(FArchive& Ar, void* Value, INT MaxReadBytes) const {
+    Ar << *(FString*)Value;
+}

@@ -1,2 +1,8 @@
-/* 1 function from 0x10134D80 to 0x10134D86, found by Ghidra. */
-#include "common.h"
+struct UClass;
+struct UIntProperty {
+    static UClass PrivateStaticClass;
+    static UClass* StaticClass();
+};
+UClass* UIntProperty::StaticClass() {
+    return &PrivateStaticClass;
+}

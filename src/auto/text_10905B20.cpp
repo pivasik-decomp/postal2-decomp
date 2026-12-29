@@ -1,7 +1,21 @@
-/* 1 function from 0x10905B20 to 0x10905B68, found by Ghidra. */
-#include "common.h"
 
-#pragma optimize("",off)
-struct W{void D_10901609(const W&);void D_109012FD();W* func_10905B20(const W&);};
-W* W::func_10905B20(const W& other){D_10901609(other);*(int*)((char*)this+16)=*(const int*)((char*)&other+16);D_109012FD();*(int*)((char*)this+20)=*(const int*)((char*)&other+20);*(int*)((char*)this+24)=*(const int*)((char*)&other+24);return this;}
-#pragma optimize("",on)
+struct Sub5B20 {
+    char Pad[16];
+    void CopyFrom(const Sub5B20& Other);
+};
+struct S5B20 {
+    Sub5B20 A;
+    int B;
+    int C;
+    int D;
+    void Finish();
+    S5B20& operator=(const S5B20& Other);
+};
+S5B20& S5B20::operator=(const S5B20& Other) {
+    A.CopyFrom(Other.A);
+    B = Other.B;
+    Finish();
+    C = Other.C;
+    D = Other.D;
+    return *this;
+}

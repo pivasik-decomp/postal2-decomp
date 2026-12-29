@@ -1,6 +1,11 @@
-/* 1 function from 0x10227980 to 0x102279AB, found by Ghidra. */
 #include "common.h"
-
-class FMemStack{public:__declspec(dllimport) u8* PushBytes(int,int);};
-extern "C" void D_10201AAF(void*,int);
-u8* func_10227980(int size,FMemStack* s,int unused,int count,int align){int n=size*count;u8* p=s->PushBytes(n,align);D_10201AAF(p,n);return p;}
+extern "C" void __cdecl mzero_10227980(void* p, int size);
+class __declspec(dllimport) FMemStack {
+public:
+    unsigned char* PushBytes(int AllocSize, int Align);
+};
+extern "C" unsigned char* __cdecl func_10227980(int Count, FMemStack* Mem, int, int ElemSize, int Align) {
+    unsigned char* p = Mem->PushBytes(Count * ElemSize, Align);
+    mzero_10227980(p, Count * ElemSize);
+    return p;
+}

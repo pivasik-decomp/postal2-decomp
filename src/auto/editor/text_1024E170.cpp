@@ -1,6 +1,10 @@
-/* 1 function from 0x1024E170 to 0x1024E192, found by Ghidra. */
 #include "common.h"
-
-extern "C" void D_102021F8();
-struct A{void D_10202987(void*);A* func_1024E170(A* other);};
-A* A::func_1024E170(A* other){if(this!=other)D_10202987(reinterpret_cast<void* (__stdcall*)(A*)>(&D_102021F8)(other));return this;}
+struct S_1024E170 {
+    int f1_1024E170(const S_1024E170& a);
+    void f2_1024E170(int a);
+};
+extern "C" S_1024E170* __fastcall func_1024E170(S_1024E170* self, int, const S_1024E170* a) {
+    if (self != a)
+        self->f2_1024E170(self->f1_1024E170(*a));
+    return self;
+}

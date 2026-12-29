@@ -1,9 +1,15 @@
-/* 1 function from 0x11036A10 to 0x11036A57, found by Ghidra. */
 #include "common.h"
-
-extern "C" int (__stdcall *_imp__GetCursorPos)(void*);
-extern "C" int (__stdcall *_imp__ScreenToClient)(int,void*);
-extern "C" int (__stdcall *_imp__SetCapture)(int);
-extern "C" int (__stdcall *_imp__InvalidateRect)(int,int,int);
-struct Pt{int x,y;};
-void __fastcall func_11036A10(char* self,void*){Pt p;_imp__GetCursorPos(&p);Pt q=p;_imp__ScreenToClient(*(int*)(self+4),&q);_imp__SetCapture(*(int*)(self+4));_imp__InvalidateRect(*(int*)(self+4),0,1);}
+struct PT_11036A10 { long x; long y; };
+extern "C" __declspec(dllimport) int __stdcall GetCursorPos(PT_11036A10* lpPoint);
+extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* hWnd, PT_11036A10* lpPoint);
+extern "C" __declspec(dllimport) void* __stdcall SetCapture(void* hWnd);
+extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hWnd, const void* lpRect, int bErase);
+struct WS_11036A10 { void* vftable; void* hWnd; };
+extern "C" void __fastcall func_11036A10(WS_11036A10* self) {
+    PT_11036A10 p;
+    GetCursorPos(&p);
+    PT_11036A10 q = p;
+    ScreenToClient(self->hWnd, &q);
+    SetCapture(self->hWnd);
+    InvalidateRect(self->hWnd, 0, 1);
+}

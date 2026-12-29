@@ -1,4 +1,23 @@
-/* 1 function from 0x1022C7B0 to 0x1022C815, found by Ghidra. */
-#include "common.h"
-
-struct R{char pad[0x34];int first,left,right,next;char tail[0x90-0x44];};extern "C" void D_1020383C(char*,int*,int*,int);void func_1022C7B0(char* self,int* node,int* point,int i){do{R* r=*(R**)(self+0x58)+i;node[i]=0;point[r->first]=0;if(r->right!=-1)D_1020383C(self,node,point,r->right);if(r->left!=-1)D_1020383C(self,node,point,r->left);i=r->next;}while(i!=-1);}
+struct Node_C7B0 {
+    char Pad[52];
+    int iSurf;
+    int iBack;
+    int iFront;
+    int iPlane;
+    char Tail[76];
+};
+struct Model_C7B0 {
+    char Pad[88];
+    Node_C7B0* Nodes;
+};
+extern "C" void __cdecl clear_c7b0_thunk(Model_C7B0* M, int* NodeFlags, int* SurfFlags, int iNode);
+extern "C" void __cdecl clear_c7b0(Model_C7B0* M, int* NodeFlags, int* SurfFlags, int iNode) {
+    do {
+        Node_C7B0* N = &M->Nodes[iNode];
+        NodeFlags[iNode] = 0;
+        SurfFlags[N->iSurf] = 0;
+        if (N->iFront != -1) clear_c7b0_thunk(M, NodeFlags, SurfFlags, N->iFront);
+        if (N->iBack != -1) clear_c7b0_thunk(M, NodeFlags, SurfFlags, N->iBack);
+        iNode = N->iPlane;
+    } while (iNode != -1);
+}

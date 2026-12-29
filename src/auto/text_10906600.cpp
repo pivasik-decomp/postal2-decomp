@@ -1,9 +1,6 @@
-/* 1 function from 0x10906600 to 0x10906623, found by Ghidra. */
-#include "common.h"
-
-void __stdcall func_10906600(char *p, int stride, int count, void (__thiscall *ctor)(void *)) {
+void __stdcall vdtor_6600(void* ptr, unsigned size, int count, void (__thiscall *pDtor)(void*)) {
     while (--count >= 0) {
-        ctor(p);
-        p += stride;
+        pDtor(ptr);
+        ptr = (char*)ptr + size;
     }
 }

@@ -1,13 +1,5 @@
-/* 1 function from 0x10905F80 to 0x10905F9A, found by Ghidra. */
-#include "common.h"
-
-class C_10905F80 {
-public:
-    int pad0;
-    int field;
-    void func_10905F80(void);
+struct It {
+    char Pad[4]; int Idx;
+    void Next();
 };
-
-void C_10905F80::func_10905F80(void) {
-    field++;
-}
+void It::Next() { ++Idx; }

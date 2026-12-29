@@ -1,2 +1,8 @@
-/* 1 function from 0x1011D3F0 to 0x1011D40A, found by Ghidra. */
-#include "common.h"
+struct Raw12 { int A, B, C; };
+struct FArray : public Raw12 {
+    FArray& operator=(const FArray& Other);
+};
+FArray& FArray::operator=(const FArray& Other) {
+    Raw12::operator=(Other);
+    return *this;
+}

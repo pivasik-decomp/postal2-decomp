@@ -1,2 +1,7 @@
-/* 1 function from 0x1017C760 to 0x1017C771, found by Ghidra. */
-#include "common.h"
+struct UObject;
+struct UFloatProperty {
+    void CopySingleValue(void* Dest, void* Src, UObject* SuperObject) const;
+};
+void UFloatProperty::CopySingleValue(void* Dest, void* Src, UObject* SuperObject) const {
+    *(float*)Dest = *(float*)Src;
+}

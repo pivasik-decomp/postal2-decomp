@@ -1,2 +1,8 @@
-/* 1 function from 0x1011D850 to 0x1011D86A, found by Ghidra. */
-#include "common.h"
+struct Raw12 { int A, B, C; };
+struct FFieldNetCache : public Raw12 {
+    FFieldNetCache& operator=(const FFieldNetCache& Other);
+};
+FFieldNetCache& FFieldNetCache::operator=(const FFieldNetCache& Other) {
+    Raw12::operator=(Other);
+    return *this;
+}

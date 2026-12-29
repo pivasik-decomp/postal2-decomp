@@ -1,4 +1,32 @@
-/* 1 function from 0x10216360 to 0x102163DA, found by Ghidra. */
-#include "common.h"
-
-struct FArray {void* Data; int ArrayNum,ArrayMax; __declspec(dllimport) void Empty(int,int); __declspec(dllimport) int Add(int,int);};typedef unsigned int size_t; class FMalloc{public:virtual void* Malloc(unsigned int,const wchar_t*); virtual void* Realloc(void*,unsigned int,const wchar_t*);virtual void Free(void*);};extern __declspec(dllimport) FMalloc* GMalloc;extern const wchar_t D_102BB464[]; struct Pair{int next;unsigned short k,v;};struct Map:FArray{int* hash;int count;void func_10216360();};inline void* operator new[](size_t n,const wchar_t* tag){return GMalloc->Malloc(n,tag);}void Map::func_10216360(){int* h=new(D_102BB464) int[count];for(int i=0;i<count;i++)h[i]=-1;for(int j=0;j<ArrayNum;j++){Pair* p=(Pair*)Data+j;unsigned k=p->k&(count-1);p->next=h[k];h[k]=j;}GMalloc->Free(hash);hash=h;}
+typedef unsigned int size_t;
+class FMalloc {
+public:
+    virtual void* Malloc(int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+__declspec(dllimport) extern FMalloc* GMalloc;
+extern "C" const wchar_t D_102BB464[] = L"";
+static __forceinline void* operator new[](size_t Size, const wchar_t* Tag) {
+    return GMalloc->Malloc((int)Size, Tag);
+}
+struct Pair { int HashNext; unsigned short Key; unsigned short Value; };
+struct TMapBase {
+    Pair* Data;
+    int ArrayNum;
+    int ArrayMax;
+    int* Hash;
+    int HashCount;
+};
+extern "C" void __fastcall func_10216360(TMapBase* self) {
+    int* NewHash = new(D_102BB464) int[self->HashCount];
+    for (int i = 0; i < self->HashCount; i++)
+        NewHash[i] = -1;
+    for (int i = 0; i < self->ArrayNum; i++) {
+        int iHash = self->Data[i].Key & (self->HashCount - 1);
+        self->Data[i].HashNext = NewHash[iHash];
+        NewHash[iHash] = i;
+    }
+    GMalloc->Free(self->Hash);
+    self->Hash = NewHash;
+}

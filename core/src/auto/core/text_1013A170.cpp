@@ -1,2 +1,9 @@
-/* 1 function from 0x1013A170 to 0x1013A199, found by Ghidra. */
-#include "common.h"
+typedef unsigned char BYTE;
+typedef int INT;
+INT appMemIsZero(const void* V, INT Count) {
+    BYTE* B = (BYTE*)V;
+    while (Count-- > 0)
+        if (*B++ != 0)
+            return 0;
+    return 1;
+}

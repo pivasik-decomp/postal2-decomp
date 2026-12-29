@@ -1,13 +1,35 @@
-#include "common.h"
-class FMalloc { public: virtual void *Malloc(u32,const u16*)=0; virtual void *Realloc(void*,u32,const u16*)=0; virtual void Free(void*)=0; };
-__declspec(dllimport) extern FMalloc *GMalloc;
-#pragma optimize("s", on)
+struct FMalloc {
+    virtual void* Malloc(unsigned int, const wchar_t*) = 0;
+    virtual void* Realloc(void*, unsigned int, const wchar_t*) = 0;
+    virtual void Free(void*) = 0;
+};
+__declspec(dllimport) extern FMalloc* GMalloc;
 
-class C_101C7AC0 { public: void func_101C76A0(); void* func_101C7AC0(u32 Flags); static void operator delete(void* p) { GMalloc->Free(p); } };
-void* C_101C7AC0::func_101C7AC0(u32 Flags) { func_101C76A0(); if (Flags & 1) C_101C7AC0::operator delete(this); return this; }
+struct C1 {
+    void Dtor();
+    void* ScalarDtor(unsigned int f);
+};
+struct C2 {
+    void Dtor();
+    void* ScalarDtor(unsigned int f);
+};
+struct C3 {
+    void Dtor();
+    void* ScalarDtor(unsigned int f);
+};
 
-class C_101C7AF0 { public: void func_101C7710(); void* func_101C7AF0(u32 Flags); static void operator delete(void* p) { GMalloc->Free(p); } };
-void* C_101C7AF0::func_101C7AF0(u32 Flags) { func_101C7710(); if (Flags & 1) C_101C7AF0::operator delete(this); return this; }
-
-class C_101C7B20 { public: void func_101C7600(); void* func_101C7B20(u32 Flags); static void operator delete(void* p) { GMalloc->Free(p); } };
-void* C_101C7B20::func_101C7B20(u32 Flags) { func_101C7600(); if (Flags & 1) C_101C7B20::operator delete(this); return this; }
+void* C1::ScalarDtor(unsigned int f) {
+    Dtor();
+    if (f & 1) GMalloc->Free(this);
+    return this;
+}
+void* C2::ScalarDtor(unsigned int f) {
+    Dtor();
+    if (f & 1) GMalloc->Free(this);
+    return this;
+}
+void* C3::ScalarDtor(unsigned int f) {
+    Dtor();
+    if (f & 1) GMalloc->Free(this);
+    return this;
+}

@@ -1,2 +1,7 @@
-/* 1 function from 0x101645F0 to 0x1016461F, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+INT appIsPureAnsi(const wchar_t* Str) {
+    for (; *Str; Str++)
+        if (*Str > 0xFF)
+            return 0;
+    return 1;
+}

@@ -1,15 +1,6 @@
-#include "common.h"
-
-extern int D_11051D08;
-struct C {
-    void *vtbl;
-    int b;
-    int c;
-    C *func_11025690(const C *src);
+struct FD_5690 {
+    void* Obj; void* Func;
+    FD_5690(const FD_5690& o);
+    virtual void V0() {}
 };
-C *C::func_11025690(const C *src) {
-    vtbl = &D_11051D08;
-    b = src->b;
-    c = src->c;
-    return this;
-}
+FD_5690::FD_5690(const FD_5690& o) : Obj(o.Obj), Func(o.Func) {}

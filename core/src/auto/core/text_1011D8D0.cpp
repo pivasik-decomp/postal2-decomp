@@ -1,2 +1,8 @@
-/* 1 function from 0x1011D8D0 to 0x1011D8E4, found by Ghidra. */
-#include "common.h"
+struct Raw16 { int A, B, C, D; };
+struct FGuid : public Raw16 {
+    FGuid& operator=(const FGuid& Other);
+};
+FGuid& FGuid::operator=(const FGuid& Other) {
+    Raw16::operator=(Other);
+    return *this;
+}

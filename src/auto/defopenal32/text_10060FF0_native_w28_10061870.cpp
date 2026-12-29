@@ -1,3 +1,19 @@
-#include "common.h"
-#include "ghidra.h"
-struct Context28{char pad[0x10c];void* device;};extern bool func_10060F70(Context28*);extern void func_10060FC0(Context28*);extern void func_10060FD0(Context28*);extern void func_10060FB0(int);void* func_10061870(Context28* c){void* device=0;if(func_10060F70(c)){func_10060FC0(c);device=c->device;func_10060FD0(c);}else func_10060FB0(0xa002);return device;}
+
+struct Ctx_10061870 { char pad[0x10c]; void* dev; };
+extern "C" {
+    unsigned char is_ctx(Ctx_10061870*);
+    void lock_ctx(Ctx_10061870*);
+    void unlock_ctx(Ctx_10061870*);
+    void alc_err(int);
+    void* func_10061870(Ctx_10061870* ctx) {
+        void* dev = 0;
+        if (is_ctx(ctx)) {
+            lock_ctx(ctx);
+            dev = ctx->dev;
+            unlock_ctx(ctx);
+        } else {
+            alc_err(0xa002);
+        }
+        return dev;
+    }
+}

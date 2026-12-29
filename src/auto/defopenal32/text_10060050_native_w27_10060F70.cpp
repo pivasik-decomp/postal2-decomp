@@ -1,3 +1,14 @@
-#include "common.h"
-#include "ghidra.h"
-struct SimpleContextNode{char pad[0x114];SimpleContextNode* next;};extern SimpleContextNode* D_10073454;extern unsigned D_10073458;bool func_10060F70(SimpleContextNode* query){unsigned count=D_10073458;SimpleContextNode* n=D_10073454;for(unsigned i=0;i<count;++i){if(n==query)return true;n=n->next;}return false;}
+struct Node { char pad[0x114]; Node* next; };
+extern "C" {
+    extern unsigned int D_10073458;
+    extern Node* D_10073454;
+}
+extern "C" char __cdecl func_10060F70(Node* target) {
+    Node* cur = D_10073454;
+    for (unsigned int i = 0; i < D_10073458; i++) {
+        if (cur == target)
+            return 1;
+        cur = cur->next;
+    }
+    return 0;
+}

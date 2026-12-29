@@ -1,6 +1,10 @@
-/* 1 function from 0x10902BA0 to 0x10902BC5, found by Ghidra. */
-#include "common.h"
 
-#pragma optimize("",off)
-class UClass{public:__declspec(dllimport) static UClass* StaticClass();};class UObject;__declspec(dllimport) int ParseObject(const wchar_t*,const wchar_t*,UClass*,UObject*&,UObject*);extern "C" int func_10902BA0(const wchar_t* line,const wchar_t* key,UObject*& result,UObject* scope){return ParseObject(line,key,UClass::StaticClass(),result,scope);}
-#pragma optimize("",on)
+class UObject;
+class UClass {
+public:
+    __declspec(dllimport) static UClass* StaticClass();
+};
+extern __declspec(dllimport) int __cdecl ParseObject(const wchar_t* Stream, const wchar_t* Match, UClass* Type, UObject*& DestRes, UObject* InParent);
+extern "C" int __cdecl ParseClass2BA0(const wchar_t* Stream, const wchar_t* Match, UObject*& DestRes, UObject* InParent) {
+    return ParseObject(Stream, Match, UClass::StaticClass(), DestRes, InParent);
+}

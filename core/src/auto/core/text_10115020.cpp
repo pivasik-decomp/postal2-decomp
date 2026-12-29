@@ -1,2 +1,1 @@
-/* 1 function from 0x10115020 to 0x10115046, found by Ghidra. */
-#include "common.h"
+struct FVector { float X,Y,Z; FVector(float InX, float InY, float InZ); }; FVector::FVector(float InX, float InY, float InZ) : X(InX), Y(InY), Z(InZ) {}

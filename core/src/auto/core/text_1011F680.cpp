@@ -1,2 +1,8 @@
-/* 1 function from 0x1011F680 to 0x1011F6B1, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FInterpCurvePoint {
+    float InVal, OutVal;
+    INT operator==(const FInterpCurvePoint& Other);
+};
+INT FInterpCurvePoint::operator==(const FInterpCurvePoint& Other) {
+    return InVal == Other.InVal && OutVal == Other.OutVal;
+}

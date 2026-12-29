@@ -1,22 +1,18 @@
-/* 1 function from 0x10905BC0 to 0x10905C00, found by Ghidra. */
-#include "common.h"
 
 class FString {
 public:
-    int v[3];
-    __declspec(dllimport) FString& operator=(const FString&);
+    int Data; int ArrayNum; int ArrayMax;
+    __declspec(dllimport) FString& operator=(const FString& Other);
 };
-
-struct S10905BC0 {
-    int a;
-    FString b;
-    FString c;
-    S10905BC0& func_10905BC0(const S10905BC0& src);
+struct P5BC0 {
+    int HashNext;
+    FString Key;
+    FString Val;
+    P5BC0& operator=(const P5BC0& Other);
 };
-
-S10905BC0& S10905BC0::func_10905BC0(const S10905BC0& src) {
-    a = src.a;
-    b = src.b;
-    c = src.c;
+P5BC0& P5BC0::operator=(const P5BC0& Other) {
+    HashNext = Other.HashNext;
+    Key = Other.Key;
+    Val = Other.Val;
     return *this;
 }

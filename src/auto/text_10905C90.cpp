@@ -1,28 +1,14 @@
-/* 1 function from 0x10905C90 to 0x10905CA2, found by Ghidra. */
-#include "common.h"
 
-template <class T>
-class TArray {
-public:
-    T *Data;
-    int Num;
-};
-
-class C_10905C90;
-
+template <class T> class TArray { public: T* Data; int ArrayNum; int ArrayMax; };
 class UObject {
-    __declspec(dllimport) static TArray<UObject *> GObjObjects;
-    friend class C_10905C90;
+    friend struct FObjIt5C90;
+    __declspec(dllimport) static TArray<UObject*> GObjObjects;
 };
-
-class C_10905C90 {
-public:
-    int pad;
+struct FObjIt5C90 {
+    void* Class;
     int Index;
-    bool func_10905C90(void);
+    int IsValid() const;
 };
-
-bool C_10905C90::func_10905C90(void) {
-    int idx = Index;
-    return idx < UObject::GObjObjects.Num;
+int FObjIt5C90::IsValid() const {
+    return Index < UObject::GObjObjects.ArrayNum;
 }

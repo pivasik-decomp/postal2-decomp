@@ -1,2 +1,4 @@
-/* 1 function from 0x1013A140 to 0x1013A15C, found by Ghidra. */
-#include "common.h"
+extern "C" double log(double);
+extern "C" double appLoge(double Value) {
+    return log(Value);
+}

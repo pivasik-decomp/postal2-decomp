@@ -1,2 +1,8 @@
-/* 1 function from 0x1011D550 to 0x1011D566, found by Ghidra. */
-#include "common.h"
+struct Raw8 { int A, B; };
+struct FBitWriterMark : public Raw8 {
+    FBitWriterMark& operator=(const FBitWriterMark& Other);
+};
+FBitWriterMark& FBitWriterMark::operator=(const FBitWriterMark& Other) {
+    Raw8::operator=(Other);
+    return *this;
+}

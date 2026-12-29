@@ -1,2 +1,4 @@
-/* 1 function from 0x1012CA80 to 0x1012CAC8, found by Ghidra. */
-#include "common.h"
+static inline float AbsF(float A) { return A >= 0.f ? A : -A; }
+static inline float MaxF(float A, float B) { return A >= B ? A : B; }
+struct FVector { float X, Y, Z; float GetAbsMax() const; };
+float FVector::GetAbsMax() const { return MaxF(MaxF(AbsF(X), AbsF(Y)), AbsF(Z)); }

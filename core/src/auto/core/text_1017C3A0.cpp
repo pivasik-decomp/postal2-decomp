@@ -1,2 +1,2 @@
-/* 1 function from 0x1017C3A0 to 0x1017C3EE, found by Ghidra. */
-#include "common.h"
+struct UObject; struct FScriptDelegate { UObject* Object; int FunctionName; }; struct UDelegateProperty { char pad[0x34]; int ArrayDim; int ElementSize; void CopyCompleteValue(void* Dest, void* Src, UObject* SuperObject) const; };
+void UDelegateProperty::CopyCompleteValue(void* Dest, void* Src, UObject* SuperObject) const { if (ArrayDim == 1) *(FScriptDelegate*)Dest = *(FScriptDelegate*)Src; else for (int i = 0; i < ArrayDim; i++) ((FScriptDelegate*)Dest)[i] = ((FScriptDelegate*)Src)[i]; }

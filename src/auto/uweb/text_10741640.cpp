@@ -1,10 +1,11 @@
 #include "common.h"
+inline void* operator new(unsigned int, void* p) { return p; }
 
-extern "C" __declspec(dllimport) void __fastcall __imp___0FString__QAE_XZ(void* self);
+class FString { public: __declspec(dllimport) FString(); };
 extern char D_10751334;
 extern "C" void _func_1074B070();
 extern "C" int __cdecl _func_107472DD(void*);
 void func_10741640() {
-    __imp___0FString__QAE_XZ(&D_10751334);
+    new (&D_10751334) FString();
     _func_107472DD((void*)_func_1074B070);
 }

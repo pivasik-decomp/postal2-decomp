@@ -1,2 +1,10 @@
-/* 1 function from 0x1011DA00 to 0x1011DA46, found by Ghidra. */
-#include "common.h"
+struct FCoords { float V[12]; };
+struct FModelCoords {
+    FCoords PointXform, VectorXform;
+    FModelCoords& operator=(const FModelCoords& Other);
+};
+FModelCoords& FModelCoords::operator=(const FModelCoords& Other) {
+    PointXform = Other.PointXform;
+    VectorXform = Other.VectorXform;
+    return *this;
+}

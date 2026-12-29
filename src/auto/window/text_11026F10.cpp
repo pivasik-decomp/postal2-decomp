@@ -1,5 +1,16 @@
-/* 1 function from 0x11026F10 to 0x11026F52, found by Ghidra. */
-#include "common.h"
-
-#include "common.h"
-extern int D_1104B7D8,D_110522A0;struct Delegate{int* table;int obj;int method;__forceinline Delegate(const Delegate& s):table(&D_1104B7D8),obj(s.obj),method(s.method){} __forceinline ~Delegate(){}};struct C{void D_11001AD2(int,int,Delegate,int);C* func_11026F10(int,int,Delegate,int);};C* C::func_11026F10(int a,int b,Delegate d,int value){D_11001AD2(a,b,d,value);unsigned char* p=(unsigned char*)this;*(volatile int*)p=(int)&D_110522A0;*(int*)(p+0xc8)=0;return this;}
+typedef long (__stdcall *WNDPROC)(void*, unsigned, unsigned, long);
+extern "C" { extern void* D_1104B7D8[]; }
+struct WW_6F10;
+struct FD_6F10 { void* V; void* Obj; void* Func; FD_6F10(const FD_6F10& o) : V(D_1104B7D8), Obj(o.Obj), Func(o.Func) {} };
+struct WB_6F10 {
+    char Pad[196];
+    WB_6F10(WW_6F10* InOwner, int InId, FD_6F10 InClicked, WNDPROC InSuperProc);
+    virtual void V0() {}
+};
+struct WBB_6F10 : WB_6F10 {
+    int E50;
+    WBB_6F10(WW_6F10* InOwner, int InId, FD_6F10 InClicked, WNDPROC InSuperProc);
+    virtual void V0();
+};
+WBB_6F10::WBB_6F10(WW_6F10* InOwner, int InId, FD_6F10 InClicked, WNDPROC InSuperProc)
+    : WB_6F10(InOwner, InId, InClicked, InSuperProc), E50(0) {}

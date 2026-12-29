@@ -1,23 +1,37 @@
-/* 1 function from 0x10913340 to 0x109134E3, found by Ghidra. */
-#include "common.h"
 
-struct HWND__; typedef HWND__* HWND;
+struct HWND__;
 extern __declspec(dllimport) int GUnicodeOS;
-extern "C" int (__stdcall *_imp__SendMessageA)(HWND,unsigned int,unsigned int,int);
-extern "C" int (__stdcall *_imp__SendMessageW)(HWND,unsigned int,unsigned int,int);
+extern "C" __declspec(dllimport) long __stdcall SendMessageW(HWND__* hWnd, unsigned int Msg, unsigned int wParam, long lParam);
+extern "C" __declspec(dllimport) long __stdcall SendMessageA(HWND__* hWnd, unsigned int Msg, unsigned int wParam, long lParam);
 
-class WWindow {public: __declspec(dllimport) operator HWND() const;};
-class WDialog {public: __declspec(dllimport) virtual void OnInitDialog();};
-struct Dialog : WDialog {
-    void func_10913340();
+class WWindow {
+public:
+    __declspec(dllimport) operator HWND__*() const;
 };
-#pragma optimize("",off)
-void Dialog::func_10913340() {
+class WDialog {
+public:
+    __declspec(dllimport) virtual void OnInitDialog();
+};
+#define SEND_BM(w, wp) (GUnicodeOS ? SendMessageW(w, 0xF1, wp, 0) : SendMessageA(w, 0xF1, wp, 0))
+class MyDlg3340 : public WDialog {
+public:
+    char Pad0[0x44 - 4];
+    WWindow C0;
+    char Pad1[0xd8 - 0x45];
+    WWindow C1;
+    char Pad2[0x16c - 0xd9];
+    WWindow C2;
+    char Pad3[0x200 - 0x16d];
+    WWindow C3;
+    char Pad4[0x294 - 0x201];
+    WWindow C4;
+    void OnInitDialog();
+};
+void MyDlg3340::OnInitDialog() {
     WDialog::OnInitDialog();
-    GUnicodeOS ? _imp__SendMessageW(*reinterpret_cast<WWindow*>((char*)this+0x44),0xf1,1,0) : _imp__SendMessageA(*reinterpret_cast<WWindow*>((char*)this+0x44),0xf1,1,0);
-    GUnicodeOS ? _imp__SendMessageW(*reinterpret_cast<WWindow*>((char*)this+0xd8),0xf1,1,0) : _imp__SendMessageA(*reinterpret_cast<WWindow*>((char*)this+0xd8),0xf1,1,0);
-    GUnicodeOS ? _imp__SendMessageW(*reinterpret_cast<WWindow*>((char*)this+0x16c),0xf1,0,0) : _imp__SendMessageA(*reinterpret_cast<WWindow*>((char*)this+0x16c),0xf1,0,0);
-    GUnicodeOS ? _imp__SendMessageW(*reinterpret_cast<WWindow*>((char*)this+0x200),0xf1,1,0) : _imp__SendMessageA(*reinterpret_cast<WWindow*>((char*)this+0x200),0xf1,1,0);
-    GUnicodeOS ? _imp__SendMessageW(*reinterpret_cast<WWindow*>((char*)this+0x294),0xf1,1,0) : _imp__SendMessageA(*reinterpret_cast<WWindow*>((char*)this+0x294),0xf1,1,0);
+    SEND_BM(C0, 1);
+    SEND_BM(C1, 1);
+    SEND_BM(C2, 0);
+    SEND_BM(C3, 1);
+    SEND_BM(C4, 1);
 }
-#pragma optimize("",on)

@@ -1,28 +1,14 @@
-/* 1 function from 0x10905EF0 to 0x10905EFF, found by Ghidra. */
-#include "common.h"
 
-template <class T>
-class TArray {
-public:
-    T *Data;
-};
-
-class C_10905EF0;
-
+template <class T> class TArray { public: T* Data; int ArrayNum; int ArrayMax; };
 class UObject {
-    __declspec(dllimport) static TArray<UObject *> GObjObjects;
-    friend class C_10905EF0;
+    friend struct FObjIt5EF0;
+    __declspec(dllimport) static TArray<UObject*> GObjObjects;
 };
-
-class C_10905EF0 {
-public:
-    int pad;
+struct FObjIt5EF0 {
+    void* Class;
     int Index;
-    UObject *func_10905EF0(void);
+    UObject* Get() const;
 };
-
-UObject *C_10905EF0::func_10905EF0(void) {
-    int idx = Index;
-    UObject **objs = UObject::GObjObjects.Data;
-    return objs[idx];
+UObject* FObjIt5EF0::Get() const {
+    return UObject::GObjObjects.Data[Index];
 }

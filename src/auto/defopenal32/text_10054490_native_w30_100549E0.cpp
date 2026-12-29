@@ -1,3 +1,19 @@
-#include "common.h"
-#include "ghidra.h"
-struct DriverInit30{char pad[0x414];DriverInit30* func_10058870(int);};struct DeviceDriver30{char pad[0x130];DriverInit30* driver;};extern void* func_10061850();extern DeviceDriver30* func_10061870(void*);extern void* func_10066063(unsigned);extern int D_10073434;inline void* operator new(unsigned,void* p){return p;}bool func_100549E0(){bool result=false;DeviceDriver30* d=func_10061870(func_10061850());if(d&&!d->driver){void* p=func_10066063(sizeof(DriverInit30));d->driver=p?((DriverInit30*)p)->func_10058870(D_10073434):0;if(d->driver)result=true;}return result;}
+extern "C" {
+    void* __cdecl func_10061850();
+    struct Dev* __cdecl func_10061870(void* p);
+    void* __cdecl func_10066063(unsigned int sz);
+    extern int D_10073434;
+}
+struct Obj { char pad[0x414]; Obj* func_10058870(int arg); };
+struct Dev { char pad[0x130]; Obj* p130; };
+extern "C" char __cdecl func_100549E0() {
+    char ok = 0;
+    Dev* dev = func_10061870(func_10061850());
+    if (dev && !dev->p130) {
+        Obj* mem = (Obj*)func_10066063(sizeof(Obj));
+        dev->p130 = mem ? mem->func_10058870(D_10073434) : 0;
+        if (dev->p130)
+            ok = 1;
+    }
+    return ok;
+}

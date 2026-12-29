@@ -1,6 +1,3 @@
-/* 1 function from 0x102758A0 to 0x102758FC, found by Ghidra. */
-#include "common.h"
-
 class UClass;
 class UObject {
 public:
@@ -9,20 +6,20 @@ public:
     __declspec(dllimport) const wchar_t* GetFullName(wchar_t*) const;
 };
 class UClass : public UObject {};
-class FOutputDevice {
-public: __declspec(dllimport) void Logf(const wchar_t*,...);
-};
+class UStruct { public: __declspec(dllimport) static UClass* StaticClass(); };
+class FOutputDevice { public: __declspec(dllimport) void Logf(const wchar_t*, ...); };
 class FOutputDeviceError : public FOutputDevice {};
 extern __declspec(dllimport) FOutputDeviceError* GError;
-class UStruct {public: __declspec(dllimport) static UClass* StaticClass();};
-extern const wchar_t D_102C23C4[],D_102C23D0[];
-UObject* func_102758A0(UObject* object) {
-    const wchar_t* objectName;
-    if(object) {
-        int valid=object->IsA(UStruct::StaticClass());
-        if(valid) return object;
-        objectName=object->GetFullName(reinterpret_cast<wchar_t*>(valid));
-    } else objectName=D_102C23C4;
-    GError->Logf(D_102C23D0,objectName,(UStruct::StaticClass())->GetName());
-    return object;
+extern const wchar_t D_102C23C4[], D_102C23D0[];
+UObject* func_102758A0(UObject* Src) {
+    const wchar_t* Name;
+    if (Src) {
+        int ok = Src->IsA(UStruct::StaticClass());
+        if (ok) return Src;
+        Name = Src->GetFullName((wchar_t*)ok);
+    } else {
+        Name = D_102C23C4;
+    }
+    GError->Logf(D_102C23D0, Name, UStruct::StaticClass()->GetName());
+    return Src;
 }

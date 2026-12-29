@@ -1,2 +1,8 @@
-/* 1 function from 0x10134D60 to 0x10134D66, found by Ghidra. */
-#include "common.h"
+struct UClass;
+struct UFloatProperty {
+    static UClass PrivateStaticClass;
+    static UClass* StaticClass();
+};
+UClass* UFloatProperty::StaticClass() {
+    return &PrivateStaticClass;
+}

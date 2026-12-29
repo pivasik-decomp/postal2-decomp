@@ -1,13 +1,6 @@
-/* 1 function from 0x10901D20 to 0x10901D2F, found by Ghidra. */
-#include "common.h"
 
-struct C_10901537 {
-    void D_10901537(void);
-};
-extern C_10901537 D_1092BF40;
-
-#pragma optimize("", off)
-void func_10901D20(void) {
-    D_1092BF40.D_10901537();
+struct S1D20 { void Dtor(); };
+extern "C" S1D20 D_1092BF40;
+extern "C" void __cdecl AtExit_1D20() {
+    D_1092BF40.Dtor();
 }
-#pragma optimize("", on)

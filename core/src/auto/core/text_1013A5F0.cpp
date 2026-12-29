@@ -1,2 +1,4 @@
-/* 1 function from 0x1013A5F0 to 0x1013A611, found by Ghidra. */
-#include "common.h"
+extern "C" unsigned int wcslen(const wchar_t*);
+extern "C" int appStrlen(const wchar_t* String) {
+    return (int)wcslen(String);
+}

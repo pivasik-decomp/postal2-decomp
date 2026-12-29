@@ -1,12 +1,6 @@
-/* 1 function from 0x11026200 to 0x11026223, found by Ghidra. */
 #include "common.h"
-
-#pragma optimize("y", off)
-int * __fastcall func_11026200(int *self, int unused, int a0) {
-    self[2] = a0;
-    self[0] = 0;
-    self[1] = 0;
-    self[3] = 0;
+struct FWB_11026200 { int a, b, c, d; };
+extern "C" FWB_11026200* __fastcall func_11026200(FWB_11026200* self, int, int c) {
+    self->c = c; self->a = 0; self->b = 0; self->d = 0;
     return self;
 }
-#pragma optimize("", on)

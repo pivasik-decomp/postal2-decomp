@@ -1,7 +1,19 @@
-/* 1 function from 0x1102B320 to 0x1102B3A2, found by Ghidra. */
-#include "common.h"
-
-struct DotBits10 {unsigned b0:1,b1:1;};
-extern "C" void D_11001AB4();
-extern int D_1104B7E4;
-char* __fastcall func_1102B320(char* self,void*,const char* other){*(int*)self=(int)&D_1104B7E4;*(int*)(self+4)=*(const int*)(other+4);*(int*)(self+8)=*(const int*)(other+8);*(u16*)(self+12)=*(const u16*)(other+12);*(u16*)(self+14)=*(const u16*)(other+14);reinterpret_cast<DotBits10*>(self+16)->b0=reinterpret_cast<const DotBits10*>(other+16)->b0;reinterpret_cast<DotBits10*>(self+16)->b1=reinterpret_cast<const DotBits10*>(other+16)->b1;*(int*)(self+20)=*(const int*)(other+20);*(int*)(self+24)=*(const int*)(other+24);*(int*)(self+28)=*(const int*)(other+28);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_11001AB4)(self+32,other+32);*(int*)(self+44)=*(const int*)(other+44);*(int*)(self+48)=*(const int*)(other+48);*(int*)(self+52)=*(const int*)(other+52);*(int*)(self+56)=*(const int*)(other+56);return self;}
+struct FArray {
+    int a, b, c;
+    void D_11001AB4(const FArray&);
+};
+extern "C" void* D_1104B7E4[];
+struct S {
+    void* vtbl; int f04, f08; unsigned short f0c, f0e;
+    unsigned int b0 : 1; unsigned int b1 : 1;
+    int f14, f18, f1c; FArray f20; int f2c, f30, f34, f38;
+};
+extern "C" S* __fastcall func_1102B320(S* self, int, const S* o) {
+    self->vtbl = D_1104B7E4;
+    self->f04 = o->f04; self->f08 = o->f08; self->f0c = o->f0c; self->f0e = o->f0e;
+    self->b0 = o->b0; self->b1 = o->b1;
+    self->f14 = o->f14; self->f18 = o->f18; self->f1c = o->f1c;
+    self->f20.D_11001AB4(o->f20);
+    self->f2c = o->f2c; self->f30 = o->f30; self->f34 = o->f34; self->f38 = o->f38;
+    return self;
+}

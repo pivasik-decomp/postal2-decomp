@@ -1,2 +1,9 @@
-/* 1 function from 0x10181E20 to 0x10181E28, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FArchive;
+struct UPackageMap;
+struct UMapProperty {
+    INT NetSerializeItem(FArchive& Ar, UPackageMap* Map, void* Data) const;
+};
+INT UMapProperty::NetSerializeItem(FArchive& Ar, UPackageMap* Map, void* Data) const {
+    return 1;
+}

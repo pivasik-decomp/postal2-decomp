@@ -1,2 +1,9 @@
-/* 1 function from 0x101128B0 to 0x101128C7, found by Ghidra. */
-#include "common.h"
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    FArray();
+};
+FArray::FArray() {
+    Data = 0; ArrayNum = 0; ArrayMax = 0;
+}

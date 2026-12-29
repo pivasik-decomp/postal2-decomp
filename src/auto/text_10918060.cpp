@@ -1,6 +1,3 @@
-#include "common.h"
-
-extern "C" int func_10918060(int c) {
-    if ((unsigned short)(c - 0x41) <= 0x19) return (unsigned short)c + 0x20;
-    return (unsigned short)c;
+extern "C" unsigned short __cdecl tolower_18060(unsigned short c) {
+    return (c < 'A' || c > 'Z') ? c : (c + 32);
 }

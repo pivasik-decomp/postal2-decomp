@@ -1,6 +1,7 @@
-/* 1 function from 0x10264A00 to 0x10264A14, found by Ghidra. */
-#include "common.h"
-
-class FMemStack{public:__declspec(dllimport) u8* PushBytes(int,int);};
-
-u8* func_10264A00(FMemStack* s,int size,int align){return s->PushBytes(size,align);}
+class __declspec(dllimport) FMemStack {
+public:
+    unsigned char* PushBytes(int AllocSize, int Align);
+};
+extern "C" unsigned char* __cdecl func_10264A00(FMemStack* s, int a, int b) {
+    return s->PushBytes(a, b);
+}
