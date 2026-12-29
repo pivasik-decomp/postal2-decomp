@@ -7,6 +7,7 @@ This repository contains **source code, headers, and build metadata only** (`src
 ## Credits
 
 - Built with [decompdecomp](https://github.com/n-delic/decompdecomp) and [objdiff](https://github.com/encounter/objdiff).
+- Decompilation assistance: Gemini and DeepSeek.
 
 ## Contents
 
