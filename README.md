@@ -14,6 +14,7 @@ This repository contains **source code, headers, and build metadata only**. It c
 - `src/auto/` — main 14 game/editor/driver modules (work in progress; actively being rewritten to pure C/C++).
 - `include/`, `config/postal2/` — shared headers and metadata for the main 14 modules.
 - `core/` — starter `decompdecomp` project layout for `Core.dll` (UE2 core, ready for matching).
+- `engine/` — starter `decompdecomp` project layout for `Engine.dll` (UE2 engine, 9,874 units, ready for matching).
 - `d3ddrv/` — starter `decompdecomp` project layout for `D3DDrv.dll` (Direct3D renderer, ready for matching).
 
 ## Modules & Base Addresses
@@ -35,4 +36,5 @@ This repository contains **source code, headers, and build metadata only**. It c
 | `Window.dll` | `src/auto/window/` | `0x11000000` | WIP (matching) |
 | `WinDrv.dll` | `src/auto/windrv/` | `0x11100000` | WIP (matching) |
 | `Core.dll` | `core/src/auto/core/` | `0x10100000` | Starter stubs |
+| `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | Starter stubs |
 | `D3DDrv.dll` | `d3ddrv/src/auto/d3ddrv/` | `0x10000000` | Starter stubs |

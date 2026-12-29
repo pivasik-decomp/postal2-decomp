@@ -1,0 +1,2 @@
+/* 7 functions from 0x1031A020 to 0x1031AD40, found by Ghidra. */
+#include "common.h"
