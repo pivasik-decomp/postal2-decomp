@@ -1,14 +1,15 @@
-#include "common.h"
-#include "transfer_property.h"
-
-class UStructProperty : public UObject {
-public:
-    __declspec(dllimport) virtual ~UStructProperty();
+typedef unsigned int size_t;
+struct __declspec(dllimport) TBase {
+    TBase();
+    ~TBase();
+    static void operator delete(void* p, size_t sz);
 };
-void* __fastcall func_10277150(UStructProperty* self, void* edx, unsigned int flags) {
-    self->UStructProperty::~UStructProperty();
-    if (flags & 1) {
-        UObject::operator delete(self, 0x70);
-    }
-    return self;
+struct TSub : TBase {
+    char pad[112];
+    __declspec(noinline) TSub* dtor_scalar(unsigned int flags);
+};
+TSub* TSub::dtor_scalar(unsigned int flags) {
+    this->TBase::~TBase();
+    if (flags & 1) TBase::operator delete(this, 112);
+    return this;
 }

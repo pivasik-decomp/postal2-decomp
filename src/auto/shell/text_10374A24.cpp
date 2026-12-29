@@ -52,3 +52,89 @@ extern "C" int __cdecl func_10374BE6(unsigned int **pExcept) {
     return 0;
 }
 #pragma optimize("", on)
+
+
+struct B132_PMD { int mdisp; int pdisp; int vdisp; };
+struct B132_TD { unsigned int pVFTable; void* spare; char name[1]; };
+struct B132_HT { unsigned int adjectives; B132_TD* pType; int dispCatchObj; void* addressOfHandler; };
+struct B132_CT { unsigned int properties; B132_TD* pType; B132_PMD thisDisplacement; int sizeOrOffset; void* copyFunction; };
+struct B132_TI { unsigned int attributes; };
+struct B132_ER { unsigned int ExceptionCode; unsigned int ExceptionFlags; void* ExceptionRecord; void* ExceptionAddress; unsigned int NumberParameters; unsigned int magic; void* pExceptionObject; void* pThrowInfo; };
+
+extern "C" int __cdecl func_10374E60(const char *a, const char *b);
+extern "C" __declspec(noreturn) void __cdecl func_1037347D(void);
+#pragma optimize("s", on)
+extern "C" int __cdecl func_10374DEE(B132_HT* pCatch, B132_CT* pCatchable, B132_TI* pThrow) {
+    if (!pCatch->pType || !pCatch->pType->name[0]) return 1;
+    if ((pCatch->adjectives & 0x80) && (pCatchable->properties & 0x10)) return 1;
+    if (pCatch->pType != pCatchable->pType && func_10374E60(pCatch->pType->name, pCatchable->pType->name) != 0)
+        return 0;
+    return ((pCatchable->properties & 2) == 0 || (pCatch->adjectives & 8) != 0)
+        && ((pThrow->attributes & 1) == 0 || (pCatch->adjectives & 1) != 0)
+        && ((pThrow->attributes & 2) == 0 || (pCatch->adjectives & 2) != 0);
+}
+#pragma optimize("", on)
+
+extern "C" void* (__cdecl* D_103899F0)(void);
+extern "C" int __cdecl func_10378664(void* p, unsigned int size);
+extern "C" int __cdecl func_10378664_1(void* p);
+extern "C" void* __cdecl func_10374971(void* ptr, const void* pmd);
+extern "C" void* __cdecl func_10378020(void* dst, const void* src, unsigned int size);
+extern "C" void __cdecl func_10373445(void);
+
+#pragma optimize("s", on)
+extern "C" int __cdecl func_10374A24(B132_ER* pExcept, unsigned char* pRN, B132_HT* pCatch, B132_CT* pConv) {
+    int retval = 0;
+    if (!pCatch->pType || !pCatch->pType->name[0] || (pCatch->dispCatchObj == 0 && !(pCatch->adjectives & 0x80000000u)))
+        return 0;
+
+    void** pCatchBuffer;
+    if (pCatch->adjectives & 0x80000000u)
+        pCatchBuffer = (void**)pRN;
+    else
+        pCatchBuffer = (void**)(pRN + 12 + pCatch->dispCatchObj);
+
+    __try {
+        if ((pCatch->adjectives & 0x80u) && (pConv->properties & 0x10u) && D_103899F0 != 0) {
+            void* pProxy = D_103899F0();
+            if (func_10378664(pProxy, 1) && func_10378664(pCatchBuffer, 1)) {
+                *pCatchBuffer = pProxy;
+                *pCatchBuffer = func_10374971(*pCatchBuffer, &pConv->thisDisplacement);
+            } else {
+                func_10373445();
+            }
+        } else if (pCatch->adjectives & 0x8u) {
+            if (func_10378664(pExcept->pExceptionObject, 1) && func_10378664(pCatchBuffer, 1)) {
+                *pCatchBuffer = pExcept->pExceptionObject;
+                *pCatchBuffer = func_10374971(*pCatchBuffer, &pConv->thisDisplacement);
+            } else {
+                func_10373445();
+            }
+        } else if (pConv->properties & 1u) {
+            if (func_10378664(pExcept->pExceptionObject, 1) && func_10378664(pCatchBuffer, 1)) {
+                func_10378020(pCatchBuffer, pExcept->pExceptionObject, (unsigned int)pConv->sizeOrOffset);
+                if (pConv->sizeOrOffset == 4 && *pCatchBuffer != 0) {
+                    *pCatchBuffer = func_10374971(*pCatchBuffer, &pConv->thisDisplacement);
+                }
+            } else {
+                func_10373445();
+            }
+        } else if (pConv->copyFunction == 0) {
+            if (func_10378664(pExcept->pExceptionObject, 1) && func_10378664(pCatchBuffer, 1)) {
+                func_10378020(pCatchBuffer, func_10374971(pExcept->pExceptionObject, &pConv->thisDisplacement), (unsigned int)pConv->sizeOrOffset);
+            } else {
+                func_10373445();
+            }
+        } else {
+            if (func_10378664(pExcept->pExceptionObject, 1) && func_10378664(pCatchBuffer, 1) && func_10378664_1(pConv->copyFunction)) {
+                retval = (pConv->properties & 4u) ? 2 : 1;
+            } else {
+                func_10373445();
+            }
+        }
+    } __except (1) {
+        func_1037347D();
+    }
+    return retval;
+}
+#pragma optimize("", on)

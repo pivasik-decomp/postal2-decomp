@@ -1,2 +1,8 @@
-/* 1 function from 0x1071EEC0 to 0x1071EECB, found by Ghidra. */
-#include "common.h"
+class __declspec(dllimport) UClass {
+public:
+    virtual ~UClass();
+};
+extern UClass gClassObj;
+extern "C" void __cdecl dtor_stub() {
+    gClassObj.~UClass();
+}

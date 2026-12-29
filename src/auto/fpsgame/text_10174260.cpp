@@ -1,17 +1,8 @@
-/* 1 function from 0x10174260 to 0x10174276, found by Ghidra. */
 #include "common.h"
 
-class APathNode {
-public:
-    __declspec(dllimport) APathNode &operator=(const APathNode &);
-};
+extern "C" __declspec(dllimport) void f40_iat_0(void);
 
-class C_10174260 : public APathNode {
-public:
-    C_10174260 &func_10174260(const C_10174260 &other);
-};
-
-C_10174260 &C_10174260::func_10174260(const C_10174260 &other) {
-    APathNode::operator=(other);
-    return *this;
+extern "C" void * __fastcall func_10174260(void *self, int _edx, const void *other) {
+    ((void (__fastcall *)(void *, int, const void *))f40_iat_0)(self, _edx, other);
+    return self;
 }

@@ -1,12 +1,3 @@
-/* 1 function from 0x1023D770 to 0x1023D780, found by Ghidra. */
-#include "common.h"
-
-class C_1023D770 {
-public:
-    char *Data;
-    char *func_1023D770(int idx);
-};
-
-char *C_1023D770::func_1023D770(int idx) {
-    return Data + idx * 0x128;
-}
+struct Elem { char d[296]; };
+struct FArray { Elem* Data; int ArrayNum; int ArrayMax; Elem& At(int i); };
+Elem& FArray::At(int i) { return Data[i]; }

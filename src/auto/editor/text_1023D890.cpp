@@ -1,25 +1,14 @@
-/* 1 function from 0x1023D890 to 0x1023D8B6, found by Ghidra. */
-#include "common.h"
-
 class FMalloc {
 public:
-    virtual void *Malloc(u32 Count, const u16 *Tag) = 0;
-    virtual void *Realloc(void *Original, u32 Count, const u16 *Tag) = 0;
-    virtual void Free(void *Original) = 0;
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
 };
-__declspec(dllimport) extern FMalloc *GMalloc;
-
-class FMipmap {
-public:
-    __declspec(dllimport) ~FMipmap();
-};
-
-#pragma optimize("s", on)
-void* __fastcall func_1023D890(void* self, void* edx, unsigned int flags) {
-    ((FMipmap*)self)->FMipmap::~FMipmap();
-    if (flags & 1) {
-        GMalloc->Free(self);
-    }
-    return self;
+extern __declspec(dllimport) FMalloc* GMalloc;
+struct __declspec(dllimport) TBase { ~TBase(); };
+struct TSub : TBase { __declspec(noinline) TSub* dtor_scalar(unsigned int flags); };
+TSub* TSub::dtor_scalar(unsigned int flags) {
+    this->TBase::~TBase();
+    if (flags & 1) GMalloc->Free(this);
+    return this;
 }
-#pragma optimize("", on)

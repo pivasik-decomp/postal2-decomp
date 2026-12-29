@@ -1,17 +1,8 @@
-/* 1 function from 0x1020E520 to 0x1020E536, found by Ghidra. */
 #include "common.h"
 
-class UFactory {
-public:
-    __declspec(dllimport) UFactory &operator=(const UFactory &);
-};
+extern "C" __declspec(dllimport) void f40_iat_0(void);
 
-class C_1020E520 : public UFactory {
-public:
-    C_1020E520 &func_1020E520(const C_1020E520 &other);
-};
-
-C_1020E520 &C_1020E520::func_1020E520(const C_1020E520 &other) {
-    UFactory::operator=(other);
-    return *this;
+extern "C" void * __fastcall func_1020E520(void *self, int _edx, const void *other) {
+    ((void (__fastcall *)(void *, int, const void *))f40_iat_0)(self, _edx, other);
+    return self;
 }

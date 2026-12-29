@@ -1,2 +1,4 @@
-/* 1 function from 0x1024D840 to 0x1024D882, found by Ghidra. */
 #include "common.h"
+class __declspec(dllimport) FMatrix { public: ~FMatrix(); };
+struct S : FMatrix { ~S() {} };
+void force_it() { S s; }

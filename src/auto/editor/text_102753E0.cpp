@@ -1,21 +1,9 @@
-/* 1 function from 0x102753E0 to 0x10275408, found by Ghidra. */
-#include "common.h"
-
-class UClass {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
+class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
+    __declspec(dllimport) int IsA(UClass*) const;
 };
-
-class UDelegateProperty {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
-UClass *func_102753E0(UObject *Src) {
-    return Src && Src->IsA(UDelegateProperty::StaticClass()) ? (UClass *)Src : NULL;
+class UDelegateProperty : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
+extern "C" UDelegateProperty* __cdecl func_102753E0(UObject* obj) {
+    return (obj && obj->IsA(UDelegateProperty::StaticClass())) ? (UDelegateProperty*)obj : 0;
 }

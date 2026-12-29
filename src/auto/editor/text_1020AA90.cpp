@@ -1,16 +1,4 @@
-/* 1 function from 0x1020AA90 to 0x1020AAEA, found by Ghidra. */
 #include "common.h"
-
-class UFactory {
-public:
-    __declspec(dllimport) UFactory(const UFactory &Other);
-    __declspec(dllimport) virtual ~UFactory(void);
-};
-
-class func_1020AA90 : public UFactory {
-public:
-    func_1020AA90(const func_1020AA90 &Other);
-};
-
-func_1020AA90::func_1020AA90(const func_1020AA90 &Other) : UFactory(Other) {
-}
+class __declspec(dllimport) UFactory { public: virtual void v0(); char pad[0x64]; UFactory(const UFactory&); ~UFactory(); };
+class Sub : public UFactory { public: Sub(const Sub& o); };
+Sub::Sub(const Sub& o) : UFactory(o) {}

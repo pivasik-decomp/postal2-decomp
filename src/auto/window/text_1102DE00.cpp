@@ -1,40 +1,35 @@
-#include "common.h"
-inline void* operator new(unsigned int, void* p) { return p; }
 
 class FString {
 public:
-    void* Data;
-    int ArrayNum;
-    int ArrayMax;
     __declspec(dllimport) FString(const FString&);
     __declspec(dllimport) ~FString();
+    int Pad[3];
 };
-
-class FArray {
-public:
+struct FArray {
     void* Data;
     int ArrayNum;
     int ArrayMax;
     __declspec(dllimport) void Empty(int ElementSize, int Slack = 0);
     __declspec(dllimport) int Add(int Count, int ElementSize);
 };
+inline void* operator new(unsigned int, void* p) { return p; }
 
-class Obj_1102DE00 : public FArray {
-public:
-    Obj_1102DE00& func_1102DE00(const Obj_1102DE00& other);
+struct FStrArray : public FArray {
+    FString& operator()(int i) { return ((FString*)Data)[i]; }
+    const FString& operator()(int i) const { return ((const FString*)Data)[i]; }
+    void Empty(int Slack = 0) {
+        for (int i = 0; i < ArrayNum; i++)
+            (&(*this)(i))->~FString();
+        FArray::Empty(sizeof(FString), Slack);
+    }
+    int Add(int n = 1) { return FArray::Add(n, sizeof(FString)); }
 };
 
-Obj_1102DE00& Obj_1102DE00::func_1102DE00(const Obj_1102DE00& other) {
-    if (this != &other) {
-        int newNum = other.ArrayNum;
-        for (int i = 0; i < ArrayNum; ++i) {
-            ((FString*)Data)[i].~FString();
-        }
-        Empty(sizeof(FString), newNum);
-        for (int i = 0; i < other.ArrayNum; ++i) {
-            int idx = Add(1, sizeof(FString));
-            new (&((FString*)Data)[idx]) FString(((FString*)other.Data)[i]);
-        }
+extern "C" FStrArray& __fastcall func_1102DE00(FStrArray* self, int, const FStrArray& Other) {
+    if (self != &Other) {
+        self->Empty(Other.ArrayNum);
+        for (int i = 0; i < Other.ArrayNum; i++)
+            new (&(*self)(self->Add(1))) FString(Other(i));
     }
-    return *this;
+    return *self;
 }

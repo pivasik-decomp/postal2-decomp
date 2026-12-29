@@ -1,2 +1,26 @@
-#include "common.h"
-extern int D_1050E3A8;struct C{void func_10501740();C* func_10501600();};C* C::func_10501600(){func_10501740();unsigned char* p=(unsigned char*)this;*(volatile int*)p=(int)&D_1050E3A8;*(int*)(p+0xf8)=0;*(int*)(p+0xfc)=0;*(int*)(p+0x100)=0;*(int*)(p+0x104)=-1;p[0xd9]=0;p[0x50c]=1;return this;}
+struct Base {
+    void* vtbl;
+    char pad[0xd5];
+    unsigned char d9;
+    char pad2[0x1e];
+    int f8;
+    int fc;
+    int f100;
+    int f104;
+    char pad3[0x404];
+    unsigned char f50c;
+    Base();
+};
+struct Sub : Base {
+    Sub();
+};
+extern "C" void* D_1050E3A8;
+Sub::Sub() {
+    vtbl = &D_1050E3A8;
+    f8 = 0;
+    fc = 0;
+    f100 = 0;
+    f104 = -1;
+    d9 = 0;
+    f50c = 1;
+}

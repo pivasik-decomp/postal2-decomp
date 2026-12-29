@@ -1,5 +1,42 @@
-/* 1 function from 0x10286150 to 0x102861DC, found by Ghidra. */
-#include "common.h"
 
-#include "common.h"
-extern const wchar_t D_102D1F28[],D_102D1ED0[];__declspec(dllimport) void __cdecl appThrowf(const wchar_t*,...);struct Lexer{char pre[0x60];const wchar_t* text;int length,index,line,prevIndex,prevLine;wchar_t func_10286150(int);wchar_t func_10286EE0();};wchar_t Lexer::func_10286150(int literal){int depth=0;prevIndex=index;prevLine=line;for(;;){wchar_t ch=text[index++];if(ch==0xa)++line;else if(!literal){if(ch==L'/'&&text[index]==L'*'){++depth;++index;continue;}else if(ch==L'*'&&text[index]==L'/'){if(--depth<0)appThrowf(D_102D1ED0);++index;continue;}}if(depth<=0)return ch;if(!ch)appThrowf(D_102D1F28);}}
+extern "C" const wchar_t D_102D1F28[];
+extern "C" const wchar_t D_102D1ED0[];
+__declspec(dllimport) void __cdecl appThrowf(const wchar_t* Fmt, ...);
+struct FScriptCompiler {
+    int pad[0x18];
+    const wchar_t* Input;
+    int pad64;
+    int InputPos;
+    int InputLine;
+    int PrevPos;
+    int PrevLine;
+    wchar_t GetChar(int Literal);
+};
+wchar_t FScriptCompiler::GetChar(int Literal) {
+    PrevPos = InputPos;
+    PrevLine = InputLine;
+    wchar_t c;
+    int CommentCount = 0;
+    for (;;) {
+        c = Input[InputPos++];
+        if (c == L'\n') {
+            InputLine++;
+        } else if (!Literal && c == L'/' && Input[InputPos] == L'*') {
+            CommentCount++;
+            InputPos++;
+            continue;
+        } else if (!Literal && c == L'*' && Input[InputPos] == L'/') {
+            if (--CommentCount < 0)
+                appThrowf(D_102D1ED0);
+            InputPos++;
+            continue;
+        }
+        if (CommentCount > 0) {
+            if (c == 0)
+                appThrowf(D_102D1F28);
+            continue;
+        }
+        break;
+    }
+    return c;
+}

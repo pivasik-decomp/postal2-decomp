@@ -1,7 +1,1 @@
-/* 1 function from 0x10213110 to 0x10213116, found by Ghidra. */
-#include "common.h"
-
-int func_10213110(void) {
-    extern int D_1030CA10;
-    return (int)&D_1030CA10;
-}
+extern "C" { extern char D_1030CA10[]; void* __cdecl func_10213110() { return D_1030CA10; } }

@@ -1,11 +1,9 @@
-#include "common.h"
-struct __declspec(dllimport) FArray { FArray(); };
-struct Sub {
-    FArray a;
-    Sub() {}
+struct FArray {
+    void* Data; int ArrayNum; int ArrayMax;
+    __declspec(dllimport) FArray();
 };
-__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
-extern "C" void* __fastcall func_11024C70(void* self) {
-    __assume(self != 0);
-    return new (self) Sub();
-}
+struct Wrap {
+    FArray a;
+    Wrap();
+};
+Wrap::Wrap() {}

@@ -1,14 +1,16 @@
-/* 1 function from 0x1102F580 to 0x1102F5C2, found by Ghidra. */
-#include "common.h"
-
-struct P8{u32 a[2];};struct P16{u32 a[4];};
-struct W{void D_110014CE(const W&);W* func_1102F580(const W& other);};
-W* W::func_1102F580(const W& other){D_110014CE(other);
-*(u32*)((char*)this+60)=*(const u32*)((const char*)&other+60);
-*(u32*)((char*)this+68)=*(const u32*)((const char*)&other+68);
-*(u32*)((char*)this+72)=*(const u32*)((const char*)&other+72);
-*(u32*)((char*)this+80)=*(const u32*)((const char*)&other+80);
-*(u32*)((char*)this+84)=*(const u32*)((const char*)&other+84);
-*(u32*)((char*)this+92)=*(const u32*)((const char*)&other+92);
-*(u32*)((char*)this+96)=*(const u32*)((const char*)&other+96);
-return this;}
+struct TBase { TBase(const TBase& o); };
+struct TSub : TBase {
+    char pad0[60];
+    int f0;
+    char pad1[4];
+    int f1;
+    int f2;
+    char pad3[4];
+    int f3;
+    int f4;
+    char pad5[4];
+    int f5;
+    int f6;
+    TSub(const TSub& o);
+};
+TSub::TSub(const TSub& o) : TBase(o), f0(o.f0), f1(o.f1), f2(o.f2), f3(o.f3), f4(o.f4), f5(o.f5), f6(o.f6) {}

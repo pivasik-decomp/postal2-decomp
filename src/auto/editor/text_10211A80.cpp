@@ -1,9 +1,17 @@
-/* 1 function from 0x10211A80 to 0x10211AF1, found by Ghidra. */
 #include "common.h"
-#include "native_destruction.h"
-
-void *Native_102BAD54_10211A80::func_10211A80(unsigned flags) {
-    this->Native_102BAD54_10211A80::~Native_102BAD54_10211A80();
-    if (flags & 1) UObject::operator delete(this, 64);
-    return this;
-}
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+    static void operator delete(void* p, unsigned int sz);
+};
+class __declspec(dllimport) UExporter : public UObject {
+public:
+    virtual ~UExporter();
+};
+class Sub : public UExporter {
+public:
+    char pad[60];
+    virtual ~Sub() { ConditionalDestroy(); }
+};
+void force_it(Sub* p) { Sub s; delete p; }

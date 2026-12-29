@@ -1,2 +1,4 @@
-/* 1 function from 0x102656B0 to 0x102656F2, found by Ghidra. */
 #include "common.h"
+class __declspec(dllimport) FArchive { public: virtual ~FArchive(); };
+struct S { FArchive ar; ~S() {} };
+void force_it() { S s; }

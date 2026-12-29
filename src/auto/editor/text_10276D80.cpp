@@ -1,15 +1,6 @@
-/* 1 function from 0x10276D80 to 0x10276D92, found by Ghidra. */
-#include "common.h"
-
-struct Elem_10276D80 {
-    u32 a, b, c;
+struct Elem { char d[12]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-struct C_10276D80 {
-    Elem_10276D80 *data;
-    Elem_10276D80 *func_10276D80(int i);
-};
-
-Elem_10276D80 *C_10276D80::func_10276D80(int i) {
-    return i + data;
-}
+Elem& FArray::At(int i) { return Data[i]; }

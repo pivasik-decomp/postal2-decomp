@@ -1,6 +1,7 @@
-/* 1 function from 0x102992A0 to 0x102992E8, found by Ghidra. */
-#include "common.h"
-
-__declspec(dllimport) void appFailAssert(const char*,const char*,int);
-extern const char D_102DB060[],D_102DB1B8[];
-int __fastcall func_102992A0(char* self,void*,int id){if(id!=*(int*)(self+0x148)&&id!=*(int*)(self+0x14c))appFailAssert(D_102DB1B8,D_102DB060,250);int a=*(int*)(self+0x148);return a==id?*(int*)(self+0x14c):a;}
+__declspec(dllimport) void appFailAssert(const char* Expr, const char* File, int Line);
+extern "C" { extern const char s_expr[]; extern const char s_file[]; }
+struct S { char pad[0x148]; int a; int b; };
+extern "C" int __fastcall func_102992A0(S* self, int _edx, int x) {
+    if (x != self->a && x != self->b) appFailAssert(s_expr, s_file, 0xfa);
+    return (self->a == x) ? self->b : self->a;
+}

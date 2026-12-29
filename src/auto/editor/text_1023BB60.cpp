@@ -1,12 +1,11 @@
-/* 1 function from 0x1023BB60 to 0x1023BB7E, found by Ghidra. */
-#include "common.h"
-
-class FArray {
-public:
-    int Data;
-    __declspec(dllimport) int __thiscall Add(int Count, int ElementSize);
+struct Elem { char d[12]; };
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-
-int func_1023BB60(int unused, FArray *arr) {
-    return arr->Data + arr->Add(1, 0xc) * 0xc;
+extern "C" Elem* __cdecl func_1023BB60(int, FArray* arr) {
+    int idx = arr->Add(1, sizeof(Elem));
+    return &((Elem*)arr->Data)[idx];
 }

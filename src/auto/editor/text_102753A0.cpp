@@ -1,21 +1,9 @@
-/* 1 function from 0x102753A0 to 0x102753C8, found by Ghidra. */
-#include "common.h"
-
-class UClass {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
+class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
+    __declspec(dllimport) int IsA(UClass*) const;
 };
-
-class UClassProperty {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
-UClass *func_102753A0(UObject *Src) {
-    return Src && Src->IsA(UClassProperty::StaticClass()) ? (UClass *)Src : NULL;
+class UClassProperty : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
+extern "C" UClassProperty* __cdecl func_102753A0(UObject* obj) {
+    return (obj && obj->IsA(UClassProperty::StaticClass())) ? (UClassProperty*)obj : 0;
 }

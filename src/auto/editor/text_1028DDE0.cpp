@@ -1,9 +1,9 @@
-/* 1 function from 0x1028DDE0 to 0x1028DE08, found by Ghidra. */
-#include "common.h"
 class UClass;
-class __declspec(dllimport) UObject { public: int IsA(UClass*) const; };
-class __declspec(dllimport) ULodMesh { public: static UClass* StaticClass(); };
-
-UObject* func_1028DDE0(UObject* Src) {
-  return Src && Src->IsA(ULodMesh::StaticClass()) ? Src : 0;
+class UObject {
+public:
+    __declspec(dllimport) int IsA(UClass*) const;
+};
+class ULodMesh : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
+extern "C" ULodMesh* __cdecl func_1028DDE0(UObject* obj) {
+    return (obj && obj->IsA(ULodMesh::StaticClass())) ? (ULodMesh*)obj : 0;
 }

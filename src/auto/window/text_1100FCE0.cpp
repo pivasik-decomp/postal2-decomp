@@ -1,2 +1,3 @@
-#include "common.h"
-float func_1100FCE0(float x,float lo,float hi){return lo>x?lo:hi>x?x:hi;}
+extern "C" float __cdecl func_1100FCE0(float x, float a, float b) {
+    return (x < a) ? a : ((x < b) ? x : b);
+}

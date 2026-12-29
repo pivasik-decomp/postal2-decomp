@@ -1,31 +1,21 @@
-/* 1 function from 0x1023D8C0 to 0x1023D920, found by Ghidra. */
 #include "common.h"
-
-class FString {
-public:
-    u32 pad[3];
-    __declspec(dllimport) ~FString(void);
-};
 
 class FMalloc {
 public:
-    virtual void *Malloc(u32 Count, const u16 *Tag) = 0;
-    virtual void *Realloc(void *Original, u32 Count, const u16 *Tag) = 0;
-    virtual void Free(void *Original) = 0;
+    virtual void* Malloc(unsigned int, const wchar_t*) = 0;
+    virtual void* Realloc(void*, unsigned int, const wchar_t*) = 0;
+    virtual void Free(void*) = 0;
 };
-__declspec(dllimport) extern FMalloc *GMalloc;
+extern "C" __declspec(dllimport) FMalloc* GMalloc;
 
-class C_1023D8C0 {
-public:
-    u32 pad[2];
-    FString Str;
-    void *func_1023D8C0(u32 Flags);
-};
+#pragma pack(push, 4)
 
-void *C_1023D8C0::func_1023D8C0(u32 Flags) {
-    Str.~FString();
-    if (Flags & 1) {
-        GMalloc->Free(this);
-    }
-    return this;
+class __declspec(dllimport) FString { public: ~FString(); char data[0x0c]; };
+struct Sub { int pad[2]; FString s; };
+
+void* __fastcall dtor_sub(Sub* p, void*, char flags) {
+    p->~Sub();
+    if (flags & 1) GMalloc->Free(p);
+    return p;
 }
+#pragma pack(pop)

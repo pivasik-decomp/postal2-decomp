@@ -1,11 +1,9 @@
-/* 1 function from 0x1100D500 to 0x1100D52E, found by Ghidra. */
-#include "common.h"
-
-extern __declspec(dllimport) int GUnicodeOS;
-extern "C" int (__stdcall *_imp__SendMessageW)(int,int,int,int);
-extern "C" int (__stdcall *_imp__SendMessageA)(int,int,int,int);
-struct Window { int VTable, HWND; };
-int __fastcall func_1100D500(Window* self,void*,int arg) {
-    int r=GUnicodeOS?_imp__SendMessageW(self->HWND,1029,1,arg):_imp__SendMessageA(self->HWND,1029,1,arg);
-    return r;
+__declspec(dllimport) extern int GUnicodeOS;
+extern "C" {
+    __declspec(dllimport) int __stdcall SendMessageW(void* hWnd, unsigned int Msg, unsigned int wParam, int lParam);
+    __declspec(dllimport) int __stdcall SendMessageA(void* hWnd, unsigned int Msg, unsigned int wParam, int lParam);
+}
+struct WControl { char pad[4]; void* hWnd; };
+extern "C" int __fastcall func_1100D500(WControl* self, int _edx, int a0) {
+    return GUnicodeOS ? SendMessageW(self->hWnd, 0x405, 0x1, a0) : SendMessageA(self->hWnd, 0x405, 0x1, a0);
 }

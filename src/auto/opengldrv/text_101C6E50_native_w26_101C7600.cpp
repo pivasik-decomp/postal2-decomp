@@ -1,34 +1,47 @@
-
-extern int D_101D5354;
-struct LegacyGLResource26 {
-    int vptr;
-    char* owner;
-    unsigned lo,hi,flag,index;
-    LegacyGLResource26 *next,*hashNext;
-    void func_101C7600();
+extern "C" void* D_101D5354;
+struct Node101C7600;
+struct Owner101C7600 {
+    char pad0[0x23cd4];
+    Node101C7600* head;
+    Node101C7600* buckets[1];
 };
-void LegacyGLResource26::func_101C7600() {
-    char* o=owner;
-    vptr=(int)&D_101D5354;
-    LegacyGLResource26** head=(LegacyGLResource26**)(o+0x23cd4);
-    LegacyGLResource26* p=*head;
-    if(p!=this) {
-        while(p) {
-            if(p->next==this){p->next=next;break;}
-            p=p->next;
+struct Node101C7600 {
+    void* vptr;
+    Owner101C7600* owner;
+    char pad8[0x14 - 0x8];
+    int bucket;
+    Node101C7600* nextHead;
+    Node101C7600* nextBucket;
+    void dtor();
+};
+void Node101C7600::dtor() {
+    vptr = &D_101D5354;
+    Owner101C7600* o = owner;
+    Node101C7600* p = o->head;
+    if (p != this) {
+        while (p) {
+            if (p->nextHead == this) {
+                p->nextHead = nextHead;
+                break;
+            }
+            p = p->nextHead;
         }
-    } else *head=next;
-    next=0;
-    head=(LegacyGLResource26**)(owner+0x23cd8+index*4);
-    p=*head;
-    if(p!=this) {
-        if(p) {
-            do {
-                if(p->hashNext==this){p->hashNext=hashNext;hashNext=0;return;}
-                p=p->hashNext;
-            } while(p);
-            hashNext=0;return;
+    } else {
+        o->head = nextHead;
+    }
+    nextHead = 0;
+    Node101C7600** headp = &owner->buckets[bucket];
+    p = *headp;
+    if (p != this) {
+        while (p) {
+            if (p->nextBucket == this) {
+                p->nextBucket = nextBucket;
+                break;
+            }
+            p = p->nextBucket;
         }
-    } else *head=hashNext;
-    hashNext=0;
+    } else {
+        *headp = nextBucket;
+    }
+    nextBucket = 0;
 }

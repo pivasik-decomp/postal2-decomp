@@ -1,6 +1,22 @@
-/* 1 function from 0x1102F660 to 0x1102F6DC, found by Ghidra. */
-#include "common.h"
-
-struct DotBits10 {unsigned b0:1,b1:1;};
-extern "C" void D_11002405();
-char* __fastcall func_1102F660(char* self,void*,const char* other){*(int*)(self+4)=*(const int*)(other+4);*(int*)(self+8)=*(const int*)(other+8);*(u16*)(self+12)=*(const u16*)(other+12);*(u16*)(self+14)=*(const u16*)(other+14);reinterpret_cast<DotBits10*>(self+16)->b0=reinterpret_cast<const DotBits10*>(other+16)->b0;reinterpret_cast<DotBits10*>(self+16)->b1=reinterpret_cast<const DotBits10*>(other+16)->b1;*(int*)(self+20)=*(const int*)(other+20);*(int*)(self+24)=*(const int*)(other+24);*(int*)(self+28)=*(const int*)(other+28);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_11002405)(self+32,other+32);*(int*)(self+44)=*(const int*)(other+44);*(int*)(self+48)=*(const int*)(other+48);*(int*)(self+52)=*(const int*)(other+52);*(int*)(self+56)=*(const int*)(other+56);return self;}
+struct SubW { int a, b, c; SubW& operator=(const SubW& o); };
+class WWindow {
+public:
+    int vtbl;
+    int f4, f8;
+    unsigned short fc, fe;
+    unsigned int b0 : 1;
+    unsigned int b1 : 1;
+    unsigned int brest : 30;
+    int f14, f18, f1c;
+    SubW sw;
+    int f2c, f30, f34, f38;
+    WWindow& operator=(const WWindow& o);
+};
+WWindow& WWindow::operator=(const WWindow& o) {
+    f4 = o.f4; f8 = o.f8; fc = o.fc; fe = o.fe;
+    b0 = o.b0; b1 = o.b1;
+    f14 = o.f14; f18 = o.f18; f1c = o.f1c;
+    sw = o.sw;
+    f2c = o.f2c; f30 = o.f30; f34 = o.f34; f38 = o.f38;
+    return *this;
+}

@@ -1,4 +1,9 @@
-/* 1 function from 0x1023D1F0 to 0x1023D235, found by Ghidra. */
-#include "common.h"
-
-void __fastcall func_1023D1F0(void* self) {}
+class FString {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) ~FString();
+};
+struct Sub { int p[2]; FString a; ~Sub() {} };
+void force(Sub* p) { p->~Sub(); }

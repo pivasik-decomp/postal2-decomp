@@ -1,27 +1,22 @@
-/* 1 function from 0x11027870 to 0x1102797E, found by Ghidra. */
-#include "common.h"
-
-extern int D_1104DE0C, D_1104B7D8;
-struct WindowState {
-    int vtable;
-    char pad[0x38];
-    int state3c;
-    int entries[30];
-    void D_11001712();
-    WindowState* func_11027870();
+extern "C" void* D_1104DE0C;
+extern "C" void* D_1104B7D8;
+class WControl { public: void* vptr; char pad[0x3c]; WControl(); };
+struct FDel { void* v; int a, b; };
+class WComboBox : public WControl {
+public:
+    FDel d0, d1, d2, d3, d4, d5, d6, d7, d8, d9;
+    WComboBox();
 };
-WindowState* WindowState::func_11027870() {
-    D_11001712();
-    vtable=(int)&D_1104DE0C;
-    entries[0]=(int)&D_1104B7D8; entries[1]=0; entries[2]=0;
-    entries[3]=(int)&D_1104B7D8; entries[4]=0; entries[5]=0;
-    entries[6]=(int)&D_1104B7D8; entries[7]=0; entries[8]=0;
-    entries[9]=(int)&D_1104B7D8; entries[10]=0; entries[11]=0;
-    entries[12]=(int)&D_1104B7D8; entries[13]=0; entries[14]=0;
-    entries[15]=(int)&D_1104B7D8; entries[16]=0; entries[17]=0;
-    entries[18]=(int)&D_1104B7D8; entries[19]=0; entries[20]=0;
-    entries[21]=(int)&D_1104B7D8; entries[22]=0; entries[23]=0;
-    entries[24]=(int)&D_1104B7D8; entries[25]=0; entries[26]=0;
-    entries[27]=(int)&D_1104B7D8; entries[28]=0; entries[29]=0;
-    return this;
+WComboBox::WComboBox() : WControl() {
+    vptr = &D_1104DE0C;
+    d0.v=&D_1104B7D8; d0.a=0; d0.b=0;
+    d1.v=&D_1104B7D8; d1.a=0; d1.b=0;
+    d2.v=&D_1104B7D8; d2.a=0; d2.b=0;
+    d3.v=&D_1104B7D8; d3.a=0; d3.b=0;
+    d4.v=&D_1104B7D8; d4.a=0; d4.b=0;
+    d5.v=&D_1104B7D8; d5.a=0; d5.b=0;
+    d6.v=&D_1104B7D8; d6.a=0; d6.b=0;
+    d7.v=&D_1104B7D8; d7.a=0; d7.b=0;
+    d8.v=&D_1104B7D8; d8.a=0; d8.b=0;
+    d9.v=&D_1104B7D8; d9.a=0; d9.b=0;
 }

@@ -1,15 +1,15 @@
-/* 1 function from 0x100235B0 to 0x10023605, found by Ghidra. */
 #include "common.h"
 
-class UParticleEmitter {
+#pragma pack(push, 4)
+class __declspec(dllimport) UParticleEmitter {
 public:
-    __declspec(dllimport) UParticleEmitter(void);
-    __declspec(dllimport) virtual ~UParticleEmitter(void);
+    UParticleEmitter();
+    virtual ~UParticleEmitter();
+    char pad[0x380];
 };
-
-class func_100235B0 : public UParticleEmitter {
+class Sub : public UParticleEmitter {
 public:
-    func_100235B0(void);
+    Sub();
 };
-
-func_100235B0::func_100235B0(void) { }
+Sub::Sub() : UParticleEmitter() {}
+#pragma pack(pop)

@@ -1,2 +1,17 @@
-/* 1 function from 0x10221480 to 0x102214DD, found by Ghidra. */
 #include "common.h"
+class __declspec(dllimport) FMalloc {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void*);
+};
+extern __declspec(dllimport) FMalloc* GMalloc;
+class __declspec(dllimport) FArchive {
+public:
+    virtual ~FArchive();
+};
+class Sub : public FArchive {
+public:
+    void operator delete(void* p) { GMalloc->Free(p); }
+};
+void force_it() { Sub s; }

@@ -1,12 +1,6 @@
-/* 1 function from 0x10214950 to 0x10214962, found by Ghidra. */
-#include "common.h"
-
-class C_10214950 {
-public:
-    char *Data;
-    char *func_10214950(int idx);
+struct Elem { char d[20]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-char *C_10214950::func_10214950(int idx) {
-    return Data + idx * 0x14;
-}
+Elem& FArray::At(int i) { return Data[i]; }

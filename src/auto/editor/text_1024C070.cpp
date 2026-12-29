@@ -1,21 +1,9 @@
-/* 1 function from 0x1024C070 to 0x1024C098, found by Ghidra. */
-#include "common.h"
-
-class UClass {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
+class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
+    __declspec(dllimport) int IsA(UClass*) const;
 };
-
-class UAnimNotify_Script {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
-UClass *func_1024C070(UObject *Src) {
-    return Src && Src->IsA(UAnimNotify_Script::StaticClass()) ? (UClass *)Src : NULL;
+class UAnimNotify_Script : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
+extern "C" UAnimNotify_Script* __cdecl func_1024C070(UObject* obj) {
+    return (obj && obj->IsA(UAnimNotify_Script::StaticClass())) ? (UAnimNotify_Script*)obj : 0;
 }

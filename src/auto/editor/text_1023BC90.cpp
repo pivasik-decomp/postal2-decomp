@@ -1,21 +1,9 @@
-/* 1 function from 0x1023BC90 to 0x1023BCB8, found by Ghidra. */
-#include "common.h"
-
-class UClass {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
+class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
+    __declspec(dllimport) int IsA(UClass*) const;
 };
-
-class ALevelInfo {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
-UClass *func_1023BC90(UObject *Src) {
-    return Src && Src->IsA(ALevelInfo::StaticClass()) ? (UClass *)Src : NULL;
+class ALevelInfo : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
+extern "C" ALevelInfo* __cdecl func_1023BC90(UObject* obj) {
+    return (obj && obj->IsA(ALevelInfo::StaticClass())) ? (ALevelInfo*)obj : 0;
 }

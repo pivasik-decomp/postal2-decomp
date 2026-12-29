@@ -180,49 +180,25 @@ long __cdecl func_10181B81(void *info) {
 }
 
 #pragma optimize("s", on)
-extern "C" __declspec(naked) void __cdecl func_10181B97(void) {
-    __asm {
-        push esi
-        push edi
-        mov esi, offset D_101917D0
-        mov edi, offset D_101917D0
-        jmp check
-    loop_top:
-        mov eax, [esi]
-        test eax, eax
-        je next
-        call eax
-    next:
-        add esi, 4
-    check:
-        cmp esi, edi
-        jb loop_top
-        pop edi
-        pop esi
-        ret
+extern "C" void (*D_101917D0_a[])(void);
+extern "C" void (*D_101917D0_z[])(void);
+extern "C" void __cdecl func_10181B97(void) {
+    void (**pfbegin)(void) = D_101917D0_a;
+    while (pfbegin < D_101917D0_z) {
+        if (*pfbegin != 0)
+            (**pfbegin)();
+        ++pfbegin;
     }
 }
 
-extern "C" __declspec(naked) void __cdecl func_10181BB7(void) {
-    __asm {
-        push esi
-        push edi
-        mov esi, offset D_101917D8
-        mov edi, offset D_101917D8
-        jmp check
-    loop_top:
-        mov eax, [esi]
-        test eax, eax
-        je next
-        call eax
-    next:
-        add esi, 4
-    check:
-        cmp esi, edi
-        jb loop_top
-        pop edi
-        pop esi
-        ret
+extern "C" void (*D_101917D8_a[])(void);
+extern "C" void (*D_101917D8_z[])(void);
+extern "C" void __cdecl func_10181BB7(void) {
+    void (**pfbegin)(void) = D_101917D8_a;
+    while (pfbegin < D_101917D8_z) {
+        if (*pfbegin != 0)
+            (**pfbegin)();
+        ++pfbegin;
     }
 }
 

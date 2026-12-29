@@ -1,2 +1,18 @@
-#include "common.h"
-class UTexture{public:char pad[0x40];int USize,VSize;__declspec(dllimport) virtual void PostLoad();};struct C:UTexture{void func_10509990();};void C::func_10509990(){UTexture::PostLoad();unsigned char* p=(unsigned char*)this;*(int*)(p+0xc4)=*(int*)(p+0x40)-1;*(int*)(p+0xc8)=*(int*)(p+0x44)-1;}
+class UTexture {
+public:
+    __declspec(dllimport) void PostLoad();
+};
+struct UFractalTexture : UTexture {
+    char pad0[0x40];
+    int USize;
+    int VSize;
+    char pad1[0x7c];
+    int UMask;
+    int VMask;
+    void PostLoad();
+};
+void UFractalTexture::PostLoad() {
+    UTexture::PostLoad();
+    UMask = USize - 1;
+    VMask = VSize - 1;
+}

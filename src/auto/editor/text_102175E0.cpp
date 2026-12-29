@@ -1,23 +1,15 @@
-/* 1 function from 0x102175E0 to 0x1021763B, found by Ghidra. */
 #include "common.h"
-extern int D_1030A120;
-
-class UObject {
+class __declspec(dllimport) UObject {
 public:
-    virtual void Dummy(void) {}
-    __declspec(dllimport) int __thiscall ConditionalDestroy(void);
+    virtual ~UObject();
+    int ConditionalDestroy();
 };
-
-class UCommandlet : public UObject {
+class __declspec(dllimport) UCommandlet : public UObject {
 public:
-    __declspec(dllimport) virtual ~UCommandlet(void);
+    virtual ~UCommandlet();
 };
-
-class func_102175E0 : public UCommandlet {
+class Sub : public UCommandlet {
 public:
-    ~func_102175E0(void);
+    virtual ~Sub() { ConditionalDestroy(); }
 };
-
-func_102175E0::~func_102175E0(void) {
-    ConditionalDestroy();
-}
+void force_it() { Sub s; }

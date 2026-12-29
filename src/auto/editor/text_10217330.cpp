@@ -1,2 +1,16 @@
-/* 1 function from 0x10217330 to 0x10217393, found by Ghidra. */
 #include "common.h"
+class __declspec(dllimport) FArray {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    ~FArray();
+};
+template <class T> class TArray : public FArray {
+public:
+    void Remove(int Index, int Count);
+    ~TArray() { Remove(0, ArrayNum); }
+};
+struct Elem { int x; };
+struct S { TArray<Elem> a; ~S() {} };
+void force_it() { S s; }

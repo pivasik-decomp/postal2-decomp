@@ -1,12 +1,6 @@
-/* 1 function from 0x1024DFF0 to 0x1024E002, found by Ghidra. */
-#include "common.h"
-
-class C_1024DFF0 {
-public:
-    char *Data;
-    char *func_1024DFF0(int idx);
+struct Elem { char d[20]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-char *C_1024DFF0::func_1024DFF0(int idx) {
-    return Data + idx * 0x14;
-}
+Elem& FArray::At(int i) { return Data[i]; }

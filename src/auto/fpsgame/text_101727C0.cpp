@@ -1,2 +1,22 @@
-/* 1 function from 0x101727C0 to 0x1017281A, found by Ghidra. */
 #include "common.h"
+
+class __declspec(dllimport) AActor {
+public:
+    virtual ~AActor();
+    AActor();
+    char pad[0x268];
+};
+class __declspec(dllimport) FStringNoInit {
+public:
+    FStringNoInit();
+    ~FStringNoInit();
+    char pad[0x0C];
+};
+
+class Sub : public AActor {
+public:
+    FStringNoInit m0;
+    Sub();
+};
+
+Sub::Sub() {}

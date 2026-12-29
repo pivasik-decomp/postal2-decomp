@@ -1,21 +1,9 @@
-/* 1 function from 0x1023BCD0 to 0x1023BCF8, found by Ghidra. */
-#include "common.h"
-
-class UClass {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
+class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
+    __declspec(dllimport) int IsA(UClass*) const;
 };
-
-class UMaterial {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
-UClass *func_1023BCD0(UObject *Src) {
-    return Src && Src->IsA(UMaterial::StaticClass()) ? (UClass *)Src : NULL;
+class UMaterial : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
+extern "C" UMaterial* __cdecl func_1023BCD0(UObject* obj) {
+    return (obj && obj->IsA(UMaterial::StaticClass())) ? (UMaterial*)obj : 0;
 }

@@ -1,16 +1,4 @@
-/* 1 function from 0x102096F0 to 0x1020974A, found by Ghidra. */
 #include "common.h"
-
-class UExporter {
-public:
-    __declspec(dllimport) UExporter(const UExporter &Other);
-    __declspec(dllimport) virtual ~UExporter(void);
-};
-
-class func_102096F0 : public UExporter {
-public:
-    func_102096F0(const func_102096F0 &Other);
-};
-
-func_102096F0::func_102096F0(const func_102096F0 &Other) : UExporter(Other) {
-}
+class __declspec(dllimport) UExporter { public: virtual void v0(); char pad[0x3C]; UExporter(const UExporter&); ~UExporter(); };
+class Sub : public UExporter { public: Sub(const Sub& o); };
+Sub::Sub(const Sub& o) : UExporter(o) {}

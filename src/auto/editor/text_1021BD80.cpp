@@ -1,9 +1,17 @@
-/* 1 function from 0x1021BD80 to 0x1021BDF4, found by Ghidra. */
 #include "common.h"
-#include "native_destruction.h"
-
-void *Native_102BD320_1021BD80::func_1021BD80(unsigned flags) {
-    this->Native_102BD320_1021BD80::~Native_102BD320_1021BD80();
-    if (flags & 1) UObject::operator delete(this, 476);
-    return this;
-}
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+    static void operator delete(void* p, unsigned int sz);
+};
+class __declspec(dllimport) UCommandlet : public UObject {
+public:
+    virtual ~UCommandlet();
+};
+class Sub : public UCommandlet {
+public:
+    char pad[472];
+    virtual ~Sub() { ConditionalDestroy(); }
+};
+void force_it(Sub* p) { Sub s; delete p; }

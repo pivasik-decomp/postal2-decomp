@@ -1,22 +1,5 @@
-#include "common.h"
-
-class UClass;
-class ULevel;
-class FName { public: u32 Index; };
-class FFeedbackContext;
-class UObject;
-class UClass {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-class UFactory {
-public:
-    __declspec(dllimport) static UObject * __cdecl StaticImportObject(
-        ULevel *Level, UClass *Class, UClass *Class2, FName Name,
-        unsigned long Flags, const wchar_t *Filename, UClass *a7, UObject *Outer,
-        int a9, FFeedbackContext *Warn);
-};
-UObject *__cdecl func_1021DDE0(ULevel *Level, UClass *a2, FName a3, unsigned long a4,
-    const wchar_t *a5, UClass *a6, UObject *a7, int a8, FFeedbackContext *a9) {
-    return UFactory::StaticImportObject(Level, UClass::StaticClass(), a2, a3, a4, a5, a6, a7, a8, a9);
+extern "C" __declspec(dllimport) void* __cdecl static_cls();
+extern "C" __declspec(dllimport) void* __cdecl target_fn(int a, void* c, int b, int d, int e, int f, int g, int h, int i, int j);
+extern "C" void* __cdecl my_fn(int a, int b, int d, int e, int f, int g, int h, int i, int j) {
+    return target_fn(a, static_cls(), b, d, e, f, g, h, i, j);
 }

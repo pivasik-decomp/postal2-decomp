@@ -1,16 +1,13 @@
-/* 1 function from 0x102300D0 to 0x10230118, found by Ghidra. */
 #include "common.h"
 
-class FArray {
+class __declspec(dllimport) FArray {
 public:
-    __declspec(dllimport) FArray(void);
-    __declspec(dllimport) ~FArray(void);
+    FArray();
+    ~FArray();
+    char pad[0x0C];
 };
-
-class func_102300D0 : public FArray {
+class Sub : public FArray {
 public:
-    func_102300D0(void);
+    Sub();
 };
-
-func_102300D0::func_102300D0(void) {
-}
+Sub::Sub() {}

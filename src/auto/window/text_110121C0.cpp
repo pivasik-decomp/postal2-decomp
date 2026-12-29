@@ -1,2 +1,10 @@
-/* 1 function from 0x110121C0 to 0x11012217, found by Ghidra. */
-#include "common.h"
+class FString {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) ~FString();
+};
+struct Base { char b[0x3c]; ~Base(); };
+struct Sub : Base { FString a; ~Sub() {} };
+void force(Sub* p) { p->~Sub(); }

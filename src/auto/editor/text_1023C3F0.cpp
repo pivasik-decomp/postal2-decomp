@@ -1,2 +1,18 @@
-/* 1 function from 0x1023C3F0 to 0x1023C43D, found by Ghidra. */
 #include "common.h"
+
+class __declspec(dllimport) FArray {
+public:
+    FArray();
+    ~FArray();
+    char pad[0x0C];
+};
+class TArray : public FArray {
+public:
+    TArray() {}
+};
+class Sub {
+public:
+    TArray a0;
+    Sub();
+};
+Sub::Sub() {}

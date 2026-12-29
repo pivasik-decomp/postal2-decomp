@@ -1,14 +1,15 @@
-#include "common.h"
-#include "transfer_property.h"
-
-class UPalette : public UObject {
-public:
-    __declspec(dllimport) virtual ~UPalette();
+typedef unsigned int size_t;
+struct __declspec(dllimport) TBase {
+    TBase();
+    ~TBase();
+    static void operator delete(void* p, size_t sz);
 };
-void* __fastcall func_1023DA50(UPalette* self, void* edx, unsigned int flags) {
-    self->UPalette::~UPalette();
-    if (flags & 1) {
-        UObject::operator delete(self, 0x34);
-    }
-    return self;
+struct TSub : TBase {
+    char pad[52];
+    __declspec(noinline) TSub* dtor_scalar(unsigned int flags);
+};
+TSub* TSub::dtor_scalar(unsigned int flags) {
+    this->TBase::~TBase();
+    if (flags & 1) TBase::operator delete(this, 52);
+    return this;
 }

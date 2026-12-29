@@ -1,10 +1,8 @@
-/* 1 function from 0x10211F20 to 0x10211F3B, found by Ghidra. */
-#include "common.h"
-
-__declspec(dllimport) void __cdecl appFailAssert(const char *Expr, const char *File, int Line);
-extern const char D_102B9E00[];
-extern const char D_102B9E34[];
-
-void __stdcall func_10211F20(int, int, int, int) {
-    appFailAssert(D_102B9E34, D_102B9E00, 0x128);
+__declspec(dllimport) void appFailAssert(const char* Expr, const char* File, int Line);
+extern "C" {
+    extern const char s_expr[];
+    extern const char s_file[];
+}
+extern "C" void __stdcall func_10211F20(int a0, int a1, int a2, int a3) {
+    appFailAssert(s_expr, s_file, 0x128);
 }

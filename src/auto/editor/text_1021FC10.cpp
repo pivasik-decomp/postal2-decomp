@@ -1,16 +1,16 @@
-/* 1 function from 0x1021FC10 to 0x1021FC58, found by Ghidra. */
 #include "common.h"
 
-class FString {
+class __declspec(dllimport) FString {
 public:
-    __declspec(dllimport) FString(void);
-    __declspec(dllimport) ~FString(void);
+    FString();
+    ~FString();
+    char pad[0x0C];
 };
 
-class func_1021FC10 : public FString {
+class Sub {
 public:
-    func_1021FC10(void);
+    FString m0;
+    Sub();
 };
 
-func_1021FC10::func_1021FC10(void) {
-}
+Sub::Sub() {}

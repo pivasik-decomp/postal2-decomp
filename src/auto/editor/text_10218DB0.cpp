@@ -1,9 +1,17 @@
-/* 1 function from 0x10218DB0 to 0x10218E24, found by Ghidra. */
 #include "common.h"
-#include "native_destruction.h"
-
-void *Native_102BC784_10218DB0::func_10218DB0(unsigned flags) {
-    this->Native_102BC784_10218DB0::~Native_102BC784_10218DB0();
-    if (flags & 1) UObject::operator delete(this, 476);
-    return this;
-}
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+    static void operator delete(void* p, unsigned int sz);
+};
+class __declspec(dllimport) UCommandlet : public UObject {
+public:
+    virtual ~UCommandlet();
+};
+class Sub : public UCommandlet {
+public:
+    char pad[472];
+    virtual ~Sub() { ConditionalDestroy(); }
+};
+void force_it(Sub* p) { Sub s; delete p; }

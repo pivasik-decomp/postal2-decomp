@@ -1,27 +1,29 @@
-/* 1 function from 0x1024DA70 to 0x1024DAF6, found by Ghidra. */
 #include "common.h"
 
-class FArray {
+void* operator new(unsigned int, void* p) { return p; }
+
+class __declspec(dllimport) FArray {
 public:
     void* Data;
-    int ArrayNum, ArrayMax;
-    __declspec(dllimport) void Empty(int ElementSize, int Slack);
-    __declspec(dllimport) int Add(int Count, int ElementSize);
+    int ArrayNum;
+    int ArrayMax;
+    void Empty(int ElementSize, int Slack = 0);
+    int Add(int Count, int ElementSize);
 };
-struct Element12 { unsigned int a,b,c; };
 
-FArray* __fastcall func_1024DA70(FArray* self, void*, const FArray* other)
-{
-    if (self != other)
-    {
-        self->Empty(sizeof(Element12), other->ArrayNum);
-        for (int i = 0; i < other->ArrayNum; ++i)
-        {
-            int idx = self->Add(1, sizeof(Element12));
-            Element12* dest = static_cast<Element12*>(self->Data) + idx;
-            if (dest)
-                *dest = static_cast<const Element12*>(other->Data)[i];
+struct Elem { int a, b, c; };
+
+template<class T> class TArr : public FArray {
+public:
+    TArr& operator=(const TArr& Other) {
+        if (this != &Other) {
+            Empty(sizeof(T), Other.ArrayNum);
+            for (int i = 0; i < Other.ArrayNum; i++) {
+                new (&((T*)Data)[Add(1, sizeof(T))]) T(((const T*)Other.Data)[i]);
+            }
         }
+        return *this;
     }
-    return self;
-}
+};
+
+void force_it(TArr<Elem>* a, const TArr<Elem>* b) { *a = *b; }

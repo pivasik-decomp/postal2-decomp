@@ -1,13 +1,13 @@
-/* 1 function from 0x11028860 to 0x1102888A, found by Ghidra. */
-#include "common.h"
-
-extern "C" void* __fastcall _D_11002554(void* self, void* edx, const void* other);
-extern int D_1104B900;
-extern int D_1104BBA8;
-void* __fastcall func_11028860(void* self, void* edx, const void* other) {
-  _D_11002554(self, edx, other);
-  *(void**)self = &D_1104B900;
-  *(int*)((char*)self + 0x3c) = *(int*)((char*)other + 0x3c);
-  *(void**)self = &D_1104BBA8;
-  return self;
+extern "C" void* gVtbl1;
+extern "C" void* gVtbl2;
+struct TBase { TBase(const TBase& o); };
+struct TSub : TBase {
+    char pad[0x3c];
+    int f1;
+    TSub(const TSub& o);
+};
+TSub::TSub(const TSub& o) : TBase(o) {
+    *(void**)this = &gVtbl1;
+    f1 = o.f1;
+    *(void**)this = &gVtbl2;
 }

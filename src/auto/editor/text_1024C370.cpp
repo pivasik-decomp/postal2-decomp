@@ -1,11 +1,34 @@
-/* 1 function from 0x1024C370 to 0x1024C3CE, found by Ghidra. */
-#include "common.h"
 
-class UClass; class UPackage; class UStruct{public:__declspec(dllimport) int IsChildOf(const UStruct*) const;}; class FOutputDevice{};class FOutputDeviceError:public FOutputDevice{}; extern __declspec(dllimport) FOutputDeviceError* GError;
-enum EName{NAME_None=0}; class FName {public:int Index;__declspec(dllimport) FName();__declspec(dllimport) FName(EName);__declspec(dllimport) int operator==(const FName&) const;};
-class UObject{public:__declspec(dllimport) static UClass* StaticClass();__declspec(dllimport) static UPackage* GetTransientPackage();__declspec(dllimport) static UObject* StaticConstructObject(UClass*,UObject*,FName,unsigned long,UObject*,FOutputDevice*,int);};
-class UClass:public UStruct{};class UPackage:public UObject{};
-__declspec(dllimport) void appFailAssert(const char*,const char*,int);
-class UFactory{public:__declspec(dllimport) static UClass* StaticClass();};
-extern const char D_102BDAD0[],D_102BDFA0[];
-UObject* func_1024C370(UClass* kind,UObject* owner,FName name,unsigned long flags){if(!kind->IsChildOf(UFactory::StaticClass()))appFailAssert(D_102BDFA0,D_102BDAD0,0x20e);if(owner==(UObject*)-1)owner=UObject::GetTransientPackage();return UObject::StaticConstructObject(kind,owner,name,flags,0,GError,0);}
+class FOutputDevice {};
+class FOutputDeviceError : public FOutputDevice {};
+__declspec(dllimport) extern FOutputDeviceError* GError;
+class FName {
+public:
+    int Index;
+    FName(int i) : Index(i) {}
+};
+class UStruct {
+public:
+    __declspec(dllimport) int IsChildOf(const UStruct* SomeBase) const;
+};
+class UClass : public UStruct {};
+class UPackage;
+class UObject {
+public:
+    __declspec(dllimport) static UPackage* __cdecl GetTransientPackage();
+    __declspec(dllimport) static UObject* __cdecl StaticConstructObject(UClass*, UObject*, FName, unsigned long, UObject*, FOutputDevice*, int);
+};
+class UFactory : public UObject {
+public:
+    __declspec(dllimport) static UClass* __cdecl StaticClass();
+};
+__declspec(dllimport) void __cdecl appFailAssert(const char*, const char*, int);
+extern "C" const char D_102BDAD0[];
+extern "C" const char D_102BDFA0[];
+extern "C" UObject* __cdecl func_1024C370(UClass* Class, UObject* Outer, FName Name, unsigned long SetFlags) {
+    if (!Class->IsChildOf(UFactory::StaticClass()))
+        appFailAssert(D_102BDFA0, D_102BDAD0, 0x20e);
+    if (Outer == (UObject*)-1)
+        Outer = (UObject*)UObject::GetTransientPackage();
+    return UObject::StaticConstructObject(Class, Outer, Name, SetFlags, 0, GError, 0);
+}

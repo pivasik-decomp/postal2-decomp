@@ -1,12 +1,6 @@
-/* 1 function from 0x1028E660 to 0x1028E672, found by Ghidra. */
-#include "common.h"
-
-class C_1028E660 {
-public:
-    char *Data;
-    char *func_1028E660(int idx);
+struct Elem { char d[20]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-char *C_1028E660::func_1028E660(int idx) {
-    return Data + idx * 0x14;
-}
+Elem& FArray::At(int i) { return Data[i]; }

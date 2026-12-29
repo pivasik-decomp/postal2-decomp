@@ -1,24 +1,31 @@
-/* 1 function from 0x1024E510 to 0x1024E56A, found by Ghidra. */
 #include "common.h"
-
-class FArray { public: void* Data; int ArrayNum,ArrayMax;
-    __declspec(dllimport) int Add(int Count,int ElementSize);
-    __declspec(dllimport) void Empty(int ElementSize,int Slack);
-};
-struct TransArray : FArray { void* Owner; };
-typedef void (*Callback)();
 class FTransactionBase {
 public:
-    virtual void Slot0()=0;
-    virtual void SaveArray(void* Owner,FArray* Array,int Index,int Count,int Oper,int ElementSize,Callback Serialize,Callback Destroy)=0;
+    virtual void v0() {}
+    virtual void SaveArray(void* Owner, class FArray* Array, int Index, int Count, int Oper, int ElementSize, void (*Serializer)(void*, void*), void (*Destructor)(void*));
 };
 extern __declspec(dllimport) FTransactionBase* GUndo;
-extern "C" void D_102036D4();
-extern "C" void D_10201CCB();
-struct Element { unsigned int v0; unsigned int v1; unsigned int v2; };
-int __fastcall func_1024E510(TransArray* self,void*,const Element* value) {
-    int idx=self->Add(1,12);
-    if(GUndo) GUndo->SaveArray(self->Owner,self,idx,1,1,12,&D_102036D4,&D_10201CCB);
-    static_cast<Element*>(self->Data)[idx]=*value;
-    return idx;
-}
+class __declspec(dllimport) FArray {
+public:
+    void* Data; int ArrayNum; int ArrayMax;
+    int Add(int Count, int ElementSize);
+};
+struct Elem { char pad[12]; };
+void ser_elem(void*, void*);
+void dtor_elem(void*);
+template<class T> class TTransArr : public FArray {
+public:
+    void* Owner;
+    int Add(int n = 1) {
+        int Index = FArray::Add(n, sizeof(T));
+        if (GUndo)
+            GUndo->SaveArray(Owner, this, Index, n, 1, sizeof(T), ser_elem, dtor_elem);
+        return Index;
+    }
+    int AddItem(const T& Item) {
+        int i = Add(1);
+        ((T*)Data)[i] = Item;
+        return i;
+    }
+};
+void force_it(TTransArr<Elem>* self, const Elem& Item) { self->AddItem(Item); }

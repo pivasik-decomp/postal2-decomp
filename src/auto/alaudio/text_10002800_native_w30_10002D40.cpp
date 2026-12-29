@@ -1,2 +1,57 @@
-#include "common.h"
-class AActor;class USound;class APlayerController;class ASubtitleManager{public:__declspec(dllimport) void InsertSound(AActor*,USound*);};class APlayerController{public:virtual void unused_slot_0();virtual void unused_slot_1();virtual void unused_slot_2();virtual void unused_slot_3();virtual void unused_slot_4();virtual void unused_slot_5();virtual void unused_slot_6();virtual void unused_slot_7();virtual void unused_slot_8();virtual void unused_slot_9();virtual void unused_slot_10();virtual void unused_slot_11();virtual void unused_slot_12();virtual void unused_slot_13();virtual void unused_slot_14();virtual void unused_slot_15();virtual void unused_slot_16();virtual void unused_slot_17();virtual void unused_slot_18();virtual void unused_slot_19();virtual void unused_slot_20();virtual void unused_slot_21();virtual void unused_slot_22();virtual void unused_slot_23();virtual void unused_slot_24();virtual void unused_slot_25();virtual void unused_slot_26();virtual void unused_slot_27();virtual void unused_slot_28();virtual void unused_slot_29();virtual void unused_slot_30();virtual void unused_slot_31();virtual void unused_slot_32();virtual void unused_slot_33();virtual void unused_slot_34();virtual void unused_slot_35();virtual void unused_slot_36();virtual void unused_slot_37();virtual void unused_slot_38();virtual void unused_slot_39();virtual void unused_slot_40();virtual void unused_slot_41();virtual void unused_slot_42();virtual void unused_slot_43();virtual void unused_slot_44();virtual void unused_slot_45();virtual void unused_slot_46();virtual void unused_slot_47();virtual void unused_slot_48();virtual void unused_slot_49();virtual void unused_slot_50();virtual void unused_slot_51();virtual void unused_slot_52();virtual void unused_slot_53();virtual void unused_slot_54();virtual void unused_slot_55();virtual void unused_slot_56();virtual void unused_slot_57();virtual void unused_slot_58();virtual void unused_slot_59();virtual void unused_slot_60();virtual void unused_slot_61();virtual void unused_slot_62();virtual void unused_slot_63();virtual void unused_slot_64();virtual void unused_slot_65();virtual void unused_slot_66();virtual void unused_slot_67();virtual void unused_slot_68();virtual void unused_slot_69();virtual void unused_slot_70();virtual void unused_slot_71();virtual void unused_slot_72();virtual void unused_slot_73();virtual void unused_slot_74();virtual void unused_slot_75();virtual void unused_slot_76();virtual void unused_slot_77();virtual void unused_slot_78();virtual void unused_slot_79();virtual void unused_slot_80();virtual void unused_slot_81();virtual void unused_slot_82();virtual void unused_slot_83();virtual void unused_slot_84();virtual void unused_slot_85();virtual void unused_slot_86();virtual void unused_slot_87();virtual void unused_slot_88();virtual void unused_slot_89();virtual void unused_slot_90();virtual void unused_slot_91();virtual int PredicateSlot92();char pad[0x660];ASubtitleManager* subtitles;};struct World{char pad[0x2c];void** Data;int Num;};class AActor{public:char pad[0x84];World* world;};APlayerController* func_10002270(void*);struct AudioUI{void func_10002D40(AActor*,USound*);};void AudioUI::func_10002D40(AActor* actor,USound* sound){World* w=0;APlayerController* player=0;if(actor)w=actor->world;if(sound&&w){for(int i=0;i<w->Num;++i){void* item=w->Data[i];if(item)player=func_10002270(item);if(player&&player->PredicateSlot92()&&player->subtitles)player->subtitles->InsertSound(actor,sound);}}}
+class ASubtitleManager {
+public:
+    __declspec(dllimport) void InsertSound(class AActor* Actor, class USound* Sound);
+};
+class APlayerController {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+    virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+    virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+    virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+    virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+    virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+    virtual void v90(); virtual void v91();
+    virtual int IsLocalPlayer();
+    char pad[0x660];
+    ASubtitleManager* SubMgr;
+};
+struct ULevel {
+    char pad[0x2c];
+    void** Actors;
+    int NumActors;
+};
+class AActor {
+public:
+    char pad[0x84];
+    ULevel* Level;
+};
+class USound {};
+extern "C" APlayerController* __cdecl CastPC(void* p);
+struct UALAudioSubsystem {
+    void CallSubtitle(AActor* Actor, USound* Sound);
+};
+void UALAudioSubsystem::CallSubtitle(AActor* Actor, USound* Sound) {
+    ULevel* Level = 0;
+    APlayerController* PC = 0;
+    if (Actor) Level = Actor->Level;
+    if (Sound && Level) {
+        for (int i = 0; i < Level->NumActors; i++) {
+            if (Level->Actors[i])
+                PC = CastPC(Level->Actors[i]);
+            if (PC && PC->IsLocalPlayer() && PC->SubMgr)
+                PC->SubMgr->InsertSound(Actor, Sound);
+        }
+    }
+}

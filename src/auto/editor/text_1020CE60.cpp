@@ -1,19 +1,17 @@
-/* 1 function from 0x1020CE60 to 0x1020CE89, found by Ghidra. */
-#include "common.h"
-
 class UClass;
-class FName { public: u32 Index; };
-class FOutputDevice {};
-class FOutputDeviceError : public FOutputDevice {};
+class FName { public: int idx; };
+class FOutputDevice;
+class FOutputDeviceError;
+__declspec(dllimport) extern FOutputDeviceError* GError;
 class UObject {
 public:
-    __declspec(dllimport) static UObject * __cdecl StaticAllocateObject(
-        UClass *Class, UObject *InOuter, FName Name, unsigned long Flags,
-        UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, int);
+    __declspec(dllimport) static UObject* __cdecl StaticAllocateObject(
+        UClass*, UObject*, FName, unsigned long, UObject*, FOutputDevice*, UObject*, int);
 };
-__declspec(dllimport) extern FOutputDeviceError *GError;
-extern UClass D_1033A888;
-
-UObject *func_1020CE60(u32 Size, UObject *InOuter, FName Name, unsigned long Flags) {
-    return UObject::StaticAllocateObject(&D_1033A888, InOuter, Name, Flags, NULL, GError, NULL, 0);
+extern "C" {
+    extern UClass D_1033A888;
+    UObject* __cdecl func_1020CE60(int, UObject* Outer, FName Name, unsigned long Flags) {
+        return UObject::StaticAllocateObject(
+            &D_1033A888, Outer, Name, Flags, 0, (FOutputDevice*)GError, 0, 0);
+    }
 }

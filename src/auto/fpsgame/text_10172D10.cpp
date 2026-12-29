@@ -1,2 +1,22 @@
-/* 1 function from 0x10172D10 to 0x10172D67, found by Ghidra. */
 #include "common.h"
+
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    UObject();
+    char pad[0x24];
+};
+class __declspec(dllimport) FStringNoInit {
+public:
+    FStringNoInit();
+    ~FStringNoInit();
+    char pad[0x0C];
+};
+
+class Sub : public UObject {
+public:
+    FStringNoInit m0;
+    Sub();
+};
+
+Sub::Sub() {}

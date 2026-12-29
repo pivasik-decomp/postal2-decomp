@@ -1,2 +1,5 @@
-/* 1 function from 0x10265650 to 0x10265692, found by Ghidra. */
 #include "common.h"
+template<class T> class TArray;
+template<> class TArray<unsigned char> { public: __declspec(dllimport) ~TArray(); };
+struct S : TArray<unsigned char> { ~S() {} };
+void force_it() { S s; }

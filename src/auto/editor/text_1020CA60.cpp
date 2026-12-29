@@ -1,23 +1,15 @@
-/* 1 function from 0x1020CA60 to 0x1020CABB, found by Ghidra. */
 #include "common.h"
-extern int D_1030A120;
-
-class UObject {
+class __declspec(dllimport) UObject {
 public:
-    virtual void Dummy(void) {}
-    __declspec(dllimport) int __thiscall ConditionalDestroy(void);
+    virtual ~UObject();
+    int ConditionalDestroy();
 };
-
-class UFactory : public UObject {
+class __declspec(dllimport) UFactory : public UObject {
 public:
-    __declspec(dllimport) virtual ~UFactory(void);
+    virtual ~UFactory();
 };
-
-class func_1020CA60 : public UFactory {
+class Sub : public UFactory {
 public:
-    ~func_1020CA60(void);
+    virtual ~Sub() { ConditionalDestroy(); }
 };
-
-func_1020CA60::~func_1020CA60(void) {
-    ConditionalDestroy();
-}
+void force_it() { Sub s; }

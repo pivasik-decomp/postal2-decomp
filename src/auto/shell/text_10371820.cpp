@@ -1,6 +1,13 @@
-/* 1 function from 0x10371820 to 0x10371857, found by Ghidra. */
 #include "common.h"
 
-class UMatSubAction{public:__declspec(dllimport) UMatSubAction& operator=(const UMatSubAction&);};
-struct P8{u32 a[2];};struct P16{u32 a[4];};
-char* __fastcall func_10371820(char* dst,void*,const char* src){*(UMatSubAction*)dst=*(const UMatSubAction*)src;*(u32*)(dst+80)=*(const u32*)(src+80);*(u32*)(dst+84)=*(const u32*)(src+84);*(u32*)(dst+88)=*(const u32*)(src+88);*(u32*)(dst+92)=*(const u32*)(src+92);*(u32*)(dst+96)=*(const u32*)(src+96);return dst;}
+extern "C" __declspec(dllimport) void f39_iat_0(void);
+
+extern "C" void * __fastcall func_10371820(void *self, int _edx, const void *other) {
+    ((void (__fastcall *)(void *, int, const void *))f39_iat_0)(self, _edx, other);
+    *(int *)((char *)self + 0x50) = *(const int *)((const char *)other + 0x50);
+    *(int *)((char *)self + 0x54) = *(const int *)((const char *)other + 0x54);
+    *(int *)((char *)self + 0x58) = *(const int *)((const char *)other + 0x58);
+    *(int *)((char *)self + 0x5c) = *(const int *)((const char *)other + 0x5c);
+    *(int *)((char *)self + 0x60) = *(const int *)((const char *)other + 0x60);
+    return self;
+}

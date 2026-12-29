@@ -1,16 +1,13 @@
-/* 1 function from 0x1028E2F0 to 0x1028E338, found by Ghidra. */
 #include "common.h"
 
-class FArray {
+class __declspec(dllimport) FArray {
 public:
-    __declspec(dllimport) FArray(void);
-    __declspec(dllimport) ~FArray(void);
+    FArray();
+    ~FArray();
+    char pad[0x0C];
 };
-
-class C_1028E2F0 : public FArray {
+class Sub : public FArray {
 public:
-    C_1028E2F0(void);
+    Sub();
 };
-
-C_1028E2F0::C_1028E2F0(void) {
-}
+Sub::Sub() {}

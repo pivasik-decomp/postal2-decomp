@@ -1,7 +1,11 @@
-/* 1 function from 0x11009EE0 to 0x11009F0E, found by Ghidra. */
-#include "common.h"
-
-extern __declspec(dllimport) int GUnicodeOS;
-extern "C" int (__stdcall *_imp__SendMessageW)(int,int,int,int);
-extern "C" int (__stdcall *_imp__SendMessageA)(int,int,int,int);
-struct Window {int VTable,HWND;}; struct Command{char pad[0xc];u16 id;char pad2[6];Window* owner;char pad3[0x68];int item;};void __fastcall func_11009EE0(Command* self,void*) {if(GUnicodeOS)_imp__SendMessageW(self->owner->HWND,0x111,32797,self->item); else _imp__SendMessageA(self->owner->HWND,0x111,32797,self->item);}
+__declspec(dllimport) extern int GUnicodeOS;
+extern "C" {
+    __declspec(dllimport) int __stdcall SendMessageW(void* hWnd, unsigned int Msg, unsigned int wParam, int lParam);
+    __declspec(dllimport) int __stdcall SendMessageA(void* hWnd, unsigned int Msg, unsigned int wParam, int lParam);
+}
+struct Owner { int pad; void* hWnd; };
+struct WControl { char pad[0x14]; Owner* owner; char pad2[0x80-0x18]; int val; };
+extern "C" int __fastcall func_11009EE0(WControl* self) {
+    return GUnicodeOS ? SendMessageW(self->owner->hWnd, 0x111, 0x801d, self->val)
+                      : SendMessageA(self->owner->hWnd, 0x111, 0x801d, self->val);
+}

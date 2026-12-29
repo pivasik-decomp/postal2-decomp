@@ -1,11 +1,6 @@
-/* 1 function from 0x1026F4F0 to 0x1026F4FF, found by Ghidra. */
-#include "common.h"
-
-struct S_func_1026F4F0_this {
-    int *data;
-    int *func_1026F4F0(int i);
+struct Elem { char d[4]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-int *S_func_1026F4F0_this::func_1026F4F0(int i) {
-    return data + i;
-}
+Elem& FArray::At(int i) { return Data[i]; }

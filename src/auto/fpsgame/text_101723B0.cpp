@@ -1,2 +1,30 @@
-/* 1 function from 0x101723B0 to 0x10172549, found by Ghidra. */
-#include "common.h"
+struct __declspec(dllimport) APlayerController {
+    char pad[0x670 - 4];
+    APlayerController(const APlayerController&);
+    virtual ~APlayerController();
+};
+struct __declspec(dllimport) FStringNoInit0 { char pad[12]; FStringNoInit0(const FStringNoInit0&); ~FStringNoInit0(); };
+struct __declspec(dllimport) FStringNoInit1 { char pad[12]; FStringNoInit1(const FStringNoInit1&); ~FStringNoInit1(); };
+struct __declspec(dllimport) FStringNoInit2 { char pad[12]; FStringNoInit2(const FStringNoInit2&); ~FStringNoInit2(); };
+struct __declspec(dllimport) FStringNoInit3 { char pad[12]; FStringNoInit3(const FStringNoInit3&); ~FStringNoInit3(); };
+struct __declspec(dllimport) FStringNoInit4 { char pad[12]; FStringNoInit4(const FStringNoInit4&); ~FStringNoInit4(); };
+struct __declspec(dllimport) FStringNoInit5 { char pad[12]; FStringNoInit5(const FStringNoInit5&); ~FStringNoInit5(); };
+struct __declspec(dllimport) FStringNoInit6 { char pad[12]; FStringNoInit6(const FStringNoInit6&); ~FStringNoInit6(); };
+struct __declspec(dllimport) FStringNoInit7 { char pad[12]; FStringNoInit7(const FStringNoInit7&); ~FStringNoInit7(); };
+struct __declspec(dllimport) FStringNoInitA0 { char pad[12]; FStringNoInitA0(const FStringNoInitA0&); ~FStringNoInitA0(); };
+struct __declspec(dllimport) FStringNoInitA1 { char pad[12]; FStringNoInitA1(const FStringNoInitA1&); ~FStringNoInitA1(); };
+struct __declspec(dllexport) AFPSPlayer : public APlayerController {
+    unsigned int b0 : 1;
+    FStringNoInit0 s0;
+    FStringNoInit1 s1;
+    FStringNoInit2 s2;
+    FStringNoInit3 s3;
+    FStringNoInit4 s4;
+    FStringNoInit5 s5;
+    FStringNoInit6 s6;
+    FStringNoInit7 s7;
+    FStringNoInitA0 a0[8];
+    FStringNoInitA1 a1[8];
+    int i0, i1, i2, i3;
+    virtual ~AFPSPlayer();
+};

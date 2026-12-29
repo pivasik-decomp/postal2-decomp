@@ -1,15 +1,9 @@
-#include "common.h"
-
 __declspec(dllimport) extern int GUnicodeOS;
-extern "C" __declspec(dllimport) int __stdcall SendMessageW(void *hwnd, unsigned msg, int w, int l);
-extern "C" __declspec(dllimport) int __stdcall SendMessageA(void *hwnd, unsigned msg, int w, int l);
-
-struct C {
-    int pad0;
-    void *hwnd;
-    int func_11006F60(int arg);
-};
-int C::func_11006F60(int arg) {
-    if (GUnicodeOS) return SendMessageW(hwnd, 0x199, arg, 0);
-    return SendMessageA(hwnd, 0x199, arg, 0);
+extern "C" {
+    __declspec(dllimport) int __stdcall SendMessageW(void* hWnd, unsigned int Msg, unsigned int wParam, int lParam);
+    __declspec(dllimport) int __stdcall SendMessageA(void* hWnd, unsigned int Msg, unsigned int wParam, int lParam);
+}
+struct WControl { char pad[4]; void* hWnd; };
+extern "C" int __fastcall func_11006F60(WControl* self, int _edx, int a0) {
+    return GUnicodeOS ? SendMessageW(self->hWnd, 0x199, a0, 0x0) : SendMessageA(self->hWnd, 0x199, a0, 0x0);
 }

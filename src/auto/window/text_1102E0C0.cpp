@@ -1,6 +1,14 @@
-/* 1 function from 0x1102E0C0 to 0x1102E114, found by Ghidra. */
-#include "common.h"
-
-extern "C" void D_110025A9();
-extern "C" void D_1100168B();
-char* __fastcall func_1102E0C0(char* self,void*,const char* other){*(int*)(self+8)=*(const int*)(other+8);*(int*)(self+12)=*(const int*)(other+12);*(int*)(self+16)=*(const int*)(other+16);*(int*)(self+20)=*(const int*)(other+20);*(int*)(self+24)=*(const int*)(other+24);*(int*)(self+28)=*(const int*)(other+28);*(int*)(self+32)=*(const int*)(other+32);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_1100168B)(self+36,other+36);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_110025A9)(self+48,other+48);return self;}
+struct SubA { int a, b, c; SubA& operator=(const SubA& o); };
+struct SubB { int a, b, c; SubB& operator=(const SubB& o); };
+class FHeaderItem {
+public:
+    int f0, f4;
+    int f8, fc, f10, f14, f18, f1c, f20;
+    SubA sa; SubB sb;
+    FHeaderItem& operator=(const FHeaderItem& o);
+};
+FHeaderItem& FHeaderItem::operator=(const FHeaderItem& o) {
+    f8=o.f8; fc=o.fc; f10=o.f10; f14=o.f14; f18=o.f18; f1c=o.f1c; f20=o.f20;
+    sa=o.sa; sb=o.sb;
+    return *this;
+}

@@ -1,7 +1,14 @@
-/* 1 function from 0x11025330 to 0x11025361, found by Ghidra. */
-#include "common.h"
-
-extern "C" void D_11002856();
-extern int D_1104E63C;
-extern int D_1104E6F4;
-char* __fastcall func_11025330(char* self,void*,const char* other){reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_11002856)(self+0,other+0);*(int*)(self+0)=(int)&D_1104E63C;*(int*)(self+4)=(int)&D_1104E6F4;*(int*)(self+60)=*(const int*)(other+60);*(int*)(self+64)=*(const int*)(other+64);return self;}
+extern "C" void* D_1104E63C;
+extern "C" void* D_1104E6F4;
+class FTreeItem { public: void* v0; void* v1; char pad[0x34]; FTreeItem(const FTreeItem& o); };
+class FCategoryItem : public FTreeItem {
+public:
+    int f3c, f40;
+    FCategoryItem(const FCategoryItem& o);
+};
+FCategoryItem::FCategoryItem(const FCategoryItem& o) : FTreeItem(o) {
+    v0 = &D_1104E63C;
+    v1 = &D_1104E6F4;
+    f3c = o.f3c;
+    f40 = o.f40;
+}

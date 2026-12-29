@@ -1,21 +1,12 @@
-/* 1 function from 0x1100F960 to 0x1100F988, found by Ghidra. */
-#include "common.h"
-
-class UClass {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
+class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
+    __declspec(dllimport) int IsA(UClass*) const;
 };
-
-class UArrayProperty {
+class UArrayProperty : public UObject {
 public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+    __declspec(dllimport) static UClass* __cdecl StaticClass();
 };
-
-UClass *func_1100F960(UObject *Src) {
-    return Src && Src->IsA(UArrayProperty::StaticClass()) ? (UClass *)Src : NULL;
+extern "C" UArrayProperty* __cdecl func_1100F960(UObject* obj) {
+    return (obj && obj->IsA(UArrayProperty::StaticClass())) ? (UArrayProperty*)obj : 0;
 }

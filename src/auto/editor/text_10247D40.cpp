@@ -1,18 +1,5 @@
-/* 1 function from 0x10247D40 to 0x10247D5E, found by Ghidra. */
-#include "common.h"
-
-class UClass;
-class UObject {
-public:
-    __declspec(dllimport) static UObject* StaticFindObject(UClass* Class, UObject* InOuter, const wchar_t* Name, int ExactClass);
-};
-class UEnum {
-public:
-    __declspec(dllimport) static UClass* StaticClass();
-};
-
-#pragma optimize("s", on)
-void* func_10247D40(void* Outer, const wchar_t* Name, int ExactClass) {
-    return UObject::StaticFindObject(UEnum::StaticClass(), (UObject*)Outer, Name, ExactClass);
+extern "C" __declspec(dllimport) void* __cdecl static_cls();
+extern "C" __declspec(dllimport) void* __cdecl target_fn(void* c, int a, int b, int d);
+extern "C" void* __cdecl my_fn(int a, int b, int d) {
+    return target_fn(static_cls(), a, b, d);
 }
-#pragma optimize("", on)

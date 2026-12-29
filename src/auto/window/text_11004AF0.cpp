@@ -1,7 +1,12 @@
-/* 1 function from 0x11004AF0 to 0x11004B49, found by Ghidra. */
 #include "common.h"
-#include "recon_window.h"
-
-void Window_1104BBA8::func_11004AF0() {
-    this->Window_1104BBA8::~Window_1104BBA8();
-}
+class Base {
+public:
+    virtual void v0() {}
+    ~Base();
+};
+class Sub : public Base {
+public:
+    void MaybeDestroy();
+    ~Sub() { MaybeDestroy(); }
+};
+void force_it() { Sub s; }

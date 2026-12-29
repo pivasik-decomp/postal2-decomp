@@ -1,12 +1,6 @@
-/* 1 function from 0x1102F960 to 0x1102F972, found by Ghidra. */
-#include "common.h"
-
-class C_1102F960 {
-public:
-    char *Data;
-    char *func_1102F960(int idx);
+struct Elem { char d[40]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-char *C_1102F960::func_1102F960(int idx) {
-    return Data + idx * 0x28;
-}
+Elem& FArray::At(int i) { return Data[i]; }

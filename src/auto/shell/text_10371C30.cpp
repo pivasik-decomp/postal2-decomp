@@ -1,15 +1,11 @@
-inline void* operator new(unsigned int, void* p) { return p; }
 #include "common.h"
 
-class UMatSubAction {
-public:
-    __declspec(dllimport) UMatSubAction();
-};
-extern "C" char D_1037F290;
+extern "C" __declspec(dllimport) void f40_iat_0(void);
+extern "C" char D_1037F290[];
 
-extern "C" void __cdecl func_10371C30(void* p) {
+extern "C" void func_10371C30(void *p) {
     if (p) {
-        new (p) UMatSubAction();
-        *(void**)p = &D_1037F290;
+        ((void (__fastcall *)(void *))f40_iat_0)(p);
+        *(void **)p = D_1037F290;
     }
 }

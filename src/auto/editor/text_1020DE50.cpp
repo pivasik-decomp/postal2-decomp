@@ -1,13 +1,11 @@
-/* 1 function from 0x1020DE50 to 0x1020DE7B, found by Ghidra. */
 #include "common.h"
 
-class UFactory {public: __declspec(dllimport) UFactory& operator=(const UFactory&);};
-void* __fastcall func_1020DE50(void* self,void*,const void* other) {
-    *static_cast<UFactory*>(self)=*static_cast<const UFactory*>(other);
-    char* dst=static_cast<char*>(self);
-    const char* src=static_cast<const char*>(other);
-    *reinterpret_cast<u32*>(dst+104)=*reinterpret_cast<const u32*>(src+104);
-    *reinterpret_cast<u32*>(dst+108)=*reinterpret_cast<const u32*>(src+108);
-    *reinterpret_cast<u32*>(dst+112)=*reinterpret_cast<const u32*>(src+112);
+extern "C" __declspec(dllimport) void f39_iat_0(void);
+
+extern "C" void * __fastcall func_1020DE50(void *self, int _edx, const void *other) {
+    ((void (__fastcall *)(void *, int, const void *))f39_iat_0)(self, _edx, other);
+    *(int *)((char *)self + 0x68) = *(const int *)((const char *)other + 0x68);
+    *(int *)((char *)self + 0x6c) = *(const int *)((const char *)other + 0x6c);
+    *(int *)((char *)self + 0x70) = *(const int *)((const char *)other + 0x70);
     return self;
 }

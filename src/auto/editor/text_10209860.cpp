@@ -1,16 +1,4 @@
-/* 1 function from 0x10209860 to 0x102098BA, found by Ghidra. */
 #include "common.h"
-
-class UFactory {
-public:
-    __declspec(dllimport) UFactory(const UFactory &Other);
-    __declspec(dllimport) virtual ~UFactory(void);
-};
-
-class func_10209860 : public UFactory {
-public:
-    func_10209860(const func_10209860 &Other);
-};
-
-func_10209860::func_10209860(const func_10209860 &Other) : UFactory(Other) {
-}
+class __declspec(dllimport) UFactory { public: virtual void v0(); char pad[0x64]; UFactory(const UFactory&); ~UFactory(); };
+class Sub : public UFactory { public: Sub(const Sub& o); };
+Sub::Sub(const Sub& o) : UFactory(o) {}

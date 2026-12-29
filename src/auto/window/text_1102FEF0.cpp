@@ -1,8 +1,20 @@
-/* 1 function from 0x1102FEF0 to 0x1102FF4E, found by Ghidra. */
-#include "common.h"
 
-class FMalloc { public: virtual void* Malloc(unsigned,const wchar_t*)=0;virtual void* Realloc(void*,unsigned,const wchar_t*)=0;virtual void Free(void*)=0;};
+class __declspec(dllimport) FMalloc {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void*);
+};
 extern __declspec(dllimport) FMalloc* GMalloc;
-class C{public:void D_11002A0E();void D_110022ED(); void* func_1102FEF0(unsigned flags);};
-extern void __stdcall func_1103DA14(C*,unsigned,int,void(C::*)());
-void* C::func_1102FEF0(unsigned flags){if(flags&2){int* base=(int*)this-1;func_1103DA14(this,60,*base,&C::D_11002A0E);if(flags&1)GMalloc->Free(base);return base;}D_110022ED();if(flags&1)GMalloc->Free(this);return this;}
+
+class Base {
+public:
+    ~Base();
+    char pad[0x3c];
+};
+class Sub : public Base {
+public:
+    void operator delete(void* p) { GMalloc->Free(p); }
+    void operator delete[](void* p) { GMalloc->Free(p); }
+};
+void* force_it() { return new Sub[2]; }

@@ -1,9 +1,3 @@
-/* 1 function from 0x10219500 to 0x1021950F, found by Ghidra. */
-#include "common.h"
-
-int func_10219500(int a, int b) {
-    if (a <= b) {
-        b = a;
-    }
-    return b;
+extern "C" int __cdecl my_fn(int a, int b) {
+    return (a <= b) ? a : b;
 }

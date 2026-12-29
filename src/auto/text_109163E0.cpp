@@ -1,7 +1,37 @@
-/* 1 function from 0x109163E0 to 0x10916489, found by Ghidra. */
-#include "common.h"
 
-class FString{public:int v[3];__declspec(dllimport) FString(const wchar_t*);__declspec(dllimport) FString(const FString&);__declspec(dllimport) FString& operator=(const FString&);__declspec(dllimport) int operator==(const FString&)const;__declspec(dllimport) int operator==(const wchar_t*)const;__declspec(dllimport) const wchar_t* operator*()const;};
-#pragma optimize("",off)
-extern "C" unsigned D_10901357(const wchar_t*);struct V{char b[28];void D_1090126C(const V&);};struct Pair{int next;FString key;V value;};struct Map{Pair* data;int num,max;int* hash;int count;V* D_1090134D(const wchar_t*,const V&);V* func_109163E0(const wchar_t*,const V&);};V* Map::func_109163E0(const wchar_t* k,const V& v){if(0){}else{int i=hash[D_10901357(k)&(count-1)];for(;i!=-1;i=data[i].next){Pair* p=data+i;if(p->key==k){data[i].value.D_1090126C(v);return &data[i].value;}}}return D_1090134D(k,v);}
-#pragma optimize("",on)
+class FString {
+public:
+    int Data; int ArrayNum; int ArrayMax;
+    __declspec(dllimport) int operator==(const wchar_t* S) const;
+};
+extern "C" unsigned int __cdecl GetTypeHash_63E0(const wchar_t* S);
+struct Val63E0 {
+    char Pad[28];
+    Val63E0& operator=(const Val63E0& Other);
+};
+struct TPair63E0 {
+    int HashNext;
+    FString Key;
+    Val63E0 Val;
+};
+struct TMap63E0 {
+    TPair63E0* Pairs;
+    int Num;
+    int Max;
+    int* Hash;
+    int HashCount;
+    Val63E0& Add(const wchar_t* InKey, const Val63E0& InValue);
+    Val63E0& Set(const wchar_t* InKey, const Val63E0& InValue);
+};
+Val63E0& TMap63E0::Set(const wchar_t* InKey, const Val63E0& InValue) {
+    if (0) {} else {
+        for (int i = Hash[GetTypeHash_63E0(InKey) & (HashCount - 1)]; i != -1; i = Pairs[i].HashNext) {
+            TPair63E0* Pair = &Pairs[i];
+            if (Pair->Key == InKey) {
+                Pairs[i].Val = InValue;
+                return Pairs[i].Val;
+            }
+        }
+    }
+    return Add(InKey, InValue);
+}

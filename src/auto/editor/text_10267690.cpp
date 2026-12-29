@@ -1,7 +1,8 @@
-/* 1 function from 0x10267690 to 0x102676CB, found by Ghidra. */
-#include "common.h"
-
-class FArray {public:void* Data;int ArrayNum,ArrayMax;__declspec(dllimport) FArray();__declspec(dllimport) void Empty(int,int);__declspec(dllimport) int Add(int,int);};
-__declspec(dllimport) void appFailAssert(const char*,const char*,int);
-extern const char D_102B98E0[],D_102BCEB0[];
-void* __fastcall func_10267690(FArray* self,void*,int index){if(index>=self->ArrayNum)appFailAssert(D_102BCEB0,D_102B98E0,0x1a5);return (char*)self->Data+(self->ArrayNum-index-1)*36;}
+__declspec(dllimport) void appFailAssert(const char* Expr, const char* File, int Line);
+extern "C" { extern const char s_expr[]; extern const char s_file[]; }
+struct E36 { char b[36]; };
+struct FArray { void* Data; int ArrayNum; };
+extern "C" E36* __fastcall func_10267690(FArray* self, int _edx, int c) {
+    if (c >= self->ArrayNum) appFailAssert(s_expr, s_file, 0x1a5);
+    return (E36*)self->Data + (self->ArrayNum - c - 1);
+}

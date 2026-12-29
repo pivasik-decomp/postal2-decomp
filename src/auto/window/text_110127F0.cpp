@@ -1,11 +1,3 @@
-#include "common.h"
-
-struct C {
-    int pad0;
-    int *field4;
-    int field8;
-    int func_110127F0();
-};
-int C::func_110127F0() {
-    return field8 < field4[1];
-}
+struct Arr { void* d; int n; };
+struct Iter { void* x; Arr* a; int i; int Ok() const; };
+int Iter::Ok() const { return i < a->n; }

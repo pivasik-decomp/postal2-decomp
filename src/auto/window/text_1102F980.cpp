@@ -1,12 +1,6 @@
-/* 1 function from 0x1102F980 to 0x1102F98F, found by Ghidra. */
-#include "common.h"
-
-class C_1102F980 {
-public:
-    char *Data;
-    char *func_1102F980(int idx);
+struct Elem { char d[8]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-char *C_1102F980::func_1102F980(int idx) {
-    return Data + idx * 0x8;
-}
+Elem& FArray::At(int i) { return Data[i]; }

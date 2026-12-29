@@ -1,13 +1,6 @@
-#include "common.h"
-
-class FArray {
-public:
-    __declspec(dllimport) void __thiscall Shrink(int Count);
+struct FArray {
+    void* Data; int ArrayNum; int ArrayMax;
+    __declspec(dllimport) void Shrink(int ElementSize);
+    void DoShrink();
 };
-class C_1026ABD0 : public FArray {
-public:
-    void func_1026ABD0();
-};
-void C_1026ABD0::func_1026ABD0() {
-    Shrink(88);
-}
+void FArray::DoShrink() { Shrink(88); }

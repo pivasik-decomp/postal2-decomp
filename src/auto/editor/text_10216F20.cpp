@@ -1,6 +1,3 @@
-/* 1 function from 0x10216F20 to 0x10216F46, found by Ghidra. */
-#include "common.h"
-
-int func_10216F20(unsigned short c) {
-    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+extern "C" int __cdecl func_10216F20(wchar_t c) {
+    return (c >= L'a' && c <= L'z') || (c >= L'A' && c <= L'Z');
 }

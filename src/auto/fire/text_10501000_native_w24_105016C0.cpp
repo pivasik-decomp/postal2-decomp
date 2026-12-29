@@ -1,23 +1,21 @@
-#include "common.h"
-__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
-extern "C" int D_1050E2E0;
-class UTexture { public: __declspec(dllimport) UTexture(const UTexture&); };
-struct Obj : public UTexture {
-    void* vptr;
-    char pad[0xc0];
-    int fc4, fc8, fcc, fd0, fd4;
-    unsigned char fd8, fd9;
+extern "C" void* gVtbl;
+class __declspec(dllimport) UTexture {
+public:
+    UTexture(const UTexture& o);
 };
-extern "C" Obj* __fastcall func_105016C0(Obj* self, void*, const Obj* other) {
-    __assume(self != 0);
-    new (self) UTexture(*other);
-    self->vptr = &D_1050E2E0;
-    self->fc4 = other->fc4;
-    self->fc8 = other->fc8;
-    self->fcc = other->fcc;
-    self->fd0 = other->fd0;
-    self->fd4 = other->fd4;
-    self->fd8 = other->fd8;
-    self->fd9 = other->fd9;
-    return self;
+struct UFractalTexture : UTexture {
+    char pad[0xc4];
+    int f0, f1, f2, f3, f4;
+    unsigned char b0, b1;
+    UFractalTexture(const UFractalTexture& o);
+};
+UFractalTexture::UFractalTexture(const UFractalTexture& o) : UTexture(o) {
+    *(void**)this = &gVtbl;
+    f0 = o.f0;
+    f1 = o.f1;
+    f2 = o.f2;
+    f3 = o.f3;
+    f4 = o.f4;
+    b0 = o.b0;
+    b1 = o.b1;
 }

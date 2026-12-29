@@ -1,5 +1,10 @@
-/* 1 function from 0x1020DE00 to 0x1020DE25, found by Ghidra. */
 #include "common.h"
 
-class UExporter{public:__declspec(dllimport) UExporter& operator=(const UExporter&);};
-char* __fastcall func_1020DE00(char* dst,void*,const char* src){*(UExporter*)dst=*(const UExporter*)src;*(u32*)(dst+64)=*(const u32*)(src+64);*(u32*)(dst+68)=*(const u32*)(src+68);return dst;}
+extern "C" __declspec(dllimport) void f39_iat_0(void);
+
+extern "C" void * __fastcall func_1020DE00(void *self, int _edx, const void *other) {
+    ((void (__fastcall *)(void *, int, const void *))f39_iat_0)(self, _edx, other);
+    *(int *)((char *)self + 0x40) = *(const int *)((const char *)other + 0x40);
+    *(int *)((char *)self + 0x44) = *(const int *)((const char *)other + 0x44);
+    return self;
+}

@@ -1,16 +1,22 @@
-
-extern int D_101E554C;
-struct LegacyGLCaps26 { int* func_101BF230(); };
-int* LegacyGLCaps26::func_101BF230() {
-    char* p=(char*)this;
-    *(int*)(p+0x28320)=1;
-    int* caps=(int*)(p+0x28318);
-    if(D_101E554C) {
-        *caps=3;
-        *(int*)(p+0x2831c)=0xe;
+extern "C" int gFlag;
+struct FRenderCaps {
+    int MaxSimultaneousTerrainLayers;
+    int PixelShaderVersion;
+    int HardwareTL;
+};
+struct UOpenGLRenderDevice {
+    char pad[0x28318];
+    FRenderCaps Caps;
+    FRenderCaps* GetRenderCaps();
+};
+FRenderCaps* UOpenGLRenderDevice::GetRenderCaps() {
+    Caps.HardwareTL = 1;
+    if (gFlag) {
+        Caps.MaxSimultaneousTerrainLayers = 3;
+        Caps.PixelShaderVersion = 14;
     } else {
-        *caps=1;
-        *(int*)(p+0x2831c)=0;
+        Caps.MaxSimultaneousTerrainLayers = 1;
+        Caps.PixelShaderVersion = 0;
     }
-    return caps;
+    return &Caps;
 }

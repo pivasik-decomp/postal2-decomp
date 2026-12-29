@@ -1,29 +1,34 @@
-/* 1 function from 0x10915590 to 0x109155FD, found by Ghidra. */
-#include "common.h"
 
-#pragma optimize("",off)
-class FOutputDevice{public:__declspec(dllimport) void Logf(const wchar_t*,...);};__declspec(dllimport) const wchar_t* LocalizeError(const char*,const wchar_t*,const wchar_t*);extern wchar_t D_10922E74[];extern "C" unsigned long (__stdcall* _imp__SetFilePointer)(void*,long,long*,unsigned long);extern char D_10924368[];struct Archive {
-virtual void slot0();
-virtual void slot1();
-virtual void slot2();
-virtual void slot3();
-virtual void slot4();
-virtual void slot5();
-virtual void slot6();
-virtual void slot7();
-virtual void slot8();
-virtual void slot9();
-virtual void slot10();
-virtual void slot11();
-virtual void slot12();
-virtual void slot13();
-virtual void slot14();
-virtual void slot15();
-virtual void slot16();
-virtual void slot17();
-virtual void slot18();
-virtual void Flush();
-char pad1[0x28];int error;char pad2[0xc];void* handle;FOutputDevice* errorOut;int pos;
-void func_10915590(int);};
-void Archive::func_10915590(int p){Flush();if(_imp__SetFilePointer(handle,p,0,0)==(unsigned long)-1){error=1;errorOut->Logf(LocalizeError(D_10924368,D_10922E74,0));}pos=p;}
-#pragma optimize("",on)
+class __declspec(dllimport) FOutputDevice {
+public:
+    void Logf(const wchar_t* Fmt, ...);
+};
+__declspec(dllimport) const wchar_t* LocalizeError(const char* Key, const wchar_t* Section, const wchar_t* Filename);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* hFile, long lDistanceToMove, long* lpDistanceToMoveHigh, unsigned long dwMoveMethod);
+extern const char StrSeekFailed[];
+extern const wchar_t StrCore[];
+
+class FArchFileWriter {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void Flush();
+    char pad[0x28];
+    int ArIsError;
+    char pad2[0x0c];
+    void* File;
+    FOutputDevice* Error;
+    int Pos;
+    void Seek(int InPos) {
+        Flush();
+        if (SetFilePointer(File, InPos, 0, 0) == 0xffffffff) {
+            ArIsError = 1;
+            Error->Logf(LocalizeError(StrSeekFailed, StrCore, 0));
+        }
+        Pos = InPos;
+    }
+};
+void force_5590(FArchFileWriter* w, int p) { w->Seek(p); }

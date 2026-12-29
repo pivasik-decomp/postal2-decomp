@@ -1,2 +1,25 @@
-/* 1 function from 0x102212D0 to 0x1022132D, found by Ghidra. */
 #include "common.h"
+
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned int, const wchar_t*) = 0;
+    virtual void* Realloc(void*, unsigned int, const wchar_t*) = 0;
+    virtual void Free(void*) = 0;
+};
+extern "C" __declspec(dllimport) FMalloc* GMalloc;
+
+#pragma pack(push, 4)
+class __declspec(dllimport) FString {
+public:
+    ~FString();
+    char data[0x0c];
+};
+struct Sub {
+    FString a;
+};
+void* __fastcall dtor_sub(Sub* p, void*, char flags) {
+    p->~Sub();
+    if (flags & 1) GMalloc->Free(p);
+    return p;
+}
+#pragma pack(pop)

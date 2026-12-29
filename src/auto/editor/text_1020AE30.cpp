@@ -1,16 +1,4 @@
-/* 1 function from 0x1020AE30 to 0x1020AE8A, found by Ghidra. */
 #include "common.h"
-
-class UExporter {
-public:
-    __declspec(dllimport) UExporter(const UExporter &Other);
-    __declspec(dllimport) virtual ~UExporter(void);
-};
-
-class func_1020AE30 : public UExporter {
-public:
-    func_1020AE30(const func_1020AE30 &Other);
-};
-
-func_1020AE30::func_1020AE30(const func_1020AE30 &Other) : UExporter(Other) {
-}
+class __declspec(dllimport) UExporter { public: virtual void v0(); char pad[0x3C]; UExporter(const UExporter&); ~UExporter(); };
+class Sub : public UExporter { public: Sub(const Sub& o); };
+Sub::Sub(const Sub& o) : UExporter(o) {}

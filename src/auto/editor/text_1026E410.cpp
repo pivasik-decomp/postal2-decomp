@@ -1,16 +1,13 @@
-/* 1 function from 0x1026E410 to 0x1026E458, found by Ghidra. */
 #include "common.h"
 
-class FArray {
+class __declspec(dllimport) FArray {
 public:
-    __declspec(dllimport) FArray(void);
-    __declspec(dllimport) ~FArray(void);
+    FArray();
+    ~FArray();
+    char pad[0x0C];
 };
-
-class func_1026E410 : public FArray {
+class Sub : public FArray {
 public:
-    func_1026E410(void);
+    Sub();
 };
-
-func_1026E410::func_1026E410(void) {
-}
+Sub::Sub() {}

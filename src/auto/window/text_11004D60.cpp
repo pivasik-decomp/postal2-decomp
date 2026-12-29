@@ -1,12 +1,6 @@
-/* 1 function from 0x11004D60 to 0x11004D72, found by Ghidra. */
-#include "common.h"
-
-class C_11004D60 {
-public:
-    char *Data;
-    char *func_11004D60(int idx);
+struct Elem { char d[40]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-char *C_11004D60::func_11004D60(int idx) {
-    return Data + idx * 0x28;
-}
+Elem& FArray::At(int i) { return Data[i]; }

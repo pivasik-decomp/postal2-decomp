@@ -1,2 +1,13 @@
-#include "common.h"
-extern int D_1050E6C8;struct C{void func_105019B0(const C&);C* func_10501C10(const C&);};C* C::func_10501C10(const C& src){func_105019B0(src);unsigned char* d=(unsigned char*)this;const unsigned char* s=(const unsigned char*)&src;*(volatile int*)d=(int)&D_1050E6C8;*(int*)(d+0x12fc)=*(const int*)(s+0x12fc);*(int*)(d+0x1300)=*(const int*)(s+0x1300);*(int*)(d+0x1304)=*(const int*)(s+0x1304);return this;}
+extern "C" void* gVtbl;
+struct UWaterTexture { UWaterTexture(const UWaterTexture& o); };
+struct UWetTexture : UWaterTexture {
+    char pad[0x12fc];
+    int f0, f1, f2;
+    UWetTexture(const UWetTexture& o);
+};
+UWetTexture::UWetTexture(const UWetTexture& o) : UWaterTexture(o) {
+    *(void**)this = &gVtbl;
+    f0 = o.f0;
+    f1 = o.f1;
+    f2 = o.f2;
+}

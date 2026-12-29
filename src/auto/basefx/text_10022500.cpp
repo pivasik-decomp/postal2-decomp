@@ -1,17 +1,8 @@
-/* 1 function from 0x10022500 to 0x10022516, found by Ghidra. */
 #include "common.h"
 
-class AEmitter {
-public:
-    __declspec(dllimport) AEmitter &operator=(const AEmitter &);
-};
+extern "C" __declspec(dllimport) void f40_iat_0(void);
 
-class C_10022500 : public AEmitter {
-public:
-    C_10022500 &func_10022500(const C_10022500 &other);
-};
-
-C_10022500 &C_10022500::func_10022500(const C_10022500 &other) {
-    AEmitter::operator=(other);
-    return *this;
+extern "C" void * __fastcall func_10022500(void *self, int _edx, const void *other) {
+    ((void (__fastcall *)(void *, int, const void *))f40_iat_0)(self, _edx, other);
+    return self;
 }

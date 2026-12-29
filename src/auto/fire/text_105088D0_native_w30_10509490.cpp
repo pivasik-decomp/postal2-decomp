@@ -1,2 +1,7 @@
-#include "common.h"
-struct FractalTexture{virtual void m0();virtual void m1();virtual void m2();virtual void m3();virtual void m4();virtual void m5();virtual void m6();virtual void m7();virtual void m8();virtual void m9();virtual void Refresh();void func_10509490();};void FractalTexture::func_10509490(){Refresh();}
+struct UFractalTexture {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void Touch();
+    void PostEditChange();
+};
+void UFractalTexture::PostEditChange() { Touch(); }

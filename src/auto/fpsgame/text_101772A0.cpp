@@ -1,14 +1,20 @@
-/* 1 function from 0x101772A0 to 0x101772D3, found by Ghidra. */
-#include "common.h"
-
-class FName { public: int Index; }; class UFunction;
-class UObject {public:
-    virtual void Slot0()=0; virtual void Slot1()=0; virtual void Slot2()=0; virtual void Slot3()=0;
-    virtual void ProcessEvent(UFunction*,void*,void*)=0;
-    __declspec(dllimport) UFunction* FindFunctionChecked(FName Name,int Global);
+class FName { public: int Index; };
+class UFunction;
+class UObject {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void ProcessEvent(UFunction* Function, void* Parms, void* Result = 0);
+    __declspec(dllimport) UFunction* FindFunctionChecked(FName InName, int Global = 0);
 };
-extern FName D_1019CDE0;
-void __fastcall func_101772A0(UObject* self,void*,float arg) {
-    struct Params { float value; } p={arg};
-    self->ProcessEvent(self->FindFunctionChecked(D_1019CDE0,0),&p,0);
+extern "C" {
+    extern FName g_Name;
+}
+
+extern "C" void __fastcall func_101772A0(UObject* self, int _edx, float a) {
+    struct { float a; } Parms;
+    Parms.a = a;
+    self->ProcessEvent(self->FindFunctionChecked(g_Name, 0), &Parms);
 }

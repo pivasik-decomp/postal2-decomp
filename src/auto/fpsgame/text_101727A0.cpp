@@ -1,11 +1,10 @@
 #include "common.h"
-class AAIScript {
-public:
-    __declspec(dllimport) AAIScript();
-};
-extern char D_1018A7C0;
-void* __fastcall func_101727A0(AAIScript* self) {
-    self->AAIScript::AAIScript();
-    *(void**)self = &D_1018A7C0;
+
+extern "C" __declspec(dllimport) void f40_iat_0(void);
+extern "C" char D_1018A7C0[];
+
+extern "C" void * __fastcall func_101727A0(void *self, int _edx) {
+    ((void (__fastcall *)(void *, int))f40_iat_0)(self, _edx);
+    *(void **)self = D_1018A7C0;
     return self;
 }

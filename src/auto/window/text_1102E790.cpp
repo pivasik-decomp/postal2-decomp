@@ -1,28 +1,23 @@
-/* 1 function from 0x1102E790 to 0x1102E862, found by Ghidra. */
-#include "common.h"
-
-struct P8{u32 a[2];};struct P16{u32 a[4];};
-struct W{void D_110014CE(const W&);W* func_1102E790(const W& other);};
-W* W::func_1102E790(const W& other){D_110014CE(other);
-*(u32*)((char*)this+60)=*(const u32*)((const char*)&other+60);
-*(u32*)((char*)this+68)=*(const u32*)((const char*)&other+68);
-*(u32*)((char*)this+72)=*(const u32*)((const char*)&other+72);
-*(u32*)((char*)this+80)=*(const u32*)((const char*)&other+80);
-*(u32*)((char*)this+84)=*(const u32*)((const char*)&other+84);
-*(u32*)((char*)this+92)=*(const u32*)((const char*)&other+92);
-*(u32*)((char*)this+96)=*(const u32*)((const char*)&other+96);
-*(u32*)((char*)this+104)=*(const u32*)((const char*)&other+104);
-*(u32*)((char*)this+108)=*(const u32*)((const char*)&other+108);
-*(u32*)((char*)this+116)=*(const u32*)((const char*)&other+116);
-*(u32*)((char*)this+120)=*(const u32*)((const char*)&other+120);
-*(u32*)((char*)this+128)=*(const u32*)((const char*)&other+128);
-*(u32*)((char*)this+132)=*(const u32*)((const char*)&other+132);
-*(u32*)((char*)this+140)=*(const u32*)((const char*)&other+140);
-*(u32*)((char*)this+144)=*(const u32*)((const char*)&other+144);
-*(u32*)((char*)this+152)=*(const u32*)((const char*)&other+152);
-*(u32*)((char*)this+156)=*(const u32*)((const char*)&other+156);
-*(u32*)((char*)this+164)=*(const u32*)((const char*)&other+164);
-*(u32*)((char*)this+168)=*(const u32*)((const char*)&other+168);
-*(u32*)((char*)this+176)=*(const u32*)((const char*)&other+176);
-*(u32*)((char*)this+180)=*(const u32*)((const char*)&other+180);
-return this;}
+struct FDelegate { int vtbl, a, b; };
+class WWindow { public: char pad[0x3c]; WWindow& operator=(const WWindow& o); };
+class WComboBox : public WWindow {
+public:
+    int f3c;
+    FDelegate d0, d1, d2, d3, d4, d5, d6, d7, d8, d9;
+    WComboBox& operator=(const WComboBox& o);
+};
+WComboBox& WComboBox::operator=(const WComboBox& o) {
+    WWindow::operator=(o);
+    f3c = o.f3c;
+    d0.a = o.d0.a; d0.b = o.d0.b;
+    d1.a = o.d1.a; d1.b = o.d1.b;
+    d2.a = o.d2.a; d2.b = o.d2.b;
+    d3.a = o.d3.a; d3.b = o.d3.b;
+    d4.a = o.d4.a; d4.b = o.d4.b;
+    d5.a = o.d5.a; d5.b = o.d5.b;
+    d6.a = o.d6.a; d6.b = o.d6.b;
+    d7.a = o.d7.a; d7.b = o.d7.b;
+    d8.a = o.d8.a; d8.b = o.d8.b;
+    d9.a = o.d9.a; d9.b = o.d9.b;
+    return *this;
+}

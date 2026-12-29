@@ -1,2 +1,9 @@
-/* 1 function from 0x10220960 to 0x102209C2, found by Ghidra. */
 #include "common.h"
+class Child { public: virtual ~Child(); };
+class __declspec(dllimport) FArchive { public: virtual ~FArchive(); char pad[0x38]; };
+class Sub : public FArchive {
+public:
+    Child* ch;
+    ~Sub() { delete ch; }
+};
+void force_it() { Sub s; }

@@ -1,2 +1,3 @@
-/* 1 function from 0x10220820 to 0x10220861, found by Ghidra. */
-#include "common.h"
+struct Mem { ~Mem(); };
+struct Sub { Mem m; ~Sub() {} };
+void force(Sub* p) { p->~Sub(); }

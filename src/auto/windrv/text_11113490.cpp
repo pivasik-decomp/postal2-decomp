@@ -1,2 +1,11 @@
-/* 1 function from 0x11113490 to 0x111134EB, found by Ghidra. */
 #include "common.h"
+class WWindow {
+public:
+    __declspec(dllimport) virtual ~WWindow();
+    __declspec(dllimport) void MaybeDestroy();
+};
+class Sub : public WWindow {
+public:
+    ~Sub();
+};
+Sub::~Sub() { MaybeDestroy(); }

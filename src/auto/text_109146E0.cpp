@@ -1,26 +1,52 @@
-/* 1 function from 0x109146E0 to 0x109147FA, found by Ghidra. */
-#include "common.h"
 
-typedef unsigned int size_t;
-class FMalloc { public: virtual void* Malloc(unsigned int,const unsigned short*)=0; virtual void* Realloc(void*,unsigned int,const unsigned short*)=0; virtual void Free(void*)=0; };
+struct FString { int Data; int ArrayNum; int ArrayMax; };
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
 extern __declspec(dllimport) FMalloc* GMalloc;
-extern const unsigned short D_10921ED0[];
-class FString { unsigned int words[3]; };
-extern "C" unsigned int D_109010EB(const FString&);
-struct Pair { int HashNext; FString Key; char value[28]; };
-struct StringMap { Pair* Data; int ArrayNum,ArrayMax; int* Hash; int HashCount; __forceinline int Num() const { return ArrayNum; } };
-__forceinline void appFree(void* ptr) { GMalloc->Free(ptr); }
-__forceinline void* operator new[](size_t size,const unsigned short* tag) { return GMalloc->Malloc((unsigned int)size,tag); }
-#pragma optimize("",off)
-void __fastcall func_109146E0(StringMap* self) {
-    int* table=new(D_10921ED0) int[self->HashCount];
-    if(0) {} else { for(int i=0;i<self->HashCount;++i) table[i]=-1; }
-    if(0) {} else { for(int i=0;i<self->Num();++i) {
-        Pair* p=&self->Data[i];
-        unsigned int bucket=D_109010EB(p->Key)&(self->HashCount-1);
-        p->HashNext=table[bucket]; table[bucket]=i;
-    } }
-    appFree(self->Hash);
-    self->Hash=table;
+extern "C" unsigned int __cdecl GetTypeHash_R44(const FString* S);
+
+inline void* operator new[](unsigned int Size, const wchar_t* Tag) {
+    return GMalloc->Malloc(Size, Tag);
 }
-#pragma optimize("",on)
+inline void appFree(void* Ptr) {
+    GMalloc->Free(Ptr);
+}
+extern "C" const wchar_t D_10921ED0[];
+
+struct TPairR44 {
+    int HashNext;
+    FString Key;
+    char Val[28];
+};
+
+struct TMapR44 {
+    TPairR44* Pairs;
+    int Num;
+    int Max;
+    int* Hash;
+    int HashCount;
+    int GetNum() { return Num; }
+    void Rehash();
+};
+
+void TMapR44::Rehash() {
+    int* NewHash = new(D_10921ED0) int[HashCount];
+    if (0) {} else {
+        for (int i = 0; i < HashCount; i++)
+            NewHash[i] = -1;
+    }
+    if (0) {} else {
+        for (int i = 0; i < GetNum(); i++) {
+            TPairR44* Pair = &Pairs[i];
+            int iHash = GetTypeHash_R44(&Pair->Key) & (HashCount - 1);
+            Pair->HashNext = NewHash[iHash];
+            NewHash[iHash] = i;
+        }
+    }
+    appFree(Hash);
+    Hash = NewHash;
+}

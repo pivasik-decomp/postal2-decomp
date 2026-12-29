@@ -1,34 +1,32 @@
-/* 1 function from 0x10276540 to 0x102765B0, found by Ghidra. */
 #include "common.h"
 
-class FString {
+class __declspec(dllimport) UObject {
 public:
-    u32 pad[3];
-    __declspec(dllimport) FString(void);
-    __declspec(dllimport) ~FString(void);
+    virtual ~UObject();
+    UObject();
+    char pad[0x28];
 };
-
-class FArray {
+class __declspec(dllimport) FString {
 public:
-    u32 pad[3];
-    __declspec(dllimport) FArray(void);
-    __declspec(dllimport) ~FArray(void);
+    FString();
+    ~FString();
+    char pad[0x0C];
 };
-
-class UObject {
+class __declspec(dllimport) FArray {
 public:
-    u8 pad[0x28];
-    __declspec(dllimport) UObject(void);
-    __declspec(dllimport) virtual ~UObject(void);
+    FArray();
+    ~FArray();
+    char pad[0x0C];
 };
-
-class C_10276540 : public UObject {
+class TArray : public FArray {
 public:
-    FString Str;
-    u32 unk38;
-    FArray Arr;
-    C_10276540(void);
+    TArray() {}
 };
-
-C_10276540::C_10276540(void) {
-}
+class Sub : public UObject {
+public:
+    FString s;
+    int pad0;
+    TArray a;
+    Sub();
+};
+Sub::Sub() {}

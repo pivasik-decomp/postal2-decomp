@@ -1,11 +1,11 @@
-#include "common.h"
-struct Base { char pad[0x94]; Base& D_110021AD(const Base&); };
-class FString { public: char pad[0xC]; __declspec(dllimport) FString& operator=(const FString&); };
-class Obj_1102F600 : public Base {
+class WButton { public: char pad[0x94]; WButton& operator=(const WButton& o); };
+class __declspec(dllimport) FString { public: int a, b, c; FString& operator=(const FString& o); };
+class WUrlButton : public WButton {
 public:
-    int f94, f98; FString f9C;
-    Obj_1102F600& func_1102F600(const Obj_1102F600& o);
+    int f94, f98;
+    FString s;
+    WUrlButton& operator=(const WUrlButton& o);
 };
-Obj_1102F600& Obj_1102F600::func_1102F600(const Obj_1102F600& o) {
-    Base::D_110021AD(o); f94 = o.f94; f98 = o.f98; f9C = o.f9C; return *this;
+WUrlButton& WUrlButton::operator=(const WUrlButton& o) {
+    WButton::operator=(o); f94 = o.f94; f98 = o.f98; s = o.s; return *this;
 }

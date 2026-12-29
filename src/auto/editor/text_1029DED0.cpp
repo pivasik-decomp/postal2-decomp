@@ -1,23 +1,15 @@
-/* 1 function from 0x1029DED0 to 0x1029DF2B, found by Ghidra. */
 #include "common.h"
-extern int D_1030A120;
-
-class UObject {
+class __declspec(dllimport) UObject {
 public:
-    virtual void Dummy(void) {}
-    __declspec(dllimport) int __thiscall ConditionalDestroy(void);
+    virtual ~UObject();
+    int ConditionalDestroy();
 };
-
-class UCommandlet : public UObject {
+class __declspec(dllimport) UCommandlet : public UObject {
 public:
-    __declspec(dllimport) virtual ~UCommandlet(void);
+    virtual ~UCommandlet();
 };
-
-class func_1029DED0 : public UCommandlet {
+class Sub : public UCommandlet {
 public:
-    ~func_1029DED0(void);
+    virtual ~Sub() { ConditionalDestroy(); }
 };
-
-func_1029DED0::~func_1029DED0(void) {
-    ConditionalDestroy();
-}
+void force_it() { Sub s; }

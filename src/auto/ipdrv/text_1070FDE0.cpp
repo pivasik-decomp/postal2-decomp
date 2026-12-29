@@ -1,14 +1,8 @@
-#include "common.h"
+__declspec(dllimport) void appFailAssert(const char* Expr, const char* File, int Line);
+extern "C" { extern const char s_expr[]; extern const char s_file[]; }
 
-__declspec(dllimport) void __cdecl appFailAssert(const char *Expr, const char *File, int Line);
-extern const char D_107207D4[];
-extern const char D_10723C34[];
-struct C {
-    int *Data;
-    int Num;
-    int *func_1070FDE0(int i);
-};
-int *C::func_1070FDE0(int i) {
-    if (i >= Num) appFailAssert(D_10723C34, D_107207D4, 0x1a5);
-    return &Data[Num - 1 - i];
+struct FArray { void* Data; int ArrayNum; };
+extern "C" int* __fastcall func_1070FDE0(FArray* self, int _edx, int c) {
+    if (c >= self->ArrayNum) appFailAssert(s_expr, s_file, 0x1a5);
+    return (int*)self->Data + (self->ArrayNum - c - 1);
 }

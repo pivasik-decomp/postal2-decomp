@@ -1,13 +1,12 @@
-#include "common.h"
-struct Base { char pad[0x3C]; Base& D_110014CE(const Base&); };
-struct Sub1 { char pad[0xC]; Sub1& D_11001677(const Sub1&); };
-struct Sub2 { char pad[0xC]; Sub2& D_110010DC(const Sub2&); };
-class FString { public: char pad[0xC]; __declspec(dllimport) FString& operator=(const FString&); };
-class Obj_1102F020 : public Base {
+class WWindow { public: char pad[0x3c]; WWindow& operator=(const WWindow& o); };
+struct Sub1 { int a, b, c; Sub1& operator=(const Sub1& o); };
+struct Sub2 { int a, b, c; Sub2& operator=(const Sub2& o); };
+class __declspec(dllimport) FString { public: int a, b, c; FString& operator=(const FString& o); };
+class WPropertyPage : public WWindow {
 public:
-    Sub1 f3C; Sub2 f48; FString f54; int f60;
-    Obj_1102F020& func_1102F020(const Obj_1102F020& o);
+    Sub1 s1; Sub2 s2; FString s; int f60;
+    WPropertyPage& operator=(const WPropertyPage& o);
 };
-Obj_1102F020& Obj_1102F020::func_1102F020(const Obj_1102F020& o) {
-    Base::D_110014CE(o); f3C.D_11001677(o.f3C); f48.D_110010DC(o.f48); f54 = o.f54; f60 = o.f60; return *this;
+WPropertyPage& WPropertyPage::operator=(const WPropertyPage& o) {
+    WWindow::operator=(o); s1 = o.s1; s2 = o.s2; s = o.s; f60 = o.f60; return *this;
 }

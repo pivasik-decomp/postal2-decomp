@@ -1,21 +1,25 @@
-/* 1 function from 0x10219660 to 0x102196A5, found by Ghidra. */
 #include "common.h"
-
-class FArray { public: void* Data; int ArrayNum,ArrayMax;
-    __declspec(dllimport) int Add(int Count,int ElementSize);
-    __declspec(dllimport) void Empty(int ElementSize,int Slack);
-};
-struct TransArray : FArray { void* Owner; };
-typedef void (*Callback)();
 class FTransactionBase {
 public:
-    virtual void Slot0()=0;
-    virtual void SaveArray(void* Owner,FArray* Array,int Index,int Count,int Oper,int ElementSize,Callback Serialize,Callback Destroy)=0;
+    virtual void v0() {}
+    virtual void SaveArray(void* Owner, class FArray* Array, int Index, int Count, int Oper, int ElementSize, void (*Serializer)(void*, void*), void (*Destructor)(void*));
 };
 extern __declspec(dllimport) FTransactionBase* GUndo;
-extern "C" void D_10202720();
-extern "C" void D_102037FB();
-void __fastcall func_10219660(TransArray* self,void*,int slack) {
-    if(GUndo) GUndo->SaveArray(self->Owner,self,0,self->ArrayNum,-1,328,&D_10202720,&D_102037FB);
-    self->Empty(328,slack);
-}
+class __declspec(dllimport) FArray {
+public:
+    void* Data; int ArrayNum; int ArrayMax;
+    void Empty(int ElementSize, int Slack = 0);
+};
+struct Elem { char pad[328]; };
+void ser_elem(void*, void*);
+void dtor_elem(void*);
+template<class T> class TTransArr : public FArray {
+public:
+    void* Owner;
+    void Empty(int Slack = 0) {
+        if (GUndo)
+            GUndo->SaveArray(Owner, this, 0, ArrayNum, -1, sizeof(T), ser_elem, dtor_elem);
+        FArray::Empty(sizeof(T), Slack);
+    }
+};
+void force_it(TTransArr<Elem>* self, int Slack) { self->Empty(Slack); }

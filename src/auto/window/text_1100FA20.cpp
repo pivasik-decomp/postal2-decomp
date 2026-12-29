@@ -1,21 +1,12 @@
-/* 1 function from 0x1100FA20 to 0x1100FA48, found by Ghidra. */
-#include "common.h"
-
-class UClass {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
+class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
+    __declspec(dllimport) int IsA(UClass*) const;
 };
-
-class UClassProperty {
+class UClassProperty : public UObject {
 public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+    __declspec(dllimport) static UClass* __cdecl StaticClass();
 };
-
-UClass *func_1100FA20(UObject *Src) {
-    return Src && Src->IsA(UClassProperty::StaticClass()) ? (UClass *)Src : NULL;
+extern "C" UClassProperty* __cdecl func_1100FA20(UObject* obj) {
+    return (obj && obj->IsA(UClassProperty::StaticClass())) ? (UClassProperty*)obj : 0;
 }

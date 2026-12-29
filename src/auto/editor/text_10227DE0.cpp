@@ -1,12 +1,6 @@
-/* 1 function from 0x10227DE0 to 0x10227DEF, found by Ghidra. */
-#include "common.h"
-
-class C_10227DE0 {
-public:
-    char *Data;
-    char *func_10227DE0(int idx);
+struct Elem { char d[64]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-char *C_10227DE0::func_10227DE0(int idx) {
-    return Data + idx * 0x40;
-}
+Elem& FArray::At(int i) { return Data[i]; }

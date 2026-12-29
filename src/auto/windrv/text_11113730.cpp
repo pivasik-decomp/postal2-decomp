@@ -1,9 +1,9 @@
-/* 1 function from 0x11113730 to 0x11113885, found by Ghidra. */
 #include "common.h"
 
 class UViewport { public: __declspec(dllimport) UViewport& operator=(const UViewport&); };
-char* __fastcall func_11113730(char* self, void*, const char* other) {
-    *reinterpret_cast<UViewport*>(self)=*reinterpret_cast<const UViewport*>(other);
+struct FourWords { u32 v[4]; };
+extern "C" char* __fastcall func_11113730(char* self, void*, const char* other) {
+    *reinterpret_cast<UViewport*>(self) = *reinterpret_cast<const UViewport*>(other);
     *reinterpret_cast<u32*>(self+0x188) = *reinterpret_cast<const u32*>(other+0x188);
     *reinterpret_cast<u32*>(self+0x18c) = *reinterpret_cast<const u32*>(other+0x18c);
     *reinterpret_cast<u32*>(self+0x190) = *reinterpret_cast<const u32*>(other+0x190);
@@ -18,8 +18,7 @@ char* __fastcall func_11113730(char* self, void*, const char* other) {
     *reinterpret_cast<u32*>(self+0x1b4) = *reinterpret_cast<const u32*>(other+0x1b4);
     *reinterpret_cast<u32*>(self+0x1b8) = *reinterpret_cast<const u32*>(other+0x1b8);
     *reinterpret_cast<u32*>(self+0x1bc) = *reinterpret_cast<const u32*>(other+0x1bc);
-    struct FourWords { u32 v[4]; };
-    *reinterpret_cast<FourWords*>(self+0x1c0)=*reinterpret_cast<const FourWords*>(other+0x1c0);
+    *reinterpret_cast<FourWords*>(self+0x1c0) = *reinterpret_cast<const FourWords*>(other+0x1c0);
     *reinterpret_cast<u32*>(self+0x1d0) = *reinterpret_cast<const u32*>(other+0x1d0);
     *reinterpret_cast<u32*>(self+0x1d4) = *reinterpret_cast<const u32*>(other+0x1d4);
     *reinterpret_cast<u32*>(self+0x1d8) = *reinterpret_cast<const u32*>(other+0x1d8);

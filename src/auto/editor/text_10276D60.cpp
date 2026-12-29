@@ -1,11 +1,6 @@
-/* 1 function from 0x10276D60 to 0x10276D6F, found by Ghidra. */
-#include "common.h"
-
-struct S_func_10276D60_this {
-    int *data;
-    int *func_10276D60(int i);
+struct Elem { char d[4]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-int *S_func_10276D60_this::func_10276D60(int i) {
-    return data + i;
-}
+Elem& FArray::At(int i) { return Data[i]; }

@@ -1,18 +1,16 @@
-/* 1 function from 0x109040A0 to 0x109040BA, found by Ghidra. */
 #include "common.h"
 
 class FString {
 public:
-    __declspec(dllimport) FString(void);
+    int v[3];
+    __declspec(dllimport) FString();
 };
 
-class C_109040A0 {
-public:
-    int pad0;
-    int pad1;
-    FString field;
-    C_109040A0(void);
+struct func_109040A0 {
+    int a;
+    int b;
+    FString s;
+    func_109040A0();
 };
 
-C_109040A0::C_109040A0(void) {
-}
+func_109040A0::func_109040A0() {}

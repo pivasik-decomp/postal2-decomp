@@ -1,8 +1,31 @@
-/* 1 function from 0x1090B560 to 0x1090B5E2, found by Ghidra. */
-#include "common.h"
 
-class FString{public:int x[3];__declspec(dllimport) FString(const FString&);__declspec(dllimport) FString& operator=(const FString&);__declspec(dllimport) int operator==(const FString&)const;__declspec(dllimport) int operator==(const wchar_t*)const;};
-#pragma optimize("",off)
-extern "C" int D_109010EB(const FString&);struct Pair{int next;FString key;char value[20];};struct Map{Pair* data;int num,max;int* hash;int count;void* func_1090B560(const FString& key);};
-void* Map::func_1090B560(const FString& key){if(0){}else{for(int i=hash[D_109010EB(key)&(count-1)];i!=-1;i=data[i].next){Pair* p=data+i;if(p->key==key)return this->data[i].value;}}return 0;}
-#pragma optimize("",on)
+class FString {
+public:
+    int Data; int ArrayNum; int ArrayMax;
+    __declspec(dllimport) int operator==(const FString& S) const;
+};
+extern "C" unsigned int __cdecl GetTypeHash_B560(const FString* S);
+struct TPairB560 {
+    int HashNext;
+    FString Key;
+    char Val;
+    char Pad[19];
+};
+struct TMapB560 {
+    TPairB560* Pairs;
+    int Num;
+    int Max;
+    int* Hash;
+    int HashCount;
+    char* Find(const FString& Key);
+};
+char* TMapB560::Find(const FString& Key) {
+    if (0) {} else {
+        for (int i = Hash[GetTypeHash_B560(&Key) & (HashCount - 1)]; i != -1; i = Pairs[i].HashNext) {
+            TPairB560* Pair = &Pairs[i];
+            if (Pair->Key == Key)
+                return &Pairs[i].Val;
+        }
+    }
+    return 0;
+}

@@ -1,2 +1,8 @@
-/* 1 function from 0x102B70E0 to 0x102B70EB, found by Ghidra. */
-#include "common.h"
+inline void* operator new(unsigned int, void* p) { return p; }
+struct __declspec(dllimport) TImpObj {
+    TImpObj();
+};
+extern TImpObj gObj;
+extern "C" void __cdecl my_fn() {
+    new (&gObj) TImpObj();
+}

@@ -1,7 +1,12 @@
-/* 1 function from 0x11012530 to 0x11012589, found by Ghidra. */
 #include "common.h"
-#include "recon_window.h"
-
-void Window_1104DF68::func_11012530() {
-    this->Window_1104DF68::~Window_1104DF68();
-}
+class Base {
+public:
+    virtual void v0() {}
+    ~Base();
+};
+class Sub : public Base {
+public:
+    void MaybeDestroy();
+    ~Sub() { MaybeDestroy(); }
+};
+void force_it() { Sub s; }

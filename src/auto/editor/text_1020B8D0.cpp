@@ -1,2 +1,3 @@
-/* 1 function from 0x1020B8D0 to 0x1020B911, found by Ghidra. */
-#include "common.h"
+struct Mem { ~Mem(); };
+struct Sub { Mem m; ~Sub() {} };
+void force(Sub* p) { p->~Sub(); }

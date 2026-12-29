@@ -4,9 +4,6 @@
 extern "C" int D_10751340;
 class __declspec(dllimport) UClass { public: virtual ~UClass(); };
 
-extern "C" __declspec(naked) void func_1074AFA0(void) {
-    __asm {
-        mov ecx, offset D_10751340
-        jmp UClass::~UClass
-    }
+extern "C" void func_1074AFA0(void) {
+    ((UClass*)&D_10751340)->UClass::~UClass();
 }

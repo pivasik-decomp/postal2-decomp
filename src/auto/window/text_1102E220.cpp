@@ -1,6 +1,10 @@
-/* 1 function from 0x1102E220 to 0x1102E256, found by Ghidra. */
-#include "common.h"
-
-extern "C" void D_11001EA1();
-extern "C" void D_11001F8C();
-char* __fastcall func_1102E220(char* self,void*,const char* other){reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_11001EA1)(self+0,other+0);*(int*)(self+80)=*(const int*)(other+80);*(int*)(self+84)=*(const int*)(other+84);*(int*)(self+88)=*(const int*)(other+88);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_11001F8C)(self+92,other+92);return self;}
+class FPropertyItemBase { public: char pad[0x50]; FPropertyItemBase& operator=(const FPropertyItemBase& o); };
+struct SubE { int a, b, c; SubE& operator=(const SubE& o); };
+class FObjectsItem : public FPropertyItemBase {
+public:
+    int f50, f54, f58; SubE se;
+    FObjectsItem& operator=(const FObjectsItem& o);
+};
+FObjectsItem& FObjectsItem::operator=(const FObjectsItem& o) {
+    FPropertyItemBase::operator=(o); f50 = o.f50; f54 = o.f54; f58 = o.f58; se = o.se; return *this;
+}

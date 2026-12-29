@@ -1,20 +1,24 @@
-/* 1 function from 0x1022B790 to 0x1022B7C3, found by Ghidra. */
-#include "common.h"
 
-class FArray { public: void* Data; int ArrayNum,ArrayMax;
-    __declspec(dllimport) int Add(int Count,int ElementSize);
-    __declspec(dllimport) void Empty(int ElementSize,int Slack);
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
 };
-struct TransArray : FArray { void* Owner; };
-typedef void (*Callback)();
+class UObject;
+class FArchive;
 class FTransactionBase {
 public:
-    virtual void Slot0()=0;
-    virtual void SaveArray(void* Owner,FArray* Array,int Index,int Count,int Oper,int ElementSize,Callback Serialize,Callback Destroy)=0;
+    virtual void SaveObject(UObject* Object) = 0;
+    virtual void SaveArray(UObject* Object, FArray* Array, int Index, int Count, int Oper, int ElementSize,
+        void (__cdecl* Serializer)(FArchive&, void*),
+        void (__cdecl* Destructor)(void*)) = 0;
 };
-extern __declspec(dllimport) FTransactionBase* GUndo;
-extern "C" void D_10202BA8();
-extern "C" void D_102021C1();
-void __fastcall func_1022B790(TransArray* self,void*,int index) {
-    if(GUndo) GUndo->SaveArray(self->Owner,self,index,1,0,144,&D_10202BA8,&D_102021C1);
+__declspec(dllimport) extern FTransactionBase* GUndo;
+
+extern "C" void __cdecl D_10202BA8(FArchive&, void*);
+extern "C" void __cdecl D_102021C1(void*);
+struct FTransArr : public FArray { UObject* Owner; };
+extern "C" void __fastcall func_1022B790(FTransArr* self, int, int Index) {
+    if (GUndo)
+        GUndo->SaveArray(self->Owner, self, Index, 1, 0, 144, D_10202BA8, D_102021C1);
 }

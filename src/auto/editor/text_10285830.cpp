@@ -1,5 +1,24 @@
-/* 1 function from 0x10285830 to 0x1028586E, found by Ghidra. */
-#include "common.h"
 
-class FArchive{public:virtual void Slot0()=0;virtual void Serialize(void*,int)=0;__declspec(dllimport) FArchive& ByteOrderSerialize(void*,int);};
-void __fastcall func_10285830(char* self,void*){if(*(int*)(self+0x9024)){int val=*(u16*)(self+0x6c);u8 op=0x15;FArchive* a=(FArchive*)(self+0x1c);a->Serialize(&op,1);a->ByteOrderSerialize(&val,2);}}
+class __declspec(dllimport) FArchive {
+public:
+    virtual ~FArchive();
+    virtual void Serialize(void* V, int Length);
+    FArchive& ByteOrderSerialize(void* V, int Length);
+};
+struct FScriptCompiler {
+    int pad00[7];        // 0x00..0x1b
+    FArchive Ar;         // 0x1c
+    int pad20[0x13];     // 0x20..0x6b
+    int InputLine;       // 0x6c
+    char pad70[0x9024 - 0x70];
+    int bEmitLineNum;    // 0x9024
+    void EmitLineNumber();
+};
+void FScriptCompiler::EmitLineNumber() {
+    if (bEmitLineNum) {
+        unsigned char Token = 0x15;
+        int Line = (unsigned short)InputLine;
+        Ar.Serialize(&Token, 1);
+        Ar.ByteOrderSerialize(&Line, 2);
+    }
+}

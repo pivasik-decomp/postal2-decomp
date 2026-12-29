@@ -1,7 +1,28 @@
-/* 1 function from 0x1102C890 to 0x1102C922, found by Ghidra. */
-#include "common.h"
-#include "child_controls.h"
-
-void Control_11053220_15627::func_1102C890() {
-    this->Control_11053220_15627::~Control_11053220_15627();
-}
+struct WArr {
+    void RemoveItem(void** item);
+};
+struct WOwner {
+    char pad[0x20];
+    WArr Controls;
+};
+struct WBase {
+    char pad[0x10];
+    WOwner* OwnerWindow;
+    void MaybeDestroy();
+    virtual ~WBase();
+};
+struct WControl : WBase {
+    virtual ~WControl() {
+        if (OwnerWindow) {
+            void* p = this;
+            OwnerWindow->Controls.RemoveItem(&p);
+        }
+    }
+};
+struct WMid : WControl {
+    virtual ~WMid() { MaybeDestroy(); }
+};
+struct WSub : WMid {
+    virtual ~WSub() { MaybeDestroy(); }
+};
+void force(WSub* p) { WControl c; WMid m; WSub s; p->~WSub(); }

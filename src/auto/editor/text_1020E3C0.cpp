@@ -1,14 +1,8 @@
-/* 1 function from 0x1020E3C0 to 0x1020E3D6, found by Ghidra. */
 #include "common.h"
 
-class UExporter {
-public:
-    __declspec(dllimport) UExporter& operator=(const UExporter&);
-};
+extern "C" __declspec(dllimport) void f40_iat_0(void);
 
-#pragma optimize("s", on)
-void* __fastcall func_1020E3C0(void* self, void* edx, const void* other) {
-    ((UExporter*)self)->UExporter::operator=(*(const UExporter*)other);
+extern "C" void * __fastcall func_1020E3C0(void *self, int _edx, const void *other) {
+    ((void (__fastcall *)(void *, int, const void *))f40_iat_0)(self, _edx, other);
     return self;
 }
-#pragma optimize("", on)

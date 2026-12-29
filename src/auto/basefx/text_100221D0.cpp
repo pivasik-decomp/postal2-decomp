@@ -1,15 +1,15 @@
-/* 1 function from 0x100221D0 to 0x10022225, found by Ghidra. */
 #include "common.h"
 
-class AEmitter {
+#pragma pack(push, 4)
+class __declspec(dllimport) AEmitter {
 public:
-    __declspec(dllimport) AEmitter(void);
-    __declspec(dllimport) virtual ~AEmitter(void);
+    AEmitter();
+    virtual ~AEmitter();
+    char pad[0x2DC];
 };
-
-class C_100221D0 : public AEmitter {
+class Sub : public AEmitter {
 public:
-    C_100221D0(void);
+    Sub();
 };
-
-C_100221D0::C_100221D0(void) { }
+Sub::Sub() : AEmitter() {}
+#pragma pack(pop)

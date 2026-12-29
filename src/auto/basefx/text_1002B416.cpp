@@ -180,51 +180,25 @@ long __cdecl func_1002B911(void *info) {
     return _imp__UnhandledExceptionFilter(info);
 }
 
-extern "C" void (*D_1003AC18[])();
-extern "C" __declspec(naked) void __cdecl func_1002B927(void) {
-    __asm {
-        push esi
-        push edi
-        mov esi, offset D_1003AC18
-        mov edi, offset D_1003AC18
-        jmp check
-    loop_top:
-        mov eax, [esi]
-        test eax, eax
-        je next
-        call eax
-    next:
-        add esi, 4
-    check:
-        cmp esi, edi
-        jb loop_top
-        pop edi
-        pop esi
-        ret
+extern "C" void (*D_1003AC18_a[])(void);
+extern "C" void (*D_1003AC18_z[])(void);
+extern "C" void __cdecl func_1002B927(void) {
+    void (**pfbegin)(void) = D_1003AC18_a;
+    while (pfbegin < D_1003AC18_z) {
+        if (*pfbegin != 0)
+            (**pfbegin)();
+        ++pfbegin;
     }
 }
 
-extern "C" void (*D_1003AC20[])();
-extern "C" __declspec(naked) void __cdecl func_1002B947(void) {
-    __asm {
-        push esi
-        push edi
-        mov esi, offset D_1003AC20
-        mov edi, offset D_1003AC20
-        jmp check
-    loop_top:
-        mov eax, [esi]
-        test eax, eax
-        je next
-        call eax
-    next:
-        add esi, 4
-    check:
-        cmp esi, edi
-        jb loop_top
-        pop edi
-        pop esi
-        ret
+extern "C" void (*D_1003AC20_a[])(void);
+extern "C" void (*D_1003AC20_z[])(void);
+extern "C" void __cdecl func_1002B947(void) {
+    void (**pfbegin)(void) = D_1003AC20_a;
+    while (pfbegin < D_1003AC20_z) {
+        if (*pfbegin != 0)
+            (**pfbegin)();
+        ++pfbegin;
     }
 }
 

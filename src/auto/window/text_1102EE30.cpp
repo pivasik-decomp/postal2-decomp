@@ -1,34 +1,19 @@
-#include "common.h"
-
-struct Sub_14CE {
-    char pad[0x3C];
-    Sub_14CE& D_110014CE(const Sub_14CE&);
-};
-class FString {
+class __declspec(dllimport) FString { public: int a, b, c; FString& operator=(const FString& o); };
+class WWindow { public: char pad[0x3c]; WWindow& operator=(const WWindow& o); };
+struct R4 { int a, b, c, d; };
+class WPictureButton : public WWindow {
 public:
-    char pad[0xC];
-    __declspec(dllimport) FString& operator=(const FString&);
+    int f3c, f40;
+    R4 r0, r1, r2;
+    FString s;
+    int f80, f84, f88, f8c;
+    WPictureButton& operator=(const WPictureButton& o);
 };
-struct blk48 { int a[12]; };
-
-class Obj_1102EE30 : public Sub_14CE {
-public:
-    int f3C, f40;
-    blk48 f44;
-    FString f74;
-    int f80, f84, f88, f8C;
-    Obj_1102EE30& func_1102EE30(const Obj_1102EE30& other);
-};
-
-Obj_1102EE30& Obj_1102EE30::func_1102EE30(const Obj_1102EE30& other) {
-    Sub_14CE::D_110014CE(other);
-    f3C = other.f3C;
-    f40 = other.f40;
-    f44 = other.f44;
-    f74 = other.f74;
-    f80 = other.f80;
-    f84 = other.f84;
-    f88 = other.f88;
-    f8C = other.f8C;
+WPictureButton& WPictureButton::operator=(const WPictureButton& o) {
+    WWindow::operator=(o);
+    f3c = o.f3c; f40 = o.f40;
+    r0 = o.r0; r1 = o.r1; r2 = o.r2;
+    s = o.s;
+    f80 = o.f80; f84 = o.f84; f88 = o.f88; f8c = o.f8c;
     return *this;
 }

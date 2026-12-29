@@ -1,2 +1,2 @@
-#include "common.h"
-struct Texture{Texture* func_10501920();};void func_10508840(void*p){if(p)((Texture*)p)->func_10501920();}
+struct S { void __thiscall fn(); };
+extern "C" void __cdecl func_10508840(S* p) { if (p) p->fn(); }

@@ -1,18 +1,11 @@
-#include "common.h"
-class UObject {
+class __declspec(dllimport) UObject { public: char pad[0x28]; UObject& operator=(const UObject& o); };
+struct __declspec(dllimport) FStringNoInit { int a, b, c; FStringNoInit& operator=(const FStringNoInit& o); };
+class UMaterialFactory : public UObject {
 public:
-    __declspec(dllimport) UObject& operator=(const UObject&);
+    FStringNoInit s;
+    UMaterialFactory& operator=(const UMaterialFactory& o);
 };
-struct FStringNoInit {
-    int d[3];
-    __declspec(dllimport) FStringNoInit& operator=(const FStringNoInit&);
-};
-struct Obj_1020E470 : public UObject {
-    char pad[0x28];
-    FStringNoInit f28;
-};
-extern "C" Obj_1020E470* __fastcall func_1020E470(Obj_1020E470* self, void*, const Obj_1020E470* other) {
-    self->UObject::operator=(*other);
-    self->f28 = other->f28;
-    return self;
+UMaterialFactory& UMaterialFactory::operator=(const UMaterialFactory& o) {
+    UObject::operator=(o); s = o.s;
+    return *this;
 }

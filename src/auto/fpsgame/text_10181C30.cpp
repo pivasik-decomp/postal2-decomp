@@ -1,2 +1,21 @@
-/* 1 function from 0x10181C30 to 0x10181CEA, found by Ghidra. */
+/* 1 function, pure C __IsNonwritableInCurrentImage (Batch 130). */
 #include "common.h"
+
+extern "C" unsigned long __cdecl _exception_code(void);
+extern "C" int D_10170000;
+extern "C" int __cdecl func_10181CF0(void *pImageBase);
+extern "C" char * __cdecl func_10181BE0(void *pImageBase, unsigned int rva);
+
+extern "C" int __cdecl func_10181C30(void *pTarget) {
+    char *pSection;
+    __try {
+        if (!func_10181CF0(&D_10170000))
+            return 0;
+        pSection = func_10181BE0(&D_10170000, (unsigned int)((char *)pTarget - (char *)&D_10170000));
+        if (!pSection)
+            return 0;
+        return ((*(unsigned int *)(pSection + 0x24)) & 0x80000000u) == 0;
+    } __except (_exception_code() == 0xc0000005u ? 1 : 0) {
+        return 0;
+    }
+}

@@ -1,18 +1,44 @@
-/* 1 function from 0x10271380 to 0x10271430, found by Ghidra. */
 #include "common.h"
 
-#include "array_cleanup.h"
-int __fastcall func_10271380(FArray* self, void*, const unsigned int* value) {
-    extern const char D_102B98E0[], D_102BAEF4[], D_102BAF00[], D_102BAF14[];
-    const int oldCount=self->count;
-    for (int i=0; i<self->count; ++i) {
-        if (((unsigned int*)self->data)[i] == *value) {
-            if (i<0) appFailAssert(D_102BAEF4, D_102B98E0, 528);
-            if (i>self->count) appFailAssert(D_102BAF00, D_102B98E0, 529);
-            if (i+1>self->count) appFailAssert(D_102BAF14, D_102B98E0, 530);
-            self->Remove(i,1,4);
-            --i;
-        }
+extern "C" {
+extern const char str_file[];
+extern const char str_c0[];
+extern const char str_c1[];
+extern const char str_c2[];
+}
+
+__declspec(dllimport) void __cdecl appFailAssert(const char* Expr, const char* File, int Line);
+
+class FArray {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) void Remove(int Index, int Count, int ElementSize);
+};
+
+template<class T> class TArray : public FArray {
+public:
+    T& operator()(int i) { return ((T*)Data)[i]; }
+    const T& operator()(int i) const { return ((T*)Data)[i]; }
+    void Remove(int Index, int Count = 1) {
+        if (!(Index >= 0))
+            appFailAssert(str_c0, str_file, 0x210);
+        if (!(Index <= ArrayNum))
+            appFailAssert(str_c1, str_file, 0x211);
+        if (!(Index + Count <= ArrayNum))
+            appFailAssert(str_c2, str_file, 0x212);
+        FArray::Remove(Index, Count, sizeof(T));
     }
-    return oldCount-self->count;
+    int RemoveItem(const T& Item) {
+        int OriginalNum = ArrayNum;
+        for (int i = 0; i < ArrayNum; i++)
+            if ((*this)(i) == Item)
+                Remove(i--);
+        return OriginalNum - ArrayNum;
+    }
+};
+
+void force_it(TArray<void*>* self, void* const& Item) {
+    self->RemoveItem(Item);
 }

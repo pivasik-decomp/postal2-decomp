@@ -11,3 +11,6 @@ extern "C" void __cdecl func_102A2B12(int a) {
     _imp___amsg_exit(a);
 }
 #pragma optimize("", on)
+
+extern "C" __declspec(dllimport) void __cdecl B79P_editor_text_102A2B06_0(void);
+extern "C" void __cdecl _except1(void) { B79P_editor_text_102A2B06_0(); }

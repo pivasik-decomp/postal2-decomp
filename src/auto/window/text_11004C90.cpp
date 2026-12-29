@@ -1,13 +1,5 @@
-#include "common.h"
-
-struct C {
-    int pad0;
-    int b;
-    int c;
-    C *func_11004C90(const C *src);
+struct FDelegate {
+    int vtbl, a, b;
+    FDelegate& operator=(const FDelegate& o);
 };
-C *C::func_11004C90(const C *src) {
-    b = src->b;
-    c = src->c;
-    return this;
-}
+FDelegate& FDelegate::operator=(const FDelegate& o) { a = o.a; b = o.b; return *this; }

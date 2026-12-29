@@ -1,16 +1,20 @@
-/* 1 function from 0x1024DE80 to 0x1024DEF4, found by Ghidra. */
 #include "common.h"
-
-class FArray {public:
-    void* Data; int ArrayNum,ArrayMax;
-    __declspec(dllimport) int Add(int Count,int ElementSize);
+void* operator new(unsigned int, void* p) { return p; }
+struct Elem { int a, b, c; };
+class __declspec(dllimport) FArray {
+public:
+    void* Data; int ArrayNum; int ArrayMax;
+    int Add(int Count, int ElementSize);
 };
-struct Elem { unsigned int a,b,c; };
-FArray* __fastcall func_1024DE80(FArray* self,void*,const FArray* other) {
-    if (self!=other) for(int i=0;i<other->ArrayNum;++i) {
-        int idx=self->Add(1,sizeof(Elem));
-        Elem* dest=static_cast<Elem*>(self->Data)+idx;
-        if(dest) *dest=static_cast<const Elem*>(other->Data)[i];
+template<class T> class TArr : public FArray {
+public:
+    TArr& operator=(const TArr& Other) {
+        if (this != &Other) {
+            for (int i = 0; i < Other.ArrayNum; i++) {
+                new (&((T*)Data)[Add(1, sizeof(T))]) T(((const T*)Other.Data)[i]);
+            }
+        }
+        return *this;
     }
-    return self;
-}
+};
+void force_it(TArr<Elem>* a, const TArr<Elem>* b) { *a = *b; }

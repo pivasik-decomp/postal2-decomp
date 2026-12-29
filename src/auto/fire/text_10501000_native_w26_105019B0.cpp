@@ -1,29 +1,31 @@
-
-#include "common.h"
-#include <string.h>
-extern int D_1050E470;
-struct C {void func_105016C0(const C&);C* func_105019B0(const C&);};
-C* C::func_105019B0(const C& src) {
-    func_105016C0(src);
-    unsigned char* d=(unsigned char*)this;
-    const unsigned char* s=(const unsigned char*)&src;
-    *(volatile int*)d=(int)&D_1050E470;
-    *(unsigned char*)(d+0xdc)=*(const unsigned char*)(s+0xdc);
-    *(unsigned char*)(d+0xdd)=*(const unsigned char*)(s+0xdd);
-    *(unsigned char*)(d+0xde)=*(const unsigned char*)(s+0xde);
-    *(unsigned char*)(d+0xdf)=*(const unsigned char*)(s+0xdf);
-    *(unsigned char*)(d+0xe0)=*(const unsigned char*)(s+0xe0);
-    *(unsigned char*)(d+0xe1)=*(const unsigned char*)(s+0xe1);
-    *(unsigned char*)(d+0xe2)=*(const unsigned char*)(s+0xe2);
-    *(unsigned char*)(d+0xe3)=*(const unsigned char*)(s+0xe3);
-    *(unsigned char*)(d+0xe4)=*(const unsigned char*)(s+0xe4);
-    *(unsigned char*)(d+0xe5)=*(const unsigned char*)(s+0xe5);
-    *(int*)(d+0xe8)=*(const int*)(s+0xe8);
-    memcpy(d+0xec,s+0xec,0x800);
-    *(unsigned*)(d+0x8ec)=*(const unsigned*)(s+0x8ec);
-    memcpy(d+0x8f0,s+0x8f0,0x404);
-    memcpy(d+0xcf4,s+0xcf4,0x600);
-    d[0x12f4]=s[0x12f4];
-    *(unsigned*)(d+0x12f8)=*(const unsigned*)(s+0x12f8);
-    return this;
+extern "C" void* gVtbl;
+struct UFractalTexture { UFractalTexture(const UFractalTexture& o); };
+struct S200 { unsigned int d[0x200]; };
+struct S101 { unsigned int d[0x101]; };
+struct S180 { unsigned int d[0x180]; };
+struct UWaterTexture : UFractalTexture {
+    char pad0[0xdc];
+    unsigned char b0, b1, b2, b3, b4, b5, b6, b7, b8, b9;
+    char pad1[2];
+    int fe8;
+    S200 Drops;
+    int f8ec;
+    S101 arr1;
+    S180 arr2;
+    unsigned char bf4;
+    char pad2[3];
+    int ff8;
+    UWaterTexture(const UWaterTexture& o);
+};
+UWaterTexture::UWaterTexture(const UWaterTexture& o) : UFractalTexture(o) {
+    *(void**)this = &gVtbl;
+    b0 = o.b0; b1 = o.b1; b2 = o.b2; b3 = o.b3; b4 = o.b4;
+    b5 = o.b5; b6 = o.b6; b7 = o.b7; b8 = o.b8; b9 = o.b9;
+    fe8 = o.fe8;
+    Drops = o.Drops;
+    f8ec = o.f8ec;
+    arr1 = o.arr1;
+    arr2 = o.arr2;
+    bf4 = o.bf4;
+    ff8 = o.ff8;
 }

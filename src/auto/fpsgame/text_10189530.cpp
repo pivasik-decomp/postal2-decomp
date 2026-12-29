@@ -1,2 +1,8 @@
-/* 1 function from 0x10189530 to 0x1018953B, found by Ghidra. */
-#include "common.h"
+class __declspec(dllimport) UClass {
+public:
+    virtual ~UClass();
+};
+extern UClass gClassObj;
+extern "C" void __cdecl dtor_stub() {
+    gClassObj.~UClass();
+}

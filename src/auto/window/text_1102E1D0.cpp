@@ -1,11 +1,10 @@
-#include "common.h"
-struct Base { char pad[0x50]; Base& D_11001EA1(const Base&); };
-class FString { public: char pad[0xC]; __declspec(dllimport) FString& operator=(const FString&); };
-class Obj_1102E1D0 : public Base {
+class FPropertyItemBase { public: char pad[0x50]; FPropertyItemBase& operator=(const FPropertyItemBase& o); };
+class __declspec(dllimport) FString { public: int a, b, c; FString& operator=(const FString& o); };
+class FObjectConfigItem : public FPropertyItemBase {
 public:
-    FString f50; int f5C, f60, f64, f68;
-    Obj_1102E1D0& func_1102E1D0(const Obj_1102E1D0& o);
+    FString s; int f5c, f60, f64, f68;
+    FObjectConfigItem& operator=(const FObjectConfigItem& o);
 };
-Obj_1102E1D0& Obj_1102E1D0::func_1102E1D0(const Obj_1102E1D0& o) {
-    Base::D_11001EA1(o); f50 = o.f50; f5C = o.f5C; f60 = o.f60; f64 = o.f64; f68 = o.f68; return *this;
+FObjectConfigItem& FObjectConfigItem::operator=(const FObjectConfigItem& o) {
+    FPropertyItemBase::operator=(o); s = o.s; f5c = o.f5c; f60 = o.f60; f64 = o.f64; f68 = o.f68; return *this;
 }

@@ -1,11 +1,14 @@
-#include "common.h"
-#include "transfer_property.h"
-
-struct C { void D_10201A14(); };
-void* __fastcall func_10210C30(void* self, void* edx, unsigned int flags) {
-    ((C*)self)->D_10201A14();
-    if (flags & 1) {
-        UObject::operator delete(self, 0x60);
-    }
-    return self;
+typedef unsigned int size_t;
+struct TBase {
+    ~TBase();
+    static __declspec(dllimport) void operator delete(void* p, size_t sz);
+};
+struct TSub : TBase {
+    char pad[96];
+    __declspec(noinline) TSub* dtor_scalar(unsigned int flags);
+};
+TSub* TSub::dtor_scalar(unsigned int flags) {
+    this->TBase::~TBase();
+    if (flags & 1) TBase::operator delete(this, 96);
+    return this;
 }

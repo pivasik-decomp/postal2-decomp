@@ -1,9 +1,8 @@
-#include "common.h"
-
-__declspec(dllimport) void __cdecl appFailAssert(const char *Expr, const char *File, int Line);
-extern const char _D_102B9E00[];
-extern const char _D_102B9E34[];
-
-void __stdcall func_102120C0(int) {
-    appFailAssert(_D_102B9E34, _D_102B9E00, 0x14d);
+__declspec(dllimport) void appFailAssert(const char* Expr, const char* File, int Line);
+extern "C" {
+    extern const char s_expr[];
+    extern const char s_file[];
+}
+extern "C" void __stdcall func_102120C0(int a0) {
+    appFailAssert(s_expr, s_file, 0x14d);
 }

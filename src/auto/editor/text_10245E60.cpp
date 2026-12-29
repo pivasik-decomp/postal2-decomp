@@ -1,4 +1,42 @@
-/* 1 function from 0x10245E60 to 0x10245F11, found by Ghidra. */
-#include "common.h"
 
-struct FArray {void* Data; int ArrayNum,ArrayMax; __declspec(dllimport) void Empty(int,int); __declspec(dllimport) int Add(int,int);};typedef unsigned int size_t; class FMalloc{public:virtual void* Malloc(unsigned int,const wchar_t*); virtual void* Realloc(void*,unsigned int,const wchar_t*);virtual void Free(void*);};extern __declspec(dllimport) FMalloc* GMalloc;extern const wchar_t D_102BB464[]; class UObject{public:__declspec(dllimport) unsigned long GetIndex()const;}; struct Pair{int next;UObject* k;int value[3];}; struct Map:FArray{int* hash;int count;void func_10245E60();};inline void* operator new[](size_t n,const wchar_t* tag){return GMalloc->Malloc(n,tag);}void Map::func_10245E60(){int* h=new(D_102BB464) int[count];for(int i=0;i<count;i++)h[i]=-1;int i=0;if(i<ArrayNum){int off=0;do{Pair* p=(Pair*)((char*)Data+off);unsigned k=(p->k?p->k->GetIndex():0)&(count-1);p->next=h[k];h[k]=i;off+=20;i++;}while(i<ArrayNum);}GMalloc->Free(hash);hash=h;}
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+__declspec(dllimport) extern FMalloc* GMalloc;
+class UObject {
+public:
+    __declspec(dllimport) unsigned long GetIndex() const;
+};
+extern "C" const wchar_t D_102BB464[];
+struct FPair {
+    int HashNext;
+    UObject* Key;
+    unsigned char Value[0xc];
+};
+struct FMapBase {
+    FPair* Pairs;
+    int NumPairs;
+    int MaxPairs;
+    int* Hash;
+    int HashCount;
+};
+static __forceinline void* operator new[](unsigned int Size, const wchar_t* Tag) {
+    return GMalloc->Malloc(Size, Tag);
+}
+extern "C" void __fastcall func_10245E60(FMapBase* self) {
+    int* NewHash = new(D_102BB464) int[self->HashCount];
+    for (int i = 0; i < self->HashCount; i++)
+        NewHash[i] = -1;
+    for (int i = 0; i < self->NumPairs; i++) {
+        FPair& Pair = self->Pairs[i];
+        unsigned long h = Pair.Key ? Pair.Key->GetIndex() : 0;
+        int iHash = h & (self->HashCount - 1);
+        Pair.HashNext = NewHash[iHash];
+        NewHash[iHash] = i;
+    }
+    GMalloc->Free(self->Hash);
+    self->Hash = NewHash;
+}

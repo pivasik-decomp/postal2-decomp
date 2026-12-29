@@ -1,14 +1,20 @@
-/* 1 function from 0x110285A0 to 0x110285DD, found by Ghidra. */
-#include "common.h"
-
-extern int D_1104B7D8,D_1104B900,D_1104DF68;
-struct P8{u32 a[2];};struct P16{u32 a[4];};
-struct W{void D_11002554(const W&);W* func_110285A0(const W& other);};
-W* W::func_110285A0(const W& other){D_11002554(other);
-*(volatile u32*)((char*)this+0)=(int)&D_1104B900;
-*(u32*)((char*)this+60)=*(const u32*)((const char*)&other+60);
-*(volatile u32*)((char*)this+0)=(int)&D_1104DF68;
-*(u32*)((char*)this+64)=(int)&D_1104B7D8;
-*(u32*)((char*)this+68)=*(const u32*)((const char*)&other+68);
-*(u32*)((char*)this+72)=*(const u32*)((const char*)&other+72);
-return this;}
+extern "C" void* gVtbl1;
+extern "C" void* gVtbl2;
+extern "C" void* gF40;
+struct TBase { TBase(const TBase& o); };
+struct TSub : TBase {
+    char pad[0x3c];
+    int f3c;
+    void* f40;
+    int f44;
+    int f48;
+    TSub(const TSub& o);
+};
+TSub::TSub(const TSub& o) : TBase(o) {
+    *(void**)this = &gVtbl1;
+    f3c = o.f3c;
+    *(void**)this = &gVtbl2;
+    f40 = &gF40;
+    f44 = o.f44;
+    f48 = o.f48;
+}

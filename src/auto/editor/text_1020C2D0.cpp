@@ -1,23 +1,15 @@
-/* 1 function from 0x1020C2D0 to 0x1020C32B, found by Ghidra. */
 #include "common.h"
-extern int D_1030A120;
-
-class UObject {
+class __declspec(dllimport) UObject {
 public:
-    virtual void Dummy(void) {}
-    __declspec(dllimport) int __thiscall ConditionalDestroy(void);
+    virtual ~UObject();
+    int ConditionalDestroy();
 };
-
-class UExporter : public UObject {
+class __declspec(dllimport) UExporter : public UObject {
 public:
-    __declspec(dllimport) virtual ~UExporter(void);
+    virtual ~UExporter();
 };
-
-class func_1020C2D0 : public UExporter {
+class Sub : public UExporter {
 public:
-    ~func_1020C2D0(void);
+    virtual ~Sub() { ConditionalDestroy(); }
 };
-
-func_1020C2D0::~func_1020C2D0(void) {
-    ConditionalDestroy();
-}
+void force_it() { Sub s; }

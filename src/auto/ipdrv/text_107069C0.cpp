@@ -1,2 +1,41 @@
-/* 1 function from 0x107069C0 to 0x10706A46, found by Ghidra. */
 #include "common.h"
+
+class UFunction;
+class FName {
+public:
+    int Index;
+};
+class __declspec(dllimport) FString {
+public:
+    FString();
+    ~FString();
+    FString& operator=(const FString&);
+    int a, b, c;
+};
+
+extern "C" FName D_107303A4;
+
+class __declspec(dllimport) UObject {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void ProcessEvent(UFunction*, void*, void*);
+    UFunction* FindFunctionChecked(FName, int);
+};
+
+class Sub : public UObject {
+public:
+    void Event(const FString& s);
+};
+
+struct Parms {
+    FString s;
+};
+
+void Sub::Event(const FString& s) {
+    Parms p;
+    p.s = s;
+    ProcessEvent(FindFunctionChecked(D_107303A4, 0), &p, 0);
+}

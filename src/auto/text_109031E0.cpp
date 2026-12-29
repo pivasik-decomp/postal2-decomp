@@ -1,2 +1,5 @@
-/* 1 function from 0x109031E0 to 0x10903253, found by Ghidra. */
 #include "common.h"
+class __declspec(dllimport) FArray { public: FArray(); ~FArray(); char pad[0x0C]; };
+class TArray : public FArray { public: __forceinline TArray() {} };
+class Sub { public: TArray a; int f0; int f1; void Rehash(); Sub(); };
+Sub::Sub() : f0(0), f1(8) { Rehash(); }

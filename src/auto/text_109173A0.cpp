@@ -9,7 +9,7 @@ extern "C" int (__stdcall *_imp__SendMessageW)(HWND,unsigned int,unsigned int,in
 typedef void* Handle;
 struct MSG {HWND hwnd;unsigned int msg,wparam;int lparam;unsigned int time;int x,y;};
 typedef int (__stdcall *DialogProc)(HWND,unsigned int,unsigned int,int);
-extern "C" int __stdcall D_1090151E(HWND,unsigned int,unsigned int,int);
+extern "C" void D_1090151E();
 extern Handle D_1092B908;
 extern HWND D_1092B90C;
 extern int D_1092B910,D_1092B914,D_1092B918;
@@ -24,9 +24,9 @@ extern "C" int (__stdcall *_imp__GetMessageA)(MSG*,HWND,unsigned int,unsigned in
 extern "C" int (__stdcall *_imp__DispatchMessageW)(const MSG*);
 extern "C" int (__stdcall *_imp__DispatchMessageA)(const MSG*);
 #pragma optimize("",off)
-unsigned int __stdcall func_109173A0(void* ignored) {
-    D_1092B90C=GUnicodeOS ? _imp__CreateDialogParamW(D_1092B908,(const wchar_t*)0x77,0,D_1090151E,0)
-                           : _imp__CreateDialogParamA(D_1092B908,(const char*)0x77,0,D_1090151E,0);
+extern "C" unsigned int __stdcall func_109173A0(void* ignored) {
+    D_1092B90C=GUnicodeOS ? _imp__CreateDialogParamW(D_1092B908,(const wchar_t*)0x77,0,reinterpret_cast<DialogProc>(D_1090151E),0)
+                           : _imp__CreateDialogParamA(D_1092B908,(const char*)0x77,0,reinterpret_cast<DialogProc>(D_1090151E),0);
     if(D_1092B90C) {
         HWND child=_imp__GetDlgItem(D_1092B90C,0x400);
         if(child) {
@@ -43,3 +43,4 @@ unsigned int __stdcall func_109173A0(void* ignored) {
     return 0;
 }
 #pragma optimize("",on)
+

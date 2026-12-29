@@ -1,12 +1,12 @@
-/* 1 function from 0x1102E540 to 0x1102E5A0, found by Ghidra. */
-#include "common.h"
-
-struct P8{u32 a[2];};struct P16{u32 a[4];};
-struct W{void D_110021AD(const W&);W* func_1102E540(const W& other);};
-W* W::func_1102E540(const W& other){D_110021AD(other);
-*(u32*)((char*)this+148)=*(const u32*)((const char*)&other+148);
-*(P16*)((char*)this+152)=*(const P16*)((const char*)&other+152);
-*(P16*)((char*)this+168)=*(const P16*)((const char*)&other+168);
-*(P16*)((char*)this+184)=*(const P16*)((const char*)&other+184);
-*(u32*)((char*)this+200)=*(const u32*)((const char*)&other+200);
-return this;}
+class WButton { public: char pad[0x94]; WButton& operator=(const WButton& o); };
+struct R4 { int a, b, c, d; };
+class WBitmapButton : public WButton {
+public:
+    int f94; R4 r0, r1, r2; int fc8;
+    WBitmapButton& operator=(const WBitmapButton& o);
+};
+WBitmapButton& WBitmapButton::operator=(const WBitmapButton& o) {
+    WButton::operator=(o);
+    f94 = o.f94; r0 = o.r0; r1 = o.r1; r2 = o.r2; fc8 = o.fc8;
+    return *this;
+}

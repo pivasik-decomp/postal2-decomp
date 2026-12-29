@@ -1,12 +1,6 @@
-/* 1 function from 0x1026F4D0 to 0x1026F4DF, found by Ghidra. */
-#include "common.h"
-
-class C_1026F4D0 {
-public:
-    char *Data;
-    char *func_1026F4D0(int idx);
+struct Elem { char d[16]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-char *C_1026F4D0::func_1026F4D0(int idx) {
-    return Data + idx * 0x10;
-}
+Elem& FArray::At(int i) { return Data[i]; }

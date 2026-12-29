@@ -1,7 +1,25 @@
-/* 1 function from 0x1102D170 to 0x1102D1EE, found by Ghidra. */
-#include "common.h"
-#include "child_controls.h"
-
-void Control_11052FA4_15640::func_1102D170() {
-    this->Control_11052FA4_15640::~Control_11052FA4_15640();
-}
+struct WArr {
+    void RemoveItem(void** item);
+};
+struct WOwner {
+    char pad[0x20];
+    WArr Controls;
+};
+struct WBase {
+    char pad[0x10];
+    WOwner* OwnerWindow;
+    void MaybeDestroy();
+    virtual ~WBase();
+};
+struct WControl : WBase {
+    virtual ~WControl() {
+        if (OwnerWindow) {
+            void* p = this;
+            OwnerWindow->Controls.RemoveItem(&p);
+        }
+    }
+};
+struct WSub : WControl {
+    virtual ~WSub() { MaybeDestroy(); }
+};
+void force(WSub* p) { WControl c; WSub s; p->~WSub(); }

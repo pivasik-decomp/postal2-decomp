@@ -1,21 +1,9 @@
-/* 1 function from 0x1024BFF0 to 0x1024C018, found by Ghidra. */
-#include "common.h"
-
-class UClass {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
+class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int __thiscall IsA(UClass *SomeBase) const;
+    __declspec(dllimport) int IsA(UClass*) const;
 };
-
-class AStaticMeshActor {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-
-UClass *func_1024BFF0(UObject *Src) {
-    return Src && Src->IsA(AStaticMeshActor::StaticClass()) ? (UClass *)Src : NULL;
+class AStaticMeshActor : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
+extern "C" AStaticMeshActor* __cdecl func_1024BFF0(UObject* obj) {
+    return (obj && obj->IsA(AStaticMeshActor::StaticClass())) ? (AStaticMeshActor*)obj : 0;
 }

@@ -1,17 +1,10 @@
-/* 1 function from 0x10172B80 to 0x10172B9C, found by Ghidra. */
 #include "common.h"
 
-class Base {
-public:
-    __declspec(dllimport) Base(const Base &);
-};
-extern char D_1018A750;
+extern "C" __declspec(dllimport) void f40_iat_0(void);
+extern "C" char D_1018A750[];
 
-class func_10172B80 : public Base {
-public:
-    func_10172B80(const Base &src);
-};
-
-func_10172B80::func_10172B80(const Base &src) : Base(src) {
-    *(void**)this = &D_1018A750;
+extern "C" void * __fastcall func_10172B80(void *self, int _edx, const void *other) {
+    ((void (__fastcall *)(void *, int, const void *))f40_iat_0)(self, _edx, other);
+    *(void **)self = D_1018A750;
+    return self;
 }

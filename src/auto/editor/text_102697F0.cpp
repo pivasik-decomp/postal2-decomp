@@ -1,14 +1,15 @@
-#include "common.h"
-#include "transfer_property.h"
-
-class UVertMesh : public UObject {
-public:
-    __declspec(dllimport) virtual ~UVertMesh();
+typedef unsigned int size_t;
+struct __declspec(dllimport) TBase {
+    TBase();
+    ~TBase();
+    static void operator delete(void* p, size_t sz);
 };
-void* __fastcall func_102697F0(UVertMesh* self, void* edx, unsigned int flags) {
-    self->UVertMesh::~UVertMesh();
-    if (flags & 1) {
-        UObject::operator delete(self, 0x21c);
-    }
-    return self;
+struct TSub : TBase {
+    char pad[540];
+    __declspec(noinline) TSub* dtor_scalar(unsigned int flags);
+};
+TSub* TSub::dtor_scalar(unsigned int flags) {
+    this->TBase::~TBase();
+    if (flags & 1) TBase::operator delete(this, 540);
+    return this;
 }

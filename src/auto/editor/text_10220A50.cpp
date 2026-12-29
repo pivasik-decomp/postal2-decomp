@@ -1,2 +1,4 @@
-/* 1 function from 0x10220A50 to 0x10220A92, found by Ghidra. */
 #include "common.h"
+class __declspec(dllimport) FArchive { public: virtual ~FArchive(); };
+struct S { FArchive ar; ~S() {} };
+void force_it() { S s; }

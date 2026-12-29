@@ -1,11 +1,6 @@
-/* 1 function from 0x1102F900 to 0x1102F90F, found by Ghidra. */
-#include "common.h"
-
-struct S_func_1102F900_this {
-    int *data;
-    int *func_1102F900(int i);
+struct Elem { char d[4]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-int *S_func_1102F900_this::func_1102F900(int i) {
-    return data + i;
-}
+Elem& FArray::At(int i) { return Data[i]; }

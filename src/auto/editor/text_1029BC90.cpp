@@ -1,33 +1,24 @@
 #include "common.h"
-inline void* operator new(unsigned int, void* p) { return p; }
-
-class FString {
+void* operator new(unsigned int, void* p) { return p; }
+class __declspec(dllimport) FString {
 public:
-    void* Data;
-    int ArrayNum;
-    int ArrayMax;
-    __declspec(dllimport) FString(const FString&);
+    FString(const FString&);
+    char pad[0x0c];
 };
-
-class FArray {
+class __declspec(dllimport) FArray {
 public:
-    void* Data;
-    int ArrayNum;
-    int ArrayMax;
-    __declspec(dllimport) int Add(int Count, int ElementSize);
+    void* Data; int ArrayNum; int ArrayMax;
+    int Add(int Count, int ElementSize);
 };
-
-class Obj_1029BC90 : public FArray {
+template<class T> class TArr : public FArray {
 public:
-    Obj_1029BC90& func_1029BC90(const Obj_1029BC90& other);
-};
-
-Obj_1029BC90& Obj_1029BC90::func_1029BC90(const Obj_1029BC90& other) {
-    if (this != &other) {
-        for (int i = 0; i < other.ArrayNum; ++i) {
-            int idx = Add(1, sizeof(FString));
-            new (&((FString*)Data)[idx]) FString(((FString*)other.Data)[i]);
+    TArr& operator=(const TArr& Other) {
+        if (this != &Other) {
+            for (int i = 0; i < Other.ArrayNum; i++) {
+                new (&((T*)Data)[Add(1, sizeof(T))]) T(((const T*)Other.Data)[i]);
+            }
         }
+        return *this;
     }
-    return *this;
-}
+};
+void force_it(TArr<FString>* a, const TArr<FString>* b) { *a = *b; }

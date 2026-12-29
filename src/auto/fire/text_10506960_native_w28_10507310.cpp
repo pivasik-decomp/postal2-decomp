@@ -1,5 +1,19 @@
-#include "common.h"
-#include "common.h"
-#include <stdlib.h>
-struct Drop{unsigned char type,amplitude,x,y,p1,p2,p3,p4;};struct WaterTexture{char pad[0xe8];int count;Drop drops[256];void func_10507310(int,int,int);};void WaterTexture::func_10507310(int x,int y,int radius){for(int i=0;i<count;++i){if(radius>=abs(x-2*drops[i].x)+abs(y-2*drops[i].y))drops[i]=drops[--count];}}
-
+static inline int iabs(int x) { return x < 0 ? -x : x; }
+struct ADrop {
+    unsigned char p0, p1;
+    unsigned char X, Y;
+    int p4;
+};
+struct UWaterTexture {
+    char pad[0xe8];
+    int NumDrops;
+    ADrop Drops[256];
+    void DeleteDrops(int X, int Y, int Radius);
+};
+void UWaterTexture::DeleteDrops(int X, int Y, int Radius) {
+    for (int i = 0; i < NumDrops; i++) {
+        if (Radius >= iabs(X - Drops[i].X * 2) + iabs(Y - Drops[i].Y * 2)) {
+            Drops[i] = Drops[--NumDrops];
+        }
+    }
+}

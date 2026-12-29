@@ -1,6 +1,26 @@
 #include "common.h"
-
-class FPlane {public:float x,y,z,w; __declspec(dllimport) int operator==(const FPlane&)const;};
-class PlaneArray {public:FPlane* Data;int Num,Max;};
-class FArray {public: __declspec(dllimport) int Add(int,int);};
-int __fastcall func_101BA630(PlaneArray* self,void*,const FPlane& plane){for(int i=0;i<self->Num;i++)if(self->Data[i]==plane)return i;int i=reinterpret_cast<FArray*>(self)->Add(1,16);self->Data[i]=plane;return i;}
+class __declspec(dllimport) FPlane {
+public:
+    float X, Y, Z, W;
+    int operator==(const FPlane& Other) const;
+};
+class __declspec(dllimport) FArray {
+public:
+    void* Data; int ArrayNum; int ArrayMax;
+    int Add(int Count, int ElementSize);
+};
+template<class T> class TArr : public FArray {
+public:
+    int AddItem(const T& Item) {
+        int i = Add(1, sizeof(T));
+        ((T*)Data)[i] = Item;
+        return i;
+    }
+    int AddUniqueItem(const T& Item) {
+        for (int i = 0; i < ArrayNum; i++)
+            if (((T*)Data)[i] == Item)
+                return i;
+        return AddItem(Item);
+    }
+};
+void force_it(TArr<FPlane>* self, const FPlane& Item) { self->AddUniqueItem(Item); }

@@ -1,2 +1,8 @@
-/* 1 function from 0x10276260 to 0x102762BD, found by Ghidra. */
 #include "common.h"
+class __declspec(dllimport) FArchive { public: virtual void v0(); char pad[0x38]; FArchive(); ~FArchive(); };
+class Sub : public FArchive {
+public:
+    int f3c;
+    Sub(int a);
+};
+Sub::Sub(int a) : f3c(a) {}

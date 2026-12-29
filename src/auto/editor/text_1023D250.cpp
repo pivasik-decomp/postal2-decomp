@@ -1,10 +1,8 @@
-#include "common.h"
-
 class FArchive {
 public:
-    __declspec(dllimport) FArchive & __thiscall ByteOrderSerialize(void *Buf, int Count);
+    __declspec(dllimport) FArchive& ByteOrderSerialize(void* V, int Length);
 };
-FArchive *func_1023D250(FArchive *Ar, void *Buf) {
-    Ar->ByteOrderSerialize(Buf, 2);
+extern "C" FArchive& __cdecl func_1023D250(FArchive& Ar, void* V) {
+    Ar.ByteOrderSerialize(V, 2);
     return Ar;
 }

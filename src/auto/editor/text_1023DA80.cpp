@@ -1,14 +1,15 @@
-#include "common.h"
-#include "transfer_property.h"
-
-class USound : public UObject {
-public:
-    __declspec(dllimport) virtual ~USound();
+typedef unsigned int size_t;
+struct __declspec(dllimport) TBase {
+    TBase();
+    ~TBase();
+    static void operator delete(void* p, size_t sz);
 };
-void* __fastcall func_1023DA80(USound* self, void* edx, unsigned int flags) {
-    self->USound::~USound();
-    if (flags & 1) {
-        UObject::operator delete(self, 0x64);
-    }
-    return self;
+struct TSub : TBase {
+    char pad[100];
+    __declspec(noinline) TSub* dtor_scalar(unsigned int flags);
+};
+TSub* TSub::dtor_scalar(unsigned int flags) {
+    this->TBase::~TBase();
+    if (flags & 1) TBase::operator delete(this, 100);
+    return this;
 }

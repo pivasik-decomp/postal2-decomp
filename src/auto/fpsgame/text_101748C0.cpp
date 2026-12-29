@@ -1,32 +1,63 @@
-/* 3 functions from 0x101748C0 to 0x10174B0F, found by Ghidra. */
 #include "common.h"
-#include "native_destruction.h"
 
-void *Native_1018AD5C_101748C0::func_101748C0(unsigned flags) {
-    extern void func_10173290();
-    extern void __stdcall func_1017CB6E(void *, int, int, void (*)());
-    if (flags & 2) {
-        int *allocation = (int *)this - 1;
-        func_1017CB6E(this, 704, *allocation, func_10173290);
-        if (flags & 1) GMalloc->Free(allocation);
-        return allocation;
-    }
-    this->Native_1018AD5C_101748C0::~Native_1018AD5C_101748C0();
-    if (flags & 1) UObject::operator delete(this, 704);
-    return this;
-}
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned int, const wchar_t*) = 0;
+    virtual void* Realloc(void*, unsigned int, const wchar_t*) = 0;
+    virtual void Free(void*) = 0;
+};
+extern "C" __declspec(dllimport) FMalloc* GMalloc;
 
-void *Native_1018B05C_10174980::func_10174980(unsigned flags) {
-    extern void func_101732F0();
-    extern void __stdcall func_1017CB6E(void *, int, int, void (*)());
-    if (flags & 2) {
-        int *allocation = (int *)this - 1;
-        func_1017CB6E(this, 1016, *allocation, func_101732F0);
-        if (flags & 1) GMalloc->Free(allocation);
-        return allocation;
-    }
-    this->Native_1018B05C_10174980::~Native_1018B05C_10174980();
-    if (flags & 1) UObject::operator delete(this, 1016);
-    return this;
-}
+#pragma pack(push, 4)
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+    static void operator delete(void* p, unsigned int sz);
+    char pad[0x24];
+};
+class __declspec(dllimport) APathNode : public UObject {
+public:
+    virtual ~APathNode();
+    char pad2[0x298];
+};
+class Sub1 : public APathNode {
+public:
+    virtual ~Sub1();
+    static void operator delete[](void* p) { GMalloc->Free(p); }
+};
+Sub1::~Sub1() { ConditionalDestroy(); }
 
+class __declspec(dllimport) AAIController : public UObject {
+public:
+    virtual ~AAIController();
+    char pad2[0x3d0];
+};
+class Sub2 : public AAIController {
+public:
+    virtual ~Sub2();
+    static void operator delete[](void* p) { GMalloc->Free(p); }
+};
+Sub2::~Sub2() { ConditionalDestroy(); }
+
+class Mem {
+public:
+    ~Mem();
+    char data[0x14];
+};
+class __declspec(dllimport) AAIScript : public UObject {
+public:
+    virtual ~AAIScript();
+    char pad2[0x24c];
+};
+class Sub3 : public AAIScript {
+public:
+    Mem m;
+    virtual ~Sub3();
+    static void operator delete[](void* p) { GMalloc->Free(p); }
+};
+Sub3::~Sub3() { ConditionalDestroy(); }
+
+void* operator new[](unsigned int);
+static inline void __unused_force() { delete[] new Sub1[2]; delete[] new Sub2[2]; delete[] new Sub3[2]; }
+#pragma pack(pop)

@@ -1,37 +1,26 @@
-/* 1 function from 0x10228110 to 0x10228153, found by Ghidra. */
 #include "common.h"
-
-extern int D_102021FD;
-extern int D_10202577;
-
-class FArray {
-public:
-    void *Data;
-    int ArrayNum;
-    int ArrayMax;
-    __declspec(dllimport) int __thiscall Add(int Count, int ElementSize);
-};
-
 class FTransactionBase {
 public:
-    virtual void SaveObject(void *) = 0;
-    virtual void SaveArray(void *Owner, FArray *Array, int Index, int Count, int Oper, int ElementSize, void *Serialize, void *Destruct) = 0;
+    virtual void v0() {}
+    virtual void SaveArray(void* Owner, class FArray* Array, int Index, int Count, int Oper, int ElementSize, void (*Serializer)(void*, void*), void (*Destructor)(void*));
 };
-__declspec(dllimport) extern FTransactionBase *GUndo;
-
-class C_10228110 : public FArray {
+extern __declspec(dllimport) FTransactionBase* GUndo;
+class __declspec(dllimport) FArray {
 public:
-    void *Owner;
-    int func_10228110(int Count);
+    void* Data; int ArrayNum; int ArrayMax;
+    int Add(int Count, int ElementSize);
 };
-
-#pragma optimize("s", on)
-int C_10228110::func_10228110(int Count) {
-    int Index = Add(Count, 8);
-    if (GUndo) {
-        GUndo->SaveArray(Owner, this, Index, Count, 1, 8, &D_102021FD, &D_10202577);
+struct Elem { char pad[8]; };
+void ser_elem(void*, void*);
+void dtor_elem(void*);
+template<class T> class TTransArr : public FArray {
+public:
+    void* Owner;
+    int Add(int n = 1) {
+        int Index = FArray::Add(n, sizeof(T));
+        if (GUndo)
+            GUndo->SaveArray(Owner, this, Index, n, 1, sizeof(T), ser_elem, dtor_elem);
         return Index;
     }
-    return Index;
-}
-#pragma optimize("", on)
+};
+void force_it(TTransArr<Elem>* self, int n) { self->Add(n); }

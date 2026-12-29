@@ -1,11 +1,10 @@
-/* 1 function from 0x111135A0 to 0x111136D8, found by Ghidra. */
 #include "common.h"
 
 class UClient { public: __declspec(dllimport) UClient& operator=(const UClient&); };
 class FNotifyHook { public: __declspec(dllimport) FNotifyHook& operator=(const FNotifyHook&); };
-char* __fastcall func_111135A0(char* self, void*, const char* other) {
-    *reinterpret_cast<UClient*>(self)=*reinterpret_cast<const UClient*>(other);
-    *reinterpret_cast<FNotifyHook*>(self+0x88)=*reinterpret_cast<const FNotifyHook*>(other?other+0x88:0);
+extern "C" char* __fastcall func_111135A0(char* self, void*, const char* other) {
+    *reinterpret_cast<UClient*>(self) = *reinterpret_cast<const UClient*>(other);
+    *reinterpret_cast<FNotifyHook*>(self+0x88) = *reinterpret_cast<const FNotifyHook*>(other ? other+0x88 : 0);
     *reinterpret_cast<u32*>(self+0x8c) = *reinterpret_cast<const u32*>(other+0x8c);
     *reinterpret_cast<u32*>(self+0x90) = *reinterpret_cast<const u32*>(other+0x90);
     *reinterpret_cast<u32*>(self+0x94) = *reinterpret_cast<const u32*>(other+0x94);

@@ -1,4 +1,4 @@
-/* 1 function from 0x1020A940 to 0x1020A99A, found by Ghidra. */
 #include "common.h"
-
-void* __fastcall func_1020A940(void* self, void* edx, const void* other) { return self; }
+class __declspec(dllimport) UFactory { public: virtual void v0(); char pad[0x64]; UFactory(const UFactory&); ~UFactory(); };
+class Sub : public UFactory { public: Sub(const Sub& o); };
+Sub::Sub(const Sub& o) : UFactory(o) {}

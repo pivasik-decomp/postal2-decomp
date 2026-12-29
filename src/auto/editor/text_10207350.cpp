@@ -1,19 +1,37 @@
-/* 1 function from 0x10207350 to 0x102073C8, found by Ghidra. */
-#include "common.h"
-#include "native_class.h"
-
-void func_10207350(void) {
-    extern char D_10339560[];
-    extern const wchar_t D_102C4892[], D_10309000[];
-    extern void D_102014C9(void *);
-    extern void D_102021D5();
-    extern void func_102B6F10();
-    extern int func_102A1CA5(void (*)());
-    union { void (*address)(); NativeInit method; } initializer;
-    initializer.address = D_102021D5;
-    new (D_10339560) UClass(NativeConstructor, 0x40, 0,
-        UExporter::StaticClass(), UObject::StaticClass(), FGuid(0, 0, 0, 0),
-        D_102C4892, D_10309000, UObject::StaticConfigName(), 0x4084004,
-        D_102014C9, initializer.method);
-    func_102A1CA5(func_102B6F10);
+enum ENativeConstructor { EC_NativeConstructor };
+class FGuid {
+public:
+    unsigned long A, B, C, D;
+    __declspec(dllimport) FGuid(unsigned long, unsigned long, unsigned long, unsigned long);
+};
+class UClass;
+class UObject {
+public:
+    __declspec(dllimport) static UClass* __cdecl StaticClass();
+    __declspec(dllimport) static const wchar_t* __cdecl StaticConfigName();
+    void SCtorFn();
+};
+class UExporter : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
+class UClass {
+public:
+    __declspec(dllimport) UClass(
+        ENativeConstructor, unsigned long, unsigned long, UClass*, UClass*,
+        FGuid, const wchar_t*, const wchar_t*, const wchar_t*, unsigned long,
+        void (*)(void*), void (UObject::*)());
+};
+inline void* operator new(unsigned int, void* p) { return p; }
+extern "C" {
+    extern const wchar_t D_102C4892[];
+    extern const wchar_t D_10309000[];
+    void CtorFn(void*);
+    extern UClass D_10339560;
+    void __cdecl func_102B6F10();
+    int __cdecl atexit(void (__cdecl*)());
+    void __cdecl func_10207350() {
+        new (&D_10339560) UClass(
+            EC_NativeConstructor, 0x40, 0, UExporter::StaticClass(), UObject::StaticClass(),
+            FGuid(0, 0, 0, 0), D_102C4892, D_10309000, UObject::StaticConfigName(),
+            0x4084004, &CtorFn, &UObject::SCtorFn);
+        atexit(func_102B6F10);
+    }
 }

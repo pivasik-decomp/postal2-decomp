@@ -1,20 +1,8 @@
-/* 1 function from 0x1024CC40 to 0x1024CC55, found by Ghidra. */
-#include "common.h"
-
-class UClass {};
-class UObject {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
+extern "C" __declspec(dllimport) void* __cdecl static_cls();
+struct TSub {
+    void* __thiscall base_init(void* c);
+    TSub();
 };
-class UStaticMesh {
-public:
-    __declspec(dllimport) static UClass * __cdecl StaticClass(void);
-};
-struct C {
-    void D_10201E92(UClass *);
-    C *func_1024CC40();
-};
-C *C::func_1024CC40() {
-    D_10201E92(UStaticMesh::StaticClass());
-    return this;
+TSub::TSub() {
+    base_init(static_cls());
 }

@@ -1,9 +1,14 @@
-/* 1 function from 0x107459D0 to 0x10745A29, found by Ghidra. */
 #include "common.h"
-#include "array_cleanup.h"
-
-void __fastcall func_107459D0(FArray *self){
-    ArrayCleanup cleanup={self};
-
-    ((ArrayItems*)self)->D_10741122(0,self->count);
-}
+class FArray {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) ~FArray();
+    void RemoveItems(int, int);
+};
+class Sub : public FArray {
+public:
+    ~Sub();
+};
+Sub::~Sub() { RemoveItems(0, ArrayNum); }

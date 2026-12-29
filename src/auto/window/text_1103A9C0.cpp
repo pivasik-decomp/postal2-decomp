@@ -1,35 +1,37 @@
-/* 1 function from 0x1103A9C0 to 0x1103AA35, found by Ghidra. */
 #include "common.h"
 
-__declspec(dllimport) void __cdecl appFailAssert(const char *Expr, const char *File, int Line);
-extern const char D_1104B740[];
-extern const char D_1104BE04[];
-extern const char D_1104BE10[];
-extern const char D_1104BE24[];
+extern "C" {
+extern const char str_file[];
+extern const char str_c0[];
+extern const char str_c1[];
+extern const char str_c2[];
+}
+
+__declspec(dllimport) void __cdecl appFailAssert(const char* Expr, const char* File, int Line);
 
 class FArray {
 public:
-    void *Data;
+    void* Data;
     int ArrayNum;
     int ArrayMax;
-    __declspec(dllimport) void __thiscall Remove(int Index, int Count, int ElementSize);
+    __declspec(dllimport) void Remove(int Index, int Count, int ElementSize);
 };
 
-class C_1103A9C0 : public FArray {
+struct Elem { char pad[4]; };
+
+template<class T> class TArray : public FArray {
 public:
-    void func_1103A9C0(int Index, int Count);
+    void Remove(int Index, int Count = 1) {
+        if (!(Index >= 0))
+            appFailAssert(str_c0, str_file, 0x210);
+        if (!(Index <= ArrayNum))
+            appFailAssert(str_c1, str_file, 0x211);
+        if (!(Index + Count <= ArrayNum))
+            appFailAssert(str_c2, str_file, 0x212);
+        FArray::Remove(Index, Count, sizeof(T));
+    }
 };
 
-#pragma optimize("s", on)
-void C_1103A9C0::func_1103A9C0(int Index, int Count) {
-    if (Index < 0) {
-        appFailAssert(D_1104BE04, D_1104B740, 0x210);
-    }
-    if (Index > ArrayNum) {
-        appFailAssert(D_1104BE10, D_1104B740, 0x211);
-    }
-    if (Index + Count > ArrayNum) {
-        appFailAssert(D_1104BE24, D_1104B740, 0x212);
-    }
-    Remove(Index, Count, 4);
+void force_it(TArray<Elem>* self, int Index, int Count) {
+    self->Remove(Index, Count);
 }

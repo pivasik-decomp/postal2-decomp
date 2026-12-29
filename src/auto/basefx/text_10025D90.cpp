@@ -1,10 +1,23 @@
-/* 1 function from 0x10025D90 to 0x10025E54, found by Ghidra. */
 #include "common.h"
 
-extern "C" void* __fastcall __imp___0USpriteEmitter__QAE_ABV0__Z(void* self, void* edx, const void* other);
-extern "C" int _D_10035D08;
-void* __fastcall func_10025D90(void* self, void* edx, const void* other) {
-  __imp___0USpriteEmitter__QAE_ABV0__Z(self, 0, other);
-  *(int*)self = (int)&_D_10035D08;
-  return self;
-}
+#pragma pack(push, 4)
+struct s3 { int a, b, c; };
+class __declspec(dllimport) USpriteEmitter {
+public:
+    USpriteEmitter(const USpriteEmitter&);
+    virtual ~USpriteEmitter();
+    char pad[0x39C];
+};
+class Sub : public USpriteEmitter {
+public:
+    s3 f3a0;
+    s3 f3ac;
+    unsigned char f3b8;
+    unsigned char f3b9;
+    unsigned int b0 : 1;
+    Sub(const Sub&);
+};
+Sub::Sub(const Sub& o)
+    : USpriteEmitter(o),
+      f3a0(o.f3a0), f3ac(o.f3ac), f3b8(o.f3b8), f3b9(o.f3b9), b0(o.b0) {}
+#pragma pack(pop)

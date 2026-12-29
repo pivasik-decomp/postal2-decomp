@@ -1,6 +1,8 @@
-/* 1 function from 0x10703370 to 0x10703386, found by Ghidra. */
 #include "common.h"
 
-template<class T>class TArray{public:T* Data;int ArrayNum,ArrayMax;__declspec(dllimport) TArray(const TArray&);__declspec(dllimport) TArray& operator=(const TArray&);};
-struct func_10703370:TArray<u8> { func_10703370(const func_10703370& other); };
-func_10703370::func_10703370(const func_10703370& other):TArray<u8>(other){}
+extern "C" __declspec(dllimport) void f40_iat_0(void);
+
+extern "C" void * __fastcall func_10703370(void *self, int _edx, const void *other) {
+    ((void (__fastcall *)(void *, int, const void *))f40_iat_0)(self, _edx, other);
+    return self;
+}

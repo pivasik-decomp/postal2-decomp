@@ -1,2 +1,21 @@
-/* 1 function from 0x11011F10 to 0x11011F67, found by Ghidra. */
 #include "common.h"
+
+class Base {
+public:
+    ~Base();
+    char pad[0x3C];
+};
+
+class __declspec(dllimport) FPreferencesInfo {
+public:
+    ~FPreferencesInfo();
+};
+
+class Sub : public Base {
+public:
+    FPreferencesInfo info;
+    ~Sub();
+};
+
+Sub::~Sub() {
+}

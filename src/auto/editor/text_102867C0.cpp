@@ -1,4 +1,16 @@
-/* 1 function from 0x102867C0 to 0x102867E8, found by Ghidra. */
-#include "common.h"
 
-int __fastcall func_102867C0(int* self,void*,int* out){if(self[5]==3&&self[0]==6){*out=self[0xa4/4];return 1;}return 0;}
+struct FToken {
+    int Type;
+    int pad04[4];
+    int TokenType;
+    int pad18[0x23];
+    int Value;
+    int GetConstantName(int& Result);
+};
+int FToken::GetConstantName(int& Result) {
+    if (TokenType == 3 && Type == 6) {
+        Result = Value;
+        return 1;
+    }
+    return 0;
+}

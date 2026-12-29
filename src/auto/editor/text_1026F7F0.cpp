@@ -1,14 +1,19 @@
-/* 1 function from 0x1026F7F0 to 0x1026F831, found by Ghidra. */
 #include "common.h"
-
-class FArray {public:
-    void* Data; int ArrayNum,ArrayMax;
-    __declspec(dllimport) int Add(int Count,int ElementSize);
+struct Elem {
+    unsigned short a, b, c, d;
+    Elem& operator=(const Elem& o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; }
 };
-struct Elem {u16 v0; u16 v1; u16 v2; u16 v3; };
-int __fastcall func_1026F7F0(FArray* self,void*,const Elem* value) {
-    int idx=self->Add(1,sizeof(Elem));
-    Elem* dest=static_cast<Elem*>(self->Data)+idx;
-    dest->v0=value->v0; dest->v1=value->v1; dest->v2=value->v2; dest->v3=value->v3;
-    return idx;
-}
+class __declspec(dllimport) FArray {
+public:
+    void* Data; int ArrayNum; int ArrayMax;
+    int Add(int Count, int ElementSize);
+};
+template<class T> class TArr : public FArray {
+public:
+    int AddItem(const T& Item) {
+        int i = Add(1, sizeof(T));
+        ((T*)Data)[i] = Item;
+        return i;
+    }
+};
+void force_it(TArr<Elem>* self, const Elem& Item) { self->AddItem(Item); }

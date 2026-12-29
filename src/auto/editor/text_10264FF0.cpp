@@ -1,2 +1,6 @@
-/* 1 function from 0x10264FF0 to 0x10265038, found by Ghidra. */
 #include "common.h"
+namespace T {
+template<typename T> class __declspec(dllimport) TArray { public: TArray(); ~TArray(); char pad[0x0C]; };
+}
+class Sub : public T::TArray<unsigned char> { public: Sub(); };
+Sub::Sub() {}

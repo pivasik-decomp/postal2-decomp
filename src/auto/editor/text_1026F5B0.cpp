@@ -1,16 +1,10 @@
-/* 1 function from 0x1026F5B0 to 0x1026F5C2, found by Ghidra. */
-#include "common.h"
-
-class FArray {
-public:
-    __declspec(dllimport) int __thiscall Add(int Count, int ElementSize);
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) int Add(int Count, int ElementSize);
+    int AddN(int Count);
 };
-
-class C_1026F5B0 : public FArray {
-public:
-    int func_1026F5B0(int Count);
-};
-
-int C_1026F5B0::func_1026F5B0(int Count) {
-    return Add(Count, 0x2);
+int FArray::AddN(int Count) {
+    return Add(Count, 2);
 }

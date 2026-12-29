@@ -1,14 +1,15 @@
-#include "common.h"
-#include "transfer_property.h"
-
-class UFont : public UObject {
-public:
-    __declspec(dllimport) virtual ~UFont();
+typedef unsigned int size_t;
+struct __declspec(dllimport) TBase {
+    TBase();
+    ~TBase();
+    static void operator delete(void* p, size_t sz);
 };
-void* __fastcall func_10214A10(UFont* self, void* edx, unsigned int flags) {
-    self->UFont::~UFont();
-    if (flags & 1) {
-        UObject::operator delete(self, 0x5c);
-    }
-    return self;
+struct TSub : TBase {
+    char pad[92];
+    __declspec(noinline) TSub* dtor_scalar(unsigned int flags);
+};
+TSub* TSub::dtor_scalar(unsigned int flags) {
+    this->TBase::~TBase();
+    if (flags & 1) TBase::operator delete(this, 92);
+    return this;
 }

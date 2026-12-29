@@ -1,12 +1,6 @@
-/* 1 function from 0x1023D7F0 to 0x1023D802, found by Ghidra. */
-#include "common.h"
-
-class C_1023D7F0 {
-public:
-    char *Data;
-    char *func_1023D7F0(int idx);
+struct Elem { char d[20]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-char *C_1023D7F0::func_1023D7F0(int idx) {
-    return Data + idx * 0x14;
-}
+Elem& FArray::At(int i) { return Data[i]; }

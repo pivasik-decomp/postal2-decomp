@@ -1,15 +1,15 @@
-/* 1 function from 0x10025E60 to 0x10025EB5, found by Ghidra. */
 #include "common.h"
 
-class USpriteEmitter {
+#pragma pack(push, 4)
+class __declspec(dllimport) USpriteEmitter {
 public:
-    __declspec(dllimport) USpriteEmitter(void);
-    __declspec(dllimport) virtual ~USpriteEmitter(void);
+    USpriteEmitter();
+    virtual ~USpriteEmitter();
+    char pad[0x39C];
 };
-
-class func_10025E60 : public USpriteEmitter {
+class Sub : public USpriteEmitter {
 public:
-    func_10025E60(void);
+    Sub();
 };
-
-func_10025E60::func_10025E60(void) { }
+Sub::Sub() : USpriteEmitter() {}
+#pragma pack(pop)

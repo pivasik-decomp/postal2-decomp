@@ -37,93 +37,101 @@ extern "C" int func_1017F0DD(unsigned* ex,int estab,int context,int dispatch,uns
 }
 #pragma optimize("",on)
 
+
+struct B132_PMD { int mdisp; int pdisp; int vdisp; };
+struct B132_TD { unsigned int pVFTable; void* spare; char name[1]; };
+struct B132_HT { unsigned int adjectives; B132_TD* pType; int dispCatchObj; void* addressOfHandler; };
+struct B132_CT { unsigned int properties; B132_TD* pType; B132_PMD thisDisplacement; int sizeOrOffset; void* copyFunction; };
+struct B132_TI { unsigned int attributes; };
+struct B132_ER { unsigned int ExceptionCode; unsigned int ExceptionFlags; void* ExceptionRecord; void* ExceptionAddress; unsigned int NumberParameters; unsigned int magic; void* pExceptionObject; void* pThrowInfo; };
+
 extern "C" int __cdecl func_1017F230(const char *a, const char *b);
-extern "C" int __cdecl func_1017DA4C(void);
-
-extern "C" __declspec(naked) int __cdecl func_1017F1BE(void*, void*, void*) {
-    __asm {
-        push ebp
-        mov ebp, esp
-        push esi
-        mov esi, dword ptr [ebp+0x8]
-        push edi
-        mov eax, dword ptr [esi+0x4]
-        test eax, eax
-        je ret_one
-        lea ecx, [eax+0x8]
-        cmp byte ptr [ecx], 0
-        je ret_one
-        test byte ptr [esi], 0x80
-        mov edi, dword ptr [ebp+0xc]
-        je check_type
-        test byte ptr [edi], 0x10
-        jne ret_one
-    check_type:
-        mov edx, dword ptr [edi+0x4]
-        cmp eax, edx
-        je check_adj
-        lea eax, [edx+0x8]
-        push eax
-        push ecx
-        call func_1017F230
-        pop ecx
-        pop ecx
-        test eax, eax
-        je check_adj
-    ret_zero:
-        xor eax, eax
-        jmp epilog
-    check_adj:
-        test byte ptr [edi], 2
-        je check_throw1
-        test byte ptr [esi], 8
-        je ret_zero
-    check_throw1:
-        mov eax, dword ptr [ebp+0x10]
-        test byte ptr [eax], 1
-        je check_throw2
-        test byte ptr [esi], 1
-        je ret_zero
-    check_throw2:
-        test byte ptr [eax], 2
-        je ret_one
-        test byte ptr [esi], 2
-        je ret_zero
-    ret_one:
-        xor eax, eax
-        inc eax
-    epilog:
-        pop edi
-        pop esi
-        pop ebp
-        ret
-    }
+extern "C" __declspec(noreturn) void __cdecl func_1017DA4C(void);
+#pragma optimize("s", on)
+extern "C" int __cdecl func_1017F1BE(B132_HT* pCatch, B132_CT* pCatchable, B132_TI* pThrow) {
+    if (!pCatch->pType || !pCatch->pType->name[0]) return 1;
+    if ((pCatch->adjectives & 0x80) && (pCatchable->properties & 0x10)) return 1;
+    if (pCatch->pType != pCatchable->pType && func_1017F230(pCatch->pType->name, pCatchable->pType->name) != 0)
+        return 0;
+    return ((pCatchable->properties & 2) == 0 || (pCatch->adjectives & 8) != 0)
+        && ((pThrow->attributes & 1) == 0 || (pCatch->adjectives & 1) != 0)
+        && ((pThrow->attributes & 2) == 0 || (pCatch->adjectives & 2) != 0);
 }
+#pragma optimize("", on)
 
-extern "C" __declspec(naked) int __cdecl func_1017EFB6(void*) {
-    __asm {
-        push ebp
-        mov ebp, esp
-        mov eax, dword ptr [ebp+0x8]
-        mov eax, dword ptr [eax]
-        cmp dword ptr [eax], 0xe0434352
-        je dec_cnt
-        cmp dword ptr [eax], 0xe0434f4d
-        je dec_cnt
-        cmp dword ptr [eax], 0xe06d7363
-        jne ret_zero
-        call func_1017E23C
-        and dword ptr [eax+0x90], 0
-        jmp func_1017DA4C
-    dec_cnt:
-        call func_1017E23C
-        cmp dword ptr [eax+0x90], 0
-        jle ret_zero
-        call func_1017E23C
-        dec dword ptr [eax+0x90]
-    ret_zero:
-        xor eax, eax
-        pop ebp
-        ret
+#pragma optimize("s", on)
+extern "C" int __cdecl func_1017EFB6(unsigned int** pExPtrs) {
+    if (**pExPtrs == 0xE0434352u || **pExPtrs == 0xE0434F4Du) {
+        if (*(int*)(func_1017E23C() + 0x90) > 0)
+            *(int*)(func_1017E23C() + 0x90) -= 1;
+    } else if (**pExPtrs == 0xE06D7363u) {
+        *(int*)(func_1017E23C() + 0x90) = 0;
+        func_1017DA4C();
     }
+    return 0;
 }
+#pragma optimize("", on)
+
+extern "C" void* (__cdecl* D_1019F9A0)(void);
+extern "C" int __cdecl func_10182FA4(void* p, unsigned int size);
+extern "C" int __cdecl func_10182FA4_1(void* p);
+extern "C" void* __cdecl func_1017ED41(void* ptr, const void* pmd);
+extern "C" void* __cdecl func_10182960(void* dst, const void* src, unsigned int size);
+extern "C" void __cdecl func_1017DA14(void);
+
+#pragma optimize("s", on)
+extern "C" int __cdecl func_1017EDF4(B132_ER* pExcept, unsigned char* pRN, B132_HT* pCatch, B132_CT* pConv) {
+    int retval = 0;
+    if (!pCatch->pType || !pCatch->pType->name[0] || (pCatch->dispCatchObj == 0 && !(pCatch->adjectives & 0x80000000u)))
+        return 0;
+
+    void** pCatchBuffer;
+    if (pCatch->adjectives & 0x80000000u)
+        pCatchBuffer = (void**)pRN;
+    else
+        pCatchBuffer = (void**)(pRN + 12 + pCatch->dispCatchObj);
+
+    __try {
+        if ((pCatch->adjectives & 0x80u) && (pConv->properties & 0x10u) && D_1019F9A0 != 0) {
+            void* pProxy = D_1019F9A0();
+            if (func_10182FA4(pProxy, 1) && func_10182FA4(pCatchBuffer, 1)) {
+                *pCatchBuffer = pProxy;
+                *pCatchBuffer = func_1017ED41(*pCatchBuffer, &pConv->thisDisplacement);
+            } else {
+                func_1017DA14();
+            }
+        } else if (pCatch->adjectives & 0x8u) {
+            if (func_10182FA4(pExcept->pExceptionObject, 1) && func_10182FA4(pCatchBuffer, 1)) {
+                *pCatchBuffer = pExcept->pExceptionObject;
+                *pCatchBuffer = func_1017ED41(*pCatchBuffer, &pConv->thisDisplacement);
+            } else {
+                func_1017DA14();
+            }
+        } else if (pConv->properties & 1u) {
+            if (func_10182FA4(pExcept->pExceptionObject, 1) && func_10182FA4(pCatchBuffer, 1)) {
+                func_10182960(pCatchBuffer, pExcept->pExceptionObject, (unsigned int)pConv->sizeOrOffset);
+                if (pConv->sizeOrOffset == 4 && *pCatchBuffer != 0) {
+                    *pCatchBuffer = func_1017ED41(*pCatchBuffer, &pConv->thisDisplacement);
+                }
+            } else {
+                func_1017DA14();
+            }
+        } else if (pConv->copyFunction == 0) {
+            if (func_10182FA4(pExcept->pExceptionObject, 1) && func_10182FA4(pCatchBuffer, 1)) {
+                func_10182960(pCatchBuffer, func_1017ED41(pExcept->pExceptionObject, &pConv->thisDisplacement), (unsigned int)pConv->sizeOrOffset);
+            } else {
+                func_1017DA14();
+            }
+        } else {
+            if (func_10182FA4(pExcept->pExceptionObject, 1) && func_10182FA4(pCatchBuffer, 1) && func_10182FA4_1(pConv->copyFunction)) {
+                retval = (pConv->properties & 4u) ? 2 : 1;
+            } else {
+                func_1017DA14();
+            }
+        }
+    } __except (1) {
+        func_1017DA4C();
+    }
+    return retval;
+}
+#pragma optimize("", on)

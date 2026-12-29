@@ -1,2 +1,3 @@
-/* 1 function from 0x1023D190 to 0x1023D1D1, found by Ghidra. */
-#include "common.h"
+struct Mem { ~Mem(); };
+struct Sub { Mem m; ~Sub() {} };
+void force(Sub* p) { p->~Sub(); }

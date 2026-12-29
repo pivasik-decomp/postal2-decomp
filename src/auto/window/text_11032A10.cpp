@@ -1,9 +1,19 @@
-/* 1 function from 0x11032A10 to 0x11032A80, found by Ghidra. */
 #include "common.h"
-#include "recon_window.h"
-
-void *Window_11054B04::func_11032A10(unsigned flags) {
-    this->Window_11054B04::~Window_11054B04();
-    if (flags & 1) GMalloc->Free(this);
-    return this;
-}
+class __declspec(dllimport) FMalloc {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void*);
+};
+extern __declspec(dllimport) FMalloc* GMalloc;
+class Base {
+public:
+    virtual ~Base();
+};
+class Sub : public Base {
+public:
+    void Destroy();
+    virtual ~Sub() { Destroy(); }
+    void operator delete(void* p) { GMalloc->Free(p); }
+};
+void force_it() { Sub s; }

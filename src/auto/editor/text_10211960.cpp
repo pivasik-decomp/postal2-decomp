@@ -1,9 +1,17 @@
-/* 1 function from 0x10211960 to 0x102119D1, found by Ghidra. */
 #include "common.h"
-#include "native_destruction.h"
-
-void *Native_102BA3F0_10211960::func_10211960(unsigned flags) {
-    this->Native_102BA3F0_10211960::~Native_102BA3F0_10211960();
-    if (flags & 1) UObject::operator delete(this, 116);
-    return this;
-}
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+    static void operator delete(void* p, unsigned int sz);
+};
+class __declspec(dllimport) UFactory : public UObject {
+public:
+    virtual ~UFactory();
+};
+class Sub : public UFactory {
+public:
+    char pad[112];
+    virtual ~Sub() { ConditionalDestroy(); }
+};
+void force_it(Sub* p) { Sub s; delete p; }

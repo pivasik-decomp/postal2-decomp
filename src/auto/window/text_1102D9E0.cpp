@@ -1,6 +1,1 @@
-/* 1 function from 0x1102D9E0 to 0x1102D9E8, found by Ghidra. */
-#include "common.h"
-
-int func_1102D9E0(int a0, int a1) {
-    return a1;
-}
+extern "C" int __cdecl func_1102D9E0(int a, int b) { return b; }

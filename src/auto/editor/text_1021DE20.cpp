@@ -1,15 +1,4 @@
-/* 1 function from 0x1021DE20 to 0x1021DE75, found by Ghidra. */
 #include "common.h"
-
-class UCommandlet {
-public:
-    __declspec(dllimport) UCommandlet(void);
-    __declspec(dllimport) virtual ~UCommandlet(void);
-};
-
-class func_1021DE20 : public UCommandlet {
-public:
-    func_1021DE20(void);
-};
-
-func_1021DE20::func_1021DE20(void) { }
+class __declspec(dllimport) UCommandlet { public: virtual void v0(); char pad[0x100]; UCommandlet(); ~UCommandlet(); };
+class Sub : public UCommandlet { public: Sub(); };
+Sub::Sub() {}

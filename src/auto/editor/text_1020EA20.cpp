@@ -1,15 +1,6 @@
-/* 1 function from 0x1020EA20 to 0x1020EA32, found by Ghidra. */
-#include "common.h"
-
-struct Elem_1020EA20 {
-    u32 a, b, c;
+struct Elem { char d[12]; };
+struct FArray {
+    Elem* Data; int ArrayNum; int ArrayMax;
+    Elem& At(int i);
 };
-
-struct C_1020EA20 {
-    Elem_1020EA20 *data;
-    Elem_1020EA20 *func_1020EA20(int i);
-};
-
-Elem_1020EA20 *C_1020EA20::func_1020EA20(int i) {
-    return i + data;
-}
+Elem& FArray::At(int i) { return Data[i]; }

@@ -1,13 +1,8 @@
-/* 1 function from 0x1021CBF0 to 0x1021CBFE, found by Ghidra. */
-#include "common.h"
-
-struct C {
-    int pad0;
-    void *field4;
-    void D_10203378();
-    void func_1021CBF0();
+struct Node { char pad[0x2c]; Node* next; };
+struct Iter {
+    void* a;
+    Node* cur;
+    void Next();
+    void Step();
 };
-void C::func_1021CBF0() {
-    field4 = *(void**)((char*)field4 + 0x2c);
-    D_10203378();
-}
+void Iter::Step() { cur = cur->next; Next(); }

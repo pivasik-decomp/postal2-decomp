@@ -1,9 +1,10 @@
-/* 1 function from 0x1102EBD0 to 0x1102EBFA, found by Ghidra. */
-#include "common.h"
-
-struct W{void D_110014CE(const W&); W* func_1102EBD0(const W&);};
-W* W::func_1102EBD0(const W& other){D_110014CE(other);
-*(int*)((char*)this+60)=*(const int*)((const char*)&other+60);
-*(int*)((char*)this+68)=*(const int*)((const char*)&other+68);
-*(int*)((char*)this+72)=*(const int*)((const char*)&other+72);
-return this;}
+struct TBase { TBase(const TBase& o); };
+struct TSub : TBase {
+    char pad1[60];
+    int f1;
+    char pad2[4];
+    int f2;
+    int f3;
+    TSub(const TSub& o);
+};
+TSub::TSub(const TSub& o) : TBase(o), f1(o.f1), f2(o.f2), f3(o.f3) {}
