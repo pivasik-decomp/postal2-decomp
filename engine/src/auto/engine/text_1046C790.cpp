@@ -1,2 +1,22 @@
-/* 1 function from 0x1046C790 to 0x1046C7DE, found by Ghidra. */
-#include "common.h"
+enum EName { NAME_None = 0 };
+class FName {
+public:
+    int i;
+    __declspec(dllimport) FName(EName e);
+};
+class UFunction;
+extern "C" FName D_107D698C;
+class UObject {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void ProcessEvent(UFunction* Func, void* Parms, void* Result);
+    __declspec(dllimport) int IsProbing(FName ProbeName);
+    __declspec(dllimport) UFunction* FindFunctionChecked(FName N, int Global);
+};
+extern "C" void __fastcall func_1046C790(UObject* self, int edx, int arg) {
+    struct { int a; } Parms;
+    if (self->IsProbing((EName)0x158)) {
+        Parms.a = arg;
+        self->ProcessEvent(self->FindFunctionChecked(D_107D698C, 0), &Parms, 0);
+    }
+}

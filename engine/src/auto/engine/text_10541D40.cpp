@@ -1,2 +1,6 @@
-/* 1 function from 0x10541D40 to 0x10541D58, found by Ghidra. */
-#include "common.h"
+struct FMemStack {
+    __declspec(dllimport) unsigned char* PushBytes(int AllocSize, int Alignment);
+};
+extern "C" unsigned char* __cdecl func_10541D40(FMemStack* Mem, int Count, int Align) {
+    return Mem->PushBytes(Count * 4, Align);
+}

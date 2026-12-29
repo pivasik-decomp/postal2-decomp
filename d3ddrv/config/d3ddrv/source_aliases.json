@@ -1,4 +1,11 @@
 {
+  "src/auto/d3ddrv/text_10011EC0.cpp": {
+    "aliases": {
+      "@func_10020280@8": "?Init20280@UObject@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "4939bda1d01789e7cb13a97b134f213540958ac24170bee529ee67f24809bbd7"
+  },
   "src/auto/d3ddrv/text_10012E50.cpp": {
     "aliases": {
       "@func_10012E50@12": "??4TArray42C@@QAEAAV0@ABV0@@Z"
@@ -19,6 +26,21 @@
     },
     "optional": true,
     "source_sha256": "2282f148f2ae30db4188a7a0c7f0f729319676a8777da780faa3f09cc4407e74"
+  },
+  "src/auto/d3ddrv/text_100134A0.cpp": {
+    "aliases": {
+      "@func_10012CF0@8": "@func_10012CF0@4",
+      "@func_100134A0@12": "?VectorDeletingDtor@UD3DRenderDevice@@QAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "48b6d6980b3588968f21ff4ee99032a222e40a5fddf9d66ab4b8b1868b304e4f"
+  },
+  "src/auto/d3ddrv/text_10013540.cpp": {
+    "aliases": {
+      "@func_1001BC80@8": "?Init@C13540@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "f3010bb355f7f5c394ce4ed4c58b39c48dec29425b027c0d21e9372d43e36f8a"
   },
   "src/auto/d3ddrv/text_10013560.cpp": {
     "aliases": {
@@ -42,6 +64,20 @@
     "optional": true,
     "source_sha256": "f8370cb305d81864c4c2e70e21806c5bd5ca2e6ba9bd584e81cf8498fbb57828"
   },
+  "src/auto/d3ddrv/text_10016DB0.cpp": {
+    "aliases": {
+      "@func_10016DB0@12": "?SetStage@CD3DRI16DB0@@QAEXPAUFStage16DB0@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "d6948dc2800de208c56fdff81a1fdf5370eb413893bc829ef1ed753419b97540"
+  },
+  "src/auto/d3ddrv/text_10016E10.cpp": {
+    "aliases": {
+      "@func_10016E10@16": "?SetStage@CD3DRI16E10@@QAEXPAUFStage16E10@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "c0784175add9e17ab62e0ad12e2ce72b3e264de1e65e2d2c3a9600b7a6e6a108"
+  },
   "src/auto/d3ddrv/text_10016E60.cpp": {
     "aliases": {
       "@func_10016E60@20": "?SetStage@CD3DRI16E60@@QAEXPAUFStage16E60@@PAXH@Z"
@@ -55,6 +91,22 @@
     },
     "optional": true,
     "source_sha256": "80161ac434e8e63b8ac85f351b599fe730a6b5f2ab158b7b3838d086b54f3661"
+  },
+  "src/auto/d3ddrv/text_10016F60.cpp": {
+    "aliases": {
+      "@func_10017DE0@16": "?SetTexStage@CD3DRI16F60@@QAEXPAUFStage16F60@@PAX@Z",
+      "_func_10016F60@12": "?SetStage@CD3DRI16F60@@QAEXPAUFStage16F60@@PAXH@Z"
+    },
+    "optional": true,
+    "source_sha256": "95fc1805c0e764b7ae1b6a5db32ae5febfa5f8e2115a16d4c90303359fa15966"
+  },
+  "src/auto/d3ddrv/text_10016FB0.cpp": {
+    "aliases": {
+      "@func_10017DE0@16": "?SetTexStage@CD3DRI16FB0@@QAEXPAUFStage16FB0@@PAX@Z",
+      "_func_10016FB0@8": "?SetStage@CD3DRI16FB0@@QAEXPAUFStage16FB0@@PAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "1164ce845258e64f84a340e522a169b3c5cac37c5d115e2f52020159c192f3c8"
   },
   "src/auto/d3ddrv/text_10016FF0.cpp": {
     "aliases": {
@@ -114,6 +166,65 @@
     "optional": true,
     "source_sha256": "5f2f433806e1c6eed84efc03d3c863dfffeb81bb8812d0ccd5c0aac345af0d58"
   },
+  "src/auto/d3ddrv/text_1001BEC0.cpp": {
+    "aliases": {
+      "@func_1001BEC0@12": "?AddItem@TArray42C_1BEC0@@QAEXABUItem42C_1BEC0@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "46c817b77e48b392079241eabb9a6d3f00ce5dcb12963a72cbbe5829728f1306"
+  },
+  "src/auto/d3ddrv/text_1001BEF0.cpp": {
+    "aliases": {
+      "@func_1001BEF0@12": "?AddItem@TArray10_1BEF0@@QAEHABUItem10_1BEF0@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "0bf9609e37aaba96d7f767a34ab448637ee36397f521c6a28e798f5470a112bf"
+  },
+  "src/auto/d3ddrv/text_10027040.cpp": {
+    "aliases": {
+      "@func_10027040@16": "?SetSize@CState27040@@QAEXHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "46bbbcf35fb7692c7bb091ca3569aa819b2ae00951b5ae7d199f5cfe8502a80e"
+  },
+  "src/auto/d3ddrv/text_10027060.cpp": {
+    "aliases": {
+      "@func_10027060@16": "?SetBlock@CState27060@@QAEXHPBX@Z",
+      "@func_10027080@12": "?SetVal@CState27060@@QAEXH@Z",
+      "@func_10027090@16": "?SetSlot@CState27060@@QAEXHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "8a37b36e671c43fd9edbe3fb919c5751e87055d3aaaae026401430462b936a9d"
+  },
+  "src/auto/d3ddrv/text_100270B0.cpp": {
+    "aliases": {
+      "@func_100270B0@20": "?SetPair@CState270B0@@QAEXHHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "ff58a58ceef8482d4eb66983c76de9e8e4c40bf42f789ab23ca29c267837d3a0"
+  },
+  "src/auto/d3ddrv/text_100270F0.cpp": {
+    "aliases": {
+      "@func_100270F0@20": "?SetCell@CState270F0@@QAEXHHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "23ee9fb46500b95063bee0b33c0fd7ec9242d6598a52407c5f788bf5fcacaa06"
+  },
+  "src/auto/d3ddrv/text_10027110.cpp": {
+    "aliases": {
+      "@func_10027110@16": "?SetConst@CState27110@@QAEXHPBX@Z"
+    },
+    "optional": true,
+    "source_sha256": "a0f32555b356beabb8801526d5f662ff0d016b20a44e29540b304c023e9073e7"
+  },
+  "src/auto/d3ddrv/text_10027150.cpp": {
+    "aliases": {
+      "@func_10027150@12": "?SetMask@CState27150@@QAEXH@Z",
+      "@func_10027160@12": "?ClearTex@CState27150@@QAEXPAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "be4f5c6506e079922f81b94ff2142453a840cdd022612e9789d23af91ed84513"
+  },
   "src/auto/d3ddrv/text_100281D0.cpp": {
     "aliases": {
       "@func_10027D80@4": "_func_10027D80"
@@ -144,5 +255,26 @@
     },
     "optional": true,
     "source_sha256": "ea2d9afb95243be8cdbae9be447515508431026f6d4e906e76a4d030f56e9d5f"
+  },
+  "src/auto/d3ddrv/text_10029EB0.cpp": {
+    "aliases": {
+      "@func_10029EB0@8": "?CalcSize@CMip29EB0@@QAEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "fc7739d664127080631404bfeea07c2fb9c005b1db3fcf74ff193e26f329cb82"
+  },
+  "src/auto/d3ddrv/text_1002A400.cpp": {
+    "aliases": {
+      "@func_1002A400@8": "?GetSelf@C2A400@@QAEPAXXZ"
+    },
+    "optional": true,
+    "source_sha256": "d4bba8e485b07ddfbadb7547c4db631a875b54be3e23fbd52729a9115c3df1a2"
+  },
+  "src/auto/d3ddrv/text_1002DEE0.cpp": {
+    "aliases": {
+      "@func_10027BA0@8": "?Destroy@C2DEE0@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "8e5dac599cba7f53d3e27c0f032070151edc5e22717c25f9471494e67ca86a81"
   }
 }

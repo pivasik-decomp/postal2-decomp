@@ -1,2 +1,8 @@
-/* 1 function from 0x1013ECC0 to 0x1013ECD0, found by Ghidra. */
-#include "common.h"
+struct Ar {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
+    virtual void v10(); virtual void v14();
+    virtual void v18(void* p);
+};
+extern "C" void __cdecl func_1013ECC0(Ar* ar, void* p) {
+    ar->v18(p);
+}

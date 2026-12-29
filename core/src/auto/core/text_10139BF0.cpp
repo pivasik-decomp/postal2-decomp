@@ -1,2 +1,2 @@
-/* 1 function from 0x10139BF0 to 0x10139BFA, found by Ghidra. */
-#include "common.h"
+extern "C" __declspec(dllimport) int _wtoi(const wchar_t*);
+extern "C" int appAtoi(const wchar_t* Str) { return _wtoi(Str); }

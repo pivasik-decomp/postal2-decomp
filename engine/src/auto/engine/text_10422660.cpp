@@ -1,2 +1,28 @@
-/* 1 function from 0x10422660 to 0x104226B4, found by Ghidra. */
-#include "common.h"
+/* Engine Shard A Wave 6 - 100.0% TArray::operator= */
+class __declspec(dllimport) FArray {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    void Empty(int ElementSize, int Slack);
+    int Add(int Count, int ElementSize);
+};
+
+class Arr_10422660 : public FArray {
+public:
+    Arr_10422660& Copy(const Arr_10422660& Other) {
+        if (this != &Other) {
+            Empty(sizeof(int), Other.ArrayNum);
+            for (int i = 0; i < Other.ArrayNum; i++) {
+                int idx = Add(1, sizeof(int));
+                int* dst = (int*)Data + idx;
+                if (dst)
+                    *dst = ((int*)Other.Data)[i];
+            }
+        }
+        return *this;
+    }
+};
+Arr_10422660& __fastcall func_10422660(Arr_10422660* self, int edx, const Arr_10422660& o) {
+    return self->Copy(o);
+}

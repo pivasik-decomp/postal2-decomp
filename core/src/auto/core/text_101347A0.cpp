@@ -1,2 +1,10 @@
-/* 1 function from 0x101347A0 to 0x101347AD, found by Ghidra. */
-#include "common.h"
+typedef unsigned char BYTE;
+typedef int INT;
+struct FArchive {
+    BYTE Pad0[0x38];
+    INT ArStopper;
+    void SetStopper(INT Offset);
+};
+void FArchive::SetStopper(INT Offset) {
+    ArStopper = Offset;
+}

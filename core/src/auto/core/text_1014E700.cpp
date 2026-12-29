@@ -1,2 +1,31 @@
-/* 1 function from 0x1014E700 to 0x1014E78A, found by Ghidra. */
-#include "common.h"
+typedef unsigned char BYTE;
+typedef unsigned long DWORD;
+typedef int INT;
+struct UObject;
+struct FFrame;
+typedef void (__thiscall* Native)(UObject* Context, FFrame& Stack, void* const Result);
+extern Native GNatives[];
+extern Native GDebugInfo;
+struct FFrame {
+    void* Vtbl;
+    void* Node;
+    UObject* Object;
+    BYTE* Code;
+    void Step(UObject* Context, void* const Result) {
+        INT B = *Code++;
+        GNatives[B](Context, *this, Result);
+    }
+};
+struct UObject { void execEqualEqual_BoolBool(FFrame& Stack, void* const Result); };
+void UObject::execEqualEqual_BoolBool(FFrame& Stack, void* const Result) {
+    DWORD A = 0;
+    Stack.Step(Stack.Object, &A);
+    DWORD B = 0;
+    Stack.Step(Stack.Object, &B);
+    Stack.Code++;
+    if (*Stack.Code == 0x42) {
+        Stack.Code++;
+        GDebugInfo(Stack.Object, Stack, 0);
+    }
+    *(DWORD*)Result = (!A == !B);
+}

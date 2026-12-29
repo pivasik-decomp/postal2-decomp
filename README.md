@@ -11,13 +11,13 @@ This repository contains **source code, headers, and build metadata only**. It c
 
 ## Progress
 
-Counted strictly from **pure C/C++ files** (`0` occurrences of `__asm`, `_asm`, `naked`, `_emit`) included in this repository (`delta_v5`):
+Counted strictly from **pure non-stub C/C++ files** (`0` occurrences of `__asm`, `_asm`, `naked`, `_emit`, and `0` empty Ghidra stubs) included in this repository (`delta_v6`):
 
-- **14 main modules (`postal2.exe` + 13 DLLs):** **19.23%** (`319,847 / 1,663,371 B`, `3,991 / 7,427` files)
-- **`Core.dll`:** **4.74%** (`25,042 / 528,403 B`, `447 / 3,063` files)
-- **`D3DDrv.dll`:** **4.36%** (`7,944 / 182,340 B`, `46 / 245` files)
-- **`Engine.dll`:** **0.00%** (`0 / 2,912,401 B`, `0 / 9,874` files — starter stubs)
-- **All 17 modules combined:** **6.67%** (`352,833 / 5,286,515 B`, `4,484` pure C/C++ files)
+- **14 main modules (`postal2.exe` + 13 DLLs):** **19.23%** (`319,933 / 1,663,371 B`, `3,992 / 7,427` files)
+- **`Core.dll`:** **17.36%** (`91,723 / 528,403 B`, `1,412 / 3,063` files)
+- **`D3DDrv.dll`:** **5.38%** (`9,810 / 182,340 B`, `76 / 245` files)
+- **`Engine.dll`:** **2.52%** (`73,373 / 2,912,401 B`, `1,326 / 9,874` files)
+- **All 17 modules combined:** **9.36%** (`494,839 / 5,286,515 B`, `6,806` pure C/C++ files)
 
 ## Modules & Base Addresses
 
@@ -35,15 +35,15 @@ Counted strictly from **pure C/C++ files** (`0` occurrences of `__asm`, `_asm`, 
 | `Fire.dll` | `src/auto/fire/` | `0x10500000` | `6.05%` |
 | `IpDrv.dll` | `src/auto/ipdrv/` | `0x10700000` | `23.52%` |
 | `UWeb.dll` | `src/auto/uweb/` | `0x10740000` | `33.36%` |
-| `Window.dll` | `src/auto/window/` | `0x11000000` | `30.24%` |
+| `Window.dll` | `src/auto/window/` | `0x11000000` | `30.28%` |
 | `WinDrv.dll` | `src/auto/windrv/` | `0x11100000` | `54.92%` |
-| `Core.dll` | `core/src/auto/core/` | `0x10100000` | `4.74%` |
-| `D3DDrv.dll` | `d3ddrv/src/auto/d3ddrv/` | `0x10000000` | `4.36%` |
-| `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `0.00%` |
+| `Core.dll` | `core/src/auto/core/` | `0x10100000` | `17.36%` |
+| `D3DDrv.dll` | `d3ddrv/src/auto/d3ddrv/` | `0x10000000` | `5.38%` |
+| `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `2.52%` |
 
 ## Contents
 
 - `src/auto/`, `include/`, `config/postal2/` — main 14 game/editor/driver modules.
-- `core/` — `Core.dll` (`447` pure C/C++ units + starter stubs).
-- `d3ddrv/` — `D3DDrv.dll` (`46` pure C/C++ units + starter stubs).
-- `engine/` — starter `decompdecomp` layout for `Engine.dll` (`9,874` units).
+- `core/` — `Core.dll` (`1,412` pure C/C++ units + starter stubs).
+- `d3ddrv/` — `D3DDrv.dll` (`76` pure C/C++ units + starter stubs).
+- `engine/` — `Engine.dll` (`1,326` pure C/C++ units + starter stubs).

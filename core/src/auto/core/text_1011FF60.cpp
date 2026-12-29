@@ -1,2 +1,6 @@
-/* 1 function from 0x1011FF60 to 0x1011FF69, found by Ghidra. */
-#include "common.h"
+struct FString {
+    wchar_t* Data;
+    int ArrayNum;
+    operator int() const;
+};
+FString::operator int() const { return ArrayNum != 0; }

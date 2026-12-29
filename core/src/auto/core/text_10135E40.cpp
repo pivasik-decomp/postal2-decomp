@@ -1,2 +1,11 @@
-/* 1 function from 0x10135E40 to 0x10135E59, found by Ghidra. */
-#include "common.h"
+struct FCoords;
+struct FVector {
+    float X, Y, Z;
+    FVector __thiscall func_10135E40(const FCoords& Coords) const;
+};
+extern "C" void __cdecl func_10129BB0(const FCoords& Coords, const FVector* In, FVector* Out);
+FVector __thiscall FVector::func_10135E40(const FCoords& Coords) const {
+    FVector Temp;
+    func_10129BB0(Coords, this, &Temp);
+    return Temp;
+}

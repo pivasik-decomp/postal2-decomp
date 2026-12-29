@@ -1,2 +1,19 @@
-/* 1 function from 0x1011D200 to 0x1011D225, found by Ghidra. */
-#include "common.h"
+struct TArrayBase {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    TArrayBase& operator=(const TArrayBase& Other);
+};
+struct TMapBase {
+    TArrayBase Pairs;
+    int* Hash;
+    int HashCount;
+    void Rehash();
+    TMapBase& operator=(const TMapBase& Other);
+};
+TMapBase& TMapBase::operator=(const TMapBase& Other) {
+    Pairs = Other.Pairs;
+    HashCount = Other.HashCount;
+    Rehash();
+    return *this;
+}

@@ -1,2 +1,4 @@
-/* 1 function from 0x10134EB0 to 0x10134EB6, found by Ghidra. */
-#include "common.h"
+struct UObject {
+    static const wchar_t* StaticConfigName();
+};
+const wchar_t* UObject::StaticConfigName() { return L"System"; }

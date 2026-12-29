@@ -1,2 +1,4 @@
-/* 1 function from 0x1017F2F0 to 0x1017F2F8, found by Ghidra. */
-#include "common.h"
+struct UMapProperty {
+    int Identical(const void* A, const void* B) const;
+};
+int UMapProperty::Identical(const void* A, const void* B) const { return 1; }

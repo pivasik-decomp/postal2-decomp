@@ -1,2 +1,5 @@
-/* 1 function from 0x10139F00 to 0x10139F25, found by Ghidra. */
-#include "common.h"
+typedef float FLOAT;
+extern "C" __declspec(dllimport) int __cdecl rand(void);
+FLOAT appFrand() {
+    return rand() / (FLOAT)0x7fff;
+}

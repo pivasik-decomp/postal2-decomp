@@ -1,2 +1,3 @@
-/* 1 function from 0x10110430 to 0x10110447, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_10110430(int X, int Min, int Max) {
+    return X < Min ? Min : X < Max ? X : Max;
+}

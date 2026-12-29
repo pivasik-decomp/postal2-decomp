@@ -32365,6 +32365,18 @@
     "target_sha256": "13c53e949230b5201743292ba55fc265b7f6c8a7f781313aa2e7e59df48ab9a9",
     "unit": "fire/text_10507920_native_w24_10508870"
   },
+  "src/auto/fire/text_10507920_native_w29_105086D0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_105086D0"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "357ecd18bbfb8ebe216dc20abaafb880414fe69c57c019405f6bf26988d4a2fb",
+    "target_path": "build/postal2/target/fire/text_10507920_native_w29_105086D0.obj",
+    "target_sha256": "233d00842a2c945a68a94c9726c12962424c04f2b12ca70a47a6d8d1b14beed5",
+    "unit": "fire/text_10507920_native_w29_105086D0"
+  },
   "src/auto/fire/text_10507920_native_w30_10508830.cpp": {
     "defined_aliases_optional": {},
     "functions": [
@@ -55395,6 +55407,18 @@
     "target_sha256": "9eb4e6579cec6d4c0357f57496954f6035d39aa3d15d084526792d0bac1ab6e8",
     "unit": "window/text_1102ED70"
   },
+  "src/auto/window/text_1102EDC0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1102EDC0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "7738d94834b23caabd3be17cec2ca021c96761a7cf2881608df29ed1eed4a713",
+    "target_path": "build/postal2/target/window/text_1102EDC0.obj",
+    "target_sha256": "dad54ec116c8d55d846f4c92c5e4c522c623aeeb90abc18e9c0eed92b93e98c8",
+    "unit": "window/text_1102EDC0"
+  },
   "src/auto/window/text_1102EE30.cpp": {
     "defined_aliases_optional": {
       "??4WPictureButton@@QAEAAV0@ABV0@@Z": "@func_1102EE30@12"
@@ -59499,6 +59523,21 @@
     "target_path": "build/postal2/target/window/text_11035AC0.obj",
     "target_sha256": "706a8fc790fea77dfb80d5c340f78b12dd8459ca32be95e42954edc49fbe0c45",
     "unit": "window/text_11035AC0"
+  },
+  "src/auto/window/text_11035AD0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_11035AD0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "__CxxThrowException@8": "_func_1103DB1C@8",
+      "__TI2CPA_W": "_D_1105C0C4"
+    },
+    "source_sha256": "42caca304b9c62862514f021475d3edc5fe6b025b4acfc11e3d8890129d65406",
+    "target_path": "build/postal2/target/window/text_11035AD0.obj",
+    "target_sha256": "6007198a193871e8263869c737efa3dea882e13908cd669f764a5c95715c41f2",
+    "unit": "window/text_11035AD0"
   },
   "src/auto/window/text_11035B10.cpp": {
     "defined_aliases_optional": {},

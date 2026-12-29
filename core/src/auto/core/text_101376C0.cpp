@@ -1,2 +1,10 @@
-/* 1 function from 0x101376C0 to 0x101376D2, found by Ghidra. */
-#include "common.h"
+struct ElemX { unsigned char data[12]; };
+struct TArrayX {
+    ElemX* Data;
+    int ArrayNum;
+    int ArrayMax;
+    ElemX& operator()(int i);
+};
+ElemX& TArrayX::operator()(int i) {
+    return Data[i];
+}

@@ -1,2 +1,7 @@
-/* 1 function from 0x1013D640 to 0x1013D654, found by Ghidra. */
-#include "common.h"
+struct FName { int Index; };
+struct FLabelEntry {
+    FName Name;
+    int iCode;
+    FLabelEntry(FName InName, int iInCode);
+};
+FLabelEntry::FLabelEntry(FName InName, int iInCode) : Name(InName), iCode(iInCode) {}

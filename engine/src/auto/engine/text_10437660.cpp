@@ -1,2 +1,19 @@
-/* 1 function from 0x10437660 to 0x104376A3, found by Ghidra. */
-#include "common.h"
+/* Engine Shard A - 100.0% match */
+class __declspec(dllimport) UObject {
+public:
+    UObject& operator=(const UObject&);
+    unsigned char _uobj_pad[0x28];
+};
+
+class C_10437660 : public UObject {
+public:
+    int f28;
+    int f2c;
+    unsigned b0 : 1;
+    unsigned b1 : 1;
+    unsigned char f34;
+};
+C_10437660& __fastcall func_10437660(C_10437660* self, int edx, const C_10437660& o) {
+    *self = o;
+    return *self;
+}

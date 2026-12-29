@@ -1,2 +1,8 @@
-/* 1 function from 0x1012CEC0 to 0x1012CED0, found by Ghidra. */
-#include "common.h"
+struct FVector { float X, Y, Z; };
+struct FBox {
+    FVector Min, Max;
+    FVector& GetExtrema(int i);
+};
+FVector& FBox::GetExtrema(int i) {
+    return (&Min)[i];
+}

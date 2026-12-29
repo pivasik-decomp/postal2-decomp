@@ -1,2 +1,8 @@
-/* 1 function from 0x1011D570 to 0x1011D594, found by Ghidra. */
-#include "common.h"
+struct FBoxData { char D[28]; };
+struct FBox : public FBoxData {
+    FBox& __thiscall operator=(const FBox& Other);
+};
+FBox& __thiscall FBox::operator=(const FBox& Other) {
+    *(FBoxData*)this = *(const FBoxData*)&Other;
+    return *this;
+}

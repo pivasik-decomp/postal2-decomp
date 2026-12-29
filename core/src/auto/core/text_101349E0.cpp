@@ -1,2 +1,8 @@
-/* 1 function from 0x101349E0 to 0x10134A05, found by Ghidra. */
-#include "common.h"
+typedef float FLOAT;
+struct FVector {
+    FLOAT X, Y, Z;
+    FLOAT SizeSquared2D() const;
+};
+FLOAT FVector::SizeSquared2D() const {
+    return X * X + Y * Y;
+}

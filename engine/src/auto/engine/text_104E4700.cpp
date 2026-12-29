@@ -1,2 +1,9 @@
-/* 1 function from 0x104E4700 to 0x104E4726, found by Ghidra. */
-#include "common.h"
+class UClass;
+extern "C" UClass* D_1093B828;
+class UObject {
+public:
+    __declspec(dllimport) int IsA(UClass* SomeBaseClass) const;
+};
+extern "C" UObject* __cdecl func_104E4700(UObject* Src) {
+    return (Src && Src->IsA((UClass*)&D_1093B828)) ? Src : 0;
+}

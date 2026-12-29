@@ -1,2 +1,11 @@
-/* 1 function from 0x101324C0 to 0x101324CD, found by Ghidra. */
-#include "common.h"
+typedef unsigned char BYTE;
+struct FCacheItem {
+    BYTE Pad0[0x14];
+    FCacheItem* LinearNext;
+};
+struct FMemCache {
+    FCacheItem* Next(FCacheItem* Item);
+};
+FCacheItem* FMemCache::Next(FCacheItem* Item) {
+    return Item->LinearNext;
+}

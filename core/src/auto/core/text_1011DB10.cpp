@@ -1,2 +1,6 @@
-/* 1 function from 0x1011DB10 to 0x1011DB15, found by Ghidra. */
-#include "common.h"
+struct FOutputDeviceError {
+    FOutputDeviceError& operator=(const FOutputDeviceError& Other);
+};
+FOutputDeviceError& FOutputDeviceError::operator=(const FOutputDeviceError& Other) {
+    return *this;
+}

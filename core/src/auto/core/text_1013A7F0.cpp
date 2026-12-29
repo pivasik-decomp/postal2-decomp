@@ -1,2 +1,2 @@
-/* 1 function from 0x1013A7F0 to 0x1013A7FA, found by Ghidra. */
-#include "common.h"
+extern "C" __declspec(dllimport) wchar_t* wcstok(wchar_t*, const wchar_t*);
+extern "C" wchar_t* appStrtok(wchar_t* Str, const wchar_t* Delim) { return wcstok(Str, Delim); }

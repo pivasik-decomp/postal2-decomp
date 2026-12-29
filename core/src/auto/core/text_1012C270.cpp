@@ -1,2 +1,7 @@
-/* 1 function from 0x1012C270 to 0x1012C275, found by Ghidra. */
-#include "common.h"
+struct UObject; struct FArchive; struct FFeedbackContext;
+struct UExporter {
+    int ExportBinary(UObject* Object, const wchar_t* Type, FArchive& Ar, FFeedbackContext* Warn);
+};
+int UExporter::ExportBinary(UObject* Object, const wchar_t* Type, FArchive& Ar, FFeedbackContext* Warn) {
+    return 0;
+}

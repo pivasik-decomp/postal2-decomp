@@ -1,2 +1,7 @@
-/* 1 function from 0x10123050 to 0x1012305C, found by Ghidra. */
-#include "common.h"
+struct Arr {
+    unsigned char* Data;
+    unsigned char* __thiscall func_10123050(int i) {
+        return Data + i;
+    }
+};
+unsigned char* (Arr::*force_10123050)(int) = &Arr::func_10123050;

@@ -1,2 +1,6 @@
-/* 1 function from 0x10112B70 to 0x10112B7A, found by Ghidra. */
-#include "common.h"
+struct FBitWriterMark {
+    int Overflowed;
+    int Num;
+    FBitWriterMark();
+};
+FBitWriterMark::FBitWriterMark() : Num(0) {}

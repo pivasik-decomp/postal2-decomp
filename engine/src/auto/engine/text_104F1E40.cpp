@@ -1,2 +1,9 @@
-/* 1 function from 0x104F1E40 to 0x104F1E66, found by Ghidra. */
-#include "common.h"
+class UClass;
+extern "C" UClass* D_1092FDB0;
+class UObject {
+public:
+    __declspec(dllimport) int IsA(UClass* SomeBaseClass) const;
+};
+extern "C" UObject* __cdecl func_104F1E40(UObject* Src) {
+    return (Src && Src->IsA((UClass*)&D_1092FDB0)) ? Src : 0;
+}

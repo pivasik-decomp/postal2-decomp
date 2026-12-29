@@ -1,2 +1,7 @@
-/* 1 function from 0x1012C980 to 0x1012C99B, found by Ghidra. */
-#include "common.h"
+typedef unsigned long DWORD;
+struct FMemCache {
+    DWORD GHash(DWORD Address);
+};
+DWORD FMemCache::GHash(DWORD Address) {
+    return (Address ^ ((Address ^ (Address >> 12)) >> 12)) & 0x3FFF;
+}

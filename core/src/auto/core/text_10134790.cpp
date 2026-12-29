@@ -1,2 +1,10 @@
-/* 1 function from 0x10134790 to 0x1013479D, found by Ghidra. */
-#include "common.h"
+typedef unsigned char BYTE;
+typedef int INT;
+struct UStruct {
+    BYTE Pad0[0x40];
+    INT PropertiesSize;
+    void SetPropertiesSize(INT NewSize);
+};
+void UStruct::SetPropertiesSize(INT NewSize) {
+    PropertiesSize = NewSize;
+}

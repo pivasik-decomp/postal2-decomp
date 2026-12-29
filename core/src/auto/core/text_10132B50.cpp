@@ -1,2 +1,9 @@
-/* 1 function from 0x10132B50 to 0x10132B69, found by Ghidra. */
-#include "common.h"
+struct Reader {
+    char pad[0xc];
+    float* ptr;
+    float __thiscall func_10132B50() {
+        float v = *ptr++;
+        return v;
+    }
+};
+float (Reader::*force_10132B50)() = &Reader::func_10132B50;

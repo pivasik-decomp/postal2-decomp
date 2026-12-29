@@ -1,2 +1,9 @@
-/* 1 function from 0x101344B0 to 0x101344C7, found by Ghidra. */
-#include "common.h"
+struct FNameEntry { int pad; unsigned int Flags; };
+extern "C" extern FNameEntry** D_102E15F0;
+struct FName {
+    int Index;
+    void __thiscall SetFlags(unsigned int InFlags) {
+        D_102E15F0[Index]->Flags |= InFlags;
+    }
+};
+void (FName::*p_101344B0)(unsigned int) = &FName::SetFlags;

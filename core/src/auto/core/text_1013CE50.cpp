@@ -1,2 +1,5 @@
-/* 1 function from 0x1013CE50 to 0x1013CE65, found by Ghidra. */
-#include "common.h"
+extern "C" void func_1013CE50(int* A, int* B) {
+    int T = *A;
+    *A = *B;
+    *B = T;
+}

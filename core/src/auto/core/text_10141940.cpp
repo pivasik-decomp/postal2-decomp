@@ -1,2 +1,8 @@
-/* 1 function from 0x10141940 to 0x1014194D, found by Ghidra. */
-#include "common.h"
+struct S {
+    char pad[0x3c];
+    int val;
+    void __thiscall func_10141940(int a, int b) {
+        val += b;
+    }
+};
+void (S::*force_10141940)(int, int) = &S::func_10141940;

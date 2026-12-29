@@ -1,2 +1,18 @@
-/* 1 function from 0x10129CE0 to 0x10129D1C, found by Ghidra. */
-#include "common.h"
+struct TArrayBase {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    void __thiscall Realloc(int ElementSize);
+};
+struct TArray1 : public TArrayBase {
+    int __thiscall Add(int n);
+};
+int __thiscall TArray1::Add(int n) {
+    int Index = ArrayNum;
+    ArrayNum += n;
+    if (ArrayNum > ArrayMax) {
+        ArrayMax = ArrayNum + (3 * ArrayNum) / 8 + 32;
+        Realloc(1);
+    }
+    return Index;
+}

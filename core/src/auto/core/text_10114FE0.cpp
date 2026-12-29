@@ -1,2 +1,5 @@
-/* 1 function from 0x10114FE0 to 0x10114FEB, found by Ghidra. */
-#include "common.h"
+struct FTransactionBase {
+    virtual void v0();
+    FTransactionBase(const FTransactionBase& Other);
+};
+FTransactionBase::FTransactionBase(const FTransactionBase& Other) {}

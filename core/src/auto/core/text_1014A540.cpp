@@ -1,2 +1,8 @@
-/* 1 function from 0x1014A540 to 0x1014A550, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FFrame;
+struct UObject {
+    void execIntZero(FFrame& Stack, void* const Result);
+};
+void UObject::execIntZero(FFrame& Stack, void* const Result) {
+    *(INT*)Result = 0;
+}

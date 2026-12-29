@@ -1,2 +1,2 @@
-/* 1 function from 0x1013A7D0 to 0x1013A7DA, found by Ghidra. */
-#include "common.h"
+extern "C" __declspec(dllimport) wchar_t* wcsstr(const wchar_t*, const wchar_t*);
+extern "C" wchar_t* appStrstr(const wchar_t* Str, const wchar_t* Find) { return wcsstr(Str, Find); }

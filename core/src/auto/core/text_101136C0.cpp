@@ -1,2 +1,10 @@
-/* 1 function from 0x101136C0 to 0x101136DA, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct UField;
+struct FFieldNetCache {
+    UField* Field;
+    INT FieldNetIndex;
+    INT ConditionIndex;
+    FFieldNetCache(UField* InField, INT InFieldNetIndex, INT InConditionIndex);
+};
+FFieldNetCache::FFieldNetCache(UField* InField, INT InFieldNetIndex, INT InConditionIndex)
+: Field(InField), FieldNetIndex(InFieldNetIndex), ConditionIndex(InConditionIndex) {}

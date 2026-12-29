@@ -1,2 +1,3 @@
-/* 1 function from 0x1015CA60 to 0x1015CA88, found by Ghidra. */
-#include "common.h"
+extern "C" float __cdecl func_1015CA60(const float* A, const float* B, float Alpha) {
+    return *A + (*B - *A) * Alpha;
+}

@@ -1,2 +1,11 @@
-/* 1 function from 0x1012D7E0 to 0x1012D7EA, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FCacheItem {
+    INT Pad[2];
+    INT Data;
+    INT Pad2[2];
+    FCacheItem* LinearNext;
+    INT GetSize() const;
+};
+INT FCacheItem::GetSize() const {
+    return LinearNext->Data - Data;
+}

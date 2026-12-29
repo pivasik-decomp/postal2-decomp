@@ -1,2 +1,10 @@
-/* 1 function from 0x1013D880 to 0x1013D899, found by Ghidra. */
-#include "common.h"
+struct TPair {
+    int HashNext;
+    int Key;
+    int Value;
+    TPair(const int& InKey, const int& InValue);
+};
+TPair::TPair(const int& InKey, const int& InValue)
+    : Key(InKey), Value(InValue)
+{
+}

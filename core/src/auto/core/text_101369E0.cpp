@@ -1,2 +1,5 @@
-/* 1 function from 0x101369E0 to 0x101369F7, found by Ghidra. */
-#include "common.h"
+namespace ATL {
+wchar_t _AtlAsciiToWLower(wchar_t ch) {
+    return (ch >= 'A' && ch <= 'Z') ? (ch + ('a' - 'A')) : ch;
+}
+}

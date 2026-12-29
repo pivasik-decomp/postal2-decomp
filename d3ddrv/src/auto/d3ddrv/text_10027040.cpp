@@ -1,2 +1,12 @@
-/* 1 function from 0x10027040 to 0x10027059, found by Ghidra. */
-#include "common.h"
+class CState27040 {
+public:
+    unsigned char pad00[0x5a0];
+    int a;
+    int b;
+    void SetSize(int InA, int InB);
+};
+
+void CState27040::SetSize(int InA, int InB) {
+    a = InA;
+    b = InB;
+}

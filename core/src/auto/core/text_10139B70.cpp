@@ -1,2 +1,4 @@
-/* 1 function from 0x10139B70 to 0x10139B7F, found by Ghidra. */
-#include "common.h"
+extern "C" double atan2(double, double);
+double appAtan2(double Y, double X) {
+    return atan2(Y, X);
+}

@@ -1,2 +1,7 @@
-/* 1 function from 0x10486070 to 0x10486099, found by Ghidra. */
-#include "common.h"
+/* Engine Shard B Wave 3 - 100.0% match */
+struct V3 { int x, y, z; };
+extern "C" void __cdecl func_10486070(V3* a, V3* b) {
+    V3 tmp = *a;
+    *a = *b;
+    *b = tmp;
+}

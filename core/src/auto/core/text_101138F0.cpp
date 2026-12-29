@@ -1,2 +1,5 @@
-/* 1 function from 0x101138F0 to 0x101138FB, found by Ghidra. */
-#include "common.h"
+struct FMalloc {
+    virtual void v0();
+    FMalloc(const FMalloc& Other);
+};
+FMalloc::FMalloc(const FMalloc& Other) {}

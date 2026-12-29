@@ -1,2 +1,8 @@
-/* 1 function from 0x1011D660 to 0x1011D670, found by Ghidra. */
-#include "common.h"
+struct FCompactIndex {
+    int V;
+    FCompactIndex& operator=(const FCompactIndex& Other);
+};
+FCompactIndex& FCompactIndex::operator=(const FCompactIndex& Other) {
+    V = Other.V;
+    return *this;
+}

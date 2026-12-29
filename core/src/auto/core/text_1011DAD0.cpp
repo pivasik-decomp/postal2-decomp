@@ -1,2 +1,8 @@
-/* 1 function from 0x1011DAD0 to 0x1011DAF4, found by Ghidra. */
-#include "common.h"
+struct FObjectImportData { char D[28]; };
+struct FObjectImport : public FObjectImportData {
+    FObjectImport& __thiscall operator=(const FObjectImport& Other);
+};
+FObjectImport& __thiscall FObjectImport::operator=(const FObjectImport& Other) {
+    *(FObjectImportData*)this = *(const FObjectImportData*)&Other;
+    return *this;
+}

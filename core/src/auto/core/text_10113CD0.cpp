@@ -1,2 +1,5 @@
-/* 1 function from 0x10113CD0 to 0x10113CDB, found by Ghidra. */
-#include "common.h"
+struct FOutputDeviceError {
+    virtual void v0();
+    FOutputDeviceError(const FOutputDeviceError& Other);
+};
+FOutputDeviceError::FOutputDeviceError(const FOutputDeviceError& Other) {}

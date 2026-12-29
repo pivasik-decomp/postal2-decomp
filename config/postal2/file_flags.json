@@ -11800,7 +11800,11 @@
     "/Oy-",
     "/GR-"
   ],
-  "src/auto/fire/text_10507920_native_w29_105086D0.cpp": [],
+  "src/auto/fire/text_10507920_native_w29_105086D0.cpp": [
+    "/O2",
+    "/MD",
+    "/GR-"
+  ],
   "src/auto/fire/text_10507920_native_w30_10508830.cpp": [
     "/Oy"
   ],
@@ -19743,6 +19747,9 @@
     "/Oy-"
   ],
   "src/auto/window/text_1102EDC0.cpp": [
+    "/O2",
+    "/MD",
+    "/GR-",
     "/Oy-"
   ],
   "src/auto/window/text_1102EE30.cpp": [
@@ -20742,7 +20749,11 @@
     "/Oy-"
   ],
   "src/auto/window/text_11035AD0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/MD",
+    "/GR-",
+    "/Oy-",
+    "/arch:IA32"
   ],
   "src/auto/window/text_11035B10.cpp": [
     "/Oy-"

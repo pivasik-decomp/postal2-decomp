@@ -1,2 +1,8 @@
-/* 1 function from 0x1011D990 to 0x1011D9AE, found by Ghidra. */
-#include "common.h"
+struct FMemCacheData { char D[0x10058]; };
+struct FMemCache : public FMemCacheData {
+    FMemCache& __thiscall operator=(const FMemCache& Other);
+};
+FMemCache& __thiscall FMemCache::operator=(const FMemCache& Other) {
+    *(FMemCacheData*)this = *(const FMemCacheData*)&Other;
+    return *this;
+}

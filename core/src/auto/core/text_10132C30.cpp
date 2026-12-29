@@ -1,2 +1,3 @@
-/* 1 function from 0x10132C30 to 0x10132C3D, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_10132C30(int x) {
+    return x & 0xfffc;
+}

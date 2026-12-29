@@ -1,2 +1,10 @@
-/* 1 function from 0x101344D0 to 0x101344DD, found by Ghidra. */
-#include "common.h"
+typedef unsigned char BYTE;
+typedef unsigned long DWORD;
+struct UObject {
+    BYTE Pad0[0x1C];
+    DWORD ObjectFlags;
+    void SetFlags(DWORD NewFlags);
+};
+void UObject::SetFlags(DWORD NewFlags) {
+    ObjectFlags |= NewFlags;
+}

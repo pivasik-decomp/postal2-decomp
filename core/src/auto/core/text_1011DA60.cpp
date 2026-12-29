@@ -1,2 +1,8 @@
-/* 1 function from 0x1011DA60 to 0x1011DA70, found by Ghidra. */
-#include "common.h"
+struct FName {
+    int V;
+    FName& operator=(const FName& Other);
+};
+FName& FName::operator=(const FName& Other) {
+    V = Other.V;
+    return *this;
+}

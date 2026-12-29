@@ -1,2 +1,13 @@
-/* 1 function from 0x1012BEF0 to 0x1012BF0C, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FArray {
+    void* Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    void Realloc(INT ElementSize);
+    void Empty(INT ElementSize, INT Slack);
+};
+void FArray::Empty(INT ElementSize, INT Slack) {
+    ArrayNum = 0;
+    ArrayMax = Slack;
+    Realloc(ElementSize);
+}

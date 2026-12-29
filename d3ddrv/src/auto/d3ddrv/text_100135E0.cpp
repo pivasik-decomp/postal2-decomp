@@ -1,2 +1,5 @@
-/* 1 function from 0x100135E0 to 0x100135E6, found by Ghidra. */
-#include "common.h"
+extern "C" int D_10043EB8;
+
+extern "C" void* __cdecl func_100135E0() {
+    return &D_10043EB8;
+}

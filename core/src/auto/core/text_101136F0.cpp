@@ -1,2 +1,5 @@
-/* 1 function from 0x101136F0 to 0x101136FB, found by Ghidra. */
-#include "common.h"
+struct FFileManager {
+    virtual void v0();
+    FFileManager(const FFileManager& Other);
+};
+FFileManager::FFileManager(const FFileManager& Other) {}

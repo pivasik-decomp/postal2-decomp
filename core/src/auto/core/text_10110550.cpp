@@ -1,2 +1,3 @@
-/* 1 function from 0x10110550 to 0x10110589, found by Ghidra. */
-#include "common.h"
+extern "C" float __cdecl func_10110550(float A) {
+    return (float)(A > 0.0f ? 1 : (A < 0.0f ? -1 : 0));
+}

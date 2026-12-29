@@ -1,2 +1,3 @@
-/* 1 function from 0x101103D0 to 0x101103DD, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_101103D0(int x) {
+    return x < 0 ? -x : x;
+}

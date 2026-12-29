@@ -1,2 +1,9 @@
-/* 1 function from 0x10134980 to 0x101349C3, found by Ghidra. */
-#include "common.h"
+typedef float FLOAT;
+extern double appSqrt(double);
+struct FVector {
+    FLOAT X, Y, Z;
+    FLOAT Size() const;
+};
+FLOAT FVector::Size() const {
+    return (FLOAT)appSqrt(X*X + Y*Y + Z*Z);
+}

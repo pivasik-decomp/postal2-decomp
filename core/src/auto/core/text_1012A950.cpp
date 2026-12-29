@@ -1,2 +1,8 @@
-/* 1 function from 0x1012A950 to 0x1012A959, found by Ghidra. */
-#include "common.h"
+struct FArchive {
+    unsigned char Pad[0x2C];
+    int ArIsError;
+    int Close();
+};
+int FArchive::Close() {
+    return !ArIsError;
+}

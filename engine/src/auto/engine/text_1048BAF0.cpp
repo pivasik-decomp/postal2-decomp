@@ -1,2 +1,13 @@
-/* 1 function from 0x1048BAF0 to 0x1048BB19, found by Ghidra. */
-#include "common.h"
+class UClass;
+class FName { public: int i; };
+class FOutputDevice;
+class FOutputDeviceError;
+__declspec(dllimport) extern FOutputDeviceError* GError;
+extern "C" int D_1093FB68;
+class UObject {
+public:
+    __declspec(dllimport) static UObject* StaticAllocateObject(UClass*, UObject*, FName, unsigned long, UObject*, FOutputDevice*, UObject*, int);
+};
+extern "C" UObject* __cdecl func_1048BAF0(int unused, UObject* a, FName b, unsigned long c) {
+    return UObject::StaticAllocateObject((UClass*)&D_1093FB68, a, b, c, 0, (FOutputDevice*)GError, 0, 0);
+}

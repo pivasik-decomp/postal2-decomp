@@ -1,2 +1,7 @@
-/* 1 function from 0x1012A980 to 0x1012A98D, found by Ghidra. */
-#include "common.h"
+struct FVector {
+    float X;
+    float& Component(int i);
+};
+float& FVector::Component(int i) {
+    return (&X)[i];
+}

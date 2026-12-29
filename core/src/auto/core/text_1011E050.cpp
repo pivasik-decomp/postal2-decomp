@@ -1,2 +1,8 @@
-/* 1 function from 0x1011E050 to 0x1011E060, found by Ghidra. */
-#include "common.h"
+struct FScopeCriticalSection {
+    int V;
+    FScopeCriticalSection& operator=(const FScopeCriticalSection& Other);
+};
+FScopeCriticalSection& FScopeCriticalSection::operator=(const FScopeCriticalSection& Other) {
+    V = Other.V;
+    return *this;
+}

@@ -1,2 +1,5 @@
-/* 1 function from 0x1012D0B0 to 0x1012D0B6, found by Ghidra. */
-#include "common.h"
+struct FName {
+    static int Initialized;
+    static int GetInitialized();
+};
+int FName::GetInitialized() { return Initialized; }

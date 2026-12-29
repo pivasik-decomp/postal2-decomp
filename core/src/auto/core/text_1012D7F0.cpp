@@ -1,2 +1,10 @@
-/* 1 function from 0x1012D7F0 to 0x1012D7F8, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct UProperty {
+    unsigned char Pad[0x34];
+    INT ArrayDim;
+    INT ElementSize;
+    INT GetSize() const;
+};
+INT UProperty::GetSize() const {
+    return ArrayDim * ElementSize;
+}

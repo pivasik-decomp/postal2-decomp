@@ -1,2 +1,5 @@
-/* 1 function from 0x10113660 to 0x1011366B, found by Ghidra. */
-#include "common.h"
+struct FErrorOutError {
+    virtual void v0();
+    FErrorOutError(const FErrorOutError& Other);
+};
+FErrorOutError::FErrorOutError(const FErrorOutError& Other) {}

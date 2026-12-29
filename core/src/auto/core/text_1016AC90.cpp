@@ -1,2 +1,9 @@
-/* 1 function from 0x1016AC90 to 0x1016ACA4, found by Ghidra. */
-#include "common.h"
+struct FPair {
+    int A, B;
+    FPair* __thiscall Set(int InA, int InB) {
+        A = InA;
+        B = InB;
+        return this;
+    }
+};
+FPair* (FPair::*p_1016AC90)(int, int) = &FPair::Set;

@@ -1,2 +1,8 @@
-/* 1 function from 0x1002A400 to 0x1002A403, found by Ghidra. */
-#include "common.h"
+class C2A400 {
+public:
+    void* GetSelf();
+};
+
+void* C2A400::GetSelf() {
+    return this;
+}

@@ -1,2 +1,3 @@
-/* 1 function from 0x1012D4D0 to 0x1012D4DD, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_1012D4D0(int x) {
+    return x & 0xfff;
+}

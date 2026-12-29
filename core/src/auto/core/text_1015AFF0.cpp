@@ -1,2 +1,9 @@
-/* 1 function from 0x1015AFF0 to 0x1015B00D, found by Ghidra. */
-#include "common.h"
+struct FObj { int pad; int Index; };
+struct FTable {
+    unsigned char pad[0x40];
+    void** Items;
+    void* __thiscall Lookup(FObj* O) {
+        return O ? Items[O->Index] : 0;
+    }
+};
+void* (FTable::*p_1015AFF0)(FObj*) = &FTable::Lookup;

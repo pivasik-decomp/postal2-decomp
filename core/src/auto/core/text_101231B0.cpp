@@ -1,2 +1,10 @@
-/* 1 function from 0x101231B0 to 0x101231C2, found by Ghidra. */
-#include "common.h"
+struct Elem36 { int data[9]; };
+struct TArray36 {
+    Elem36* Data;
+    int ArrayNum;
+    int ArrayMax;
+    Elem36& operator()(int i);
+};
+Elem36& TArray36::operator()(int i) {
+    return Data[i];
+}

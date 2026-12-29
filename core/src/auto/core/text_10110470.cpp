@@ -1,2 +1,3 @@
-/* 1 function from 0x10110470 to 0x101104A0, found by Ghidra. */
-#include "common.h"
+extern "C" float __cdecl func_10110470(float X, float Min, float Max) {
+    return X < Min ? Min : X < Max ? X : Max;
+}

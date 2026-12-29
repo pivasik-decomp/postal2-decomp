@@ -1,0 +1,2186 @@
+{
+  "src/auto/engine/text_103DAF90.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_103DAF90"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "76620f8cd1f147b4c700bb308daf799d6628e5b2a1d752e76e98ed2015a99886",
+    "target_path": "build/engine/target/engine/text_103DAF90.obj",
+    "target_sha256": "177625ef833d1ed40902a3e9439b0c5f8d687ace81784c638fac516a3ac0773a",
+    "unit": "engine/text_103DAF90"
+  },
+  "src/auto/engine/text_103F7D20.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_103F7D20@28"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "077390004ca7403742f8560ce9af4e1a1b6676b9fc9dfcc24e68ba549e8e19a9",
+    "target_path": "build/engine/target/engine/text_103F7D20.obj",
+    "target_sha256": "7b829405d3cbce3365d221fc44cc60d08b604e4b51aecc4ea4a906d37286b075",
+    "unit": "engine/text_103F7D20"
+  },
+  "src/auto/engine/text_103F9A00.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_103F9A00@20"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "b86024f0e4213a5458b8ec25fd4e3b1705b1bcbce9b2f77a7bf990c902976dcb",
+    "target_path": "build/engine/target/engine/text_103F9A00.obj",
+    "target_sha256": "2c47995a4d72f6f5370f922dded596f07d3f966a3433c1f59d757046ead147ab",
+    "unit": "engine/text_103F9A00"
+  },
+  "src/auto/engine/text_103F9A30.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_103F9A30@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "376179ebee2a3fe0c5d23ec4f72e0ed99fca51315b3239cbb6b8f24a884d7d41",
+    "target_path": "build/engine/target/engine/text_103F9A30.obj",
+    "target_sha256": "9515aef7ebcf926367fff448fd2f94c6f4c778c1e79872f2d5258916f16a7142",
+    "unit": "engine/text_103F9A30"
+  },
+  "src/auto/engine/text_10431040.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10431040@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "9a868fb35fad32ad47b25d1938bddb88979cf89a84374a7e12e0fa98957e59b5",
+    "target_path": "build/engine/target/engine/text_10431040.obj",
+    "target_sha256": "5f99978a1e6ab01fd8643ca90179058548e8ff1773ec82abc688a016d61da03b",
+    "unit": "engine/text_10431040"
+  },
+  "src/auto/engine/text_10431310.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10431310@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "5b8c2db689e9dc240c0ada06c8e260be45af36c68cb68ff2836e92ab568c6111",
+    "target_path": "build/engine/target/engine/text_10431310.obj",
+    "target_sha256": "8e26271e0eb7510606cf5734bb9eb8833de7260b8d79c2a4a9e97ac80c4b7c89",
+    "unit": "engine/text_10431310"
+  },
+  "src/auto/engine/text_104313E0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104313E0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "62956f9349508cc317d8cbb088d90db61a6f955730bc48dcd3c832f13c51a3fc",
+    "target_path": "build/engine/target/engine/text_104313E0.obj",
+    "target_sha256": "621cdd1e8abfc078aa16612aaa6db4ac641d41d23e9c4c6f799fd13b65527849",
+    "unit": "engine/text_104313E0"
+  },
+  "src/auto/engine/text_104315C0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104315C0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "c15e9fcfc24de2c08cb5d2c778de2c21e01950277140768a17f82054a2f5ff82",
+    "target_path": "build/engine/target/engine/text_104315C0.obj",
+    "target_sha256": "327f0288495861e6ad5ab2e5c157f4cf9a901cd772367db2b1b693e4e81ff91f",
+    "unit": "engine/text_104315C0"
+  },
+  "src/auto/engine/text_10431610.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10431610@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "043f43dbfc62bf1368a19e65b3853881e9857cf07279ce3c2e7a73d50afc025e",
+    "target_path": "build/engine/target/engine/text_10431610.obj",
+    "target_sha256": "096fe4b82bbafe2f61c76a68c6d89ee1af41634a21d45d0024dff52965fde947",
+    "unit": "engine/text_10431610"
+  },
+  "src/auto/engine/text_10431A90.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10431A90@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "29d01514833a2df9ae4cbb6b2ee579aa09ebc8aa3187b347ba3c8717c9c90224",
+    "target_path": "build/engine/target/engine/text_10431A90.obj",
+    "target_sha256": "39933c5a0b60fa116f9d4c77a0c0a40303675f7f2892dce082389ea7fa0502b8",
+    "unit": "engine/text_10431A90"
+  },
+  "src/auto/engine/text_10431FF0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10431FF0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "d8c78f7478cd9c79e8697303cf913bee1852cd6bfd183daf7e59d42c122c6b2a",
+    "target_path": "build/engine/target/engine/text_10431FF0.obj",
+    "target_sha256": "e7185a9c635dc9adb7aa8a81dffcb4c487e7d43c7ba45655dae007f75d4cb672",
+    "unit": "engine/text_10431FF0"
+  },
+  "src/auto/engine/text_104326A0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104326A0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "95e3e58056a2d685454d156a7e3aa568c280e82507e72c863ec9dcea0229f997",
+    "target_path": "build/engine/target/engine/text_104326A0.obj",
+    "target_sha256": "e1a0b2a106dcaea955cf85e073d5db6b1b9aab58910029b8b70226072f05ab5d",
+    "unit": "engine/text_104326A0"
+  },
+  "src/auto/engine/text_10432A30.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10432A30@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "ada4e93add0cd4057d8b361e44b3e4774f1e5c0e84c09054d7836a9c7cef374c",
+    "target_path": "build/engine/target/engine/text_10432A30.obj",
+    "target_sha256": "e97d8cc089573484e690888912dc480ab4cc3d2df3097bf11539373cca025d10",
+    "unit": "engine/text_10432A30"
+  },
+  "src/auto/engine/text_10432A70.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10432A70@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "c4b66d5ffd5724d6dab4eb08a9f79db8d5b99751d12fe6fdada2bf28faa3512c",
+    "target_path": "build/engine/target/engine/text_10432A70.obj",
+    "target_sha256": "afab7748110cf1325c9a946dedc3dceca2248969274a74c25d937b81918e87c1",
+    "unit": "engine/text_10432A70"
+  },
+  "src/auto/engine/text_10432C80.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10432C80@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "b5c0c32f872b9102d4fbf36c7922de394a7147b82e6011ee0efc2955abd29441",
+    "target_path": "build/engine/target/engine/text_10432C80.obj",
+    "target_sha256": "9d5f62a619b1fa53ff3fc7c789c25971710ed4ade0b462a46f9b7ee0b99084e5",
+    "unit": "engine/text_10432C80"
+  },
+  "src/auto/engine/text_10432FE0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10432FE0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "2f22349e3a0eb8a520ad4a63557bc4c7582e8f05c35da913a7a0b3fe2a04fd60",
+    "target_path": "build/engine/target/engine/text_10432FE0.obj",
+    "target_sha256": "3c84809825cafd66875e7c0a195ea200c4e0eb7f57257a0f4919f4b09c4ba75e",
+    "unit": "engine/text_10432FE0"
+  },
+  "src/auto/engine/text_10433400.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10433400@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "3d0120519149fa95f29c4064b03965a288e010d9eb0214b21289d9f9f52225a4",
+    "target_path": "build/engine/target/engine/text_10433400.obj",
+    "target_sha256": "e43d46878e27d3aef3d5fede43daa609d1af789ab2803f9feedcaf72167487ff",
+    "unit": "engine/text_10433400"
+  },
+  "src/auto/engine/text_1043E730.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1043E730"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "0c8cbdebe4a0608ce2a74ab12c2ea6ec56aec594d1b37e7366debcc9740b3a72",
+    "target_path": "build/engine/target/engine/text_1043E730.obj",
+    "target_sha256": "ef609d7a144cc42d56360058a66df76c428b5eae33a360badb3326309cbb10da",
+    "unit": "engine/text_1043E730"
+  },
+  "src/auto/engine/text_1043EA60.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1043EA60"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "ea83ac9994ac22fb52bac2a0fae27ce515dd08c1633c588d3618d21f52f36f00",
+    "target_path": "build/engine/target/engine/text_1043EA60.obj",
+    "target_sha256": "301e9a47b05ef21a28976b188adead30211e7e084fc149a66aea5b4fcf868b5e",
+    "unit": "engine/text_1043EA60"
+  },
+  "src/auto/engine/text_1043EB40.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1043EB40@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "48374353db5b5222e30257fb979f7437fa1670635ee8e3b4d6ebcc799bf63841",
+    "target_path": "build/engine/target/engine/text_1043EB40.obj",
+    "target_sha256": "73a0a038a1ffcff04cc535bae5a1aac53c20b1047b44c5a65fbf5a43d4cd41ce",
+    "unit": "engine/text_1043EB40"
+  },
+  "src/auto/engine/text_1043EBF0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1043EBF0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "2a7ff11a81fe9eb6e8e7793e8ffc6bc32a196abe19c80b5580b2d6680f2a70df",
+    "target_path": "build/engine/target/engine/text_1043EBF0.obj",
+    "target_sha256": "b2e8aac3bdca12d209405ba4d7df2b409a51b38fd4ff1ae1b69ce62001ebb6bf",
+    "unit": "engine/text_1043EBF0"
+  },
+  "src/auto/engine/text_10440A60.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10440A60@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "6a65fa5b8bf680d30287fc324b7de0ca5ddce38d388248abef8d5ee63022ae48",
+    "target_path": "build/engine/target/engine/text_10440A60.obj",
+    "target_sha256": "2e8d010f31df1ae03240eed6f901467facdcd4253e934d19890f762ed7953318",
+    "unit": "engine/text_10440A60"
+  },
+  "src/auto/engine/text_10440B70.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10440B70@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "6c470af0d19e0f51d62c9c36878f8c6f7af4e4d95639ff8eadae0a4d07c73179",
+    "target_path": "build/engine/target/engine/text_10440B70.obj",
+    "target_sha256": "96e825a297486465b297effd5eccfede02edcf41391e657d7b104fb6fd7c5b4b",
+    "unit": "engine/text_10440B70"
+  },
+  "src/auto/engine/text_10440BD0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10440BD0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "7451172fc4e3a98453ea6bba9661516590f601b3fdf6407f0dc0d6960fb23d60",
+    "target_path": "build/engine/target/engine/text_10440BD0.obj",
+    "target_sha256": "9da65d0144c9461d4ff143b584775535480842f6c287eb328f09c3ae4f5a54cf",
+    "unit": "engine/text_10440BD0"
+  },
+  "src/auto/engine/text_104573B0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104573B0"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "8250d1c52b9134f11479ff5840d86364c73b27607509688d56d70fb61a4ed8fd",
+    "target_path": "build/engine/target/engine/text_104573B0.obj",
+    "target_sha256": "88ecf704c03982e4c08b48da0c2ba41db81aa07627989af0fde5fdbd00924e93",
+    "unit": "engine/text_104573B0"
+  },
+  "src/auto/engine/text_10457410.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10457410@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "cfe5c4e8a4776ebfc99f70f03f1e739d908541cda9d9dd79912a85f30781150f",
+    "target_path": "build/engine/target/engine/text_10457410.obj",
+    "target_sha256": "13d452853b77f3c2e460eb4f09fbed102fd440d22f304292c1d64cf5fe547c05",
+    "unit": "engine/text_10457410"
+  },
+  "src/auto/engine/text_10457470.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10457470@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "5a9a9562aa7b691c6b4b99e67457033f0c52ea5205dc9abcec8add0981e37efd",
+    "target_path": "build/engine/target/engine/text_10457470.obj",
+    "target_sha256": "4a2e684bdab6368b4cdbc6b1b3919037a4e6956303a9099497242af59449aee1",
+    "unit": "engine/text_10457470"
+  },
+  "src/auto/engine/text_10457880.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10457880@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "49af036e5b6c170a9b0058cca22ed48f3a9e7db4d69a8df40be08daa0ea4ab5d",
+    "target_path": "build/engine/target/engine/text_10457880.obj",
+    "target_sha256": "93e3ecafd3c22db9c13eab1eb472febabf5aca7cc128db7f5ffd23caf8e404c9",
+    "unit": "engine/text_10457880"
+  },
+  "src/auto/engine/text_104579C0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104579C0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "0bfe0f883d46c9e84ea76cab8851862aef3d3803495e98d377bc94f52c675a29",
+    "target_path": "build/engine/target/engine/text_104579C0.obj",
+    "target_sha256": "74c6194796f04c92ee525aad862add85c82481b0e4d09f0d0891a6f6d84ca4fd",
+    "unit": "engine/text_104579C0"
+  },
+  "src/auto/engine/text_10457B10.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10457B10@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "558286c3ccce1ea5b21b128fc689369717d2239a2038fc89789a7555104ba2fc",
+    "target_path": "build/engine/target/engine/text_10457B10.obj",
+    "target_sha256": "67e5377993bd3f70c17dae607c76060321f206e43f33b3a8df1fd2630f7473fb",
+    "unit": "engine/text_10457B10"
+  },
+  "src/auto/engine/text_10457D00.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10457D00@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "ab042587560d0117790f6c49a632da347403c93190786a03de7baefc40357da8",
+    "target_path": "build/engine/target/engine/text_10457D00.obj",
+    "target_sha256": "3a2017516d2292c70b5293325940e735da371f1a28d46213b9fc583b6e38075f",
+    "unit": "engine/text_10457D00"
+  },
+  "src/auto/engine/text_10458730.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10458730@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "64ca70f4b088e515e9514aab9006e1204669cab67b45f402da5a35ae0f2dea6b",
+    "target_path": "build/engine/target/engine/text_10458730.obj",
+    "target_sha256": "27d82e9bbe331f0311aba07ec3715903260096d2b8f89176f4fd3febab4ee48d",
+    "unit": "engine/text_10458730"
+  },
+  "src/auto/engine/text_1045DF30.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1045DF30@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "631c48603064fd936e21928010f6f57afcbb0c10c8476eb167f74053d9a322db",
+    "target_path": "build/engine/target/engine/text_1045DF30.obj",
+    "target_sha256": "b534ce19bc21f51218cd2bc17984a69abc57604f38d6f780b194f08832d67310",
+    "unit": "engine/text_1045DF30"
+  },
+  "src/auto/engine/text_1045E190.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1045E190@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "da8c36b659f1b68fc60777b08646b3cee8790b67fdd0389b304efa4dd2414d5f",
+    "target_path": "build/engine/target/engine/text_1045E190.obj",
+    "target_sha256": "cb5a8ad44094dfda34abccff8be392255fbdcb802106069292ec1f01d72c07ba",
+    "unit": "engine/text_1045E190"
+  },
+  "src/auto/engine/text_1045E2A0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1045E2A0@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "28ba1a5661ed7a5c9c30d95e074fb37dbdcb8697b77409f4429822a86f4ced73",
+    "target_path": "build/engine/target/engine/text_1045E2A0.obj",
+    "target_sha256": "ac2209a49ffba665621a25fb6a950b198d9b5443050a33ee9f1937577073bb54",
+    "unit": "engine/text_1045E2A0"
+  },
+  "src/auto/engine/text_1045E320.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1045E320@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "adfa560c2213b823a2fe151aed386095f03ef7b228d90f2e8e4a04b77bcdb582",
+    "target_path": "build/engine/target/engine/text_1045E320.obj",
+    "target_sha256": "98bdd8261bee584572968ae8c3663fef30b34ae00ccd31745252caffda8b9e08",
+    "unit": "engine/text_1045E320"
+  },
+  "src/auto/engine/text_1045E390.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1045E390@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "95d0963f4845755eb2cf102b02ca4e2a231594df18632415964a3467aeaee56b",
+    "target_path": "build/engine/target/engine/text_1045E390.obj",
+    "target_sha256": "0d8b88da1ce026227bffa4ca6e996eeb79e9bca55b0d86181060768d35b135df",
+    "unit": "engine/text_1045E390"
+  },
+  "src/auto/engine/text_1045E690.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1045E690@52"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "1e23426fab8e06ebf8b59ed52e667f88d5d5c6e0247d9aa37d18bb430f78f8af",
+    "target_path": "build/engine/target/engine/text_1045E690.obj",
+    "target_sha256": "fb8c63c7cb37e0de3bd07340e645a5103848a17c5b3fe5daa8a3819b74b91ba9",
+    "unit": "engine/text_1045E690"
+  },
+  "src/auto/engine/text_10460050.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10460050@36"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "e9d87dbf5d22b5963ac4d1985da67cce11a026770b209e5dfec5790e2d197d4c",
+    "target_path": "build/engine/target/engine/text_10460050.obj",
+    "target_sha256": "f9d0806a0b766a5649371620c3443e8114e38457cbb561964adcf92d044add42",
+    "unit": "engine/text_10460050"
+  },
+  "src/auto/engine/text_10460650.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10460650@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "df3fab32dbf179968eb6f1db6813d9740825398d0b8efbf1fb1b03acecda4a92",
+    "target_path": "build/engine/target/engine/text_10460650.obj",
+    "target_sha256": "b146339ac3a1d6808658c85923a9d4c69d45754e229507947d3da265b793438e",
+    "unit": "engine/text_10460650"
+  },
+  "src/auto/engine/text_104673E0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104673E0@20"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "6e0f35fa77fdc0ea3cb0f5dc23bebcb3552a893ae9ca0d31bca7c247f26b50e7",
+    "target_path": "build/engine/target/engine/text_104673E0.obj",
+    "target_sha256": "128b2a4eed5bd82e13411927b7a02cf8d4fb9ba4e5a56e2161aa6803d1aa0223",
+    "unit": "engine/text_104673E0"
+  },
+  "src/auto/engine/text_104674B0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104674B0@20"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "313038c8f7f21baabd3c5dadb6c79f0deaff7736516c8ec070cf56639318aa57",
+    "target_path": "build/engine/target/engine/text_104674B0.obj",
+    "target_sha256": "b92bd6a59148116685eb91cf32179ddf2df1b572bb83336a9eec379613b56003",
+    "unit": "engine/text_104674B0"
+  },
+  "src/auto/engine/text_104676E0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104676E0@20"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "39772623fa6e43d41d54c7b48d0e99ccbf709bf9a316f5efe3e291638ad0436e",
+    "target_path": "build/engine/target/engine/text_104676E0.obj",
+    "target_sha256": "2fd76282626431461fc11296ba340ae299eaf58c77ab292bcbe264098af89e03",
+    "unit": "engine/text_104676E0"
+  },
+  "src/auto/engine/text_10469350.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10469350@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "4c906af7bd1072cc45526acd5f9b1a2d606ad2c4110bbf336b886eb112ec6a8e",
+    "target_path": "build/engine/target/engine/text_10469350.obj",
+    "target_sha256": "9a81df09a8e31dc54b98e81e6b66026bc7c57e4faa70fd835b9ffcb29660eacb",
+    "unit": "engine/text_10469350"
+  },
+  "src/auto/engine/text_10474580.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10474580"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "7759ef92491fff65bcff8005816e6b7e7b0979150aeef916f60bcab64dd93c34",
+    "target_path": "build/engine/target/engine/text_10474580.obj",
+    "target_sha256": "c50d5e0822a9c1f931060531960ce71b6df7dde8500efde67643c24055be824b",
+    "unit": "engine/text_10474580"
+  },
+  "src/auto/engine/text_104798B0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104798B0@8"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "@func_104798B0@12": "_func_104798B0@8"
+    },
+    "source_sha256": "35fbf9ec9995f1aee86d0dea66b8731f9eda81a3594b620adfbb262da1e02961",
+    "target_path": "build/engine/target/engine/text_104798B0.obj",
+    "target_sha256": "554eb0563936229a08a31ee29831dbb06574e4dcc5a6d4dfcb98acbac2dba018",
+    "unit": "engine/text_104798B0"
+  },
+  "src/auto/engine/text_10479AB0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10479AB0@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "5852fca9b79572ab44151c93bb51001cf4e70b6d7a399876e3285ba043327026",
+    "target_path": "build/engine/target/engine/text_10479AB0.obj",
+    "target_sha256": "c2a47c357457771173ad66197dce5cebf9fd07f1b62dd59069801b12ac61d142",
+    "unit": "engine/text_10479AB0"
+  },
+  "src/auto/engine/text_10479CA0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10479CA0@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "4d72987ec9d2031fd4dde0cf8256392fd4316e5ffe97dcb46570602701bad122",
+    "target_path": "build/engine/target/engine/text_10479CA0.obj",
+    "target_sha256": "a961b678d65d279d30b30cabbf251501b6b92f9d84277569afbe5fef71dc8508",
+    "unit": "engine/text_10479CA0"
+  },
+  "src/auto/engine/text_10483820.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10483820"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "67bcf52836ab5e777d1c4737a56bf54988e7ebcec5cc4fc5fed49bc3718203b4",
+    "target_path": "build/engine/target/engine/text_10483820.obj",
+    "target_sha256": "039f3e637771b166632879943050ccf90f442f468a39e69460fde5e6ccdce029",
+    "unit": "engine/text_10483820"
+  },
+  "src/auto/engine/text_10488E00.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10488E00"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "a1ae5392de4ddc566bf29c2a092300fff8503607754e85f9218e28a41ee21b43",
+    "target_path": "build/engine/target/engine/text_10488E00.obj",
+    "target_sha256": "9748e02e55339c140ef1c022b25d0c5b26f2f01335d939cf2d77be8af3478413",
+    "unit": "engine/text_10488E00"
+  },
+  "src/auto/engine/text_1048F030.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1048F030@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "3c07fd62dc142217dc48bd79b86be3221fa6db9003ee3046eddc7dd6d79c52cb",
+    "target_path": "build/engine/target/engine/text_1048F030.obj",
+    "target_sha256": "cceabf9ebc50a300c5e7522e5da8da7b075222a4f61ac2f2400c24cee8cc03c6",
+    "unit": "engine/text_1048F030"
+  },
+  "src/auto/engine/text_10495A90.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10495A90@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "63b5766ab81b95fd9042ddf8c4aed2ebd9e431af0cc144c292fe4238ffbd5fbd",
+    "target_path": "build/engine/target/engine/text_10495A90.obj",
+    "target_sha256": "c594374b63798037e0daaf85dd5332e62467135b5c31b7f31fc448db263f7a2e",
+    "unit": "engine/text_10495A90"
+  },
+  "src/auto/engine/text_104A00C0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104A0680.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104A06B0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104A0720.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104A0750.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104A3370.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104A3370"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "6f3e71d8e4c1322db5d3aa341455e1d97a00e9ab3fc531f7899ed92a9bc6089a",
+    "target_path": "build/engine/target/engine/text_104A3370.obj",
+    "target_sha256": "5ed4b3ac06541153436a9b391b6c401d4ab254837848c63a5d485a6ec2e08885",
+    "unit": "engine/text_104A3370"
+  },
+  "src/auto/engine/text_104A43E0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104A4410.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104A8660.cpp": {
+    "optional": true,
+    "raw_aliases": {
+      "__real@437f0000": "_D_106512E8"
+    }
+  },
+  "src/auto/engine/text_104A93B0.cpp": {
+    "optional": true,
+    "raw_aliases": {
+      "_D_10306CDF": "@func_10460650@12"
+    }
+  },
+  "src/auto/engine/text_104AA6C0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104AA6C0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "aafdd9f4566979a698eafd545bdc52a690218e6c1bb57bc72dfe0206b794a531",
+    "target_path": "build/engine/target/engine/text_104AA6C0.obj",
+    "target_sha256": "cb86254ac14246e9594f3573842870d52c8d4234fd12b4b7ce69af1e5daa186c",
+    "unit": "engine/text_104AA6C0"
+  },
+  "src/auto/engine/text_104AA750.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104AA750@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "_D_10301433": "@func_1051C450@16"
+    },
+    "source_sha256": "14a913766a725c5c006f15a6ad9a8eb52279cb435a0e954d9889629a7300ad5f",
+    "target_path": "build/engine/target/engine/text_104AA750.obj",
+    "target_sha256": "4821a2c9b57089a494d29259efa23b2d8c5263d640054478ee18202b61263a0a",
+    "unit": "engine/text_104AA750"
+  },
+  "src/auto/engine/text_104AAB70.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104AABA0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104AAC70.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104AD880.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104AD880@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?CanSee@AController@@QAEHPAXH@Z": "@func_104ACEC0@16"
+    },
+    "source_sha256": "0e183828684bb9a66f016edd0e6299d8a733b8b4fbc338556df2d15f013db1ac",
+    "target_path": "build/engine/target/engine/text_104AD880.obj",
+    "target_sha256": "6bf6b5ed3a12d091bdd95b8c5532928dc2cae403b4fe34c88dd3022add9cd3e9",
+    "unit": "engine/text_104AD880"
+  },
+  "src/auto/engine/text_104ADCC0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104ADCC0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?FindPathToward@AController@@QAEHPAUUObject@@H@Z": "@func_10496140@16"
+    },
+    "source_sha256": "917e57444ce5d8add24a7b4609f3b09a8a6c261fceb59c55696dc02dc01faa76",
+    "target_path": "build/engine/target/engine/text_104ADCC0.obj",
+    "target_sha256": "ce757ee96e575c6c6b8210177ab5e42d667b108461ad9deca1fac7a09c901c91",
+    "unit": "engine/text_104ADCC0"
+  },
+  "src/auto/engine/text_104AE0C0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104AE0C0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?FindPath@AActor@@QAEHUFVector@@PAUUObject@@H@Z": "@func_104ABE60@28"
+    },
+    "source_sha256": "48be76560e7ed0d0e4b2d7ee7154e7093c9c004c4ebf2cf5fa5557dd41ce538c",
+    "target_path": "build/engine/target/engine/text_104AE0C0.obj",
+    "target_sha256": "d072a6af079412a2628f78819f0967abf1eee0ad9bbdca8e62017d6e80dedb3b",
+    "unit": "engine/text_104AE0C0"
+  },
+  "src/auto/engine/text_104AECF0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104AECF0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "710db3181fb1f19d703154cb5e3f990f956a210b5807ceebe74490be3c323f5f",
+    "target_path": "build/engine/target/engine/text_104AECF0.obj",
+    "target_sha256": "345f4dc7836dce5dfc4740021b2540f9b1ec5b46bc61df27ae7645d26136dd0d",
+    "unit": "engine/text_104AECF0"
+  },
+  "src/auto/engine/text_104AF150.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104AF150@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?LineOfSightTo@AController@@QAEHPAXH@Z": "@func_104AC370@16"
+    },
+    "source_sha256": "2c2181cef11a5868f400d610f2b75bd370cf5fd3e54dbaf0c5773499ba77651e",
+    "target_path": "build/engine/target/engine/text_104AF150.obj",
+    "target_sha256": "d3936e4c19261c5225d003236a56dcd5ed55bf10241b766619aa3d07e811a935",
+    "unit": "engine/text_104AF150"
+  },
+  "src/auto/engine/text_104B0900.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104B0900@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "007a8e2fd2e4a6d14e80d5d1f0900d13a15e9181979c9d2a44f41f18e8338e57",
+    "target_path": "build/engine/target/engine/text_104B0900.obj",
+    "target_sha256": "be237c52d1c2ee9fb0616fa87d671b742eaecd25ebec3bb83dbaef87c44da7b4",
+    "unit": "engine/text_104B0900"
+  },
+  "src/auto/engine/text_104B0EE0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104B0EE0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "03eefc29a4ac4c1d40d77abea00c1af2cf9fd89b8c74605b4b4f8cce2a5956fc",
+    "target_path": "build/engine/target/engine/text_104B0EE0.obj",
+    "target_sha256": "f8be3d8eac10566103180966b4977f66fbbd1cd6ea2563f5131140ad49ad1682",
+    "unit": "engine/text_104B0EE0"
+  },
+  "src/auto/engine/text_104B1AD0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B1B00.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B1B40.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B1B80.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B1BC0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B1C00.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B1C40.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B1C80.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B1CC0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B3A20.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B3B30.cpp": {
+    "optional": true,
+    "raw_aliases": {
+      "??1S@@QAE@XZ": "@func_104B3530@8"
+    }
+  },
+  "src/auto/engine/text_104B3ED0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B3F20.cpp": {
+    "optional": true,
+    "raw_aliases": {
+      "?dtor@S@@QAEXXZ": "@func_1058BB30@8"
+    }
+  },
+  "src/auto/engine/text_104B6F30.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B6F30@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "2001cfda35a510aa73d0e3689074f32902f6215194b564b8ee0db83ba4548d78",
+    "target_path": "build/engine/target/engine/text_104B6F30.obj",
+    "target_sha256": "568cfaa88379257e5fcd00ec13ea62086735e5d0e1d2d641956b041d22fa5608",
+    "unit": "engine/text_104B6F30"
+  },
+  "src/auto/engine/text_104B6F80.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B6F80@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "7a1f8064538a3b689108c13d3eccdd7e151b4c5e4db51ae78fbebb879ec499a7",
+    "target_path": "build/engine/target/engine/text_104B6F80.obj",
+    "target_sha256": "c054c566a4488dc99871a6ce4ed340ff0edd0de7bda1dcace91053b57b465816",
+    "unit": "engine/text_104B6F80"
+  },
+  "src/auto/engine/text_104B6FB0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B6FB0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "bde330ae2b53e0b7824d3aa791ae2640ada8ae6ee1fc1e4d60e65f970b29ea6f",
+    "target_path": "build/engine/target/engine/text_104B6FB0.obj",
+    "target_sha256": "ea9f0a59ee489fe2aad845be8831a72ea9fc5e5b2a47b96cadfaccd7df9633e9",
+    "unit": "engine/text_104B6FB0"
+  },
+  "src/auto/engine/text_104B7000.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B7000@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "364b6232c183c327b68a2f7a5fcc4ad7e57b2574d281ac49e3153f3a61b31769",
+    "target_path": "build/engine/target/engine/text_104B7000.obj",
+    "target_sha256": "b85c5a420891b076d656855ef5faf9cf7ef0d1b24185753f33b8c0015150cff4",
+    "unit": "engine/text_104B7000"
+  },
+  "src/auto/engine/text_104B7030.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B7030@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "1d66723db425f278b13dcf1ebc3061f0c7becf248d8ae67274ccc7ba0995f347",
+    "target_path": "build/engine/target/engine/text_104B7030.obj",
+    "target_sha256": "eee66a2e564c4c5b08792bddb9674926684fc87953ed265307bdb863eae76cf4",
+    "unit": "engine/text_104B7030"
+  },
+  "src/auto/engine/text_104B7080.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B7080@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "c25fac1661384a5dfe96c44263b5069c4e977eb9a108df7cf836745c9ce7c431",
+    "target_path": "build/engine/target/engine/text_104B7080.obj",
+    "target_sha256": "5975a21142d23d398a77f2a13652045cbefc71f8a69af84c19bb5e2de65faf9f",
+    "unit": "engine/text_104B7080"
+  },
+  "src/auto/engine/text_104B70B0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B70B0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "f24bdbaeb2de01e9bd9c8e9f19d2bcf4a2a7d99c8e3c3f0043e8372e7010a984",
+    "target_path": "build/engine/target/engine/text_104B70B0.obj",
+    "target_sha256": "0ceec4eb7ffbac0d9dccac6d03df580b1a9a06216ef2a7968bc4e58d3dbcb407",
+    "unit": "engine/text_104B70B0"
+  },
+  "src/auto/engine/text_104B7100.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B7100@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "e953f125b7b70b46b428a91184626b6e3b964b92bb9b3fbc0a28216e6bf01c8e",
+    "target_path": "build/engine/target/engine/text_104B7100.obj",
+    "target_sha256": "62532d6bf96072ba1a86cd60f727c6b177772cbf1d7f5ff51c4bbe9a6c66e257",
+    "unit": "engine/text_104B7100"
+  },
+  "src/auto/engine/text_104B7130.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B7130@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "97c4d2cf0b16ca7ae4080aa3d40ed884a0ba5b3642ce45b97d6f5950738cdf5e",
+    "target_path": "build/engine/target/engine/text_104B7130.obj",
+    "target_sha256": "b9023d97bd7c2fe1434ebeff2fcf394315cea00049a1b3916ff351ea8a53c010",
+    "unit": "engine/text_104B7130"
+  },
+  "src/auto/engine/text_104B7180.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B7180@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "12504c90aeaa692740b01d315524aa68ebbfc211df842ee28040dff307df4992",
+    "target_path": "build/engine/target/engine/text_104B7180.obj",
+    "target_sha256": "160acd528ba787da619f288ad1e4b79a3a9ed219e94b2302b1da7b045163e06b",
+    "unit": "engine/text_104B7180"
+  },
+  "src/auto/engine/text_104B71B0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B71B0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "c9df0ea2468d2e9373141783e2ed537a08c936f02cd777b478b7f9f4f64053e2",
+    "target_path": "build/engine/target/engine/text_104B71B0.obj",
+    "target_sha256": "b873930ec85979d7b44be16ecf065ef14dbbbf98fa7df72719f91ba7812929bd",
+    "unit": "engine/text_104B71B0"
+  },
+  "src/auto/engine/text_104B7200.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B7200@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "57fac99b8ecbe576c363515e0ad7f1ca187239d855ab95b80825b56a37845bd8",
+    "target_path": "build/engine/target/engine/text_104B7200.obj",
+    "target_sha256": "0e841a8a1368a81a65d71ff23837e5873f590e3fb214a70326b05e335e835621",
+    "unit": "engine/text_104B7200"
+  },
+  "src/auto/engine/text_104B7230.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B7230@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "44ea30868dbd95be469ef4496e41f9752387132234a7006e0b0184ad1246b9b7",
+    "target_path": "build/engine/target/engine/text_104B7230.obj",
+    "target_sha256": "161828013940e8006c9d7e0e0c28833b001b27493fe688496017a28cc0b65cd4",
+    "unit": "engine/text_104B7230"
+  },
+  "src/auto/engine/text_104B7280.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B7280@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "20c9a2908052451cb6480fd63da9bc931371d60374acba1885fbac92abb8dfc8",
+    "target_path": "build/engine/target/engine/text_104B7280.obj",
+    "target_sha256": "337a8ecd61b7591226d64bb57c698d84f3e6d46950c98d76a4beefa6ada36649",
+    "unit": "engine/text_104B7280"
+  },
+  "src/auto/engine/text_104B72B0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104B72B0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "ac6555d9bd29653635def4aa108434be15b1a46ab9b8fbe08e54552a3eb79660",
+    "target_path": "build/engine/target/engine/text_104B72B0.obj",
+    "target_sha256": "215c0eb98373e6c61ea7f8f9b7624c5a548fe60fc9f0add377471fc9d376aeca",
+    "unit": "engine/text_104B72B0"
+  },
+  "src/auto/engine/text_104B8A10.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B8BA0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104B8EA0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104BD880.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104BD8B0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_104BF720.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_104BF720"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "65e75bf846f365910b1a9c99620e62c01c3381cfbac939e6c98e57d405e6ff45",
+    "target_path": "build/engine/target/engine/text_104BF720.obj",
+    "target_sha256": "e9c9ce3876e72660322fe6490b2ec2da15d15ca65f6bbe5aa85f67e9d6d8a4f6",
+    "unit": "engine/text_104BF720"
+  },
+  "src/auto/engine/text_104BF800.cpp": {
+    "optional": true,
+    "raw_aliases": {
+      "__real@38d1b717": "_D_10660EC0",
+      "__real@b8d1b717": "_D_10660EC4"
+    }
+  },
+  "src/auto/engine/text_104F1BF0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104F1BF0@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "cf7b88d25388d75df7c17864d195a93b6c232493f23bebc7e99770cfa76f317d",
+    "target_path": "build/engine/target/engine/text_104F1BF0.obj",
+    "target_sha256": "93cee649bfd20c257725c0b7fb6290b9922a1914001f87332dab2fc6f6121dce",
+    "unit": "engine/text_104F1BF0"
+  },
+  "src/auto/engine/text_104F1CB0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104F1CB0@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "d8b0b18cae3a06276f25436c1594b99a0dc16ec13e1e2444702f7f8f12b37d74",
+    "target_path": "build/engine/target/engine/text_104F1CB0.obj",
+    "target_sha256": "17b01d283cc3c1fa0857ecc1a12edba4d20c4f170c8236225ce8282e8be043ff",
+    "unit": "engine/text_104F1CB0"
+  },
+  "src/auto/engine/text_104F1D20.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_104F1D20@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "d6e6a5eec65262c887daa0d4670006eed79d7bda91190f6b0b5c4bc71d98e9ba",
+    "target_path": "build/engine/target/engine/text_104F1D20.obj",
+    "target_sha256": "5a330d9c1f5e5ea84146057071bae796ce5f378e9226f80e4b73698512b3704d",
+    "unit": "engine/text_104F1D20"
+  },
+  "src/auto/engine/text_1051B2F0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1051B2F0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?SetTwistLook@APawn@@QAEXHH@Z": "@func_10518B10@16"
+    },
+    "source_sha256": "28c1e8dc3d1762d433d4990a74476a24c811141d9cd3b71c8fd516721c8cd7f1",
+    "target_path": "build/engine/target/engine/text_1051B2F0.obj",
+    "target_sha256": "164d968ad3df86318dc0896707dfe532587779e51635887cd107f3cd8a2f629a",
+    "unit": "engine/text_1051B2F0"
+  },
+  "src/auto/engine/text_10523810.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10523810@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "__real@3c23d70a": "_D_10653558",
+      "__real@42c80000": "_D_1065C0C8"
+    },
+    "source_sha256": "5a94a04a14a7e1095a1ba11aa43a3d52b18357fe7508b017f52230a95af0c895",
+    "target_path": "build/engine/target/engine/text_10523810.obj",
+    "target_sha256": "274632aec6db0767623bf45b355c4683e024986a12ab8ec5ca59a84b5c430816",
+    "unit": "engine/text_10523810"
+  },
+  "src/auto/engine/text_10523940.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10523940@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?MoveSmooth@AActor@@QAEHUFVector@@@Z": "@func_10524350@20"
+    },
+    "source_sha256": "321e2c5d9d6a23a55013a1b2d8f0ac6b2e20665dd622b8a2e2b492e0c8743088",
+    "target_path": "build/engine/target/engine/text_10523940.obj",
+    "target_sha256": "d959630c5e31c1109a8b68dca6b28081dc6c56e617543a5e4612ed7dc1b73247",
+    "unit": "engine/text_10523940"
+  },
+  "src/auto/engine/text_105239F0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105239F0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "a32c7ebad8beb5038a24d2bd99948093eed8fc3b1b3eb26aa5df5bf9fff9e410",
+    "target_path": "build/engine/target/engine/text_105239F0.obj",
+    "target_sha256": "b5797ee28a08783a663b606d4fbe2bdf77c8d19690cd55ba845bb5cd40ba8a49",
+    "unit": "engine/text_105239F0"
+  },
+  "src/auto/engine/text_1053B200.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1053B200@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "b491f4b8960c6a691abdb21b5bde9d4a9406a6f6e39eba5e77dec87b3f0a051f",
+    "target_path": "build/engine/target/engine/text_1053B200.obj",
+    "target_sha256": "f993e09d5372071f9d5b7416edf03d69394fb6fbb3c4562fc69b7db8db927cfd",
+    "unit": "engine/text_1053B200"
+  },
+  "src/auto/engine/text_1053C200.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1053C200@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "37dd95e4ea6a9200bf7d9b41ab43a4bfb09fc7c3efb5a25d5cdfff950472ee55",
+    "target_path": "build/engine/target/engine/text_1053C200.obj",
+    "target_sha256": "c689ffecda6b9fde05c69f2c679dc771828593c8e8a5b9128f207c2ed04a7ad4",
+    "unit": "engine/text_1053C200"
+  },
+  "src/auto/engine/text_105426C0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_105426C0@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "7f7a816f19b0e0e93e1702af8828dab23a6f120a22f2f99ef37a7c94db2d4655",
+    "target_path": "build/engine/target/engine/text_105426C0.obj",
+    "target_sha256": "688746cff26d6b7809d016f308b16d2fbe034c801ececbc7c7f4b8240fec7cf6",
+    "unit": "engine/text_105426C0"
+  },
+  "src/auto/engine/text_10548DB0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10548DB0@20"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "d27b63d83ab44989326ff2c9132e0211e444b70f2eb548928858d5df93dbb9b7",
+    "target_path": "build/engine/target/engine/text_10548DB0.obj",
+    "target_sha256": "9204d987bd5a7953d83c24d12e6719a971e8c399330112086140155bb730bd16",
+    "unit": "engine/text_10548DB0"
+  },
+  "src/auto/engine/text_10553D30.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10553D30@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "1f97346e8ff08fe00f354de5eef4af9c78d515d5821fb4528b0319a9e9b44963",
+    "target_path": "build/engine/target/engine/text_10553D30.obj",
+    "target_sha256": "1050cf97d8448170de74575f21a856f622bcbdb244f63a112617d949b06cd1ae",
+    "unit": "engine/text_10553D30"
+  },
+  "src/auto/engine/text_10554900.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10554900@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "74be0c8f541a0a3f77f201c3eebea6e9c35d0ab68213c38a75d9c2582d5cbc96",
+    "target_path": "build/engine/target/engine/text_10554900.obj",
+    "target_sha256": "75ec6b89f66aae5c9a9278ec570350200d5d8b6e655720448d7019ec33b70da5",
+    "unit": "engine/text_10554900"
+  },
+  "src/auto/engine/text_105554C0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_105554C0"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "6e6206a2ad629e39123dedca271059d0eafe7eb4ecf2ae4144ebff9d4026048e",
+    "target_path": "build/engine/target/engine/text_105554C0.obj",
+    "target_sha256": "56970661e147f5ab8bac4b500e5565266330f24051604f4eb78687faaeebb303",
+    "unit": "engine/text_105554C0"
+  },
+  "src/auto/engine/text_1055E3A0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1055E3A0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "fcf1bcb00ea0b368af9ed28bfda82a3776031f76a6f1011e20a62be30cb8daf2",
+    "target_path": "build/engine/target/engine/text_1055E3A0.obj",
+    "target_sha256": "61d713c28455fb208f598e211b4fedf20818485d30cc593cd5386ca6daa6ebe3",
+    "unit": "engine/text_1055E3A0"
+  },
+  "src/auto/engine/text_1055EF60.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1055EF60@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "8034b510598f630c6f40c5f408b04dea1c379e88a132eb4e8dcfa6e52455665b",
+    "target_path": "build/engine/target/engine/text_1055EF60.obj",
+    "target_sha256": "84ccb726cb066ea002c7c699761376118fbdf86d7f86c7ac073a5b41cfd90b75",
+    "unit": "engine/text_1055EF60"
+  },
+  "src/auto/engine/text_1055EFA0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1055EFA0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "0bbd79616c4e2fd102b6cb33136cb45aba372c6f694d1d7f282c30e90385dc45",
+    "target_path": "build/engine/target/engine/text_1055EFA0.obj",
+    "target_sha256": "691243ca778a1d7a82023ab1c53aa8f5ad4d66e7a71e669d9127c215e410364a",
+    "unit": "engine/text_1055EFA0"
+  },
+  "src/auto/engine/text_10560B60.cpp": {
+    "optional": true,
+    "raw_aliases": {
+      "?helper@AActorFixed@@QAEHH@Z": "@func_10495E80@12"
+    }
+  },
+  "src/auto/engine/text_10560C00.cpp": {
+    "optional": true,
+    "raw_aliases": {
+      "?helper@APawn@@QAEHH@Z": "@func_10495E80@12"
+    }
+  },
+  "src/auto/engine/text_10561180.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10561180@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?SetSkelAnimParams@UMeshInstance@@QAEXHMMMVFName@@H@Z": "_func_105827A0@24"
+    },
+    "source_sha256": "540a8d714cfb0ac5b9105f8905d69d3e4f0dd12f572561708c153cca82b9e2f4",
+    "target_path": "build/engine/target/engine/text_10561180.obj",
+    "target_sha256": "3dfd99ecdaaa7ab24558ad131083a8c0114f94705fa29ad7ae0f9e2d6287b370",
+    "unit": "engine/text_10561180"
+  },
+  "src/auto/engine/text_10561350.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10561350@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?AnimBlendToAlpha@UMeshInstance@@QAEXHMM@Z": "@func_10573E70@20"
+    },
+    "source_sha256": "e2105ff2e149b9d1dd3ead716aaf27311bf30fcc23792a7e4c818728ac4fad53",
+    "target_path": "build/engine/target/engine/text_10561350.obj",
+    "target_sha256": "4e15aac220038093aa0c031a868c5ee7f3a764a0c8f84a4112079f0fdc3c8f51",
+    "unit": "engine/text_10561350"
+  },
+  "src/auto/engine/text_105615D0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105615D0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "_D_10303D23": "_func_1048E710@8"
+    },
+    "source_sha256": "a78f339ba3bf8e7ca97df173f69078eec7d76235b340b9465283fba9b50f4899",
+    "target_path": "build/engine/target/engine/text_105615D0.obj",
+    "target_sha256": "66bd232da0e84c3a4e18ffe8458fbd9bd8cce88e4f4ec612183a3f5de61f4c77",
+    "unit": "engine/text_105615D0"
+  },
+  "src/auto/engine/text_105618E0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105618E0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "___security_cookie": "_D_10759DB8"
+    },
+    "source_sha256": "c2ac1070159ec23cf034aac7cc1a623cbe98cf24efa27707eb0b37a1652070eb",
+    "target_path": "build/engine/target/engine/text_105618E0.obj",
+    "target_sha256": "2a21fc09a8adb7ad974b44167a2ea8827f4ea2e4e52e63b947f0f61557b9cfca",
+    "unit": "engine/text_105618E0"
+  },
+  "src/auto/engine/text_10561B40.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10561B40@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "4bd79235dcdbc48879ee239cef9b70c590f81e5af5d7ffd5dce56ab647db5c92",
+    "target_path": "build/engine/target/engine/text_10561B40.obj",
+    "target_sha256": "a7ce27cc49033d9ff7090295fcbf3f0f3808802e63d8750ed2a950e7c673b064",
+    "unit": "engine/text_10561B40"
+  },
+  "src/auto/engine/text_10562CF0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10562CF0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "a6324da6526332ed58aa33f35693073967e93ffd55f5d118d3a2b2a84b73a08e",
+    "target_path": "build/engine/target/engine/text_10562CF0.obj",
+    "target_sha256": "348e9670a1935a215ba99949b1177b3a2f00cc522c911e5f67dcf101906a59c0",
+    "unit": "engine/text_10562CF0"
+  },
+  "src/auto/engine/text_10562D50.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10562D50@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?DetachFromBone@AActor@@QAEHPAX@Z": "@func_1048EBD0@12"
+    },
+    "source_sha256": "55ce1568a5aa3db4453ce0ca5365f8f20abaf79c2309d93b49553365af23aab4",
+    "target_path": "build/engine/target/engine/text_10562D50.obj",
+    "target_sha256": "8283e20ab9b46ecf2fb518e948cf78d7a1e9748a2eff0e190aad2008d946f425",
+    "unit": "engine/text_10562D50"
+  },
+  "src/auto/engine/text_10563220.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10563220@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?EnableChannelNotify@UMeshInstance@@QAEXHH@Z": "@func_10576470@16"
+    },
+    "source_sha256": "60b5e178e0847e22a1068ad9bf6fe8cd3882631cfd9373706ee605a80866d923",
+    "target_path": "build/engine/target/engine/text_10563220.obj",
+    "target_sha256": "86734eafc833f4d6978e8bb43e42cc91617d8a8a66228ceb6781df1a023d5018",
+    "unit": "engine/text_10563220"
+  },
+  "src/auto/engine/text_10563300.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10563300@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?Encompasses@AVolume@@QAEHUFVector@@@Z": "_func_105213C0@12"
+    },
+    "source_sha256": "189bded3ece5341a5258a89902e937d04ba17d292801afea71bcae0fe30f64cd",
+    "target_path": "build/engine/target/engine/text_10563300.obj",
+    "target_sha256": "63a4ba3e7dbc96444ad9c009b96fdd44d8a4a475d66db03761be8d08828e1552",
+    "unit": "engine/text_10563300"
+  },
+  "src/auto/engine/text_10563600.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10563600@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "e826072914880d54151b54d728bfbe93a56cbffc177dce50fc8570adb98fd519",
+    "target_path": "build/engine/target/engine/text_10563600.obj",
+    "target_sha256": "27f2b75292d8d74e5d9c92a6a436e9452a660ed2c6d2a5933c2f1453f2659773",
+    "unit": "engine/text_10563600"
+  },
+  "src/auto/engine/text_10563690.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10563690@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "9bf1cf2cbeaab394ab15d34b687bbd92b700173021d965364e60cc35b9d0b2bb",
+    "target_path": "build/engine/target/engine/text_10563690.obj",
+    "target_sha256": "f02ee340dc639a7555336b91c95d775ec9f83f18dbd525687f9b1964c8500725",
+    "unit": "engine/text_10563690"
+  },
+  "src/auto/engine/text_105636E0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105636E0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "fcf4414c77abd433048728984ada545bdccfd1bf570d9753ad171ec53362d117",
+    "target_path": "build/engine/target/engine/text_105636E0.obj",
+    "target_sha256": "dd10cc3a63426abfaaddd81730f2188694579792db33e91da394a419e8ea2671",
+    "unit": "engine/text_105636E0"
+  },
+  "src/auto/engine/text_105641F0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105641F0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?GetBoneRotation@UMeshInstance@@QAE?AUFRotator@@HH@Z": "_func_105777D0@12",
+      "?MatchRefBone@UMeshInstance@@QAEHVFName@@@Z": "_func_1057CD70@4"
+    },
+    "source_sha256": "fe83c722b976f693621daa051c6b6375c1098f501843d0c01fa0c848abe1a1d0",
+    "target_path": "build/engine/target/engine/text_105641F0.obj",
+    "target_sha256": "ceb38dcc8f2c36bbb9b01c86d05b28cea8fc289fbad7ee9fc61e5c886cd9e33a",
+    "unit": "engine/text_105641F0"
+  },
+  "src/auto/engine/text_10565090.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10565090@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?GetRootLocationDelta@UMeshInstance@@QAE?AUFVector@@XZ": "@func_1057B570@12"
+    },
+    "source_sha256": "f385772f49a4986628a37073fd9327eeab9583d0c64c405045dfc1812d593116",
+    "target_path": "build/engine/target/engine/text_10565090.obj",
+    "target_sha256": "4e382aaf23b65c0721b1d8d4d9859327f19e4bed68a1e4ead4e4fedd741a6c38",
+    "unit": "engine/text_10565090"
+  },
+  "src/auto/engine/text_10565130.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10565130@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?GetRootRotation@UMeshInstance@@QAE?AUFRotator@@XZ": "_func_1057B6D0@4"
+    },
+    "source_sha256": "baa66697afb12feba12bc9b18ffd890ca9b454f60c7d355576b3238ce0ddc132",
+    "target_path": "build/engine/target/engine/text_10565130.obj",
+    "target_sha256": "0e0468c2073ee5310123cd1e55cf9ac3c4eefe38f612fd941c84c7a5c0fdbec3",
+    "unit": "engine/text_10565130"
+  },
+  "src/auto/engine/text_105651D0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105651D0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?GetRootRotationDelta@UMeshInstance@@QAE?AUFRotator@@XZ": "_func_1057B740@4"
+    },
+    "source_sha256": "a0d0bf1944e7b2fe137b74d4fe324facfa1f8b543bc4d7e8566b597d95de7fb7",
+    "target_path": "build/engine/target/engine/text_105651D0.obj",
+    "target_sha256": "a04f6bcdc365463cc332613152434198d496d4e5a45019e402bcddd1929c120a",
+    "unit": "engine/text_105651D0"
+  },
+  "src/auto/engine/text_105665D0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105665D0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "0bc8ecb0cadbe2f4d8698c50e7f51a34278b30e9f453673af1cab6104c2b24b7",
+    "target_path": "build/engine/target/engine/text_105665D0.obj",
+    "target_sha256": "05a7ddca7c3f8e2bedd740b51b3bd99c0a1bbb3aac1da26428fea76e599c1ca0",
+    "unit": "engine/text_105665D0"
+  },
+  "src/auto/engine/text_10566620.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10566620@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "7b7979a99b957efed52cae0493c2a9129ab27d8680873b2f629d0a262c04eccb",
+    "target_path": "build/engine/target/engine/text_10566620.obj",
+    "target_sha256": "c3b2b215ddb70bcd83b49b12e2fb2f9b21ab26ad173ec5b5215ca091d63a622a",
+    "unit": "engine/text_10566620"
+  },
+  "src/auto/engine/text_10566840.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10566840@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "2032e145414c44a5e1c716c6fbccb73ebe73888a32c63a977c41d9b9402190fb",
+    "target_path": "build/engine/target/engine/text_10566840.obj",
+    "target_sha256": "7aa935850674f54cb5175043739d96713ea19a802b2c0ebdd951cf556f45c01c",
+    "unit": "engine/text_10566840"
+  },
+  "src/auto/engine/text_10566890.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10566890@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "5d849d84a9a6281c2bb3c69b230bccc0fd23d802e319e228d807333ec04cc58c",
+    "target_path": "build/engine/target/engine/text_10566890.obj",
+    "target_sha256": "25c9a23d50030363560baa79e75e5e5f22468fe58bfe149e3429938925ed7ca3",
+    "unit": "engine/text_10566890"
+  },
+  "src/auto/engine/text_10566990.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10566990@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?LinkSkelAnim@UMeshInstance@@QAEHPAX0@Z": "@func_10582FD0@16"
+    },
+    "source_sha256": "9bccc4803cb90831bcc7691ad1ca2a0b1bd404d8bc91bded1af4269db02139b4",
+    "target_path": "build/engine/target/engine/text_10566990.obj",
+    "target_sha256": "bbfe3c192d6a285fc736f9ed62b2f218ef4c9eb71ceb9cfb8d8a8b15ac642c5c",
+    "unit": "engine/text_10566990"
+  },
+  "src/auto/engine/text_10566AB0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10566AB0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?LockRootMotion@UMeshInstance@@QAEXH@Z": "@func_1057CA20@12"
+    },
+    "source_sha256": "bfedbf499c6c9324c3e6843c06445d175b733dae61a6bbf938e27a1cfb7674e0",
+    "target_path": "build/engine/target/engine/text_10566AB0.obj",
+    "target_sha256": "9b222de5bba5bb05e6693f7b5beaaf4e86d8244f77c0fe0873ffd71496c4448b",
+    "unit": "engine/text_10566AB0"
+  },
+  "src/auto/engine/text_10566B60.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10566B60@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "4d176afee1582bfc96b443a1bc39e9fd1ac3f265024378cdcd2f8ad8d181e86a",
+    "target_path": "build/engine/target/engine/text_10566B60.obj",
+    "target_sha256": "d80f67c761f0e60b5cccc04be751a12ddbc37d8da6f86162a04781f5df789886",
+    "unit": "engine/text_10566B60"
+  },
+  "src/auto/engine/text_10566C90.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10566C90@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "1e3e3b44bc00438ebdfb8e265fdb1cb9bee21a6d21adf9a5e6b6cd3d56f98903",
+    "target_path": "build/engine/target/engine/text_10566C90.obj",
+    "target_sha256": "c45e99b59ad9a45a9afdafc3741f6cf61aeba140c31c219d09b754f9ffafd7cd",
+    "unit": "engine/text_10566C90"
+  },
+  "src/auto/engine/text_10566DC0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10566DC0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "1817d0fbb05c1900bb143704846f459879d1454ed3071ef97e0f8717939c0ffe",
+    "target_path": "build/engine/target/engine/text_10566DC0.obj",
+    "target_sha256": "a075a8e1a5e1c6ec6c30dfff712255a0c7eba1b689dec96b66995f2a421e8d50",
+    "unit": "engine/text_10566DC0"
+  },
+  "src/auto/engine/text_10566EB0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10566EB0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "dfba6f53dbe993ea5b3c627ff0d591c8f82b5394f69a7a1485eed11f95b3da60",
+    "target_path": "build/engine/target/engine/text_10566EB0.obj",
+    "target_sha256": "263d509df686f42b71fce660a5097c6554c499016a8f642ac25ac983da1c06b4",
+    "unit": "engine/text_10566EB0"
+  },
+  "src/auto/engine/text_10566FA0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10566FA0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "_D_103018E3": "@func_10499480@20"
+    },
+    "source_sha256": "81e9dff76e59b933e65a0521d805582734409619cc3dd87e70b5635a86009424",
+    "target_path": "build/engine/target/engine/text_10566FA0.obj",
+    "target_sha256": "848444affa1f5789487a6db7135bed8557170d9c9bf354159154d270075f5c91",
+    "unit": "engine/text_10566FA0"
+  },
+  "src/auto/engine/text_105676F0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105676F0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "6cd20f68fbf535ff102cc30f26682f5d4f0b6f2bdbf31272bc3e68083bfbbb09",
+    "target_path": "build/engine/target/engine/text_105676F0.obj",
+    "target_sha256": "cb6951dc813d2aee19cbf9cecb906edae127b3812f093ec7f9afcbde8e200ac5",
+    "unit": "engine/text_105676F0"
+  },
+  "src/auto/engine/text_10568EE0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10568EE0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "fc2c23ad444c2dd0a6074e64a5df3f4c6f285bc16514db8d4009898186551dfc",
+    "target_path": "build/engine/target/engine/text_10568EE0.obj",
+    "target_sha256": "6505cb519264d76e4f8cb4b409892422203e2e84437f4cef1963e921e3273e4b",
+    "unit": "engine/text_10568EE0"
+  },
+  "src/auto/engine/text_10568FC0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10568FC0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?SetBoneDirection@UMeshInstance@@QAEXVFName@@UFRotator@@UFVector@@M@Z": "_func_10582870@32"
+    },
+    "source_sha256": "2f040f7cb356576fba376021cfe177ff01c7ad11ea4a038eea72ae5449d36b4d",
+    "target_path": "build/engine/target/engine/text_10568FC0.obj",
+    "target_sha256": "90b4d6bfbb3396efd05083455e483d3a930fc5dc1099b3eb68d10c0d2ccca367",
+    "unit": "engine/text_10568FC0"
+  },
+  "src/auto/engine/text_10569150.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10569150@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?SetBoneLocation@UMeshInstance@@QAEXVFName@@UFVector@@M@Z": "_func_105829C0@20"
+    },
+    "source_sha256": "ba8e7f3be8bd7da01e76f5a2b465b70a8e111d2a54feb11af0ed551d4495e555",
+    "target_path": "build/engine/target/engine/text_10569150.obj",
+    "target_sha256": "624bcace9c524307c10bde8a214fddddd9e9ecfe747038d272a6c3d196af7623",
+    "unit": "engine/text_10569150"
+  },
+  "src/auto/engine/text_105692A0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105692A0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?SetBoneRotation@UMeshInstance@@QAEXVFName@@UFRotator@@HM@Z": "_func_10582AE0@24"
+    },
+    "source_sha256": "07110a453a6823466af2008e0fbaa72aedf61401a3909fafe80bf4b2ea22af75",
+    "target_path": "build/engine/target/engine/text_105692A0.obj",
+    "target_sha256": "f26c72866deb36c79c27794eaa255ed09b710a330bfb007c0c8083177c830c13",
+    "unit": "engine/text_105692A0"
+  },
+  "src/auto/engine/text_10569410.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10569410@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?SetBoneScale@UMeshInstance@@QAEXHMVFName@@@Z": "_func_10582C10@12"
+    },
+    "source_sha256": "3fc7e2373f07720d99be4f0d7f2a783f6395b7c11bcaf204b1790bda93a2f594",
+    "target_path": "build/engine/target/engine/text_10569410.obj",
+    "target_sha256": "f07088635f368fcae5e39a6af1772227a5576ffd1f6e136aaa2b9320f824f4b4",
+    "unit": "engine/text_10569410"
+  },
+  "src/auto/engine/text_10569530.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10569530@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "_D_103018E3": "@func_10499480@20"
+    },
+    "source_sha256": "88ed25992e5197bce84993c92d501fbdd892dc831151070ccedee75cf9f64592",
+    "target_path": "build/engine/target/engine/text_10569530.obj",
+    "target_sha256": "9b8ae5e178bc3d1afb3933aa5dfdebcebea4ad11e55a7fec402b160a275e9524",
+    "unit": "engine/text_10569530"
+  },
+  "src/auto/engine/text_10569630.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10569630@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?SetCollisionSize@AActor@@QAEXMM@Z": "@func_10499720@16"
+    },
+    "source_sha256": "97c871a5146c7658531b55a71457f726bdc8272a051f69ca4ec0d8d874c3d038",
+    "target_path": "build/engine/target/engine/text_10569630.obj",
+    "target_sha256": "97087f4d766e10ea5da1c5c24dde00c175e7ba9fa9c43f1e7ec8da87adf19174",
+    "unit": "engine/text_10569630"
+  },
+  "src/auto/engine/text_10569700.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10569700@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?SetDrawScale3D@AActor@@QAEXUFVector@@@Z": "_func_10499850@12"
+    },
+    "source_sha256": "800733c91f34b94c0cc6f7b78759174f5f8b15991bd853fb6bee35826ead2057",
+    "target_path": "build/engine/target/engine/text_10569700.obj",
+    "target_sha256": "46b31bf12644875e848cdefae5ace86161def8ee72ae013834a22b003c542c31",
+    "unit": "engine/text_10569700"
+  },
+  "src/auto/engine/text_105697A0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105697A0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?SetDrawScale@AActor@@QAEXM@Z": "@func_10499970@12"
+    },
+    "source_sha256": "5942902d3b3ce78769fdf68d9f792259dd0f3a5c956063c0fa129e79d55a51f3",
+    "target_path": "build/engine/target/engine/text_105697A0.obj",
+    "target_sha256": "86eda608bb4d573e7cbc5bd5f337a38deb6f3bd548b94543febf0ab429c42bf6",
+    "unit": "engine/text_105697A0"
+  },
+  "src/auto/engine/text_10569830.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10569830@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "_D_1030670D": "@func_10499A90@12"
+    },
+    "source_sha256": "12c48adcf998026985098de326761a77a18b183bcef78f369fd240756ceaf44d",
+    "target_path": "build/engine/target/engine/text_10569830.obj",
+    "target_sha256": "03f861b211ad502a66b205d53c2c08d96f0fd0b095a659a3154179f796a95b61",
+    "unit": "engine/text_10569830"
+  },
+  "src/auto/engine/text_105698B0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105698B0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "6fe54d0cc369f9a440719ba0a6fc897106330f4421053ef23e792de5580cf03e",
+    "target_path": "build/engine/target/engine/text_105698B0.obj",
+    "target_sha256": "d95577f80adf4b371e6065a844aab9152599706e03e804654e56767bc4173e81",
+    "unit": "engine/text_105698B0"
+  },
+  "src/auto/engine/text_10569990.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10569990@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "49321294c5513a6bfd1cdf52ffdddf7b6b10aba8524d063367243d0ba77911d2",
+    "target_path": "build/engine/target/engine/text_10569990.obj",
+    "target_sha256": "0dbf805f35506b8a814b3f93fc9326dae7c7a2dab49eab6d15f672495792dfb8",
+    "unit": "engine/text_10569990"
+  },
+  "src/auto/engine/text_10569A50.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10569A50@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?SetOwner@AActor@@QAEXPAX@Z": "@func_10499C30@12"
+    },
+    "source_sha256": "6f63df92413154db8c165f8e47b72ee2ac833245db0a3a89b859310e17c8cdd2",
+    "target_path": "build/engine/target/engine/text_10569A50.obj",
+    "target_sha256": "eaf86cd15fb4f1115b076c80890031e698869984ca1bc3dcb94d4b64ccb55c80",
+    "unit": "engine/text_10569A50"
+  },
+  "src/auto/engine/text_10569AD0.cpp": {
+    "optional": true
+  },
+  "src/auto/engine/text_10569FB0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10569FB0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "12fb335aaa5665f7e75dfe2c20b3462c6cd197957dba1f7028d5a2d08baf526a",
+    "target_path": "build/engine/target/engine/text_10569FB0.obj",
+    "target_sha256": "947b5f605f560e68f08512c8730f14b1022be8861bd4861987dc9c2e23a64eea",
+    "unit": "engine/text_10569FB0"
+  },
+  "src/auto/engine/text_1056A0E0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1056A0E0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?SetStaticMesh@AActor@@QAEXPAX@Z": "@func_10499E30@12"
+    },
+    "source_sha256": "74e43bbafdc4af70d72f4c6ede7ccef79c195d1bac7f5a309dba120ad3d85be7",
+    "target_path": "build/engine/target/engine/text_1056A0E0.obj",
+    "target_sha256": "b63e23a5da93b53b7090b211f9714eefd243d992cd6e90f8d8c8e53766a12d5b",
+    "unit": "engine/text_1056A0E0"
+  },
+  "src/auto/engine/text_1056A160.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1056A160@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "e7591dc0668e4a55a4d2a791de288d67cb747f7b9deba3a7fe400c1bff30955d",
+    "target_path": "build/engine/target/engine/text_1056A160.obj",
+    "target_sha256": "d04deff4bb9a5166e1526e3e4ad8bf2bf5a99373159f78bc3cafb8b84f7812d6",
+    "unit": "engine/text_1056A160"
+  },
+  "src/auto/engine/text_1056BE60.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1056BE60@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "70894476190fd8fa6368dea2f5a0be4a0cbfa13ce047a2be70204061507e82ed",
+    "target_path": "build/engine/target/engine/text_1056BE60.obj",
+    "target_sha256": "4c268eb2875d22b7699ee1476e7700daaf026ddda553d0cc98cb30f30f280f00",
+    "unit": "engine/text_1056BE60"
+  },
+  "src/auto/engine/text_1056BED0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1056BED0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "712eb77f97fc6f63226051f064be5463b236da36e794cf601b94b483bae9bd0e",
+    "target_path": "build/engine/target/engine/text_1056BED0.obj",
+    "target_sha256": "7fe126e34728e50b006175be399aa4fcdc3da4fd02afe749b39667ac828f391b",
+    "unit": "engine/text_1056BED0"
+  },
+  "src/auto/engine/text_1056BFA0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1056BFA0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "9f20c83f99f2293042aa727cc7488b1381f555248513659f4be3096e4947eadf",
+    "target_path": "build/engine/target/engine/text_1056BFA0.obj",
+    "target_sha256": "71e38758a14e0d29252d75a2a19065fa32059833baf30aaf1daa6cb6af704455",
+    "unit": "engine/text_1056BFA0"
+  },
+  "src/auto/engine/text_1056C040.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1056C040@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "___security_cookie": "_D_10759DB8"
+    },
+    "source_sha256": "b4bad19a0883ecd1056fe72992ee262afff921fceb1a1830f07daaf585e5d7de",
+    "target_path": "build/engine/target/engine/text_1056C040.obj",
+    "target_sha256": "fc94f86d97b99a35090a542feeef4b1d8a4d4752a263cdb276a2d2a6d572ea1b",
+    "unit": "engine/text_1056C040"
+  },
+  "src/auto/engine/text_1056CA40.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1056CA40@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "848de089bc8448a434871ecfa2a2cc72613545b862a636310790c06b68f1d30c",
+    "target_path": "build/engine/target/engine/text_1056CA40.obj",
+    "target_sha256": "ef559854bd06affa13f613b06c1e745bb17d7b79b3918df7662a49c5afdc20e8",
+    "unit": "engine/text_1056CA40"
+  },
+  "src/auto/engine/text_1056D1A0.cpp": {
+    "optional": true,
+    "raw_aliases": {
+      "___security_cookie": "_D_10759DB8"
+    }
+  },
+  "src/auto/engine/text_1056D810.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_1056D810@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "___security_cookie": "_D_10759DB8"
+    },
+    "source_sha256": "358c5858a707259ff75866a1e1164057196dfb51777fdd5f9ed37cd6b07d7a0d",
+    "target_path": "build/engine/target/engine/text_1056D810.obj",
+    "target_sha256": "43ed5cfb434de64387204e1d40d8e4d46bcf6aedd25dda8ef48e75e74cf28087",
+    "unit": "engine/text_1056D810"
+  },
+  "src/auto/engine/text_1056DFB0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1056DFB0@24"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "1c6b76d4d44ef6ca5cc68bb467f79c8df5cd7938596ee7abbec796de06296323",
+    "target_path": "build/engine/target/engine/text_1056DFB0.obj",
+    "target_sha256": "243e01f5d2c7cea7b2340ae0bfd2571945d49fbbcfe633c2336eef2e8fa66c04",
+    "unit": "engine/text_1056DFB0"
+  },
+  "src/auto/engine/text_10573C70.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10573C70@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "16225142bdec7bac592c67cce79f46be60e2efc06a474e9b7d4d1b7016de02fd",
+    "target_path": "build/engine/target/engine/text_10573C70.obj",
+    "target_sha256": "fcf5afbfd9d95a6164278e4cce0b3a2289186af513d93bffc35d18b1d3b5e716",
+    "unit": "engine/text_10573C70"
+  },
+  "src/auto/engine/text_10576A50.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10576A50"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "694274c24d9483eb0cb9e52a9c9c0d9cec7de782fb45b53f3d318bbad0bd5dc3",
+    "target_path": "build/engine/target/engine/text_10576A50.obj",
+    "target_sha256": "4c34fe8fd934653cc03c80d9c8cd9b615c6de181e131b1f15ac57bfcb71dcb49",
+    "unit": "engine/text_10576A50"
+  },
+  "src/auto/engine/text_1057B430.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1057B430@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "543bd796718d7cb7b6a7b6d73cc010af49b68c1ce8a8c40d15860539d7323159",
+    "target_path": "build/engine/target/engine/text_1057B430.obj",
+    "target_sha256": "11834139c55bbf3196ddb733dd7a1f78a16cad74d75bd2a3630717130c74634a",
+    "unit": "engine/text_1057B430"
+  },
+  "src/auto/engine/text_1057B4A0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1057B4A0@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "ca808d23a8ad1ce0d444da8cf90b615c64138a72cd9ecc241cd94063fae83667",
+    "target_path": "build/engine/target/engine/text_1057B4A0.obj",
+    "target_sha256": "a40b35b773f3af3085f8d78cfad1cb7a44f6f6a705833149f9a6a467bcff2958",
+    "unit": "engine/text_1057B4A0"
+  },
+  "src/auto/engine/text_1057CF50.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1057CF50"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "18e14b5353b58ce0b47c4699d080932552615ba05aa9ac49b52d102f0b027ebb",
+    "target_path": "build/engine/target/engine/text_1057CF50.obj",
+    "target_sha256": "ba25432ca6214190f374d6cbb9db1db478c265db9819d47b79fc35a5fab9fe26",
+    "unit": "engine/text_1057CF50"
+  },
+  "src/auto/engine/text_10584010.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10584010@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "1bdb2ea12d4245dc40ce39c414ff82e402c37ec6e4252289aa3e38567d9bd383",
+    "target_path": "build/engine/target/engine/text_10584010.obj",
+    "target_sha256": "db4d82934bdb6bdc9a1246666d7b71ea69d911a26124840fb281af145cb985bd",
+    "unit": "engine/text_10584010"
+  },
+  "src/auto/engine/text_10588770.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10588770@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "e547b0afe5ed1dc245a4c04fc035919fa9a3fa94a0a9d3d8a7e40ab4d14efa06",
+    "target_path": "build/engine/target/engine/text_10588770.obj",
+    "target_sha256": "786e1f64550b51747823da48b48803384f9cc388a7ef1bdac3b688a19f52d91c",
+    "unit": "engine/text_10588770"
+  },
+  "src/auto/engine/text_105887C0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_105887C0"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "fdbb0f8505c2716d43b1aa6e2c9f1fd32ec9b6c427660ff3b58e714611a36ceb",
+    "target_path": "build/engine/target/engine/text_105887C0.obj",
+    "target_sha256": "427985f7c1b85729fae0e49185139adfdc80e72b47ddd0e946f99d93c7274641",
+    "unit": "engine/text_105887C0"
+  },
+  "src/auto/engine/text_1058ABF0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1058ABF0@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "f0cb5333ddfe7bf47fd000c677a7a1ac5473dac8c6d56678a49ff13620544134",
+    "target_path": "build/engine/target/engine/text_1058ABF0.obj",
+    "target_sha256": "3880ef9d3b52c9951cfe5906f650f03a2bcac4acf1d478d66e4fe1c16c272e17",
+    "unit": "engine/text_1058ABF0"
+  },
+  "src/auto/engine/text_1058AC50.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1058AC50"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "356438e561a0239f309d5363d1771f25491c82ab81a97b8a271867b160ed0034",
+    "target_path": "build/engine/target/engine/text_1058AC50.obj",
+    "target_sha256": "378d7e1f003121395644a2048725bd459870849faad0261de27bb9a35f61aa88",
+    "unit": "engine/text_1058AC50"
+  },
+  "src/auto/engine/text_10596D70.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_10596D70"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "ac117b6f2ab6032a0cf05481a8a989ba6f0fa6f7a12853271eb1c2c4ae9261b4",
+    "target_path": "build/engine/target/engine/text_10596D70.obj",
+    "target_sha256": "ec73cb7549cbbe86a9e31bec2242697a187fef4c853ebf8139e553b62082f729",
+    "unit": "engine/text_10596D70"
+  },
+  "src/auto/engine/text_105B4090.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_105B4090"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "472fe9989d82b8b1793d409bab9e271f60e8849127c17ce7c34129ec14d53a7d",
+    "target_path": "build/engine/target/engine/text_105B4090.obj",
+    "target_sha256": "36027bb180b6ae04ff442e5ce9f874dd5864cef78fea937d1fcf7c8a05d064dd",
+    "unit": "engine/text_105B4090"
+  },
+  "src/auto/engine/text_105B4210.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_105B4210"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "0c0500c2bd83aed74082bdbeb490c66760bf44b61275ac7aafdfa7e840455071",
+    "target_path": "build/engine/target/engine/text_105B4210.obj",
+    "target_sha256": "84a081a68c2dabd350fa6bf4b5f6ca9b5e5ac02132dacb3f37b71490ef8e095c",
+    "unit": "engine/text_105B4210"
+  },
+  "src/auto/engine/text_105B4280.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_105B4280"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "fd5160ddeda6a9248425de47382885956babc5cc309d2b32387c22a67d9b73ab",
+    "target_path": "build/engine/target/engine/text_105B4280.obj",
+    "target_sha256": "716d435305ed01ce3a181e591e2713bf3ace6a2f7a7872d3c49705eb524420d6",
+    "unit": "engine/text_105B4280"
+  },
+  "src/auto/engine/text_105BAB90.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105BAB90@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "8283aee109f3112b25b89f0cb2b91c174c1273c4de664767a8391b65c69f6e48",
+    "target_path": "build/engine/target/engine/text_105BAB90.obj",
+    "target_sha256": "aa78fc33dbabfc339be52bf246a6f313b32e0787083c837c6a5bdb316f50850a",
+    "unit": "engine/text_105BAB90"
+  },
+  "src/auto/engine/text_105CD790.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105CD790@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "db2ae7dd6d5c5c0d23ef38f01c423a21e16573ea78b241a049dbc517e5889f97",
+    "target_path": "build/engine/target/engine/text_105CD790.obj",
+    "target_sha256": "c6782da16e1385681d4efaa072e4af923777529b471c2b55358e68295f0e5d30",
+    "unit": "engine/text_105CD790"
+  },
+  "src/auto/engine/text_105CDAE0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_105CDAE0@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "270f2d72c0e8185a4518f9437b86d38ad1e72007f30a68b68664018d4e227177",
+    "target_path": "build/engine/target/engine/text_105CDAE0.obj",
+    "target_sha256": "ba90486ba2f1e9db9b882df9669bf9f6f1fb9e41219753671ea4607f6db1c1dd",
+    "unit": "engine/text_105CDAE0"
+  },
+  "src/auto/engine/text_105CDC30.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_105CDC30@20"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "9a92e08645620b9745d8b41a52a74fbb7040da350cca041f9374591242468a65",
+    "target_path": "build/engine/target/engine/text_105CDC30.obj",
+    "target_sha256": "0e300a3923d6e13b5cd7dd1ff5a4f40cd4503b2da2e092aeae3dc0fafc9bb5a9",
+    "unit": "engine/text_105CDC30"
+  },
+  "src/auto/engine/text_105EE670.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_105EE670"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "a3cbdd3f4ae2239eea27038046d990dcd34a2151921208bb16dec1dbe21299c0",
+    "target_path": "build/engine/target/engine/text_105EE670.obj",
+    "target_sha256": "90f861fafe85e71cd049c22e4be5f2814afd189cfa162293131084cdd0c84872",
+    "unit": "engine/text_105EE670"
+  }
+}

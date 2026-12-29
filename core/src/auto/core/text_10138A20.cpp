@@ -1,2 +1,5 @@
-/* 1 function from 0x10138A20 to 0x10138A35, found by Ghidra. */
-#include "common.h"
+extern "C" void func_10138A20(int* A, int* B) {
+    int T = *A;
+    *A = *B;
+    *B = T;
+}

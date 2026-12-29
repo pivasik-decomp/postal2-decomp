@@ -1,2 +1,11 @@
-/* 1 function from 0x10115080 to 0x10115097, found by Ghidra. */
-#include "common.h"
+struct FVertexHit {
+    void* Brush;
+    int PolyIndex;
+    int VertexIndex;
+    FVertexHit();
+};
+FVertexHit::FVertexHit() {
+    Brush = 0;
+    VertexIndex = 0;
+    PolyIndex = 0;
+}

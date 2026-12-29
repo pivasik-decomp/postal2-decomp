@@ -1,2 +1,2 @@
-/* 1 function from 0x101629D0 to 0x101629D6, found by Ghidra. */
-#include "common.h"
+extern wchar_t GCmdLine[];
+extern "C" const wchar_t* appCmdLine() { return GCmdLine; }

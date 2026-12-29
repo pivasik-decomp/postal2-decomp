@@ -1,2 +1,5 @@
-/* 1 function from 0x10113CB0 to 0x10113CBB, found by Ghidra. */
-#include "common.h"
+struct FOutputDevice {
+    virtual void v0();
+    FOutputDevice(const FOutputDevice& Other);
+};
+FOutputDevice::FOutputDevice(const FOutputDevice& Other) {}

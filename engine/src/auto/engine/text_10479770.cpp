@@ -1,2 +1,9 @@
-/* 1 function from 0x10479770 to 0x10479796, found by Ghidra. */
-#include "common.h"
+class UClass;
+extern "C" UClass* D_10776F08;
+class UObject {
+public:
+    __declspec(dllimport) int IsA(UClass* SomeBaseClass) const;
+};
+extern "C" UObject* __cdecl func_10479770(UObject* Src) {
+    return (Src && Src->IsA((UClass*)&D_10776F08)) ? Src : 0;
+}

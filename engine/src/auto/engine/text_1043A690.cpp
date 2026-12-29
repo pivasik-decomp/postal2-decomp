@@ -1,2 +1,9 @@
-/* 1 function from 0x1043A690 to 0x1043A6A6, found by Ghidra. */
-#include "common.h"
+/* Engine Shard A Wave 7 - 100.0% zero-alias FArchive serialize */
+class __declspec(dllimport) FArchive {
+public:
+    FArchive& ByteOrderSerialize(void* V, int Length);
+};
+extern "C" FArchive& __cdecl func_1043A690(FArchive& Ar, int& V) {
+    Ar.ByteOrderSerialize(&V, sizeof(V));
+    return Ar;
+}

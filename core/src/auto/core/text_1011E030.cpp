@@ -1,2 +1,8 @@
-/* 1 function from 0x1011E030 to 0x1011E04A, found by Ghidra. */
-#include "common.h"
+struct Raw20 { int A, B, C, D, E; };
+struct FScale : public Raw20 {
+    FScale& operator=(const FScale& Other);
+};
+FScale& FScale::operator=(const FScale& Other) {
+    Raw20::operator=(Other);
+    return *this;
+}

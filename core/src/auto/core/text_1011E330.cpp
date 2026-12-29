@@ -1,2 +1,6 @@
-/* 1 function from 0x1011E330 to 0x1011E335, found by Ghidra. */
-#include "common.h"
+struct FUnknown {
+    FUnknown& operator=(const FUnknown& Other);
+};
+FUnknown& FUnknown::operator=(const FUnknown& Other) {
+    return *this;
+}

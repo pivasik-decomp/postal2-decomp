@@ -1,2 +1,6 @@
-/* 1 function from 0x1012D1F0 to 0x1012D1F6, found by Ghidra. */
-#include "common.h"
+struct FNameArray { int ArrayNum; };
+extern FNameArray GNames;
+struct FName {
+    static int GetMaxNames();
+};
+int FName::GetMaxNames() { return GNames.ArrayNum; }

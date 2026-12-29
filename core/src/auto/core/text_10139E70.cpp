@@ -1,2 +1,4 @@
-/* 1 function from 0x10139E70 to 0x10139E7F, found by Ghidra. */
-#include "common.h"
+extern "C" double fmod(double, double);
+double appFmod(double Y, double X) {
+    return fmod(Y, X);
+}

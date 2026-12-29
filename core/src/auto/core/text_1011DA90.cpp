@@ -1,2 +1,6 @@
-/* 1 function from 0x1011DA90 to 0x1011DA95, found by Ghidra. */
-#include "common.h"
+struct FNullOutError {
+    FNullOutError& operator=(const FNullOutError& Other);
+};
+FNullOutError& FNullOutError::operator=(const FNullOutError& Other) {
+    return *this;
+}

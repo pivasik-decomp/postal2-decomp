@@ -1,2 +1,12 @@
-/* 1 function from 0x103DAC00 to 0x103DAC1E, found by Ghidra. */
-#include "common.h"
+/* Engine Shard A Wave 6 - 100.0% zero-alias FArray::Add new */
+struct Elem_103DAC00 { unsigned char d[20]; };
+class __declspec(dllimport) FArray {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    int Add(int Count, int ElementSize);
+};
+extern "C" void* __cdecl func_103DAC00(unsigned int, FArray& Array) {
+    return (Elem_103DAC00*)Array.Data + Array.Add(1, sizeof(Elem_103DAC00));
+}

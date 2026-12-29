@@ -1,2 +1,8 @@
-/* 1 function from 0x1011D5A0 to 0x1011D5BE, found by Ghidra. */
-#include "common.h"
+struct FCacheItemData { int D[8]; };
+struct FCacheItem : public FCacheItemData {
+    FCacheItem& __thiscall operator=(const FCacheItem& Other);
+};
+FCacheItem& __thiscall FCacheItem::operator=(const FCacheItem& Other) {
+    *(FCacheItemData*)this = *(const FCacheItemData*)&Other;
+    return *this;
+}

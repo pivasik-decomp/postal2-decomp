@@ -1,2 +1,13 @@
-/* 1 function from 0x10135050 to 0x10135057, found by Ghidra. */
-#include "common.h"
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+};
+struct FBufferReader {
+    unsigned char Pad[0x3C];
+    const FArray* ReaderData;
+    int TotalSize();
+};
+int FBufferReader::TotalSize() {
+    return ReaderData->ArrayNum;
+}

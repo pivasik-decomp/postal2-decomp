@@ -1,2 +1,8 @@
-/* 1 function from 0x1011D6C0 to 0x1011D6D0, found by Ghidra. */
-#include "common.h"
+struct FCriticalSection {
+    int V;
+    FCriticalSection& operator=(const FCriticalSection& Other);
+};
+FCriticalSection& FCriticalSection::operator=(const FCriticalSection& Other) {
+    V = Other.V;
+    return *this;
+}

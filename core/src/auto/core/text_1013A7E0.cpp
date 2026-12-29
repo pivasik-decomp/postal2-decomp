@@ -1,2 +1,2 @@
-/* 1 function from 0x1013A7E0 to 0x1013A7EA, found by Ghidra. */
-#include "common.h"
+extern "C" __declspec(dllimport) long wcstol(const wchar_t*, wchar_t**, int);
+extern "C" int appStrtoi(const wchar_t* Start, wchar_t** End, int Base) { return (int)wcstol(Start, End, Base); }

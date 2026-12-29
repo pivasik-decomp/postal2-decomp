@@ -1,2 +1,22 @@
-/* 1 function from 0x10469E20 to 0x10469E6C, found by Ghidra. */
-#include "common.h"
+/* Engine Shard B - 100.0% match */
+class FName {
+public:
+    int index;
+};
+class UFunction;
+class UObject {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void ProcessEvent(UFunction* Function, void* Parms, void* Result = 0);
+    __declspec(dllimport) UFunction* FindFunctionChecked(FName InName, int Global = 0);
+};
+extern "C" FName D_107D6A48;
+extern "C" void __fastcall func_10469E20(UObject* self, int edx, int a, int b, int c, int d, int e) {
+    struct { int a, b, c, d, e; } parms;
+    parms.a = a;
+    parms.b = b;
+    parms.c = c;
+    parms.d = d;
+    parms.e = e;
+    self->ProcessEvent(self->FindFunctionChecked(D_107D6A48, 0), &parms, 0);
+}

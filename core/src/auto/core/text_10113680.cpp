@@ -1,2 +1,5 @@
-/* 1 function from 0x10113680 to 0x1011368B, found by Ghidra. */
-#include "common.h"
+struct FExec {
+    virtual void v0();
+    FExec(const FExec& Other);
+};
+FExec::FExec(const FExec& Other) {}

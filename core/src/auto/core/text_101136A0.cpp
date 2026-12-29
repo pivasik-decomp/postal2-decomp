@@ -1,2 +1,5 @@
-/* 1 function from 0x101136A0 to 0x101136AB, found by Ghidra. */
-#include "common.h"
+struct FFeedbackContext {
+    virtual void v0();
+    FFeedbackContext(const FFeedbackContext& Other);
+};
+FFeedbackContext::FFeedbackContext(const FFeedbackContext& Other) {}

@@ -1,2 +1,10 @@
-/* 1 function from 0x1012D1E0 to 0x1012D1E7, found by Ghidra. */
-#include "common.h"
+struct FClassNetCache {
+    int Pad[3];
+    int Num;
+    int Pad2[4];
+    int FieldsBase;
+    int GetMaxIndex() const;
+};
+int FClassNetCache::GetMaxIndex() const {
+    return FieldsBase + Num;
+}

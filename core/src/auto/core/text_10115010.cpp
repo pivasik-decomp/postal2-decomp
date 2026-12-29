@@ -1,2 +1,5 @@
-/* 1 function from 0x10115010 to 0x10115019, found by Ghidra. */
-#include "common.h"
+struct FUnknown {
+    virtual void v0();
+    FUnknown();
+};
+FUnknown::FUnknown() {}

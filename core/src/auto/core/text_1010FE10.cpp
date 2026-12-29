@@ -1,2 +1,19 @@
-/* 1 function from 0x1010FE10 to 0x1010FE4B, found by Ghidra. */
-#include "common.h"
+struct FArray {
+    unsigned char* Data;
+    int ArrayNum;
+    int ArrayMax;
+    void __thiscall func_10162320(int ElemSize);
+    int __forceinline Add(int ElemSize) {
+        int Index = ArrayNum;
+        ArrayNum = Index + 1;
+        if (ArrayNum > ArrayMax) {
+            ArrayMax = ArrayNum + (3 * ArrayNum) / 8 + 32;
+            func_10162320(ElemSize);
+        }
+        return Index;
+    }
+};
+extern "C" void* __cdecl func_1010FE10(unsigned int Size, FArray& Array) {
+    int i = Array.Add(1);
+    return Array.Data + i * 1;
+}

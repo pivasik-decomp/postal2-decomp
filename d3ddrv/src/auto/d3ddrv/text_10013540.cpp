@@ -1,2 +1,9 @@
-/* 1 function from 0x10013540 to 0x10013552, found by Ghidra. */
-#include "common.h"
+class C13540 {
+public:
+    void Init();
+};
+
+extern "C" void __cdecl func_10013540(C13540* p) {
+    if (p)
+        p->Init();
+}

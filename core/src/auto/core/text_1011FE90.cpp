@@ -1,2 +1,9 @@
-/* 1 function from 0x1011FE90 to 0x1011FE9F, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FString {
+    wchar_t* Data;
+    INT ArrayNum;
+    wchar_t& operator[](INT i);
+};
+wchar_t& FString::operator[](INT i) {
+    return Data[i];
+}

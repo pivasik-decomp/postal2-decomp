@@ -1,2 +1,5 @@
-/* 1 function from 0x10139E90 to 0x10139EE5, found by Ghidra. */
-#include "common.h"
+extern "C" double __cdecl floor(double);
+inline int appFloor(float Value) { return (int)(float)floor(Value); }
+float __cdecl func_10139E90(float Value) {
+    return Value - appFloor(Value);
+}

@@ -1,2 +1,9 @@
-/* 1 function from 0x104273A0 to 0x104273B5, found by Ghidra. */
-#include "common.h"
+/* Engine Shard A Wave 7 - 100.0% wrapper operator= */
+struct Base_104273A0 {
+    Base_104273A0& operator=(const Base_104273A0&);
+};
+struct C_104273A0 : Base_104273A0 {};
+extern "C" C_104273A0& __fastcall func_104273A0(C_104273A0* self, int edx, const C_104273A0& o) {
+    *self = o;
+    return *self;
+}

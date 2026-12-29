@@ -1,2 +1,7 @@
-/* 1 function from 0x1013AE10 to 0x1013AE1A, found by Ghidra. */
-#include "common.h"
+typedef unsigned char BYTE;
+struct FBitWriter {
+    BYTE Pad0[0x48];
+    int Num;
+    int GetNumBytes() const;
+};
+int FBitWriter::GetNumBytes() const { return (Num + 7) >> 3; }

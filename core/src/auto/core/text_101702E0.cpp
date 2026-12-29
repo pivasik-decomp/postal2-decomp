@@ -1,2 +1,13 @@
-/* 1 function from 0x101702E0 to 0x10170308, found by Ghidra. */
-#include "common.h"
+struct TArrayInt {
+    int* Data;
+    int ArrayNum;
+    int ArrayMax;
+    int __thiscall FindItemIndex(const int& Item) const;
+};
+int __thiscall TArrayInt::FindItemIndex(const int& Item) const {
+    for (int i = 0; i < ArrayNum; i++) {
+        if (Data[i] == Item)
+            return i;
+    }
+    return -1;
+}

@@ -1,2 +1,9 @@
-/* 1 function from 0x101344A0 to 0x101344AD, found by Ghidra. */
-#include "common.h"
+typedef unsigned char BYTE;
+struct FCacheItem {
+    BYTE Pad0[0x0F];
+    BYTE Extra;
+    void SetExtra(BYTE InExtra);
+};
+void FCacheItem::SetExtra(BYTE InExtra) {
+    Extra = InExtra;
+}

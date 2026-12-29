@@ -1,2 +1,8 @@
-/* 1 function from 0x1014A560 to 0x1014A570, found by Ghidra. */
-#include "common.h"
+typedef int INT;
+struct FFrame;
+struct UObject {
+    void execIntOne(FFrame& Stack, void* const Result);
+};
+void UObject::execIntOne(FFrame& Stack, void* const Result) {
+    *(INT*)Result = 1;
+}

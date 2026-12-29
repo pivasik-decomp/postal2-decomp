@@ -1,2 +1,5 @@
-/* 1 function from 0x1011F510 to 0x1011F515, found by Ghidra. */
-#include "common.h"
+struct FName { int Index; };
+struct FArchive {
+    FArchive& operator<<(FName& N);
+};
+FArchive& FArchive::operator<<(FName& N) { return *this; }

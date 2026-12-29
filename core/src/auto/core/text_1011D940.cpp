@@ -1,2 +1,6 @@
-/* 1 function from 0x1011D940 to 0x1011D945, found by Ghidra. */
-#include "common.h"
+struct FLogOutError {
+    FLogOutError& operator=(const FLogOutError& Other);
+};
+FLogOutError& FLogOutError::operator=(const FLogOutError& Other) {
+    return *this;
+}

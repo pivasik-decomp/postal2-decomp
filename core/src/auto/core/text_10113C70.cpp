@@ -1,2 +1,5 @@
-/* 1 function from 0x10113C70 to 0x10113C7B, found by Ghidra. */
-#include "common.h"
+struct FNotifyHook {
+    virtual void v0();
+    FNotifyHook(const FNotifyHook& Other);
+};
+FNotifyHook::FNotifyHook(const FNotifyHook& Other) {}

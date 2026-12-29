@@ -1,2 +1,5 @@
-/* 1 function from 0x1011F500 to 0x1011F505, found by Ghidra. */
-#include "common.h"
+struct UObject;
+struct FArchive {
+    FArchive& operator<<(UObject*& Res);
+};
+FArchive& FArchive::operator<<(UObject*& Res) { return *this; }

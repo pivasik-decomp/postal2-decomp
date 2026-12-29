@@ -1,2 +1,10 @@
-/* 1 function from 0x103CBDC0 to 0x103CBDD6, found by Ghidra. */
-#include "common.h"
+/* Engine Shard A Wave 5 - 100.0% zero-alias GRegisterNative init */
+class UObject;
+struct FFrame;
+typedef void (UObject::*Native)(FFrame&, void* const);
+__declspec(dllimport) unsigned char __cdecl GRegisterNative(int iNative, const Native& Func);
+extern "C" Native D_107475F4;
+extern "C" unsigned char D_107D6B95;
+extern "C" void __cdecl func_103CBDC0() {
+    D_107D6B95 = GRegisterNative(-1, D_107475F4);
+}

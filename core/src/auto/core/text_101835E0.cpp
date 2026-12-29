@@ -1,2 +1,3 @@
-/* 1 function from 0x101835E0 to 0x10183607, found by Ghidra. */
-#include "common.h"
+extern "C" double __cdecl func_101835E0(double A, double B) {
+    return A <= B ? A : B;
+}

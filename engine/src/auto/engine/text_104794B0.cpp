@@ -1,2 +1,7 @@
-/* 1 function from 0x104794B0 to 0x104794EA, found by Ghidra. */
-#include "common.h"
+/* Engine Shard B Wave 3 - 100.0% match */
+struct FVector { float X, Y, Z; };
+extern "C" void __stdcall func_104794B0(FVector* out, const FVector* a, const FVector* b) {
+    out->X = a->X + b->X;
+    out->Y = a->Y + b->Y;
+    out->Z = a->Z + b->Z;
+}

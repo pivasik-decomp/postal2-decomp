@@ -1,2 +1,6 @@
-/* 1 function from 0x10431040 to 0x10431068, found by Ghidra. */
-#include "common.h"
+/* Batch 218 - 100.0% zero-alias match */
+struct S { char b[40]; };
+extern "C" S* __fastcall func_10431040(S* self, int edx, const S* other) {
+    *self = *other;
+    return self;
+}

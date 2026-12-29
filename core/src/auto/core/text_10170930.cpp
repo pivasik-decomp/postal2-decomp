@@ -1,2 +1,5 @@
-/* 1 function from 0x10170930 to 0x10170936, found by Ghidra. */
-#include "common.h"
+struct UObject {
+    static int GObjInitialized;
+    static int GetInitialized();
+};
+int UObject::GetInitialized() { return GObjInitialized; }

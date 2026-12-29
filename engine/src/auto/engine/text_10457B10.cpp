@@ -1,2 +1,9 @@
-/* 1 function from 0x10457B10 to 0x10457B56, found by Ghidra. */
-#include "common.h"
+/* Batch 215 - 100.0% zero-alias match */
+struct Comp { int Type; int Offset; };
+extern "C" int __stdcall func_10457B10(Comp* C) {
+    C[0].Type = 1; C[0].Offset = 0;
+    C[1].Type = 1; C[1].Offset = 1;
+    C[2].Type = 4; C[2].Offset = 2;
+    C[3].Type = 2; C[3].Offset = 4;
+    return 4;
+}
