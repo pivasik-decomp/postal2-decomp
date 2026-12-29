@@ -32,5 +32,3 @@ This repository contains **source code, headers, and build metadata only** (`src
 | `UWeb.dll` | `src/auto/uweb/` | `0x10740000` |
 | `Window.dll` | `src/auto/window/` | `0x11000000` |
 | `WinDrv.dll` | `src/auto/windrv/` | `0x11100000` |
-
-*Build tooling (`tools/`) and original files (`orig/`) are intentionally excluded from this repository.*
