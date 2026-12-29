@@ -1,7 +1,7 @@
 /* 1 function from 0x10707550 to 0x107077AC, found by Ghidra. */
 #include "common.h"
 
-unsigned char func_10707550(unsigned char Value) {
+extern "C" unsigned char func_10707550(unsigned char Value) {
     switch(Value) {
     case 66: return 1;
     case 67: return 2;

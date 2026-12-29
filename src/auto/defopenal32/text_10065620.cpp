@@ -20,7 +20,10 @@ void func_10065C30(undefined4 param_1)
 void func_10065FEB(void) {
     func_10066003();
     D_1012EC84 = func_10067DF5();
-    func_10067DA5();
+    __asm {
+        call func_10067DA5
+        fnclex
+    }
 }
 
 void func_10066002(void)

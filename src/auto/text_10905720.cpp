@@ -11,7 +11,7 @@ __declspec(dllimport) extern FMalloc *GMalloc;
 extern const u16 D_109219A4[];
 
 #pragma optimize("s", on)
-void func_10905720(unsigned int count, const u16 *tag) {
+extern "C" void func_10905720(unsigned int count, const u16 *tag) {
     GMalloc->Malloc(count, tag);
 }
 #pragma optimize("", on)

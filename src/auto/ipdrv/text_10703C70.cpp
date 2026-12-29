@@ -1,6 +1,28 @@
-/* 1 function from 0x10703C70 to 0x10703CDF, found by Ghidra. */
 #include "common.h"
 
-class AInternetInfo{public:__declspec(dllimport) AInternetInfo& operator=(const AInternetInfo&);};
-struct P8{u32 a[2];};struct P16{u32 a[4];};
-char* __fastcall func_10703C70(char* dst,void*,const char* src){*(AInternetInfo*)dst=*(const AInternetInfo*)src;*(u8*)(dst+616)=*(const u8*)(src+616);*(u32*)(dst+620)=*(const u32*)(src+620);*(u32*)(dst+624)=*(const u32*)(src+624);*(u32*)(dst+628)=*(const u32*)(src+628);*(u32*)(dst+632)=*(const u32*)(src+632);*(u32*)(dst+636)=*(const u32*)(src+636);*(u8*)(dst+640)=*(const u8*)(src+640);return dst;}
+class AInternetInfo {
+public:
+    virtual ~AInternetInfo();
+    __declspec(dllimport) AInternetInfo& operator=(const AInternetInfo&);
+    char pad[0x264];
+};
+
+class Obj_10703C70 : public AInternetInfo {
+public:
+    unsigned char f268;
+    int f26C, f270, f274, f278, f27C;
+    unsigned char f280;
+    Obj_10703C70& func_10703C70(const Obj_10703C70& other);
+};
+
+Obj_10703C70& Obj_10703C70::func_10703C70(const Obj_10703C70& other) {
+    AInternetInfo::operator=(other);
+    f268 = other.f268;
+    f26C = other.f26C;
+    f270 = other.f270;
+    f274 = other.f274;
+    f278 = other.f278;
+    f27C = other.f27C;
+    f280 = other.f280;
+    return *this;
+}

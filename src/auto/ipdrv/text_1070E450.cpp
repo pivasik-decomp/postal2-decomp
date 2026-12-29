@@ -12,7 +12,7 @@ public:
     virtual ~FCodec();
 };
 inline FCodec::~FCodec() {}
-void* __fastcall func_1070E450(void* self, void* edx, unsigned int flags) {
+extern "C" void* __fastcall func_1070E450(void* self, void* edx, unsigned int flags) {
     ((FCodec*)self)->FCodec::~FCodec();
     if (flags & 1) {
         GMalloc->Free(self);

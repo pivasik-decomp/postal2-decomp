@@ -2,4 +2,4 @@
 #include "common.h"
 
 template<class T>class TArray{public:T* Data;int ArrayNum,ArrayMax;__declspec(dllimport) TArray(const TArray&);__declspec(dllimport) TArray& operator=(const TArray&);};
-TArray<u8>* __fastcall func_10703C50(TArray<u8>* self,void*,const TArray<u8>* other){*self=*other;return self;}
+extern "C" TArray<u8>* __fastcall func_10703C50(TArray<u8>* self,void*,const TArray<u8>* other){*self=*other;return self;}

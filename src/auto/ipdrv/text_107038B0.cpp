@@ -1,2 +1,33 @@
-/* 1 function from 0x107038B0 to 0x10703930, found by Ghidra. */
 #include "common.h"
+
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+
+};
+
+template <class T> class __declspec(dllimport) TArray {
+public:
+    unsigned char data[0xC];
+    ~TArray();
+};
+
+class __declspec(dllimport) AInternetInfo : public UObject {
+public:
+    virtual ~AInternetInfo();
+};
+
+class Mid : public AInternetInfo {
+public:
+    virtual ~Mid() { ConditionalDestroy(); }
+};
+
+class Sub : public Mid {
+public:
+    unsigned char sp[0x290];
+    TArray<unsigned char> sm;
+    virtual ~Sub() { ConditionalDestroy(); }
+};
+
+void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }

@@ -1,24 +1,50 @@
-/* 2 functions from 0x10174280 to 0x1017441C, found by Ghidra. */
 #include "common.h"
-
-class AAIScript {public: __declspec(dllimport) AAIScript& operator=(const AAIScript&);};
-extern void* __fastcall func_10173970(void*,void*,const void*);
-void* __fastcall func_101743D0(unsigned char* self,void*,const unsigned char* src) {
- *reinterpret_cast<AAIScript*>(self)=*reinterpret_cast<const AAIScript*>(src);
- reinterpret_cast<void* (__thiscall*)(void*,const void*)>(&func_10173970)(self+0x274,src+0x274);
- *reinterpret_cast<unsigned*>(self+0x280)=*reinterpret_cast<const unsigned*>(src+0x280);
- struct Flag{unsigned bit:1;};reinterpret_cast<Flag*>(self+0x284)->bit=reinterpret_cast<const Flag*>(src+0x284)->bit;
- return self;
-}
-
-
-class AAIController {public:unsigned char base[0x3b8];__declspec(dllimport) AAIController& operator=(const AAIController&);};
-struct DerivedController:AAIController {
- unsigned a3b8,a3bc,a3c0,a3c4,a3c8,a3cc;
- unsigned b0:1,b1:1,b2:1,b3:1,b4:1,b5:1;unsigned:26;
- unsigned a3d4,a3d8,a3dc,a3e0,a3e4,a3e8,a3ec;
- unsigned flag3f0:1;unsigned:31;
- unsigned a3f4;
- DerivedController& func_10174280(const DerivedController&);
+class AAIController { public: __declspec(dllimport) AAIController& operator=(const AAIController&); };
+class AAIScript { public: __declspec(dllimport) AAIScript& operator=(const AAIScript&); };
+struct Sub_10173970 { int d[3]; Sub_10173970& Assign(const Sub_10173970&); };
+struct Obj_10174280 : public AAIController {
+    char pad[0x3b8];
+    int f3b8, f3bc, f3c0, f3c4, f3c8, f3cc;
+    unsigned int b0:1, b1:1, b2:1, b3:1, b4:1, b5:1;
+    int f3d4, f3d8, f3dc, f3e0, f3e4, f3e8, f3ec;
+    unsigned int b3f0:1;
+    int f3f4;
 };
-DerivedController& DerivedController::func_10174280(const DerivedController& o){AAIController::operator=(o);a3b8=o.a3b8;a3bc=o.a3bc;a3c0=o.a3c0;a3c4=o.a3c4;a3c8=o.a3c8;a3cc=o.a3cc;b0=o.b0;b1=o.b1;b2=o.b2;b3=o.b3;b4=o.b4;b5=o.b5;a3d4=o.a3d4;a3d8=o.a3d8;a3dc=o.a3dc;a3e0=o.a3e0;a3e4=o.a3e4;a3e8=o.a3e8;a3ec=o.a3ec;flag3f0=o.flag3f0;a3f4=o.a3f4;return *this;}
+struct Obj_101743D0 : public AAIScript {
+    char pad[0x274];
+    Sub_10173970 f274;
+    int f280;
+    unsigned int b284:1;
+};
+extern "C" Obj_10174280* __fastcall func_10174280(Obj_10174280* self, void*, const Obj_10174280* other) {
+    self->AAIController::operator=(*other);
+    self->f3b8 = other->f3b8;
+    self->f3bc = other->f3bc;
+    self->f3c0 = other->f3c0;
+    self->f3c4 = other->f3c4;
+    self->f3c8 = other->f3c8;
+    self->f3cc = other->f3cc;
+    self->b0 = other->b0;
+    self->b1 = other->b1;
+    self->b2 = other->b2;
+    self->b3 = other->b3;
+    self->b4 = other->b4;
+    self->b5 = other->b5;
+    self->f3d4 = other->f3d4;
+    self->f3d8 = other->f3d8;
+    self->f3dc = other->f3dc;
+    self->f3e0 = other->f3e0;
+    self->f3e4 = other->f3e4;
+    self->f3e8 = other->f3e8;
+    self->f3ec = other->f3ec;
+    self->b3f0 = other->b3f0;
+    self->f3f4 = other->f3f4;
+    return self;
+}
+extern "C" Obj_101743D0* __fastcall func_101743D0(Obj_101743D0* self, void*, const Obj_101743D0* other) {
+    self->AAIScript::operator=(*other);
+    self->f274.Assign(other->f274);
+    self->f280 = other->f280;
+    self->b284 = other->b284;
+    return self;
+}

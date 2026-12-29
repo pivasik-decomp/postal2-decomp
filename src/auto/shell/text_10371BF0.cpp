@@ -1,12 +1,15 @@
-/* 1 function from 0x10371BF0 to 0x10371C0C, found by Ghidra. */
+inline void* operator new(unsigned int, void* p) { return p; }
 #include "common.h"
 
-extern "C" __declspec(dllimport) void __fastcall __imp___0UObject__QAE_XZ(void* self);
-extern char D_1037F380;
+class UObject {
+public:
+    __declspec(dllimport) UObject();
+};
+extern "C" char D_1037F380;
 
-void func_10371BF0(void* p) {
+extern "C" void __cdecl func_10371BF0(void* p) {
     if (p) {
-        __imp___0UObject__QAE_XZ(p);
+        new (p) UObject();
         *(void**)p = &D_1037F380;
     }
 }

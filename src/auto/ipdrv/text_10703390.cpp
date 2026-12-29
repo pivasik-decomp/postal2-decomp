@@ -1,5 +1,28 @@
-/* 1 function from 0x10703390 to 0x10703405, found by Ghidra. */
 #include "common.h"
 
-inline void* operator new(unsigned int,void* p){return p;}
-class AInternetInfo{public:__declspec(dllimport) AInternetInfo(const AInternetInfo&);};extern int D_10720E24;char* __fastcall func_10703390(char* self,void*,const char* b){__assume(self);new(self) AInternetInfo(*(const AInternetInfo*)b);*(int*)self=(int)&D_10720E24;self[0x268]=b[0x268];*(int*)(self+620)=*(const int*)(b+620);*(int*)(self+624)=*(const int*)(b+624);*(int*)(self+628)=*(const int*)(b+628);*(int*)(self+632)=*(const int*)(b+632);*(int*)(self+636)=*(const int*)(b+636);self[0x280]=b[0x280];return self;}
+class AInternetInfo {
+public:
+    virtual ~AInternetInfo();
+    __declspec(dllimport) AInternetInfo(const AInternetInfo&);
+    char pad[0x264];
+};
+extern "C" void* D_10720E24;
+
+class func_10703390 : public AInternetInfo {
+public:
+    unsigned char f268;
+    int f26C, f270, f274, f278, f27C;
+    unsigned char f280;
+    func_10703390(const func_10703390& other);
+};
+
+func_10703390::func_10703390(const func_10703390& other) : AInternetInfo(other) {
+    *(void**)this = &D_10720E24;
+    f268 = other.f268;
+    f26C = other.f26C;
+    f270 = other.f270;
+    f274 = other.f274;
+    f278 = other.f278;
+    f27C = other.f27C;
+    f280 = other.f280;
+}

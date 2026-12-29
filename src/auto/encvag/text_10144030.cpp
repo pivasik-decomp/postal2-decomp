@@ -119,3 +119,23 @@ void func_10144910(void** p) {
         _imp__TlsSetValue(D_1015AA38,0);
     }
 }
+
+
+#pragma optimize("gty", on)
+extern "C" void __cdecl func_101453D0();
+extern "C" unsigned (__stdcall *_imp__TlsAlloc)();
+extern "C" int __cdecl func_101447E0() {
+    unsigned int* ptd;
+    func_101453D0();
+    if ((D_1015AA38 = _imp__TlsAlloc()) != 0xffffffff &&
+        (ptd = (unsigned int*)func_10146990(1, 0x74)) != 0 &&
+        _imp__TlsSetValue(D_1015AA38, ptd)) {
+        func_10144870((int)ptd);
+        ptd[0] = _imp__GetCurrentThreadId();
+        ptd[1] = 0xffffffff;
+        return 1;
+    }
+    return 0;
+}
+#pragma optimize("", on)
+

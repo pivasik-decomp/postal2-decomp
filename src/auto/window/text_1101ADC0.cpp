@@ -1,11 +1,21 @@
 /* 1 function from 0x1101ADC0 to 0x1101ADF4, found by Ghidra. */
 #include "common.h"
 
-#pragma optimize("s", on)
-int* __fastcall func_1101ADC0(int* self, void* edx, int* out, int x, int y) {
-  out[0] = self[0] + x;
-  out[1] = self[1] + y;
-  out[2] = self[2] - x;
-  out[3] = self[3] - y;
-  return out;
+struct FPoint {
+    int X, Y;
+    FPoint() {}
+    FPoint(int InX, int InY) : X(InX), Y(InY) {}
+    FPoint operator+(const FPoint& P) const { return FPoint(X + P.X, Y + P.Y); }
+    FPoint operator-(const FPoint& P) const { return FPoint(X - P.X, Y - P.Y); }
+};
+
+struct FRect {
+    FPoint Min, Max;
+    FRect() {}
+    FRect(const FPoint& InMin, const FPoint& InMax) : Min(InMin), Max(InMax) {}
+    FRect func_1101ADC0(FPoint P) const;
+};
+
+FRect FRect::func_1101ADC0(FPoint P) const {
+    return FRect(Min + P, Max - P);
 }

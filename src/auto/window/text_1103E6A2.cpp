@@ -6,3 +6,112 @@ void func_1103E796(void) {
     int func_1103E7BA(...);
     func_1103E7BA((int)&D_11079360);
 }
+
+extern unsigned D_11075020, D_11075024;
+#pragma optimize("s", on)
+extern "C" int (__stdcall* _imp__QueryPerformanceCounter)(void *);
+extern "C" unsigned (__stdcall* _imp__GetCurrentProcessId)(void);
+extern "C" unsigned (__stdcall* _imp__GetCurrentThreadId)(void);
+extern "C" void (__stdcall* _imp__GetSystemTimeAsFileTime)(void *);
+void __cdecl func_1103E6A8(void) {
+    unsigned ft[2] = {0, 0};
+    unsigned existing = D_11075020;
+    if (existing == 0xbb40e64e || (existing & 0xffff0000) == 0) {
+        unsigned cookie;
+        _imp__GetSystemTimeAsFileTime(ft);
+        cookie = ft[0] ^ ft[1];
+        cookie ^= _imp__GetCurrentThreadId();
+        cookie ^= _imp__GetCurrentProcessId();
+        unsigned perf[2];
+        _imp__QueryPerformanceCounter(perf);
+        cookie ^= perf[0] ^ perf[1];
+        cookie ^= (unsigned)&cookie;
+        if (cookie == 0xbb40e64e)
+            cookie = 0xbb40e64f;
+        else if ((cookie & 0xffff0000) == 0)
+            cookie |= ((cookie | 0x4711) << 16);
+        D_11075020 = cookie;
+        D_11075024 = ~cookie;
+    } else {
+        D_11075024 = ~existing;
+    }
+}
+#pragma optimize("", on)
+
+extern "C" int D_11059058, D_11059158, D_11059260, D_11059360;
+extern "C" __declspec(naked) void __cdecl func_1103E74A(void) {
+    __asm {
+        push esi
+        push edi
+        mov esi, offset D_11059058
+        mov edi, offset D_11059158
+        jmp short cmp1
+    loop1:
+        mov eax, [esi]
+        test eax, eax
+        je short next1
+        call eax
+    next1:
+        add esi, 4
+    cmp1:
+        cmp esi, edi
+        jb short loop1
+        pop edi
+        pop esi
+        ret
+        push esi
+        push edi
+        mov esi, offset D_11059260
+        mov edi, offset D_11059360
+        jmp short cmp2
+    loop2:
+        mov eax, [esi]
+        test eax, eax
+        je short next2
+        call eax
+    next2:
+        add esi, 4
+    cmp2:
+        cmp esi, edi
+        jb short loop2
+        pop edi
+        pop esi
+        ret
+    }
+}
+
+extern "C" {
+    void (__cdecl* _imp__free)(void*);
+    void* (__cdecl* _imp___malloc_crt)(unsigned int);
+    void (__cdecl* _imp___initterm)(void*, void*);
+    int (__cdecl* _imp___initterm_e)(void*, void*);
+    int (__cdecl* _imp___except_handler4_common)(void*, void*, void*, void*, void*, void*);
+    void (__cdecl* _imp___crt_debugger_hook)(int);
+    int (__cdecl* _imp____crtUnhandledException)(void*);
+    void (__cdecl* _imp____crtTerminateProcess)(unsigned int);
+    void (__cdecl* _imp____clean_type_info_names_internal)(void*);
+    void* (__cdecl* _imp__EncodePointer)(void*);
+    void* (__cdecl* _imp__DecodePointer)(void*);
+    int (__cdecl* _imp__IsDebuggerPresent)(void);
+    int (__stdcall* _imp__IsProcessorFeaturePresent)(unsigned int);
+}
+#pragma optimize("y", on)
+extern "C" {
+    void __cdecl func_1103E6A2(void* a) { _imp__free(a); }
+    void* __cdecl func_1103E744(unsigned int a) { return _imp___malloc_crt(a); }
+    void __cdecl func_1103E78A(void* a, void* b) { _imp___initterm(a, b); }
+    int __cdecl func_1103E790(void* a, void* b) { return _imp___initterm_e(a, b); }
+    int __cdecl func_1103E7A2(void* a, void* b, void* c, void* d, void* e, void* f) { return _imp___except_handler4_common(a, b, c, d, e, f); }
+    void __cdecl func_1103E7A8(int a) { _imp___crt_debugger_hook(a); }
+    int __cdecl func_1103E7AE(void* a) { return _imp____crtUnhandledException(a); }
+    void __cdecl func_1103E7B4(unsigned int a) { _imp____crtTerminateProcess(a); }
+    void __cdecl func_1103E7BA(void* a) { _imp____clean_type_info_names_internal(a); }
+    void* __cdecl func_1103E7C0(void* a) { return _imp__EncodePointer(a); }
+    void* __cdecl func_1103E7C6(void* a) { return _imp__DecodePointer(a); }
+    int __cdecl func_1103E7CC(void) { return _imp__IsDebuggerPresent(); }
+    int __stdcall func_1103E7D2(unsigned int a) { return _imp__IsProcessorFeaturePresent(a); }
+    int __cdecl func_1103E7D8(void) { return ((int (__cdecl*)(void))_imp__QueryPerformanceCounter)(); }
+    unsigned __cdecl func_1103E7DE(void) { return _imp__GetCurrentThreadId(); }
+    void __cdecl func_1103E7E4(void) { ((void (__cdecl*)(void))_imp__GetSystemTimeAsFileTime)(); }
+}
+#pragma optimize("", on)

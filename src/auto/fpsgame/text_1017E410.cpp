@@ -39,3 +39,44 @@ void *__fastcall func_1017E50D(void **self, void *, unsigned flags) {
     return self;
 }
 #pragma optimize("",on)
+
+extern "C" void __fastcall func_1018292C(int, int);
+extern "C" __declspec(naked) void __stdcall func_1017E410(void*, void*, int) {
+    __asm {
+        push ebp
+        mov ebp, esp
+        sub esp, 4
+        push ebx
+        push ecx
+        mov eax, dword ptr [ebp+0xc]
+        add eax, 0xc
+        mov dword ptr [ebp-4], eax
+        mov eax, dword ptr [ebp+8]
+        push ebp
+        push dword ptr [ebp+0x10]
+        mov ecx, dword ptr [ebp+0x10]
+        mov ebp, dword ptr [ebp-4]
+        call func_1018292C
+        push esi
+        push edi
+        call eax
+        pop edi
+        pop esi
+        mov ebx, ebp
+        pop ebp
+        mov ecx, dword ptr [ebp+0x10]
+        push ebp
+        mov ebp, ebx
+        cmp ecx, 0x100
+        jne do_nlg2
+        mov ecx, 2
+    do_nlg2:
+        push ecx
+        call func_1018292C
+        pop ebp
+        pop ecx
+        pop ebx
+        leave
+        ret 0xc
+    }
+}

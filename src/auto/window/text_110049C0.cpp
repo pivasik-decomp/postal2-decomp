@@ -1,8 +1,28 @@
-/* 1 function from 0x110049C0 to 0x11004A0F, found by Ghidra. */
 #include "common.h"
-
-class FArray {public:void* Data;int ArrayNum,ArrayMax;__declspec(dllimport) FArray();__declspec(dllimport) void Empty(int,int);__declspec(dllimport) int Add(int,int);};
-inline void* operator new(unsigned int,void* p){return p;}
-extern int D_1104B7E4;
-struct Window{volatile int vt;int hwnd,name,flags2,flags,owner,a,b;char array[12];char pad[12];volatile int state38;};
-Window* __fastcall func_110049C0(Window* self,void*,int name,int owner){self->flags&=~3u;self->name=name;self->vt=(int)&D_1104B7E4;self->hwnd=0;self->flags2=0x20000000;self->owner=owner;self->a=0;self->b=0;FArray* storage=(FArray*)self->array;__assume(storage!=0);new(storage) FArray;self->state38=0;return self;}
+extern "C" int D_1104B7E4;
+class FArray {
+public:
+    int d[3];
+    __declspec(dllimport) FArray();
+};
+struct WWin {
+    void* vptr;
+    void* hWnd;
+    int Name;
+    int ControlId;
+    unsigned int b0:1, b1:1;
+    void* OwnerWindow;
+    int f18;
+    int f1c;
+    FArray f20;
+    int f2c, f30, f34;
+    int f38;
+    __forceinline WWin(int InName, void* InOwner)
+        : vptr(&D_1104B7E4), hWnd(0), Name(InName), ControlId(0x20000000),
+          b0(0), b1(0), OwnerWindow(InOwner), f18(0), f1c(0), f38(0) {}
+};
+__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
+extern "C" WWin* __fastcall func_110049C0(WWin* self, int, int InName, void* InOwner) {
+    __assume(self != 0);
+    return new (self) WWin(InName, InOwner);
+}

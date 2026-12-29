@@ -1,2 +1,25 @@
-/* 1 function from 0x10703970 to 0x107039E0, found by Ghidra. */
 #include "common.h"
+
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+
+};
+
+class __declspec(dllimport) AInternetInfo : public UObject {
+public:
+    virtual ~AInternetInfo();
+};
+
+class Mid : public AInternetInfo {
+public:
+    virtual ~Mid() { ConditionalDestroy(); }
+};
+
+class Sub : public Mid {
+public:
+    virtual ~Sub() { ConditionalDestroy(); }
+};
+
+void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }

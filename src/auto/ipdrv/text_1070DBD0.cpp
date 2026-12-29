@@ -7,7 +7,7 @@ public:
     __declspec(dllimport) int __thiscall Add(int Count, int ElementSize);
 };
 
-void *func_1070DBD0(u32 Size, FArray &Array) {
+extern "C" void *func_1070DBD0(u32 Size, FArray &Array) {
     int Index = Array.Add(1, 4);
     return (u32 *)Array.Data + Index;
 }

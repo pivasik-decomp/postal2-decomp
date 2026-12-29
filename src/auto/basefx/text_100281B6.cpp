@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-void func_100281B6(void)
+extern "C" void func_100281B6(void)
 {
   int func_10028B6C(...);
   int func_10028182(...);
@@ -20,5 +20,5 @@ extern "C" int func_10028182(...);
 extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
 extern void* D_100428D0;
 #pragma optimize("y",on)
-void func_100281C9() { D_100428D0=_imp__EncodePointer(reinterpret_cast<void*>(func_10028182)); }
+extern "C" void func_100281C9() { D_100428D0=_imp__EncodePointer(reinterpret_cast<void*>(func_10028182)); }
 #pragma optimize("y",off)

@@ -11,7 +11,7 @@ extern const wchar_t D_10923FC0[];
 __declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
 extern "C" void __stdcall __CxxThrowException(void *, void *);
 
-int func_109038CF(void) {
+extern "C" int func_109038CF(void) {
     extern int D_1090390B;
     return (int)&D_1090390B;
 }
@@ -22,7 +22,7 @@ void func_109038D5(void) {
     __assume(0);
 }
 
-int func_109038F1(void) {
+extern "C" int func_109038F1(void) {
     extern int D_10903900;
     return (int)&D_10903900;
 }

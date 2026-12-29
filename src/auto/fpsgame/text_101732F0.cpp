@@ -1,2 +1,19 @@
-/* 1 function from 0x101732F0 to 0x1017334B, found by Ghidra. */
 #include "common.h"
+
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+};
+
+class __declspec(dllimport) AAIController : public UObject {
+public:
+    virtual ~AAIController();
+};
+
+class Sub : public AAIController {
+public:
+    virtual ~Sub() { ConditionalDestroy(); }
+};
+
+void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }

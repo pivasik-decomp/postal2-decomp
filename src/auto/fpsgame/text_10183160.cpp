@@ -60,3 +60,15 @@ extern "C" __declspec(safebuffers) int func_101831EB(int c,int locale) {
  return result;
 }
 #pragma optimize("",on)
+
+extern "C" int D_1019F9D0;
+extern "C" int __cdecl func_10183268(int c, void *locale);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_101833AB(int c) {
+    if (D_1019F9D0 == 0) {
+        return (c >= 'A' && c <= 'Z') ? (c + 0x20) : c;
+    }
+    return func_10183268(c, 0);
+}
+#pragma optimize("", on)

@@ -40,7 +40,7 @@ DotExc_10183009* __fastcall func_10183009(DotExc_10183009* self,void*,const DotE
 
 int func_10183160(const char*);
 char* func_10182661(unsigned int);
-void func_101830FE(char*,unsigned int,const char*);
+extern "C" int __cdecl func_101830FE(char*,unsigned int,const char*);
 void __fastcall func_10183061(void* raw,void*,const char* msg) {
     unsigned char* self=static_cast<unsigned char*>(raw);
     if(msg) {
@@ -63,3 +63,33 @@ extern "C" void __fastcall func_1018309F(void* obj,void*) {
  self[8]=0;
 }
 #pragma optimize("",on)
+
+extern "C" int * __cdecl func_10180086(void);
+extern "C" void __cdecl func_10182022(void);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_101830FE(char *dst, unsigned int sizeInBytes, const char *src) {
+    if (!dst || !sizeInBytes) {
+        *func_10180086() = 0x16;
+        func_10182022();
+        return 0x16;
+    }
+    if (!src) {
+        *dst = 0;
+        *func_10180086() = 0x16;
+        func_10182022();
+        return 0x16;
+    }
+    char *p = dst;
+    unsigned int available = sizeInBytes;
+    while ((*p++ = *src++) != 0 && --available > 0) {
+    }
+    if (available == 0) {
+        *dst = 0;
+        *func_10180086() = 0x22;
+        func_10182022();
+        return 0x22;
+    }
+    return 0;
+}
+#pragma optimize("", on)

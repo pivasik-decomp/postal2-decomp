@@ -1,8 +1,13 @@
-/* 1 function from 0x1102F020 to 0x1102F063, found by Ghidra. */
 #include "common.h"
-
-class FString{public:__declspec(dllimport) FString& operator=(const FString&);};
-extern "C" void D_110014CE();
-extern "C" void D_11001677();
-extern "C" void D_110010DC();
-char* __fastcall func_1102F020(char* dst,void*,const char* src){reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_110014CE)(dst,src);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_11001677)(dst+60,src+60);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_110010DC)(dst+72,src+72);*(FString*)(dst+84)=*(const FString*)(src+84);*(u32*)(dst+96)=*(const u32*)(src+96);return dst;}
+struct Base { char pad[0x3C]; Base& D_110014CE(const Base&); };
+struct Sub1 { char pad[0xC]; Sub1& D_11001677(const Sub1&); };
+struct Sub2 { char pad[0xC]; Sub2& D_110010DC(const Sub2&); };
+class FString { public: char pad[0xC]; __declspec(dllimport) FString& operator=(const FString&); };
+class Obj_1102F020 : public Base {
+public:
+    Sub1 f3C; Sub2 f48; FString f54; int f60;
+    Obj_1102F020& func_1102F020(const Obj_1102F020& o);
+};
+Obj_1102F020& Obj_1102F020::func_1102F020(const Obj_1102F020& o) {
+    Base::D_110014CE(o); f3C.D_11001677(o.f3C); f48.D_110010DC(o.f48); f54 = o.f54; f60 = o.f60; return *this;
+}

@@ -2,14 +2,14 @@
 #include "common.h"
 #include "ghidra.h"
 
-void func_101839CC(void) {
+extern "C" void func_101839CC(void) {
     int func_1017DBFB(...);
     func_1017DBFB(2);
 }
 
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-void func_101839D5(int param_1)
+extern "C" void func_101839D5(int param_1)
 {
   extern undefined4 D_1019AB24;
   int func_10181686(...);
@@ -71,7 +71,7 @@ void func_101839D5(int param_1)
 
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-void func_10183AD1(int *param_1)
+extern "C" void func_10183AD1(int *param_1)
 {
   extern undefined4 D_1019AB18;
   int func_10181686(...);
@@ -199,7 +199,7 @@ struct LocaleContext{unsigned char* info,*mbinfo,*thread;unsigned char changed;L
 
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-undefined4 func_10183FF0(undefined4 param_1)
+extern "C" undefined4 func_10183FF0(undefined4 param_1)
 {
   int func_101840B4(...);
   extern undefined D_1018EC98;
@@ -236,7 +236,7 @@ extern "C" int* func_10180086();
 extern "C" void func_10182022();
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-int func_1018396F(unsigned int* result,unsigned int value,unsigned int mask) {
+extern "C" int func_1018396F(unsigned int* result,unsigned int value,unsigned int mask) {
  mask &= 0xfff7ffffu;
  if ((value & mask) & 0xfcf0fce0u) {
   if (result) *result=func_10186CFE(0,0);
@@ -252,10 +252,28 @@ int func_1018396F(unsigned int* result,unsigned int value,unsigned int mask) {
 extern unsigned int D_101A1490, D_1019A070;
 extern "C" int func_1018403E(int);
 extern "C" int (__stdcall* _imp__LCMapStringW)(int,int,int,int,int,int);
-int func_10184068(int loc,int flags,int src,int len,int dst,int count) {
+extern "C" int func_10184068(int loc,int flags,int src,int len,int dst,int count) {
  typedef int (__stdcall* Mapper)(int,int,int,int,int,int,int,int,int);
  Mapper f=reinterpret_cast<Mapper>(D_1019A070^D_101A1490);
  if(f) return f(loc,flags,src,len,dst,count,0,0,0);
  return _imp__LCMapStringW(func_1018403E(loc),flags,src,len,dst,count);
 }
 #pragma optimize("",on)
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_101840B4(const unsigned short *first, const unsigned short *last, unsigned int count) {
+    unsigned short f, l;
+    int result = 0;
+    if (count) {
+        do {
+            f = ((*first >= L'A') && (*first <= L'Z')) ? (*first - L'A' + L'a') : *first;
+            l = ((*last >= L'A') && (*last <= L'Z')) ? (*last - L'A' + L'a') : *last;
+            first++;
+            last++;
+        } while (--count && f && (f == l));
+        result = (int)(f - l);
+    }
+    return result;
+}
+#pragma optimize("", on)

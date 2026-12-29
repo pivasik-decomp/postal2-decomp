@@ -2,5 +2,5 @@
 #include "common.h"
 
 #pragma optimize("",off)
-unsigned func_10902980(unsigned n,unsigned align){return (n+align-1)&~(align-1);}
+extern "C" unsigned func_10902980(unsigned n,unsigned align){return (n+align-1)&~(align-1);}
 #pragma optimize("",on)

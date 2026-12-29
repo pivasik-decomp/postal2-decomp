@@ -28,7 +28,7 @@ extern "C" int func_10374162(int,int*,int,int,int,int,int);
 extern "C" void __stdcall func_10372F5B(int,int*);
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-void func_10374368(int a,int* frame,int c,int d,int e0,int* data,int match,int* record,int mode,int* outer) {
+extern "C" void func_10374368(int a,int* frame,int c,int d,int e0,int* data,int match,int* record,int mode,int* outer) {
  if(match)func_10374996(a,frame,data,match);
  if(!outer)func_10372F8D(frame,a);
  else func_10372F8D(outer,a);

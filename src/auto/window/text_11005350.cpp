@@ -2,8 +2,8 @@
 #include "common.h"
 
 #pragma optimize("s", on)
-extern "C" __declspec(dllimport) int __fastcall __imp__Add_FArray__QAEHHH_Z(void* self, void* edx, int count, int size);
+class FArray { public: __declspec(dllimport) int Add(int count, int size); };
 #pragma optimize("s", on)
 void __fastcall func_11005350(int** self, void* edx, int* item) {
-  (*self)[__imp__Add_FArray__QAEHHH_Z(self, edx, 1, 4)] = *item;
+  (*self)[((FArray*)self)->Add( 1, 4)] = *item;
 }

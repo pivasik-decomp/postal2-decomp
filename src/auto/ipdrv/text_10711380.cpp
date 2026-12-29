@@ -3,7 +3,7 @@
 
 void __stdcall func_10711380(void* Stack, void* Result) {}
 
-void func_107115F3(void) {
+extern "C" void func_107115F3(void) {
     int D_10711537(...);
     D_10711537();
 }

@@ -1,4 +1,3 @@
-/* 1 function from 0x10906260 to 0x10906286, found by Ghidra. */
 #include "common.h"
 
 class FMalloc {
@@ -8,11 +7,14 @@ public:
     virtual void Free(void *Original) = 0;
 };
 __declspec(dllimport) extern FMalloc *GMalloc;
-extern "C" __declspec(dllimport) void __fastcall __imp___1FString__QAE_XZ(void* self);
+class FString {
+public:
+    __declspec(dllimport) ~FString();
+};
 
 #pragma optimize("s", on)
-void* __fastcall func_10906260(void* self, void* edx, unsigned int flags) {
-    __imp___1FString__QAE_XZ(self);
+extern "C" void* __fastcall func_10906260(FString* self, void*, unsigned int flags) {
+    self->FString::~FString();
     if (flags & 1) {
         GMalloc->Free(self);
     }

@@ -301,3 +301,31 @@ void** __fastcall func_1014B76D(unsigned int* self,void*,unsigned int key) {
     return &n->value;
 }
 #pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+struct B11_Node { B11_Node* pNext; void* key; void* value; };
+struct B11_Plex { int pad; };
+extern "C" B11_Node* __stdcall func_1014B588(B11_Plex** pHead, unsigned int nMax, unsigned int cbElement);
+struct B11_Map1 {
+    void* vtbl; B11_Node** m_pHashTable; unsigned int m_nHashTableSize; int m_nCount;
+    B11_Node* m_pFreeList; B11_Plex* m_pBlocks; int m_nBlockSize;
+    B11_Node* __fastcall func_1014B6A5();
+};
+B11_Node* __fastcall B11_Map1::func_1014B6A5() {
+    if (m_pFreeList == 0) {
+        B11_Node* pAssoc = func_1014B588(&m_pBlocks, m_nBlockSize, sizeof(B11_Node));
+        pAssoc = (B11_Node*)((char*)(pAssoc + m_nBlockSize - 1) + 4);
+        for (int i = m_nBlockSize - 1; i >= 0; i--, pAssoc--) {
+            pAssoc->pNext = m_pFreeList;
+            m_pFreeList = pAssoc;
+        }
+    }
+    B11_Node* pAssoc = m_pFreeList;
+    m_pFreeList = m_pFreeList->pNext;
+    m_nCount++;
+    pAssoc->key = 0;
+    pAssoc->value = 0;
+    return pAssoc;
+}
+#pragma optimize("", on)

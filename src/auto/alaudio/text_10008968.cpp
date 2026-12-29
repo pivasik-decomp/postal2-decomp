@@ -1,22 +1,22 @@
 /* 8 functions from 0x10008968 to 0x10008E91, found by Ghidra. */
 #include "common.h"
 
-int func_10008AFF(void) {
+extern "C" int func_10008AFF(void) {
     extern int D_10008B3B;
     return (int)&D_10008B3B;
 }
 
-int func_10008B21(void) {
+extern "C" int func_10008B21(void) {
     extern int D_10008B30;
     return (int)&D_10008B30;
 }
 
-int func_10008E69(void) {
+extern "C" int func_10008E69(void) {
     extern int D_10008EA5;
     return (int)&D_10008EA5;
 }
 
-int func_10008E8B(void) {
+extern "C" int func_10008E8B(void) {
     extern int D_10008E9A;
     return (int)&D_10008E9A;
 }

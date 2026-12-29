@@ -56,3 +56,32 @@ void C_101C3CB0::func_101C3CB0(FColor Color) {
     }
 }
 
+
+extern "C" const wchar_t D_101D4900[];
+extern "C" const wchar_t D_101CE62C[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+extern "C" void __stdcall func_101CB502(int, int);
+extern "C" __declspec(naked) void func_101C3D36() {
+    __asm {
+        push offset D_101D4900
+        push offset D_101CE62C
+        call dword ptr [appUnwindf]
+        add esp, 8
+        push 0
+        push 0
+        call func_101CB502
+        mov eax, dword ptr [ebp+8]
+        mov ecx, dword ptr [esi+23610h]
+        mov dword ptr [ecx+190h], eax
+        mov dword ptr [esi+4], 1
+        mov ecx, dword ptr [ebp-0Ch]
+        mov dword ptr fs:[0], ecx
+        pop ecx
+        pop edi
+        pop esi
+        pop ebx
+        mov esp, ebp
+        pop ebp
+        ret 4
+    }
+}

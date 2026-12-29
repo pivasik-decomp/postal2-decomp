@@ -4,7 +4,7 @@
 struct MapHeader { void* Data; int ArrayNum,ArrayMax; void* Hash; int HashCount; };
 struct MapCleanup { MapHeader* Map; char pad04[8]; int NeedsCleanup; };
 extern "C" void D_10701307();
-void __fastcall func_107123D0(MapCleanup* self) {
+extern "C" void __fastcall func_107123D0(MapCleanup* self) {
     if(self->NeedsCleanup) {
         MapHeader* map=self->Map;
         int target=map->ArrayNum*2+8;

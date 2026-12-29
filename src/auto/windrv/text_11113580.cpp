@@ -10,7 +10,7 @@ public:
 __declspec(dllimport) extern FMalloc *GMalloc;
 
 #pragma optimize("y", off)
-void func_11113580(void *Original) {
+extern "C" void func_11113580(void *Original) {
     GMalloc->Free(Original);
 }
 #pragma optimize("", on)

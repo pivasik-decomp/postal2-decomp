@@ -1,9 +1,18 @@
-/* 1 function from 0x1070B9B0 to 0x1070B9D1, found by Ghidra. */
 #include "common.h"
-
-inline void* operator new(unsigned int,void* p){return p;}
-class UNetConnection{public:__declspec(dllimport) UNetConnection();};
-extern int D_107228C0;
-extern int D_10722978;
-extern int D_10722984;
-char* __fastcall func_1070B9B0(char* self,void*){__assume(self);new(self) UNetConnection;*(int*)(self+0)=(int)&D_107228C0;*(int*)(self+40)=(int)&D_10722978;*(int*)(self+44)=(int)&D_10722984;return self;}
+__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
+extern "C" int D_107228C0, D_10722978, D_10722984;
+class UNetConnection { public: __declspec(dllimport) UNetConnection(); };
+struct Obj : public UNetConnection {
+    void* vptr;
+    char pad[0x24];
+    void* vptr28;
+    void* vptr2c;
+};
+extern "C" Obj* __fastcall func_1070B9B0(Obj* self) {
+    __assume(self != 0);
+    new (self) UNetConnection();
+    self->vptr = &D_107228C0;
+    self->vptr28 = &D_10722978;
+    self->vptr2c = &D_10722984;
+    return self;
+}

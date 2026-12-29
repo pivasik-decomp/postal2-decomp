@@ -1,12 +1,14 @@
-/* 1 function from 0x10214A10 to 0x10214A35, found by Ghidra. */
 #include "common.h"
+#include "transfer_property.h"
 
-extern "C" __declspec(dllimport) void __fastcall __imp___1UFont__UAE_XZ(void* self);
-extern "C" __declspec(dllimport) void __cdecl __imp___3UObject__SAXPAXI_Z(void* p, unsigned int size);
-void* __fastcall func_10214A10(void* self, void* edx, unsigned int flags) {
-  __imp___1UFont__UAE_XZ(self);
-  if (flags & 1) {
-    __imp___3UObject__SAXPAXI_Z(self, 0x5c);
-  }
-  return self;
+class UFont : public UObject {
+public:
+    __declspec(dllimport) virtual ~UFont();
+};
+void* __fastcall func_10214A10(UFont* self, void* edx, unsigned int flags) {
+    self->UFont::~UFont();
+    if (flags & 1) {
+        UObject::operator delete(self, 0x5c);
+    }
+    return self;
 }

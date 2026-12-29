@@ -1,34 +1,40 @@
-/* 1 function from 0x1020D9B0 to 0x1020DA47, found by Ghidra. */
 #include "common.h"
+inline void* operator new(unsigned int, void* p) { return p; }
 
-class FArray { public:
-    void* Data; int ArrayNum, ArrayMax;
-    __declspec(dllimport) void Empty(int ElementSize,int Slack);
-    __declspec(dllimport) int Add(int Count,int ElementSize);
-};
-class FString { unsigned int words[3]; public:
+class FString {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
     __declspec(dllimport) FString(const FString&);
     __declspec(dllimport) ~FString();
 };
 
+class FArray {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) void Empty(int ElementSize, int Slack = 0);
+    __declspec(dllimport) int Add(int Count, int ElementSize);
+};
 
-struct ArrayPlacement { void* P; };
-__forceinline void* operator new(unsigned int, ArrayPlacement p) throw() { return p.P; }
-static __forceinline void EmptyElements(FArray& ar,int slack) {
-    for(int i=0;i<ar.ArrayNum;++i)
-        reinterpret_cast<FString*>((char*)ar.Data+0+i*12)->~FString();
-    ar.Empty(12,slack);
-}
-template<class T> __forceinline void ConstructItem(FArray& ar,const FArray& src,int offset) {
-    int idx=ar.Add(1,sizeof(T));
-    T* dst=static_cast<T*>(ar.Data)+idx;
-    if(dst) { ArrayPlacement place={dst}; new(place) T(*reinterpret_cast<const T*>((const char*)src.Data+offset)); }
-}
-FArray& __fastcall func_1020D9B0(FArray& self,void*,const FArray& other) {
-    if (&self != &other) {
-        EmptyElements(self,other.ArrayNum);
-        for(int i=0;i<other.ArrayNum;++i)
-            ConstructItem<FString>(self,other,i*sizeof(FString));
+class Obj_1020D9B0 : public FArray {
+public:
+    Obj_1020D9B0& func_1020D9B0(const Obj_1020D9B0& other);
+};
+
+Obj_1020D9B0& Obj_1020D9B0::func_1020D9B0(const Obj_1020D9B0& other) {
+    if (this != &other) {
+        int newNum = other.ArrayNum;
+        for (int i = 0; i < ArrayNum; ++i) {
+            ((FString*)Data)[i].~FString();
+        }
+        Empty(sizeof(FString), newNum);
+        for (int i = 0; i < other.ArrayNum; ++i) {
+            int idx = Add(1, sizeof(FString));
+            new (&((FString*)Data)[idx]) FString(((FString*)other.Data)[i]);
+        }
     }
-    return self;
+    return *this;
 }

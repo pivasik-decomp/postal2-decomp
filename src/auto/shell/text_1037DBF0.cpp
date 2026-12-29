@@ -35,15 +35,15 @@ void func_1037DF24(undefined4 param_1, undefined4 param_2, undefined4 param_3)
   return;
 }
 
-extern unsigned char* D_10389A00[];
+extern "C" unsigned char* D_10389A00[];
 extern "C" void (__stdcall* _imp__LeaveCriticalSection)(void*);
 void func_1037DD96(int fd) {
     _imp__LeaveCriticalSection(D_10389A00[fd>>5]+(fd&31)*64+12);
 }
 
 struct DotIoInfo10{int handle;unsigned char flags;unsigned char rest[59];};
-extern unsigned int D_1038B504;
-extern unsigned char* D_10389A00[];
+extern "C" unsigned int D_1038B504;
+extern "C" unsigned char* D_10389A00[];
 extern int D_10389D60;
 extern "C" int (__stdcall* _imp__SetStdHandle)(int,void*);
 extern "C" int* func_10377017();
@@ -80,3 +80,53 @@ unsigned short func_1037DF3C(unsigned short c) {
 }
 
 #pragma optimize("",on)
+
+/* batch2_stream1: 100.0% ordinary match (_get_osfhandle) */
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+struct b2s1_ioinfo {
+    int osfhnd;
+    char osfile;
+    char pad[0x3b];
+};
+extern "C" unsigned int D_1038B504;
+extern "C" void __cdecl func_10376C0F(void);
+extern "C" int * __cdecl func_10377017(void);
+extern "C" int __cdecl func_1037DD2F(int fh) {
+    if (fh == -2) {
+        *func_10376FE3() = 0;
+        *func_10377017() = 9;
+        return -1;
+    }
+    if (fh >= 0 && (unsigned int)fh < D_1038B504 && (((b2s1_ioinfo *)D_10389A00[fh >> 5])[fh & 31].osfile & 1)) {
+        return ((b2s1_ioinfo *)D_10389A00[fh >> 5])[fh & 31].osfhnd;
+    }
+    *func_10376FE3() = 0;
+    *func_10377017() = 9;
+    func_10376C0F();
+    return -1;
+}
+#pragma optimize("", on)
+
+
+/* batch3_stream1: 100.0% ordinary match (_lseeki64_nolock) */
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int (__stdcall *_imp__SetFilePointerEx)(int h, long long dist, long long *newPos, unsigned long method);
+extern "C" unsigned long (__stdcall *_imp__GetLastError)(void);
+extern "C" void __cdecl func_10376FF6(unsigned long oserr);
+extern "C" long long __cdecl func_1037DDBC(int fh, long long pos, int mthd) {
+    long long newPos;
+    int h = func_1037DD2F(fh);
+    if (h == -1) {
+        *func_10377017() = 9;
+        return -1;
+    }
+    if (!_imp__SetFilePointerEx(h, pos, &newPos, mthd)) {
+        func_10376FF6(_imp__GetLastError());
+        return -1;
+    }
+    ((b2s1_ioinfo *)D_10389A00[fh >> 5])[fh & 31].osfile &= (char)~2;
+    return newPos;
+}
+#pragma optimize("", on)

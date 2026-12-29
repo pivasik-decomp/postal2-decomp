@@ -49,7 +49,7 @@ extern void* D_1019A0AC;
 extern void* D_1019A0B0;
 extern void* D_1019A0B4;
 #pragma optimize("y",on)
-void func_1017D26D(void)
+extern "C" void func_1017D26D(void)
 {
   D_1019A094 = &func_1017FC19;
   D_1019A090 = &func_1017F32D;
@@ -67,7 +67,7 @@ void func_1017D26D(void)
 
 extern "C" void func_1017FDCB();
 #pragma optimize("y",off)
-void func_1017D256(int mode) {
+extern "C" void func_1017D256(int mode) {
  func_1017D26D();
  if(mode) func_1017FDCB();
  __asm fnclex

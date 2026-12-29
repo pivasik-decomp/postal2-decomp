@@ -1,7 +1,7 @@
 /* 1 function from 0x10178EE0 to 0x10178F3E, found by Ghidra. */
 #include "common.h"
 
-void* __fastcall func_10178EE0(void* self, void*, float value, unsigned int id)
+extern "C" void* __fastcall func_10178EE0(void* self, void*, float value, unsigned int id)
 {
     unsigned int* p = static_cast<unsigned int*>(self);
     p[0] = id;

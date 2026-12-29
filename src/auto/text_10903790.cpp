@@ -1,7 +1,7 @@
 /* 1 function from 0x10903790 to 0x109037AD, found by Ghidra. */
 #include "common.h"
 
-struct UClass;
+class UClass;
 class UModifier {
 public:
     __declspec(dllimport) static UClass * __cdecl StaticClass(void);

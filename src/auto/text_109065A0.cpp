@@ -1,4 +1,3 @@
-/* 1 function from 0x109065A0 to 0x109065C6, found by Ghidra. */
 #include "common.h"
 
 class FMalloc {
@@ -8,11 +7,14 @@ public:
     virtual void Free(void *Original) = 0;
 };
 __declspec(dllimport) extern FMalloc *GMalloc;
-extern "C" __declspec(dllimport) void __fastcall __imp___1WLog__UAE_XZ(void* self);
+class WLog {
+public:
+    __declspec(dllimport) virtual ~WLog();
+};
 
 #pragma optimize("s", on)
-void* __fastcall func_109065A0(void* self, void* edx, unsigned int flags) {
-    __imp___1WLog__UAE_XZ(self);
+extern "C" void* __fastcall func_109065A0(WLog* self, void*, unsigned int flags) {
+    self->WLog::~WLog();
     if (flags & 1) {
         GMalloc->Free(self);
     }

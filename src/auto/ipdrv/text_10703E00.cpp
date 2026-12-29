@@ -7,4 +7,4 @@ public:
     virtual void Serialize(void* Data,int Length)=0;
     __declspec(dllimport) FArchive& ByteOrderSerialize(void* Data,int Length);
 };
-FArchive* func_10703E00(FArchive* ar,unsigned char* v) {ar->Serialize(v,1);return ar;}
+extern "C" FArchive* func_10703E00(FArchive* ar,unsigned char* v) {ar->Serialize(v,1);return ar;}

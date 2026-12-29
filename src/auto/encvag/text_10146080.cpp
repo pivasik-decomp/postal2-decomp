@@ -36,3 +36,28 @@ int __stdcall func_10146B40(int** p) {
     return 0;
 }
 #pragma optimize("t",off)
+
+
+#pragma optimize("gty", on)
+struct B9_SBHHeader {
+    B9_SBHHeader* pNext; B9_SBHHeader* pPrev; int f8; int fc; void* pHeapData;
+};
+extern "C" B9_SBHHeader* D_1015CBE8;
+extern "C" B9_SBHHeader D_1015ABC8;
+extern "C" int D_1015ABD8;
+extern "C" void* D_1016136C;
+extern "C" int (__stdcall *_imp__VirtualFree)(void*, unsigned int, unsigned int);
+extern "C" int (__stdcall *_imp__HeapFree)(void*, unsigned int, void*);
+extern "C" void __cdecl func_10146310(B9_SBHHeader* pHeader) {
+    _imp__VirtualFree(pHeader->pHeapData, 0, 0x8000);
+    if (D_1015CBE8 == pHeader)
+        D_1015CBE8 = pHeader->pPrev;
+    if (pHeader != &D_1015ABC8) {
+        pHeader->pPrev->pNext = pHeader->pNext;
+        pHeader->pNext->pPrev = pHeader->pPrev;
+        _imp__HeapFree(D_1016136C, 0, pHeader);
+    } else {
+        D_1015ABD8 = -1;
+    }
+}
+#pragma optimize("", on)

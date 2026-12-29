@@ -1,8 +1,13 @@
-/* 1 function from 0x111138E0 to 0x111138FF, found by Ghidra. */
 #include "common.h"
-
-class WWindow{public:char data[0x3c];__declspec(dllimport) WWindow& operator=(const WWindow&);};
-struct DotAssign111138E0:WWindow{u32 val;DotAssign111138E0& func_111138E0(const DotAssign111138E0&);};
-#pragma optimize("y",off)
-DotAssign111138E0& DotAssign111138E0::func_111138E0(const DotAssign111138E0& src){*this=src;return *this;}
-#pragma optimize("",on)
+#pragma optimize("y", off)
+class WWindow { public: __declspec(dllimport) WWindow& operator=(const WWindow&); };
+struct Obj_111138E0 : public WWindow {
+    char pad[0x3c];
+    int f3c;
+};
+extern "C" Obj_111138E0* __fastcall func_111138E0(Obj_111138E0* self, void*, const Obj_111138E0* other) {
+    self->WWindow::operator=(*other);
+    self->f3c = other->f3c;
+    return self;
+}
+#pragma optimize("y", on)

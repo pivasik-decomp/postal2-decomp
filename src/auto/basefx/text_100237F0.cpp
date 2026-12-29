@@ -1,9 +1,34 @@
-/* 1 function from 0x100237F0 to 0x10023896, found by Ghidra. */
 #include "common.h"
 
-#include <emmintrin.h>
-#pragma pack(push,4)
-struct V3 { float x,y,z; };
-class __declspec(dllimport) UParticleEmitter { public: UParticleEmitter&operator=(const UParticleEmitter&); char pad[900];};struct Derived100237F0:UParticleEmitter { public: int a;int b;V3 v;unsigned char c;V3 w;V3 z;unsigned flag:1;unsigned remainder:31;Derived100237F0&func_100237F0(const Derived100237F0&);};
+class UParticleEmitter {
+public:
+    virtual ~UParticleEmitter();
+    __declspec(dllimport) UParticleEmitter& operator=(const UParticleEmitter&);
+    char pad[0x380];
+};
+struct s3 { int a, b, c; };
+
+#pragma pack(push, 4)
+class Obj_100237F0 : public UParticleEmitter {
+public:
+    int f384, f388;
+    s3 f38C;
+    unsigned char f398, pad2[3];
+    s3 f39C;
+    s3 f3A8;
+    unsigned int b0:1;
+    Obj_100237F0& func_100237F0(const Obj_100237F0& o);
+};
 #pragma pack(pop)
-Derived100237F0& Derived100237F0::func_100237F0(const Derived100237F0& q){UParticleEmitter::operator=(q);a=q.a;b=q.b;v=q.v;c=q.c;w=q.w;z=q.z;flag=q.flag;return *this;}
+
+Obj_100237F0& Obj_100237F0::func_100237F0(const Obj_100237F0& o) {
+    UParticleEmitter::operator=(o);
+    f384 = o.f384;
+    f388 = o.f388;
+    f38C = o.f38C;
+    f398 = o.f398;
+    f39C = o.f39C;
+    f3A8 = o.f3A8;
+    b0 = o.b0;
+    return *this;
+}

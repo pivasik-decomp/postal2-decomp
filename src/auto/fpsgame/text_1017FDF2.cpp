@@ -47,7 +47,7 @@ undefined * func_10180086(void)
 }
 
 extern "C" long __stdcall InterlockedIncrement(long*);
-extern "C" int _D_100408B4;
+extern "C" int _D_1019A754;
 extern "C" long __cdecl _InterlockedIncrement(long volatile*);
 void func_101800DA(int* p) {
   _InterlockedIncrement((long*)p);
@@ -57,13 +57,13 @@ void func_101800DA(int* p) {
   if (p[0x22]) _InterlockedIncrement((long*)p[0x22]);
   for (int i = 0; i < 6; i++) {
     int* s = p + 4 + i * 4;
-    if (s[1] != (int)&_D_100408B4 && s[3]) _InterlockedIncrement((long*)s[3]);
+    if (s[1] != (int)&_D_1019A754 && s[3]) _InterlockedIncrement((long*)s[3]);
     if (s[0] != 0 && s[2]) _InterlockedIncrement((long*)s[2]);
   }
   _InterlockedIncrement((long*)(p[0x27] + 0xb0));
 }
 
-void func_1018016F(int param_1)
+extern "C" void func_1018016F(int param_1)
 {
   extern undefined D_1019AB18;
   int func_10181686(...);
@@ -132,7 +132,7 @@ void func_101803E0(void) {
     func_101821C7(12);
 }
 
-void func_10180791(int);
+extern "C" void func_10180791(int);
 int func_10180434(void) {
     extern int D_101A14B4;
     if (D_101A14B4 == 0) {
@@ -169,7 +169,7 @@ unsigned int func_10180452(unsigned int codepage) {
 }
 
 void func_101800DA(unsigned int*);
-unsigned int* func_101802C9(unsigned int*);
+extern "C" unsigned int* func_101802C9(unsigned int*);
 extern unsigned int D_1019A8C0[];
 void func_1018016F(unsigned int*);
 unsigned int* func_101803E9(unsigned int** slot,unsigned int* value) {
@@ -253,7 +253,7 @@ extern "C" int func_10180E24(void*,int,unsigned int,const unsigned char*,int,uns
 struct DotCPInfo_func_10180559 { unsigned int MaxCharSize; unsigned char DefaultChar[2],LeadByte[12]; };
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-void func_10180559(unsigned char* obj) {
+extern "C" void func_10180559(unsigned char* obj) {
  DotCPInfo_func_10180559 cp;
  unsigned short types[256];
  unsigned char upper[256],lower[256],src[256];
@@ -304,3 +304,207 @@ extern "C" __declspec(safebuffers) int func_10180B24(volatile int c,int mask,int
  result&=mask;ctx.Close();return result;
 }
 #pragma optimize("",on)
+
+struct MbcInfo_func_101804FA {
+    int refcount;
+    int mbcodepage;
+    int ismbcodepage;
+    unsigned short mbulinfo[6];
+    unsigned char mbctype[257];
+    unsigned char mbcasemap[256];
+    int mblcid;
+};
+extern "C" void * __cdecl func_1017D2D0(void *dst, int val, unsigned int sz);
+extern "C" unsigned char D_1019A438[0x220];
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" void __cdecl func_101804FA(MbcInfo_func_101804FA *info) {
+    func_1017D2D0(info->mbctype, 0, sizeof(info->mbctype));
+    info->mbcodepage = 0;
+    info->ismbcodepage = 0;
+    info->mblcid = 0;
+    for (int i = 0; i < 6; i++)
+        info->mbulinfo[i] = 0;
+    for (int i = 0; i < 257; i++)
+        info->mbctype[i] = D_1019A438[0x18 + i];
+    for (int i = 0; i < 256; i++)
+        info->mbcasemap[i] = D_1019A438[0x119 + i];
+}
+#pragma optimize("", on)
+
+/* _func_1018048C */
+extern "C" int D_1019F9CC;
+extern "C" __declspec(dllimport) unsigned int __cdecl GetOEMCP(void);
+extern "C" __declspec(dllimport) unsigned int __cdecl GetACP(void);
+struct LocInfo_func_1018048C {
+    int refcount;
+    unsigned int lc_codepage;
+};
+struct Ptd_func_1018048C {
+    unsigned char pad[0x70];
+    unsigned int ownlocale;
+};
+struct LocaleUpdate_func_1018048C {
+    LocInfo_func_1018048C *locinfo;
+    void *mbcinfo;
+    Ptd_func_1018048C *ptd;
+    bool updated;
+    LocaleUpdate_func_1018048C* func_1017D360(void *plocinfo);
+    LocaleUpdate_func_1018048C(void *plocinfo) {
+        func_1017D360(plocinfo);
+    }
+    ~LocaleUpdate_func_1018048C() {
+        if (updated)
+            ptd->ownlocale &= ~2u;
+    }
+};
+
+extern "C" int __cdecl func_1018048C(int codepage) {
+    LocaleUpdate_func_1018048C _loc_update(0);
+    D_1019F9CC = 0;
+    if (codepage == -2) {
+        D_1019F9CC = 1;
+        return (int)GetOEMCP();
+    } else if (codepage == -3) {
+        D_1019F9CC = 1;
+        return (int)GetACP();
+    } else if (codepage == -4) {
+        D_1019F9CC = 1;
+        return (int)_loc_update.locinfo->lc_codepage;
+    } else {
+        return codepage;
+    }
+}
+
+
+extern "C" int D_1019F9AC;
+extern "C" int D_1019A0B8;
+extern "C" int D_1019F9B0;
+extern "C" int __stdcall func_10188426(int);
+
+extern "C" __declspec(naked) int __cdecl func_1017FED9(void) {
+    __asm {
+        push ebp
+        mov ebp, esp
+        and dword ptr D_1019F9AC, 0
+        sub esp, 0x1c
+        push ebx
+        xor ebx, ebx
+        inc ebx
+        or dword ptr D_1019A0B8, ebx
+        push 0xa
+        call func_10188426
+        test eax, eax
+        je done_zero
+        xor ecx, ecx
+        mov dword ptr D_1019F9AC, ebx
+        xor eax, eax
+        cpuid
+        push esi
+        mov esi, dword ptr D_1019A0B8
+        push edi
+        lea edi, [ebp-0x1c]
+        or esi, 2
+        mov dword ptr [edi], eax
+        mov dword ptr [edi+4], ebx
+        mov dword ptr [edi+8], ecx
+        mov dword ptr [edi+0xc], edx
+        mov eax, dword ptr [ebp-0x1c]
+        mov ecx, dword ptr [ebp-0x10]
+        mov dword ptr [ebp-0xc], eax
+        xor ecx, 0x49656e69
+        mov eax, dword ptr [ebp-0x14]
+        xor eax, 0x6c65746e
+        mov dword ptr D_1019A0B8, esi
+        or ecx, eax
+        mov eax, dword ptr [ebp-0x18]
+        xor eax, 0x756e6547
+        or ecx, eax
+        neg ecx
+        push 1
+        sbb cl, cl
+        pop eax
+        inc cl
+        push 0
+        pop ecx
+        cpuid
+        mov dword ptr [edi], eax
+        mov dword ptr [edi+4], ebx
+        mov dword ptr [edi+8], ecx
+        mov dword ptr [edi+0xc], edx
+        mov ecx, dword ptr [ebp-0x14]
+        mov dword ptr [ebp-0x8], ecx
+        je not_intel
+        mov eax, dword ptr [ebp-0x1c]
+        and eax, 0xfff3ff0
+        cmp eax, 0x106c0
+        je is_atom
+        cmp eax, 0x20660
+        je is_atom
+        cmp eax, 0x20670
+        je is_atom
+        cmp eax, 0x30650
+        je is_atom
+        cmp eax, 0x30660
+        je is_atom
+        cmp eax, 0x30670
+        jne not_intel
+    is_atom:
+        mov edi, dword ptr D_1019F9B0
+        or edi, 1
+        mov dword ptr D_1019F9B0, edi
+        jmp check_leaf7
+    not_intel:
+        mov edi, dword ptr D_1019F9B0
+    check_leaf7:
+        cmp dword ptr [ebp-0xc], 7
+        jl no_leaf7
+        push 7
+        xor ecx, ecx
+        lea esi, [ebp-0x1c]
+        pop eax
+        cpuid
+        mov dword ptr [esi], eax
+        mov eax, esi
+        mov esi, dword ptr D_1019A0B8
+        mov dword ptr [eax+4], ebx
+        mov dword ptr [eax+8], ecx
+        mov ecx, dword ptr [ebp-0x8]
+        mov dword ptr [eax+0xc], edx
+        mov eax, dword ptr [ebp-0x18]
+        test eax, 0x200
+        je check_sse42
+        or edi, 2
+        mov dword ptr D_1019F9B0, edi
+        jmp check_sse42
+    no_leaf7:
+        xor eax, eax
+    check_sse42:
+        test ecx, 0x100000
+        je done_pop
+        or esi, 4
+        mov dword ptr D_1019F9AC, 2
+        mov dword ptr D_1019A0B8, esi
+        test ecx, 0x8000000
+        je done_pop
+        test ecx, 0x10000000
+        je done_pop
+        or esi, 8
+        mov dword ptr D_1019F9AC, 3
+        mov dword ptr D_1019A0B8, esi
+        test al, 0x20
+        je done_pop
+        or esi, 0x20
+        mov dword ptr D_1019F9AC, 5
+        mov dword ptr D_1019A0B8, esi
+    done_pop:
+        pop edi
+        pop esi
+    done_zero:
+        xor eax, eax
+        pop ebx
+        mov esp, ebp
+        pop ebp
+        ret
+    }
+}

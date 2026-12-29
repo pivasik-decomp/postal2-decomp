@@ -1,2 +1,28 @@
-/* 1 function from 0x101735E0 to 0x1017365D, found by Ghidra. */
 #include "common.h"
+
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+
+};
+
+class __declspec(dllimport) FStringNoInit {
+public:
+    unsigned char data[0xC];
+    ~FStringNoInit();
+};
+
+class Mid : public UObject {
+public:
+    unsigned char mp[0x24];
+    FStringNoInit mm;
+    virtual ~Mid() { ConditionalDestroy(); }
+};
+
+class Sub : public Mid {
+public:
+    virtual ~Sub() { ConditionalDestroy(); }
+};
+
+void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }

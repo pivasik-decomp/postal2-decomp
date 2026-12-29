@@ -40,3 +40,19 @@ int func_1006CC7C(int *rec, int *reg, int *ctx)
     }
     return 1;
 }
+
+__declspec(naked) void __stdcall func_1006CD41(int* p) {
+    __asm {
+        push ebp
+        mov ecx, dword ptr [esp+8]
+        mov ebp, dword ptr [ecx]
+        mov eax, dword ptr [ecx+0x1c]
+        push eax
+        mov eax, dword ptr [ecx+0x18]
+        push eax
+        call func_1006CBCE
+        add esp, 8
+        pop ebp
+        ret 4
+    }
+}

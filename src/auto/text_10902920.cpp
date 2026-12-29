@@ -7,7 +7,7 @@ public:
     __declspec(dllimport) int Add(int Count, int ElementSize);
 };
 
-int func_10902920(int unused, FArray *arr) {
+extern "C" int func_10902920(int unused, FArray *arr) {
     int i = arr->Add(1, 0x2c);
     return arr->Data + i * 0x2c;
 }

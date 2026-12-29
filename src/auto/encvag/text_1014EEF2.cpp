@@ -211,3 +211,114 @@ int __stdcall func_1014E0DA(void*);
 int __stdcall func_1014FA28(void*,void*,unsigned int);
 int __stdcall func_1014F8EE(int kind){unsigned int wc[10];int success=0;func_10142D50(wc,0,40);wc[1]=(unsigned int)_imp__DefWindowProcA;wc[4]=*(unsigned int*)(func_101547A1()+8);wc[6]=(unsigned int)D_1015FE20;unsigned char* state=func_101547A1();if(kind&1){wc[0]=0xb;wc[9]=(unsigned int)D_10156978;success=func_1014E0DA(wc);if(success)state[0x18]|=1;}else if(kind&0x20){wc[0]|=0x8b;wc[9]=(unsigned int)D_101569C8;success=func_1014E0DA(wc);if(success)state[0x18]|=0x20;}else if(kind&2){wc[0]=0;wc[9]=(unsigned int)D_10156988;wc[7]=0x10;success=func_1014E0DA(wc);if(success)state[0x18]|=2;}else if(kind&4){wc[7]=0;wc[0]=8;success=func_1014FA28(wc,D_101569A0,0x7a01);if(success)state[0x18]|=4;}else if(kind&8){wc[0]=0xb;wc[7]=6;success=func_1014FA28(wc,D_101569B0,0x7a02);if(success)state[0x18]|=8;}else if(kind&0x10){_imp__COMCTL32_17();state[0x18]|=0x10;success=1;}return success;}
 #pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+extern "C" int (__stdcall *_imp__AdjustWindowRectEx)(void*, unsigned int, int, unsigned int);
+struct C_1014F0C6 {
+    unsigned int func_1014CED8();
+    unsigned int func_1014CEBE();
+    void func_1014F0C6(void* rc, int bClientEdge);
+};
+void C_1014F0C6::func_1014F0C6(void* rc, int bClientEdge) {
+    unsigned int exStyle = func_1014CED8();
+    if (!bClientEdge) exStyle &= ~0x200u;
+    _imp__AdjustWindowRectEx(rc, func_1014CEBE(), 0, exStyle);
+}
+#pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+struct Msg_1014F133 { char pad[0x38]; int a; int b; int c; };
+struct TLS_1014F133 { Msg_1014F133* func_101541F1(void (*fn)()); };
+extern TLS_1014F133 D_1015E060;
+extern "C" void func_10141B31();
+struct C_1014F133 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual int vB0(int, int, int, void*);
+    int func_1014F133(void* p);
+};
+int C_1014F133::func_1014F133(void* p) {
+    Msg_1014F133* m = D_1015E060.func_101541F1(func_10141B31);
+    return vB0(m->a, m->b, m->c, p);
+}
+#pragma optimize("", on)
+
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+struct B4_Obj_1 { int func_1014D44D(); };
+struct B4_Target_1 { int func_1014F133(void* p); };
+int __fastcall func_1014F63E(B4_Obj_1* self, int, int, int a, int) {
+    if (((B4_Target_1*)a)->func_1014F133(&a))
+        return a;
+    return self->func_1014D44D();
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __stdcall func_1014F160(int h, void* pp);
+struct B4_Obj_2 { int func_1014D44D(); };
+struct B4_P2 { int pad; int h; };
+int __fastcall func_1014F588(B4_Obj_2* self, int, int, B4_P2* a) {
+    if (func_1014F160(a->h, &a))
+        return (int)a;
+    return self->func_1014D44D();
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("sy", on)
+extern "C" void* (__stdcall *_imp__LoadIconA)(void* hInst, const char* name);
+struct B4_App_1 { char pad[0xc]; void* hInst; };
+struct B4_Frame_1 { char pad[0x14]; void* hIcon; char pad2[0xc]; int flags; };
+extern "C" void __stdcall func_1014FA28(B4_Frame_1* p, int flags, unsigned short nID) {
+    p->flags = flags;
+    void* hInst = ((B4_App_1*)func_101547A1())->hInst;
+    void* (__stdcall *fn)(void*, const char*) = _imp__LoadIconA;
+    p->hIcon = fn(hInst, (const char*)(unsigned int)nID);
+    if (!p->hIcon)
+        p->hIcon = fn(0, (const char*)0x7f00);
+    func_1014E0DA(p);
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("sy", on)
+extern "C" void* __cdecl func_10141B18();
+extern "C" short (__stdcall *_imp__GetKeyState)(int);
+struct B5_MainWnd_F4 { char pad[0x1c]; void* m_hWnd; };
+struct B5_Wnd_F4 {
+    int func_1014CEBE();
+    int func_1014D44D();
+};
+int __fastcall func_1014F4D7(B5_Wnd_F4* self, int, int) {
+    if ((self->func_1014CEBE() & 0x40000000) == 0) {
+        B5_MainWnd_F4* p = (B5_MainWnd_F4*)func_10141B18();
+        if (p) {
+            short (__stdcall *gk)(int) = _imp__GetKeyState;
+            if (gk(0x10) >= 0 && gk(0x11) >= 0 && gk(0x12) >= 0) {
+                _imp__SendMessageA(p->m_hWnd, 0x111, 0xe146, 0);
+                return 1;
+            }
+        }
+    }
+    return self->func_1014D44D();
+}
+#pragma optimize("", on)
+

@@ -1,9 +1,14 @@
 /* 1 function from 0x1020E6A0 to 0x1020E6B6, found by Ghidra. */
 #include "common.h"
 
+class UExporter {
+public:
+    __declspec(dllimport) UExporter& operator=(const UExporter&);
+};
+
 #pragma optimize("s", on)
-extern "C" __declspec(dllimport) void* __fastcall __imp___4UExporter__QAEAAV0_ABV0__Z(void* self, void* edx, const void* other);
 void* __fastcall func_1020E6A0(void* self, void* edx, const void* other) {
-  __imp___4UExporter__QAEAAV0_ABV0__Z(self, edx, other);
-  return self;
+    ((UExporter*)self)->UExporter::operator=(*(const UExporter*)other);
+    return self;
 }
+#pragma optimize("", on)

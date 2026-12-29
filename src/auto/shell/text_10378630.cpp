@@ -14,7 +14,7 @@ void C_103786BB::func_103786BB(void) {
 }
 
 #pragma optimize("s", on)
-extern int D_1038A448;
+extern "C" int D_1038A448;
 extern u16 *D_10387A60;
 extern "C" int func_1037889B(int, int);
 #pragma optimize("s", on)
@@ -106,7 +106,7 @@ struct DotExceptionW18Shell {
 #endif
 int func_10378810(const char*);
 char* func_103779C6(unsigned int);
-void func_103787BB(char*,unsigned int,const char*);
+extern "C" int func_103787BB(char*,unsigned int,const char*);
 #pragma optimize("s",on)
 void DotExceptionW18Shell::func_1037871E(const char* msg) {
     if(msg){unsigned int n=func_10378810(msg)+1; char* dest=func_103779C6(n); message=dest;
@@ -199,3 +199,55 @@ void *__fastcall func_103786F9(void **self, void *, unsigned flags) {
     return self;
 }
 #pragma optimize("",on)
+
+
+/* batch2_stream1: 100.0% ordinary match (tolower) */
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int D_1038A448;
+extern "C" int __cdecl func_10378918(int c, void *loc);
+extern "C" int __cdecl func_10378A5B(int c) {
+    if (D_1038A448 == 0) {
+        return (c >= 'A' && c <= 'Z') ? (c - 'A' + 'a') : c;
+    }
+    return func_10378918(c, 0);
+}
+#pragma optimize("", on)
+
+/* batch2_stream1: 100.0% ordinary match (strcpy_s) */
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" void __cdecl func_10376C0F(void);
+extern "C" int * __cdecl func_10377017(void);
+extern "C" int __cdecl func_103787BB(char *dst, unsigned int sizeInBytes, const char *src) {
+    char *p;
+    unsigned int available;
+    if (!dst || sizeInBytes == 0) {
+        *func_10377017() = 22;
+        func_10376C0F();
+        return 22;
+    }
+    if (!src) {
+        *dst = 0;
+        *func_10377017() = 22;
+        func_10376C0F();
+        return 22;
+    }
+    p = dst;
+    available = sizeInBytes;
+    while ((*p++ = *src++) != 0 && --available > 0) {
+    }
+    if (available == 0) {
+        *dst = 0;
+        *func_10377017() = 34;
+        func_10376C0F();
+        return 34;
+    }
+    return 0;
+}
+#pragma optimize("", on)
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_10378664(int x) { return (x ? -1 : 0) & 1; }
+#pragma optimize("", on)

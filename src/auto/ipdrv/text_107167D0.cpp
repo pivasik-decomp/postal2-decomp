@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-void func_107167D0(undefined1 *param_1, undefined1 param_2, undefined1 param_3, undefined1 param_4, undefined1 param_5)
+extern "C" void func_107167D0(undefined1 *param_1, undefined1 param_2, undefined1 param_3, undefined1 param_4, undefined1 param_5)
 {
   *param_1 = param_2;
   param_1[1] = param_3;

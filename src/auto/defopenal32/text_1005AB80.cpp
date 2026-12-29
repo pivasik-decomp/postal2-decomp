@@ -36,3 +36,23 @@ struct AudioParam1005B550{char pad0[256];int value;char pad1[16];unsigned clock;
 struct ParamBlock1005B120{int p00;float p04;float p08;float p0c;float p10;int p14;float p18;int p1c;float p20;int p24;float p28;float p2c;float p30;int p34;};struct AudioDispatch1005B120{unsigned dirty;int func_1005B780(int,int);int func_1005BBE0(int,int);int func_1005B980(float,int);int func_1005B250(int,int);int func_1005B4D0(float,int);int func_1005B310(float,int,int);int func_1005B3D0(float,int);int func_1005B430(float,int,int);int func_1005B550(int,int,int);int func_1005B5C0(float,int,int);int func_1005B630(int,int,int,int);int func_1005B710(float,int,int);int func_1005BB30(float,int);int func_1005BB80(float,int);int func_1005B120(const ParamBlock1005B120*);};int AudioDispatch1005B120::func_1005B120(const ParamBlock1005B120* p){int result;result=func_1005B780(p->p24,0);if(result<0)goto done;result=func_1005BBE0(0,0);if(result<0)goto done;result=func_1005B980(p->p28,0);if(result<0)goto done;result=func_1005B250(p->p00,0);if(result<0)goto done;result=func_1005B4D0(p->p10,0);if(result<0)goto done;result=func_1005B310(p->p04,1,0);if(result<0)goto done;result=func_1005B3D0(p->p08,0);if(result<0)goto done;result=func_1005B430(p->p0c,1,0);if(result<0)goto done;result=func_1005B550(p->p14,1,0);if(result<0)goto done;result=func_1005B5C0(p->p18,1,0);if(result<0)goto done;result=func_1005B630(p->p1c,1,1,0);if(result<0)goto done;result=func_1005B710(p->p20,1,0);if(result<0)goto done;result=func_1005BB30(p->p2c,0);if(result<0)goto done;result=func_1005BB80(p->p30,0);if(result<0)goto done;result=func_1005BBE0(p->p34,0);done:return result;}
 
 extern float func_1005B2E0(float);struct AudioValue28{char pad[0xec];int volume;char b[0x1bc-0xf0];float coeff;char c[8];unsigned dirty;int func_1005B250(int,int);};int AudioValue28::func_1005B250(int v,int clamp){if(v<-10000){if(clamp){v=-10000;goto valid;}else goto invalid;}else{if(v>0){if(clamp){v=0;goto valid;}else goto invalid;}}valid:if(v!=volume){float result=func_1005B2E0((float)(v-volume))*coeff;unsigned d=dirty|0x1000;volume=v;dirty=d;coeff=result;}return 0;invalid:return (int)0x80070057u;}
+
+extern float D_1006D1E4;
+__declspec(naked) void func_1005B2E0(void) {
+    __asm {
+        fld dword ptr [esp+4]
+        fmul dword ptr [D_1006D1E4]
+        fldl2e
+        fmulp st(1), st
+        fld st(0)
+        frndint
+        fxch st(1)
+        fsub st, st(1)
+        f2xm1
+        fld1
+        faddp st(1), st
+        fscale
+        fstp st(1)
+        ret
+    }
+}

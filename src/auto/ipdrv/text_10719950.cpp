@@ -1,6 +1,6 @@
 #include "common.h"
 
-int func_10719950(void *p) {
+extern "C" int func_10719950(void *p) {
     if (*(unsigned short*)p != 0x5a4d) return 0;
     unsigned char *pe = (unsigned char*)p + *(unsigned int*)((char*)p + 0x3c);
     if (*(unsigned int*)pe != 0x4550) return 0;

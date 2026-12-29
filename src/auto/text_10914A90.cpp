@@ -2,7 +2,7 @@
 #include "common.h"
 
 #include "array_elements.h"
-void __fastcall func_10914A90(FArray *self, void *, int index, int count) {
+extern "C" void __fastcall func_10914A90(FArray *self, void *, int index, int count) {
     extern const char D_109219B8[], D_10921E94[], D_10921EA0[], D_10921EB4[];
     if (index < 0) appFailAssert(D_10921E94, D_109219B8, 528);
     if (index > self->count) appFailAssert(D_10921EA0, D_109219B8, 529);

@@ -1,4 +1,13 @@
-/* 1 function from 0x10904070 to 0x10904097, found by Ghidra. */
 #include "common.h"
-
-extern int D_109219F8;class FString{public:void* data;int num,max;__declspec(dllimport) FString(const wchar_t*);};class FOutputDevice{public:virtual void X();__declspec(dllimport) FOutputDevice();};struct func_10904070:FString,FOutputDevice{func_10904070(const wchar_t*);};func_10904070::func_10904070(const wchar_t* s):FString(s){*(void**)static_cast<FOutputDevice*>(this)=&D_109219F8;}
+__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
+extern "C" int D_109219F8;
+class FOutputDevice { public: __declspec(dllimport) FOutputDevice(); };
+class FString { public: int d[3]; __declspec(dllimport) FString(const wchar_t*); };
+struct Obj { void* vptr; FString s; };
+extern "C" Obj* __fastcall func_10904070(Obj* self, int, const wchar_t* text) {
+    __assume(self != 0);
+    new (&self->s) FString(text);
+    new (self) FOutputDevice();
+    self->vptr = &D_109219F8;
+    return self;
+}

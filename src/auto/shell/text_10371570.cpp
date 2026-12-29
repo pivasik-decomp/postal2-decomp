@@ -1,2 +1,23 @@
-/* 1 function from 0x10371570 to 0x103715CB, found by Ghidra. */
 #include "common.h"
+
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+};
+
+class __declspec(dllimport) UMatSubAction : public UObject {
+public:
+    virtual ~UMatSubAction();
+};
+
+class Sub : public UMatSubAction {
+public:
+    virtual ~Sub() {
+        ConditionalDestroy();
+    }
+};
+
+void force_emit_dtor(Sub* s) {
+    s->Sub::~Sub();
+}

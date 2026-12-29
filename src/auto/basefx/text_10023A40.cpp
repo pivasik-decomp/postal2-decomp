@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-undefined4 __stdcall func_10023A40(undefined4 *param_1)
+extern "C" undefined4 __stdcall func_10023A40(undefined4 *param_1)
 {
   *param_1 = 1;
   param_1[1] = 0;

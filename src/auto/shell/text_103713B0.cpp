@@ -1,18 +1,19 @@
-/* 1 function from 0x103713B0 to 0x103713E1, found by Ghidra. */
 #include "common.h"
-
-class UMatSubAction {char padding[0x50];public: __declspec(dllimport) UMatSubAction(const UMatSubAction&);};
-extern int D_1037F308;
-class func_103713B0 : public UMatSubAction {
- unsigned char field50;
- unsigned int flags54;
-public:
- func_103713B0(const func_103713B0&);
+__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
+extern "C" int D_1037F308;
+class UMatSubAction { public: __declspec(dllimport) UMatSubAction(const UMatSubAction&); };
+struct Obj : public UMatSubAction {
+    void* vptr;
+    char pad[0x4c];
+    unsigned char f50;
+    char pad51[3];
+    unsigned int b54:1;
 };
-#pragma optimize("s",on)
-#pragma optimize("y",off)
-func_103713B0::func_103713B0(const func_103713B0& other):UMatSubAction(other) {
- *reinterpret_cast<int*>(this)=(int)&D_1037F308;
- field50=other.field50;flags54^=(flags54^other.flags54)&1;
+extern "C" Obj* __fastcall func_103713B0(Obj* self, void*, const Obj* other) {
+    __assume(self != 0);
+    new (self) UMatSubAction(*other);
+    self->vptr = &D_1037F308;
+    self->f50 = other->f50;
+    self->b54 = other->b54;
+    return self;
 }
-#pragma optimize("",on)

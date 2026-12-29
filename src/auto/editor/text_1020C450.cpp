@@ -1,2 +1,22 @@
-/* 1 function from 0x1020C450 to 0x1020C4B8, found by Ghidra. */
 #include "common.h"
+
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+};
+
+class __declspec(dllimport) FString {
+public:
+    unsigned char data[0xC];
+    ~FString();
+};
+
+class Sub : public UObject {
+public:
+    unsigned char p0[0x28];
+    FString m0;
+    virtual ~Sub() { ConditionalDestroy(); }
+};
+
+void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }

@@ -11,7 +11,7 @@ public:
     __forceinline void ResizeForCopy(int ElementSize) { Realloc(ElementSize); }
 };
 struct Element8 { unsigned int v0; unsigned int v1; };
-FArray* __fastcall func_101739E0(FArray* self,void*,const FArray* other) {
+extern "C" FArray* __fastcall func_101739E0(FArray* self,void*,const FArray* other) {
     if (self != other) {
         int count=other->ArrayNum; self->ArrayNum=0; self->ArrayMax=count; self->ResizeForCopy(sizeof(Element8));
         for(int i=0;i<other->ArrayNum;++i) {

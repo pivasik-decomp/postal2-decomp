@@ -22,6 +22,7 @@ extern "C" void __fastcall func_10141C8A(void* self, void* edx);
 extern "C" int __cdecl func_1014C899(void* self);
 extern "C" void __fastcall func_10141C8A(void* self, void* edx);
 extern "C" int __cdecl func_1014C899(void* self);
+#pragma optimize("sy", on)
 extern "C" void __fastcall func_10150392(void* self, void* edx);
 void* __fastcall func_10150274(void* self, void* edx, unsigned int flags) {
   func_10150392(self, edx);
@@ -39,6 +40,7 @@ void* __fastcall func_101507EB(void* self, void* edx, unsigned int flags) {
   }
   return self;
 }
+#pragma optimize("", on)
 
 #pragma optimize("s", on)
 extern "C" void* __cdecl func_101502A4(int);
@@ -334,4 +336,184 @@ extern "C" long (__stdcall *_imp__RegCloseKey)(void*);
 extern "C" int (__stdcall *_imp__SystemParametersInfoA)(unsigned int,unsigned int,void*,unsigned int);
 int func_10143C30(const char*,void*,int);
 int func_10150943(int force){if(force||!D_1015FE54){D_1015FE54=1;if(!D_1015FE60){unsigned int msg=_imp__RegisterWindowMessageA(D_1015748C);D_1015FE5C=msg;D_1015FE60=(unsigned short)((msg!=0)+1);}if(D_1015FE60==2){void* h=_imp__FindWindowA(D_10157470,D_10157478);if(h&&D_1015FE5C){D_1015FE58=_imp__SendMessageA(h,D_1015FE5C,0,0);return D_1015FE58;}}unsigned int version[37];func_10142D50(version,0,0x94);version[0]=0x94;D_1015FE58=3;if(_imp__GetVersionExA(version)&&(version[4]==1||version[4]==2)){if(version[1]<4){if(!_imp__RegOpenKeyExA((void*)0x80000001u,D_10157458,0,1,(void**)&force)){unsigned int len=128,type;unsigned char value[128];if(!_imp__RegQueryValueExA((void*)force,D_10157444,0,&type,value,&len))D_1015FE58=func_10143C30((char*)value,0,10);_imp__RegCloseKey((void*)force);}}else if(version[4]==2&&*(volatile unsigned int*)&version[1]>=4)_imp__SystemParametersInfoA(0x68,0,&D_1015FE58,0);}}return D_1015FE58;}
+#pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+extern "C" void __stdcall func_10150148(void** p) {
+    if (*p) {
+        _imp__DeleteObject(*p);
+        *p = 0;
+    }
+}
+#pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+extern "C" int (__stdcall *_imp__EndDialog)(void*, int);
+struct V_1014FEEE {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void v7C(int);
+};
+struct C_1014FEEE : V_1014FEEE {
+    void* p04; void* p08; void* p0C; void* p10; void* p14; void* p18;
+    void* hWnd; unsigned int p20; unsigned int flags;
+    void func_1014FEEE(int code);
+};
+void C_1014FEEE::func_1014FEEE(int code) {
+    if (flags & 0x18) v7C(code);
+    _imp__EndDialog(hWnd, code);
+}
+#pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+extern "C" int (__stdcall *_imp__GetClipBox)(void*, void*);
+struct C_10150785 { void* p0; void* hDC; int func_10150785(void* lpRect); };
+int C_10150785::func_10150785(void* lpRect) {
+    return _imp__GetClipBox(hDC, lpRect);
+}
+#pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+extern "C" unsigned int (__stdcall *_imp__GlobalFlags)(void*);
+extern "C" int (__stdcall *_imp__GlobalUnlock)(void*);
+extern "C" void* (__stdcall *_imp__GlobalFree)(void*);
+extern "C" void __stdcall func_101501D8(void* h) {
+    if (h) {
+        unsigned int n = _imp__GlobalFlags(h) & 0xff;
+        while (n--) _imp__GlobalUnlock(h);
+        _imp__GlobalFree(h);
+    }
+}
+#pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+struct Map_1015032A { void** func_1014B76D(void*); };
+struct C_1015032A {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4();
+    virtual void v14(void*);
+    void* m_hObj;
+    int func_1015032A(void* h);
+};
+int C_1015032A::func_1015032A(void* h) {
+    if (!h) return 0;
+    Map_1015032A* m = (Map_1015032A*)func_101502A4(1);
+    m_hObj = h;
+    *m->func_1014B76D(h) = this;
+    v14(m_hObj);
+    return 1;
+}
+#pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+extern "C" void* __cdecl func_101502A4(int bCreate);
+struct B4_Map_1 { void* func_1014C9F7(void* h); };
+extern "C" void* __stdcall func_10150314(void* h) {
+    B4_Map_1* pMap = (B4_Map_1*)func_101502A4(1);
+    return pMap->func_1014C9F7(h);
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("sy", on)
+extern "C" void* __cdecl func_10150862(int bCreate);
+struct B4_Map_2 { void* func_1014C9F7(void* h); };
+extern "C" void* __stdcall func_101508D2(void* h) {
+    B4_Map_2* pMap = (B4_Map_2*)func_10150862(1);
+    return pMap->func_1014C9F7(h);
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("sy", on)
+extern "C" int (__stdcall *_imp__RestoreDC)(void*, int);
+struct B4_CDC { void* vtbl; void* m_hDC; void* m_hAttribDC; };
+int __fastcall func_10150427(B4_CDC* self, int, int nSavedDC) {
+    int (__stdcall *fn)(void*, int) = _imp__RestoreDC;
+    int bRetVal = 1;
+    if (self->m_hDC != self->m_hAttribDC)
+        bRetVal = fn(self->m_hDC, nSavedDC);
+    if (self->m_hAttribDC != 0)
+        bRetVal = bRetVal && fn(self->m_hAttribDC, nSavedDC);
+    return bRetVal;
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("sy", on)
+struct B4_DC_C8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+    virtual void v48(); virtual void v49();
+    virtual void vC8(void* p);
+    void func_1014D44D();
+    void func_1014FF11(void* h, int);
+};
+void B4_DC_C8::func_1014FF11(void* h, int) {
+    vC8(func_101508D2(h));
+    func_1014D44D();
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" char D_10156538[];
+extern "C" long (__stdcall *_imp__GetWindowLongA)(void*, int);
+extern "C" int (__stdcall *_imp__GetClassNameA)(void*, char*, int);
+extern "C" int (__stdcall *_imp__lstrcmpiA)(const char*, const char*);
+extern "C" int __stdcall func_10150031(void* hWnd, unsigned int style) {
+    if (hWnd == 0)
+        return 0;
+    if ((_imp__GetWindowLongA(hWnd, -16) & 0xf) != style)
+        return 0;
+    char szClass[10];
+    _imp__GetClassNameA(hWnd, szClass, 10);
+    return _imp__lstrcmpiA(szClass, D_10156538) == 0;
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("sy", on)
+struct B8_DC { int f0; void* m_hDC; void* m_hAttribDC; };
+extern "C" void* (__stdcall *_imp__GetStockObject)(int);
+extern "C" void* (__stdcall *_imp__SelectObject)(void*, void*);
+extern "C" void* __stdcall func_101508D2(void*);
+void* __fastcall func_10150465(B8_DC* self, int, int nIndex) {
+    void* hObj = _imp__GetStockObject(nIndex);
+    void* (__stdcall *pfn)(void*, void*) = _imp__SelectObject;
+    void* hOld;
+    if (self->m_hDC != self->m_hAttribDC)
+        hOld = pfn(self->m_hDC, hObj);
+    if (self->m_hAttribDC)
+        hOld = pfn(self->m_hAttribDC, hObj);
+    return func_101508D2(hOld);
+}
 #pragma optimize("", on)

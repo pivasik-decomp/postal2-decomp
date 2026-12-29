@@ -71,3 +71,40 @@ DotLocale_func_10029C5D* DotLocale_func_10029C5D::func_10029C5D(int* loc) {
  return this;
 }
 #pragma optimize("",on)
+
+
+/* _func_10029C5D */
+struct LocaleT_func_10029C5D {
+    int locinfo;         // +0x00
+    int mbcinfo;         // +0x04
+};
+struct LocaleUpdate_func_10029C5D {
+    int locinfo;         // +0x00
+    int mbcinfo;         // +0x04
+    unsigned char *ptd;  // +0x08
+    bool updated;        // +0x0C
+};
+
+extern "C" LocaleUpdate_func_10029C5D* __fastcall func_10029C5D(LocaleUpdate_func_10029C5D *self, void *edx, LocaleT_func_10029C5D *plocinfo) {
+    self->updated = false;
+    if (plocinfo == 0) {
+        unsigned char *ptd = func_10028B6C();
+        self->ptd = ptd;
+        self->locinfo = *(int *)(ptd + 0x6C);
+        self->mbcinfo = *(int *)(ptd + 0x68);
+        if (self->locinfo != D_10040A1C && !(*(int *)(ptd + 0x70) & D_10040AF0)) {
+            self->locinfo = func_1002CF67();
+        }
+        if (self->mbcinfo != D_100407BC && !(*(int *)(self->ptd + 0x70) & D_10040AF0)) {
+            self->mbcinfo = func_1002C6E0();
+        }
+        if (!(*(int *)(self->ptd + 0x70) & 2)) {
+            *(int *)(self->ptd + 0x70) |= 2;
+            self->updated = true;
+        }
+    } else {
+        self->locinfo = plocinfo->locinfo;
+        self->mbcinfo = plocinfo->mbcinfo;
+    }
+    return self;
+}

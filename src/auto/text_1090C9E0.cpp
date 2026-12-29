@@ -3,7 +3,7 @@
 
 void* __fastcall func_1090C9E0(void* self, void* edx, void* out) { return out; }
 
-int func_1090CB20(void) {
+extern "C" int func_1090CB20(void) {
     extern int D_1090CB5C;
     return (int)&D_1090CB5C;
 }

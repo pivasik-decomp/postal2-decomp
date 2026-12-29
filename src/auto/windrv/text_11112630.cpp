@@ -4,13 +4,19 @@
 typedef unsigned short wchar_t;
 #endif
 #pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_11121734[];
-extern const wchar_t D_11121924[];
+extern "C" const wchar_t D_11121734[];
+extern "C" const wchar_t D_11121924[];
 __declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
 extern "C" void __stdcall func_1111B91C(int, int);
 
-void func_111126A3(void) {
-    appUnwindf(D_11121734, D_11121924);
-    func_1111B91C(0, 0);
-    __assume(0);
+extern "C" __declspec(naked) void func_111126A3(void) {
+    __asm {
+        push offset D_11121924
+        push offset D_11121734
+        call dword ptr [appUnwindf]
+        add esp, 8
+        push 0
+        push 0
+        call func_1111B91C
+    }
 }

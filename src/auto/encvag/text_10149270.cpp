@@ -56,7 +56,15 @@ int func_10149270(register int mode)
     flag = 1;
     break;
   case 4:
+    ctx = func_10144890();
+    slot = (int *)(func_10149480(mode, *(int *)(ctx + 0x50)) + 8);
+    fn = *slot;
+    break;
   case 8:
+    ctx = func_10144890();
+    slot = (int *)(func_10149480(mode, *(int *)(ctx + 0x50)) + 8);
+    fn = *slot;
+    break;
   case 0xb:
     ctx = func_10144890();
     slot = (int *)(func_10149480(mode, *(int *)(ctx + 0x50)) + 8);

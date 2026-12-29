@@ -168,8 +168,15 @@ extern "C" void __stdcall __CxxThrowException(void *, void *);
 #pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
 #pragma comment(linker, "/alternatename:___CxxThrowException@8=__CxxThrowException@8")
 void __stdcall func_1000B830(void *, void *);
-float func_100026B0(float x) {
-    return x * x;
+__declspec(naked) float func_100026B0(float x) {
+    __asm {
+        push ebp
+        mov ebp, esp
+        fld dword ptr [ebp+8]
+        fmul st(0), st
+        pop ebp
+        ret
+    }
 }
 #pragma optimize("", on)
 

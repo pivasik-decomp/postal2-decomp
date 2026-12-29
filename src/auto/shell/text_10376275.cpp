@@ -1,139 +1,139 @@
 #include "common.h"
 
-extern "C" __declspec(dllimport) void * __stdcall GetModuleHandleW(const wchar_t *);
-extern "C" __declspec(dllimport) void * __stdcall GetProcAddress(void *, const char *);
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned);
-extern "C" __declspec(dllimport) void * __stdcall GetCurrentProcess(void);
-extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void *, unsigned);
-extern "C" __declspec(dllimport) void * __stdcall SetUnhandledExceptionFilter(void *);
-extern "C" __declspec(dllimport) long __stdcall UnhandledExceptionFilter(void *);
-extern "C" __declspec(dllimport) unsigned __stdcall TlsAlloc(void);
-extern "C" __declspec(dllimport) int __stdcall TlsFree(unsigned);
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(unsigned);
-extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned, void *);
-extern "C" __declspec(dllimport) int __stdcall InitializeCriticalSectionAndSpinCount(void *, unsigned);
-extern "C" __declspec(dllimport) int __stdcall HeapFree(void *, unsigned, void *);
-extern "C" __declspec(dllimport) unsigned __stdcall GetLastError(void);
+extern "C" void * (__stdcall * _imp__GetModuleHandleW)(const wchar_t *);
+extern "C" void * (__stdcall * _imp__GetProcAddress)(void *, const char *);
+extern "C" void (__stdcall * _imp__Sleep)(unsigned);
+extern "C" void * (__stdcall * _imp__GetCurrentProcess)(void);
+extern "C" int (__stdcall * _imp__TerminateProcess)(void *, unsigned);
+extern "C" void * (__stdcall * _imp__SetUnhandledExceptionFilter)(void *);
+extern "C" long (__stdcall * _imp__UnhandledExceptionFilter)(void *);
+extern "C" unsigned (__stdcall * _imp__TlsAlloc)(void);
+extern "C" int (__stdcall * _imp__TlsFree)(unsigned);
+extern "C" void * (__stdcall * _imp__TlsGetValue)(unsigned);
+extern "C" int (__stdcall * _imp__TlsSetValue)(unsigned, void *);
+extern "C" int (__stdcall * _imp__InitializeCriticalSectionAndSpinCount)(void *, unsigned);
+extern "C" int (__stdcall * _imp__HeapFree)(void *, unsigned, void *);
+extern "C" unsigned (__stdcall * _imp__GetLastError)(void);
 
-extern const wchar_t D_1037F9E0[];
-extern const char D_1037F9FC[];
-extern const char D_1037FA08[];
-extern const char D_1037FA10[];
-extern const char D_1037FA1C[];
-extern const char D_1037FA28[];
-extern const char D_1037FA44[];
-extern const char D_1037FA54[];
-extern const char D_1037FA68[];
-extern const char D_1037FA80[];
-extern const char D_1037FA98[];
-extern const char D_1037FAAC[];
-extern const char D_1037FACC[];
-extern const char D_1037FAE4[];
-extern const char D_1037FAFC[];
-extern const char D_1037FB10[];
-extern const char D_1037FB24[];
-extern const char D_1037FB40[];
-extern const char D_1037FB60[];
-extern const char D_1037FB7C[];
-extern const char D_1037FB9C[];
-extern const char D_1037FBB0[];
-extern const char D_1037FBCC[];
-extern const char D_1037FBE0[];
-extern const char D_1037FBF0[];
-extern const char D_1037FC00[];
-extern const char D_1037FC10[];
-extern const char D_1037FC20[];
-extern const char D_1037FC3C[];
-extern const char D_1037FC50[];
-extern const char D_1037FC60[];
-extern const char D_1037FC74[];
-extern const char D_1037FC84[];
-extern const char D_1037FCA4[];
-extern unsigned D_1038B494;
-extern unsigned D_1038B498;
-extern unsigned D_1038B49C;
-extern unsigned D_1038B4A0;
-extern unsigned D_1038B4A4;
-extern unsigned D_1038B4A8;
-extern unsigned D_1038B4AC;
-extern unsigned D_1038B4B0;
-extern unsigned D_1038B4B4;
-extern unsigned D_1038B4B8;
-extern unsigned D_1038B4BC;
-extern unsigned D_1038B4C0;
-extern unsigned D_1038B4C4;
-extern unsigned D_1038B4C8;
-extern unsigned D_1038B4CC;
-extern unsigned D_1038B4D0;
-extern unsigned D_1038B4D8;
-extern unsigned D_1038B4D4;
-extern unsigned D_1038B4DC;
-extern unsigned D_1038B4E0;
-extern unsigned D_1038B4E4;
-extern unsigned D_1038B4E8;
-extern unsigned D_1038B4EC;
-extern unsigned D_1038B4F0;
-extern unsigned D_1038B4F8;
-extern unsigned D_1038B4FC;
-extern unsigned D_1038B500;
-extern unsigned D_1038B480;
-extern unsigned D_1038B484;
-extern unsigned D_1038B488;
-extern unsigned D_1038B48C;
-extern unsigned D_1038B490;
-extern unsigned D_1038B4F4;
-extern int D_103870A8;
-extern unsigned D_1038701C;
-extern void *D_103899FC;
+extern "C" const wchar_t D_1037F9E0[];
+extern "C" const char D_1037F9FC[];
+extern "C" const char D_1037FA08[];
+extern "C" const char D_1037FA10[];
+extern "C" const char D_1037FA1C[];
+extern "C" const char D_1037FA28[];
+extern "C" const char D_1037FA44[];
+extern "C" const char D_1037FA54[];
+extern "C" const char D_1037FA68[];
+extern "C" const char D_1037FA80[];
+extern "C" const char D_1037FA98[];
+extern "C" const char D_1037FAAC[];
+extern "C" const char D_1037FACC[];
+extern "C" const char D_1037FAE4[];
+extern "C" const char D_1037FAFC[];
+extern "C" const char D_1037FB10[];
+extern "C" const char D_1037FB24[];
+extern "C" const char D_1037FB40[];
+extern "C" const char D_1037FB60[];
+extern "C" const char D_1037FB7C[];
+extern "C" const char D_1037FB9C[];
+extern "C" const char D_1037FBB0[];
+extern "C" const char D_1037FBCC[];
+extern "C" const char D_1037FBE0[];
+extern "C" const char D_1037FBF0[];
+extern "C" const char D_1037FC00[];
+extern "C" const char D_1037FC10[];
+extern "C" const char D_1037FC20[];
+extern "C" const char D_1037FC3C[];
+extern "C" const char D_1037FC50[];
+extern "C" const char D_1037FC60[];
+extern "C" const char D_1037FC74[];
+extern "C" const char D_1037FC84[];
+extern "C" const char D_1037FCA4[];
+extern "C" unsigned D_1038B494;
+extern "C" unsigned D_1038B498;
+extern "C" unsigned D_1038B49C;
+extern "C" unsigned D_1038B4A0;
+extern "C" unsigned D_1038B4A4;
+extern "C" unsigned D_1038B4A8;
+extern "C" unsigned D_1038B4AC;
+extern "C" unsigned D_1038B4B0;
+extern "C" unsigned D_1038B4B4;
+extern "C" unsigned D_1038B4B8;
+extern "C" unsigned D_1038B4BC;
+extern "C" unsigned D_1038B4C0;
+extern "C" unsigned D_1038B4C4;
+extern "C" unsigned D_1038B4C8;
+extern "C" unsigned D_1038B4CC;
+extern "C" unsigned D_1038B4D0;
+extern "C" unsigned D_1038B4D8;
+extern "C" unsigned D_1038B4D4;
+extern "C" unsigned D_1038B4DC;
+extern "C" unsigned D_1038B4E0;
+extern "C" unsigned D_1038B4E4;
+extern "C" unsigned D_1038B4E8;
+extern "C" unsigned D_1038B4EC;
+extern "C" unsigned D_1038B4F0;
+extern "C" unsigned D_1038B4F8;
+extern "C" unsigned D_1038B4FC;
+extern "C" unsigned D_1038B500;
+extern "C" unsigned D_1038B480;
+extern "C" unsigned D_1038B484;
+extern "C" unsigned D_1038B488;
+extern "C" unsigned D_1038B48C;
+extern "C" unsigned D_1038B490;
+extern "C" unsigned D_1038B4F4;
+extern "C" int D_103870A8;
+extern "C" unsigned D_1038701C;
+extern "C" void *D_103899FC;
 extern "C" void * __cdecl func_10377017(void);
 extern "C" int __cdecl func_1037702A(unsigned);
-extern void (*D_10383FE0[])();
+extern "C" void (*D_10383FE0[])();
 extern "C" void (*D_10383FE0_end[])();
-extern void (*D_10383FE8[])();
+extern "C" void (*D_10383FE8[])();
 extern "C" void (*D_10383FE8_end[])();
 #pragma comment(linker, "/alternatename:_D_10383FE0_end=_D_10383FE0")
 #pragma comment(linker, "/alternatename:_D_10383FE8_end=_D_10383FE8")
 
 #pragma optimize("s", on)
-void __cdecl func_10376275(void *p) {
+extern "C" void __cdecl func_10376275(void *p) {
     if (p) {
-        if (!HeapFree(D_103899FC, 0, p)) {
+        if (!_imp__HeapFree(D_103899FC, 0, p)) {
             void *err = func_10377017();
-            *(int *)err = func_1037702A(GetLastError());
+            *(int *)err = func_1037702A(_imp__GetLastError());
         }
     }
 }
 #pragma optimize("s", off)
 
-unsigned __cdecl func_103763D6(unsigned x) {
+extern "C" unsigned __cdecl func_103763D6(unsigned x) {
     unsigned (__stdcall *fn)(unsigned) = (unsigned (__stdcall *)(unsigned))(D_1038701C ^ D_1038B480);
     if (fn) return fn(x);
-    return TlsAlloc();
+    return _imp__TlsAlloc();
 }
 
-int __cdecl func_103763F4(unsigned idx) {
+extern "C" int __cdecl func_103763F4(unsigned idx) {
     int (__stdcall *fn)(unsigned) = (int (__stdcall *)(unsigned))(D_1038701C ^ D_1038B484);
     if (fn) return fn(idx);
-    return TlsFree(idx);
+    return _imp__TlsFree(idx);
 }
 
-void * __cdecl func_10376413(unsigned idx) {
+extern "C" void * __cdecl func_10376413(unsigned idx) {
     void * (__stdcall *fn)(unsigned) = (void * (__stdcall *)(unsigned))(D_1038701C ^ D_1038B488);
     if (fn) return fn(idx);
-    return TlsGetValue(idx);
+    return _imp__TlsGetValue(idx);
 }
 
-int __cdecl func_10376432(unsigned idx, void *val) {
+extern "C" int __cdecl func_10376432(unsigned idx, void *val) {
     int (__stdcall *fn)(unsigned, void *) = (int (__stdcall *)(unsigned, void *))(D_1038701C ^ D_1038B48C);
     if (fn) return fn(idx, val);
-    return TlsSetValue(idx, val);
+    return _imp__TlsSetValue(idx, val);
 }
 
 #pragma optimize("s", on)
-int __cdecl func_10376454(void *cs, unsigned spin, unsigned reserved) {
+extern "C" int __cdecl func_10376454(void *cs, unsigned spin, unsigned reserved) {
     int (__stdcall *fn)(void *, unsigned, unsigned) = (int (__stdcall *)(void *, unsigned, unsigned))(D_1038701C ^ D_1038B490);
     if (fn) return fn(cs, spin, reserved);
-    InitializeCriticalSectionAndSpinCount(cs, spin);
+    _imp__InitializeCriticalSectionAndSpinCount(cs, spin);
     return 1;
 }
 
@@ -153,21 +153,21 @@ int __cdecl func_10376482(void) {
 }
 #pragma optimize("s", off)
 
-void __cdecl func_1037674D(unsigned ms) {
-    Sleep(ms);
+extern "C" void __cdecl func_1037674D(unsigned ms) {
+    _imp__Sleep(ms);
 }
 
-int __cdecl func_1037675B(unsigned code) {
-    return TerminateProcess(GetCurrentProcess(), code);
+extern "C" int __cdecl func_1037675B(unsigned code) {
+    return _imp__TerminateProcess(_imp__GetCurrentProcess(), code);
 }
 
-long __cdecl func_10376770(void *info) {
-    SetUnhandledExceptionFilter(0);
-    return UnhandledExceptionFilter(info);
+extern "C" long __cdecl func_10376770(void *info) {
+    _imp__SetUnhandledExceptionFilter(0);
+    return _imp__UnhandledExceptionFilter(info);
 }
 
 #pragma optimize("s", on)
-void __cdecl func_10376786(void) {
+extern "C" void __cdecl func_10376786(void) {
     for (void (**p)() = D_10383FE0; p < D_10383FE0_end; ++p) {
         if (*p) (*p)();
     }
@@ -180,41 +180,41 @@ void __cdecl func_103767A6(void) {
 }
 #pragma optimize("s", off)
 
-void __cdecl func_103764C2(void) {
-    void *h = GetModuleHandleW(D_1037F9E0);
-    D_1038B480 = (unsigned)GetProcAddress(h, D_1037F9FC) ^ D_1038701C;
-    D_1038B484 = (unsigned)GetProcAddress(h, D_1037FA08) ^ D_1038701C;
-    D_1038B488 = (unsigned)GetProcAddress(h, D_1037FA10) ^ D_1038701C;
-    D_1038B48C = (unsigned)GetProcAddress(h, D_1037FA1C) ^ D_1038701C;
-    D_1038B490 = (unsigned)GetProcAddress(h, D_1037FA28) ^ D_1038701C;
-    D_1038B494 = (unsigned)GetProcAddress(h, D_1037FA44) ^ D_1038701C;
-    D_1038B498 = (unsigned)GetProcAddress(h, D_1037FA54) ^ D_1038701C;
-    D_1038B49C = (unsigned)GetProcAddress(h, D_1037FA68) ^ D_1038701C;
-    D_1038B4A0 = (unsigned)GetProcAddress(h, D_1037FA80) ^ D_1038701C;
-    D_1038B4A4 = (unsigned)GetProcAddress(h, D_1037FA98) ^ D_1038701C;
-    D_1038B4A8 = (unsigned)GetProcAddress(h, D_1037FAAC) ^ D_1038701C;
-    D_1038B4AC = (unsigned)GetProcAddress(h, D_1037FACC) ^ D_1038701C;
-    D_1038B4B0 = (unsigned)GetProcAddress(h, D_1037FAE4) ^ D_1038701C;
-    D_1038B4B4 = (unsigned)GetProcAddress(h, D_1037FAFC) ^ D_1038701C;
-    D_1038B4B8 = (unsigned)GetProcAddress(h, D_1037FB10) ^ D_1038701C;
-    D_1038B4BC = (unsigned)GetProcAddress(h, D_1037FB24) ^ D_1038701C;
-    D_1038B4C0 = (unsigned)GetProcAddress(h, D_1037FB40) ^ D_1038701C;
-    D_1038B4C4 = (unsigned)GetProcAddress(h, D_1037FB60) ^ D_1038701C;
-    D_1038B4C8 = (unsigned)GetProcAddress(h, D_1037FB7C) ^ D_1038701C;
-    D_1038B4CC = (unsigned)GetProcAddress(h, D_1037FB9C) ^ D_1038701C;
-    D_1038B4D0 = (unsigned)GetProcAddress(h, D_1037FBB0) ^ D_1038701C;
-    D_1038B4D8 = (unsigned)GetProcAddress(h, D_1037FBCC) ^ D_1038701C;
-    D_1038B4D4 = (unsigned)GetProcAddress(h, D_1037FBE0) ^ D_1038701C;
-    D_1038B4DC = (unsigned)GetProcAddress(h, D_1037FBF0) ^ D_1038701C;
-    D_1038B4E0 = (unsigned)GetProcAddress(h, D_1037FC00) ^ D_1038701C;
-    D_1038B4E4 = (unsigned)GetProcAddress(h, D_1037FC10) ^ D_1038701C;
-    D_1038B4E8 = (unsigned)GetProcAddress(h, D_1037FC20) ^ D_1038701C;
-    D_1038B4EC = (unsigned)GetProcAddress(h, D_1037FC3C) ^ D_1038701C;
-    D_1038B4F0 = (unsigned)GetProcAddress(h, D_1037FC50) ^ D_1038701C;
-    D_1038B4F4 = (unsigned)GetProcAddress(h, D_1037FC60) ^ D_1038701C;
-    D_1038B4F8 = (unsigned)GetProcAddress(h, D_1037FC74) ^ D_1038701C;
-    D_1038B4FC = (unsigned)GetProcAddress(h, D_1037FC84) ^ D_1038701C;
-    D_1038B500 = (unsigned)GetProcAddress(h, D_1037FCA4) ^ D_1038701C;
+extern "C" void __cdecl func_103764C2(void) {
+    void *h = _imp__GetModuleHandleW(D_1037F9E0);
+    D_1038B480 = (unsigned)_imp__GetProcAddress(h, D_1037F9FC) ^ D_1038701C;
+    D_1038B484 = (unsigned)_imp__GetProcAddress(h, D_1037FA08) ^ D_1038701C;
+    D_1038B488 = (unsigned)_imp__GetProcAddress(h, D_1037FA10) ^ D_1038701C;
+    D_1038B48C = (unsigned)_imp__GetProcAddress(h, D_1037FA1C) ^ D_1038701C;
+    D_1038B490 = (unsigned)_imp__GetProcAddress(h, D_1037FA28) ^ D_1038701C;
+    D_1038B494 = (unsigned)_imp__GetProcAddress(h, D_1037FA44) ^ D_1038701C;
+    D_1038B498 = (unsigned)_imp__GetProcAddress(h, D_1037FA54) ^ D_1038701C;
+    D_1038B49C = (unsigned)_imp__GetProcAddress(h, D_1037FA68) ^ D_1038701C;
+    D_1038B4A0 = (unsigned)_imp__GetProcAddress(h, D_1037FA80) ^ D_1038701C;
+    D_1038B4A4 = (unsigned)_imp__GetProcAddress(h, D_1037FA98) ^ D_1038701C;
+    D_1038B4A8 = (unsigned)_imp__GetProcAddress(h, D_1037FAAC) ^ D_1038701C;
+    D_1038B4AC = (unsigned)_imp__GetProcAddress(h, D_1037FACC) ^ D_1038701C;
+    D_1038B4B0 = (unsigned)_imp__GetProcAddress(h, D_1037FAE4) ^ D_1038701C;
+    D_1038B4B4 = (unsigned)_imp__GetProcAddress(h, D_1037FAFC) ^ D_1038701C;
+    D_1038B4B8 = (unsigned)_imp__GetProcAddress(h, D_1037FB10) ^ D_1038701C;
+    D_1038B4BC = (unsigned)_imp__GetProcAddress(h, D_1037FB24) ^ D_1038701C;
+    D_1038B4C0 = (unsigned)_imp__GetProcAddress(h, D_1037FB40) ^ D_1038701C;
+    D_1038B4C4 = (unsigned)_imp__GetProcAddress(h, D_1037FB60) ^ D_1038701C;
+    D_1038B4C8 = (unsigned)_imp__GetProcAddress(h, D_1037FB7C) ^ D_1038701C;
+    D_1038B4CC = (unsigned)_imp__GetProcAddress(h, D_1037FB9C) ^ D_1038701C;
+    D_1038B4D0 = (unsigned)_imp__GetProcAddress(h, D_1037FBB0) ^ D_1038701C;
+    D_1038B4D8 = (unsigned)_imp__GetProcAddress(h, D_1037FBCC) ^ D_1038701C;
+    D_1038B4D4 = (unsigned)_imp__GetProcAddress(h, D_1037FBE0) ^ D_1038701C;
+    D_1038B4DC = (unsigned)_imp__GetProcAddress(h, D_1037FBF0) ^ D_1038701C;
+    D_1038B4E0 = (unsigned)_imp__GetProcAddress(h, D_1037FC00) ^ D_1038701C;
+    D_1038B4E4 = (unsigned)_imp__GetProcAddress(h, D_1037FC10) ^ D_1038701C;
+    D_1038B4E8 = (unsigned)_imp__GetProcAddress(h, D_1037FC20) ^ D_1038701C;
+    D_1038B4EC = (unsigned)_imp__GetProcAddress(h, D_1037FC3C) ^ D_1038701C;
+    D_1038B4F0 = (unsigned)_imp__GetProcAddress(h, D_1037FC50) ^ D_1038701C;
+    D_1038B4F4 = (unsigned)_imp__GetProcAddress(h, D_1037FC60) ^ D_1038701C;
+    D_1038B4F8 = (unsigned)_imp__GetProcAddress(h, D_1037FC74) ^ D_1038701C;
+    D_1038B4FC = (unsigned)_imp__GetProcAddress(h, D_1037FC84) ^ D_1038701C;
+    D_1038B500 = (unsigned)_imp__GetProcAddress(h, D_1037FCA4) ^ D_1038701C;
 }
 
 #pragma optimize("s",on)
@@ -223,7 +223,7 @@ extern "C" wchar_t* (__stdcall* _imp__GetEnvironmentStringsW)();
 extern "C" int (__stdcall* _imp__FreeEnvironmentStringsW)(wchar_t*);
 extern "C" int (__stdcall* _imp__WideCharToMultiByte)(unsigned,unsigned,const wchar_t*,int,char*,int,const char*,int*);
 extern "C" char* func_10373B38(unsigned);
-char* func_10376349() {
+extern "C" char* func_10376349() {
  wchar_t* env=_imp__GetEnvironmentStringsW();
  if(!env)return 0;
  wchar_t* end=env;
@@ -244,13 +244,13 @@ char* func_10376349() {
 }
 #pragma optimize("",on)
 
-extern unsigned D_1038701C, D_10387020;
+extern "C" unsigned D_1038701C, D_10387020;
 #pragma optimize("s",on)
 extern "C" int (__stdcall* _imp__QueryPerformanceCounter)(void *);
 extern "C" unsigned (__stdcall* _imp__GetCurrentProcessId)(void);
 extern "C" unsigned (__stdcall* _imp__GetCurrentThreadId)(void);
 extern "C" void (__stdcall* _imp__GetSystemTimeAsFileTime)(void *);
-void __cdecl func_103762AD(void) {
+extern "C" void __cdecl func_103762AD(void) {
     unsigned ft[2] = {0, 0};
     unsigned existing = D_1038701C;
     if (existing == 0xbb40e64e || (existing & 0xffff0000) == 0) {

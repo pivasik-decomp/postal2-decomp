@@ -1,8 +1,16 @@
-/* 1 function from 0x1070B990 to 0x1070B9AA, found by Ghidra. */
 #include "common.h"
-
-inline void* operator new(unsigned int,void* p){return p;}
-class UNetDriver{public:__declspec(dllimport) UNetDriver();};
-extern int D_10722990;
-extern int D_10722A48;
-char* __fastcall func_1070B990(char* self,void*){__assume(self);new(self) UNetDriver;*(int*)(self+0)=(int)&D_10722990;*(int*)(self+40)=(int)&D_10722A48;return self;}
+__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
+extern "C" int D_10722990, D_10722A48;
+class UNetDriver { public: __declspec(dllimport) UNetDriver(); };
+struct Obj : public UNetDriver {
+    void* vptr;
+    char pad[0x24];
+    void* vptr28;
+};
+extern "C" Obj* __fastcall func_1070B990(Obj* self) {
+    __assume(self != 0);
+    new (self) UNetDriver();
+    self->vptr = &D_10722990;
+    self->vptr28 = &D_10722A48;
+    return self;
+}

@@ -8,11 +8,15 @@ public:
     virtual void Free(void *Original) = 0;
 };
 __declspec(dllimport) extern FMalloc *GMalloc;
-extern "C" __declspec(dllimport) void __fastcall __imp___1FMipmap__QAE_XZ(void* self);
+
+class FMipmap {
+public:
+    __declspec(dllimport) ~FMipmap();
+};
 
 #pragma optimize("s", on)
 void* __fastcall func_1023D890(void* self, void* edx, unsigned int flags) {
-    __imp___1FMipmap__QAE_XZ(self);
+    ((FMipmap*)self)->FMipmap::~FMipmap();
     if (flags & 1) {
         GMalloc->Free(self);
     }

@@ -83,3 +83,176 @@ no: return 0;
 }
 
 #pragma optimize("",on)
+
+extern "C" int D_101A03E0;
+extern "C" int * __cdecl func_10180086(void);
+extern "C" void __cdecl func_10182022(void);
+extern "C" int __cdecl func_10184D49(void *stream);
+extern "C" int __cdecl func_1018721D(int fh, const void *buf, unsigned int cnt);
+
+struct File_10184E07 {
+    char *ptr;
+    int cnt;
+    char *base;
+    int flag;
+};
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_10184B23(int mode) {
+    int retval = 0;
+    switch (mode) {
+    case 0:
+    case 1:
+    case 2:
+        retval = D_101A03E0;
+        D_101A03E0 = mode;
+        break;
+    case 3:
+        retval = D_101A03E0;
+        break;
+    default:
+        *func_10180086() = 0x16;
+        func_10182022();
+        return -1;
+    }
+    return retval;
+}
+
+extern "C" int __cdecl func_10184810(wchar_t *dst, unsigned int sizeInWords, const wchar_t *src) {
+    if (!dst || !sizeInWords) {
+        *func_10180086() = 0x16;
+        func_10182022();
+        return 0x16;
+    }
+    if (!src) {
+        *dst = 0;
+        *func_10180086() = 0x16;
+        func_10182022();
+        return 0x16;
+    }
+    wchar_t *p = dst;
+    unsigned int available = sizeInWords;
+    while ((*p++ = *src++) != 0 && --available > 0) {
+    }
+    if (available == 0) {
+        *dst = 0;
+        *func_10180086() = 0x22;
+        func_10182022();
+        return 0x22;
+    }
+    return 0;
+}
+
+extern "C" int __cdecl func_101847A4(wchar_t *dst, unsigned int sizeInWords, const wchar_t *src) {
+    if (!dst || !sizeInWords) {
+        *func_10180086() = 0x16;
+        func_10182022();
+        return 0x16;
+    }
+    if (!src) {
+        *dst = 0;
+        *func_10180086() = 0x16;
+        func_10182022();
+        return 0x16;
+    }
+    wchar_t *p = dst;
+    unsigned int available = sizeInWords;
+    do {
+        if (*p == 0)
+            break;
+        p++;
+    } while (--available > 0);
+    if (available == 0) {
+        *dst = 0;
+        *func_10180086() = 0x16;
+        func_10182022();
+        return 0x16;
+    }
+    while ((*p++ = *src++) != 0 && --available > 0) {
+    }
+    if (available == 0) {
+        *dst = 0;
+        *func_10180086() = 0x22;
+        func_10182022();
+        return 0x22;
+    }
+    return 0;
+}
+
+extern "C" int __cdecl func_10184E07(File_10184E07 *stream) {
+    int rc = 0;
+    if ((stream->flag & 3) == 2 && (stream->flag & 0x108) != 0) {
+        int nchar = (int)(stream->ptr - stream->base);
+        if (nchar > 0) {
+            if (func_1018721D(func_10184D49((int*)stream), stream->base, (unsigned int)nchar) == nchar) {
+                if (stream->flag & 0x80)
+                    stream->flag &= ~2;
+            } else {
+                stream->flag |= 0x20;
+                rc = -1;
+            }
+        }
+    }
+    stream->ptr = stream->base;
+    stream->cnt = 0;
+    return rc;
+}
+#pragma optimize("", on)
+
+
+struct File_10184A4C {
+    char *ptr;
+    int cnt;
+    char *base;
+    int flag;
+    int file;
+    int charbuf;
+    int bufsiz;
+    char *tmpfname;
+};
+extern "C" File_10184A4C D_1019AB80[];
+extern "C" File_10184A4C D_1019ADE0;
+void func_101821C7(int locknum);
+extern "C" void __cdecl func_1018205D(int locknum);
+extern "C" void (__stdcall* _imp__LeaveCriticalSection)(void*);
+extern "C" void (__stdcall* _imp__EnterCriticalSection)(void*);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" void __cdecl func_10184A4C(File_10184A4C *pf) {
+    if (pf >= &D_1019AB80[0] && pf <= &D_1019ADE0) {
+        pf->flag &= ~0x8000;
+        func_101821C7((int)(pf - D_1019AB80) + 0x10);
+    } else {
+        _imp__LeaveCriticalSection((void*)((char*)pf + 0x20));
+    }
+}
+#pragma optimize("", on)
+
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" void __cdecl func_101849DD(File_10184A4C *pf) {
+    if (pf >= &D_1019AB80[0] && pf <= &D_1019ADE0) {
+        func_1018205D((int)(pf - D_1019AB80) + 0x10);
+        pf->flag |= 0x8000;
+    } else {
+        _imp__EnterCriticalSection((void*)((char*)pf + 0x20));
+    }
+}
+#pragma optimize("", on)
+
+extern "C" int __cdecl func_10184E74(int flag);
+extern "C" int __cdecl func_10187134(int fh);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_10184DC1(File_10184A4C *stream) {
+    if (!stream)
+        return func_10184E74(0);
+    if (func_10184E07((File_10184E07*)stream) != 0)
+        return -1;
+    if (stream->flag & 0x4000)
+        return func_10187134(func_10184D49((int*)stream)) ? -1 : 0;
+    return 0;
+}
+#pragma optimize("", on)
+

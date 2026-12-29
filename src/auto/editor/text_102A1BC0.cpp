@@ -29,3 +29,40 @@ int func_102A1BC0() {
  return 0;
 }
 #pragma optimize("",on)
+
+extern "C" void func_102A1CF0(void);
+
+extern "C" __declspec(naked) void func_102A1CC0(void) {
+    __asm {
+        push ecx
+        lea ecx, [esp+8]
+        sub ecx, eax
+        and ecx, 0xf
+        add eax, ecx
+        sbb ecx, ecx
+        or  eax, ecx
+        pop ecx
+        jmp func_102A1CF0
+    }
+}
+
+extern "C" __declspec(naked) void func_102A1CD6(void) {
+    __asm {
+        push ecx
+        lea ecx, [esp+8]
+        sub ecx, eax
+        and ecx, 0x7
+        add eax, ecx
+        sbb ecx, ecx
+        or  eax, ecx
+        pop ecx
+        jmp func_102A1CF0
+    }
+}
+
+extern "C" void (__stdcall * const _imp___CxxThrowException)(void*, void*);
+#pragma optimize("y", on)
+extern "C" void __stdcall func_102A1CBA(void* a, void* b) {
+    _imp___CxxThrowException(a, b);
+}
+#pragma optimize("", on)

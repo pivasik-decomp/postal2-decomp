@@ -1,6 +1,11 @@
-/* 1 function from 0x10265BE0 to 0x10265C17, found by Ghidra. */
 #include "common.h"
-
-class FString{public:__declspec(dllimport) FString& operator=(const FString&);};
-extern "C" void D_10201EBA();
-char* __fastcall func_10265BE0(char* dst,void*,const char* src){reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_10201EBA)(dst+4,src+4);*(FString*)(dst+16)=*(const FString*)(src+16);*(u32*)(dst+28)=*(const u32*)(src+28);*(u32*)(dst+32)=*(const u32*)(src+32);return dst;}
+struct Sub { char pad[0xC]; Sub& D_10201EBA(const Sub&); };
+class FString { public: char pad[0xC]; __declspec(dllimport) FString& operator=(const FString&); };
+class Obj_10265BE0 {
+public:
+    int f00; Sub f04; FString f10; int f1C, f20;
+    Obj_10265BE0& func_10265BE0(const Obj_10265BE0& o);
+};
+Obj_10265BE0& Obj_10265BE0::func_10265BE0(const Obj_10265BE0& o) {
+    f04.D_10201EBA(o.f04); f10 = o.f10; f1C = o.f1C; f20 = o.f20; return *this;
+}

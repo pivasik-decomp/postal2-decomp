@@ -99,3 +99,30 @@ __declspec(safebuffers) void func_1002A5E2(char* p,int* locale) {
  if(ctx.changed)*reinterpret_cast<unsigned*>(ctx.thread+0x70)&=~2u;
 }
 #pragma optimize("",on)
+
+
+extern "C" int __cdecl func_1002E20F(unsigned int *out, unsigned int newval, unsigned int mask);
+extern "C" void __cdecl func_1002BD7F(const void*, const void*, const void*, unsigned int, unsigned int);
+extern "C" __declspec(naked) void __cdecl func_1002A783(void) {
+    __asm {
+        push esi
+        push 0x30000
+        push 0x10000
+        xor esi, esi
+        push esi
+        call func_1002E20F
+        add esp, 0xC
+        test eax, eax
+        jne fail
+        pop esi
+        ret
+    fail:
+        push esi
+        push esi
+        push esi
+        push esi
+        push esi
+        call func_1002BD7F
+    }
+}
+

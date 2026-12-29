@@ -1,6 +1,11 @@
-/* 1 function from 0x1102F600 to 0x1102F643, found by Ghidra. */
 #include "common.h"
-
-class FString{public:__declspec(dllimport) FString& operator=(const FString&);};
-extern "C" void D_110021AD();
-char* __fastcall func_1102F600(char* dst,void*,const char* src){reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_110021AD)(dst,src);*(u32*)(dst+148)=*(const u32*)(src+148);*(u32*)(dst+152)=*(const u32*)(src+152);*(FString*)(dst+156)=*(const FString*)(src+156);return dst;}
+struct Base { char pad[0x94]; Base& D_110021AD(const Base&); };
+class FString { public: char pad[0xC]; __declspec(dllimport) FString& operator=(const FString&); };
+class Obj_1102F600 : public Base {
+public:
+    int f94, f98; FString f9C;
+    Obj_1102F600& func_1102F600(const Obj_1102F600& o);
+};
+Obj_1102F600& Obj_1102F600::func_1102F600(const Obj_1102F600& o) {
+    Base::D_110021AD(o); f94 = o.f94; f98 = o.f98; f9C = o.f9C; return *this;
+}

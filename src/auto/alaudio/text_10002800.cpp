@@ -50,41 +50,41 @@ int *S_func_10002C10_this::func_10002C10(int i) {
     return data + i;
 }
 
-extern "C" __declspec(dllimport) void __fastcall __imp___1UBoolProperty__UAE_XZ(void* self);
-extern "C" __declspec(dllimport) void __cdecl __imp___3UObject__SAXPAXI_Z(void* p, unsigned int size);
-void* __fastcall func_10002C30(void* self, void* edx, unsigned int flags) {
-  __imp___1UBoolProperty__UAE_XZ(self);
-  if (flags & 1) {
-    __imp___3UObject__SAXPAXI_Z(self, 0x70);
-  }
-  return self;
+class USound : public UObject {
+public:
+    __declspec(dllimport) virtual ~USound();
+};
+
+void* __fastcall func_10002C30(UBoolProperty* self, void* edx, unsigned int flags) {
+    self->UBoolProperty::~UBoolProperty();
+    if (flags & 1) {
+        UObject::operator delete(self, 0x70);
+    }
+    return self;
 }
 
-extern "C" __declspec(dllimport) void __fastcall __imp___1UFloatProperty__UAE_XZ(void* self);
-void* __fastcall func_10002C60(void* self, void* edx, unsigned int flags) {
-  __imp___1UFloatProperty__UAE_XZ(self);
-  if (flags & 1) {
-    __imp___3UObject__SAXPAXI_Z(self, 0x6c);
-  }
-  return self;
+void* __fastcall func_10002C60(UFloatProperty* self, void* edx, unsigned int flags) {
+    self->UFloatProperty::~UFloatProperty();
+    if (flags & 1) {
+        UObject::operator delete(self, 0x6c);
+    }
+    return self;
 }
 
-extern "C" __declspec(dllimport) void __fastcall __imp___1UIntProperty__UAE_XZ(void* self);
-void* __fastcall func_10002C90(void* self, void* edx, unsigned int flags) {
-  __imp___1UIntProperty__UAE_XZ(self);
-  if (flags & 1) {
-    __imp___3UObject__SAXPAXI_Z(self, 0x6c);
-  }
-  return self;
+void* __fastcall func_10002C90(UIntProperty* self, void* edx, unsigned int flags) {
+    self->UIntProperty::~UIntProperty();
+    if (flags & 1) {
+        UObject::operator delete(self, 0x6c);
+    }
+    return self;
 }
 
-extern "C" __declspec(dllimport) void __fastcall __imp___1USound__UAE_XZ(void* self);
-void* __fastcall func_10002CC0(void* self, void* edx, unsigned int flags) {
-  __imp___1USound__UAE_XZ(self);
-  if (flags & 1) {
-    __imp___3UObject__SAXPAXI_Z(self, 0x64);
-  }
-  return self;
+void* __fastcall func_10002CC0(USound* self, void* edx, unsigned int flags) {
+    self->USound::~USound();
+    if (flags & 1) {
+        UObject::operator delete(self, 0x64);
+    }
+    return self;
 }
 
 void *__fastcall func_10002CF0(UStrProperty *self, void *, unsigned flags) {

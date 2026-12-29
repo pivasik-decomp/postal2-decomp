@@ -35,3 +35,19 @@ void func_101BAEDB(void) {
     func_101CB502(0, 0);
     __assume(0);
 }
+
+#pragma optimize("y", off)
+extern "C" void func_101BA370(void* Dest, int Count) {
+    __asm {
+        mov ecx, [Count]
+        mov edi, [Dest]
+        xor eax, eax
+        mov ebx, ecx
+        shr ecx, 2
+        and ebx, 3
+        rep stosd
+        mov ecx, ebx
+        rep stosb
+    }
+}
+#pragma optimize("", on)

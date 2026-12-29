@@ -10,7 +10,7 @@ extern "C" int func_1037DFB4(int);
 extern "C" void func_10376275(void*);
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-int func_1037DAFF(int* fp) {
+extern "C" int func_1037DAFF(int* fp) {
  int ret=-1;
  if(!fp){*func_10377017()=22;func_10376C0F();return -1;}
  if(*(unsigned char*)(fp+3)&0x83) {

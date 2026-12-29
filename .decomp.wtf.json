@@ -3,8 +3,8 @@
   "platform": "pc",
   "version": "postal2",
   "compiler": "MSVC/own-18.0.21005",
-  "analysis": 7,
-  "tools": "901f411efb21",
+  "analysis": 9,
+  "tools": "92504d1a29f6",
   "game": {
     "what": "your copy of the game's program (.exe)",
     "path": "orig/postal2.exe",

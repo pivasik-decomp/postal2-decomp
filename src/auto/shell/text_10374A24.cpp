@@ -1,7 +1,7 @@
 /* 6 functions from 0x10374A24 to 0x10374E55, found by Ghidra. */
 #include "common.h"
 
-void func_10374CF3(void)
+extern "C" void func_10374CF3(void)
 {
   int func_10373E6C(...);
   int iVar1;
@@ -19,7 +19,7 @@ extern "C" void func_10374C34(int,int,unsigned*,int);
 extern "C" void func_10374430(unsigned*,int,int,int,unsigned*,unsigned,int,int);
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-int func_10374D0D(unsigned* ex,int estab,int context,int dispatch,unsigned* info,int depth,int marker,unsigned flags) {
+extern "C" int func_10374D0D(unsigned* ex,int estab,int context,int dispatch,unsigned* info,int depth,int marker,unsigned flags) {
  unsigned char* tls=func_10373E6C();
  if(!*reinterpret_cast<int*>(tls+0x3ac) && ex[0]!=0xe06d7363u && ex[0]!=0x80000026u && (info[0]&0x1fffffff)>=0x19930522u && (info[8]&1))return 1;
  if(ex[1]&0x66) {
@@ -36,3 +36,19 @@ int func_10374D0D(unsigned* ex,int estab,int context,int dispatch,unsigned* info
  return 1;
 }
 #pragma optimize("",on)
+
+extern "C" __declspec(noreturn) void __cdecl func_1037347D(void);
+#pragma optimize("gs", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_10374BE6(unsigned int **pExcept) {
+    unsigned int code = **pExcept;
+    if (code == 0xE0434352 || code == 0xE0434F4D) {
+        if (*reinterpret_cast<int*>(func_10373E6C() + 0x90) > 0)
+            (*reinterpret_cast<int*>(func_10373E6C() + 0x90))--;
+    } else if (code == 0xE06D7363) {
+        *reinterpret_cast<int*>(func_10373E6C() + 0x90) = 0;
+        func_1037347D();
+    }
+    return 0;
+}
+#pragma optimize("", on)

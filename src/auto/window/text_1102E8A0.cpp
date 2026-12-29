@@ -1,8 +1,43 @@
-/* 1 function from 0x1102E8A0 to 0x1102E943, found by Ghidra. */
 #include "common.h"
 
-extern "C" void D_110025A9();
-extern "C" void D_11001AF0();
-extern "C" void D_1100168B();
-class FPreferencesInfo{public:__declspec(dllimport) FPreferencesInfo& operator=(const FPreferencesInfo&);};
-char* __fastcall func_1102E8A0(char* self,void*,const char* other){reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_11001AF0)(self+0,other+0);*(int*)(self+260)=*(const int*)(other+260);*(int*)(self+264)=*(const int*)(other+264);*(int*)(self+268)=*(const int*)(other+268);*(int*)(self+272)=*(const int*)(other+272);*(int*)(self+276)=*(const int*)(other+276);*(int*)(self+280)=*(const int*)(other+280);*(int*)(self+284)=*(const int*)(other+284);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_1100168B)(self+288,other+288);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_110025A9)(self+300,other+300);*( FPreferencesInfo*)(self+312)=*(const FPreferencesInfo*)(other+312);return self;}
+struct Base_1102E8A0 {
+    char pad[0x104];
+    Base_1102E8A0& D_11001AF0(const Base_1102E8A0&);
+};
+struct Sub1_1102E8A0 {
+    char pad[0xC];
+    Sub1_1102E8A0& D_1100168B(const Sub1_1102E8A0&);
+};
+struct Sub2_1102E8A0 {
+    char pad[0xC];
+    Sub2_1102E8A0& D_110025A9(const Sub2_1102E8A0&);
+};
+class FPreferencesInfo {
+public:
+    __declspec(dllimport) FPreferencesInfo& operator=(const FPreferencesInfo&);
+    char pad[0x10];
+};
+
+class Obj_1102E8A0 : public Base_1102E8A0 {
+public:
+    int f104, f108, f10C, f110, f114, f118, f11C;
+    Sub1_1102E8A0 f120;
+    Sub2_1102E8A0 f12C;
+    FPreferencesInfo f138;
+    Obj_1102E8A0& func_1102E8A0(const Obj_1102E8A0& other);
+};
+
+Obj_1102E8A0& Obj_1102E8A0::func_1102E8A0(const Obj_1102E8A0& other) {
+    Base_1102E8A0::D_11001AF0(other);
+    f104 = other.f104;
+    f108 = other.f108;
+    f10C = other.f10C;
+    f110 = other.f110;
+    f114 = other.f114;
+    f118 = other.f118;
+    f11C = other.f11C;
+    f120.D_1100168B(other.f120);
+    f12C.D_110025A9(other.f12C);
+    f138 = other.f138;
+    return *this;
+}

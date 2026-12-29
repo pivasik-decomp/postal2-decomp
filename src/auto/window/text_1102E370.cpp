@@ -1,7 +1,36 @@
-/* 1 function from 0x1102E370 to 0x1102E3DD, found by Ghidra. */
 #include "common.h"
 
-extern "C" void D_110025A9();
-extern "C" void D_1100168B();
-class FString{public:int x[3];__declspec(dllimport) FString(const FString&);__declspec(dllimport) FString& operator=(const FString&);__declspec(dllimport) int operator==(const FString&)const;__declspec(dllimport) int operator==(const wchar_t*)const;};
-char* __fastcall func_1102E370(char* self,void*,const char* other){*(int*)(self+8)=*(const int*)(other+8);*(int*)(self+12)=*(const int*)(other+12);*(int*)(self+16)=*(const int*)(other+16);*(int*)(self+20)=*(const int*)(other+20);*(int*)(self+24)=*(const int*)(other+24);*(int*)(self+28)=*(const int*)(other+28);*(int*)(self+32)=*(const int*)(other+32);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_1100168B)(self+36,other+36);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_110025A9)(self+48,other+48);*( FString*)(self+60)=*(const FString*)(other+60);*(int*)(self+72)=*(const int*)(other+72);*(int*)(self+76)=*(const int*)(other+76);return self;}
+struct Sub1 { char pad[0xC]; Sub1& D_1100168B(const Sub1&); };
+struct Sub2 { char pad[0xC]; Sub2& D_110025A9(const Sub2&); };
+class FString {
+public:
+    char pad[0xC];
+    __declspec(dllimport) FString& operator=(const FString&);
+};
+
+class Obj_1102E370 {
+public:
+    int f00, f04;
+    int f08, f0C, f10, f14, f18, f1C, f20;
+    Sub1 f24;
+    Sub2 f30;
+    FString f3C;
+    int f48, f4C;
+    Obj_1102E370& func_1102E370(const Obj_1102E370& other);
+};
+
+Obj_1102E370& Obj_1102E370::func_1102E370(const Obj_1102E370& other) {
+    f08 = other.f08;
+    f0C = other.f0C;
+    f10 = other.f10;
+    f14 = other.f14;
+    f18 = other.f18;
+    f1C = other.f1C;
+    f20 = other.f20;
+    f24.D_1100168B(other.f24);
+    f30.D_110025A9(other.f30);
+    f3C = other.f3C;
+    f48 = other.f48;
+    f4C = other.f4C;
+    return *this;
+}

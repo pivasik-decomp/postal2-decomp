@@ -12,8 +12,8 @@ public:
         UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, int);
 };
 __declspec(dllimport) extern FOutputDeviceError *GError;
-extern UClass D_10388260;
+extern "C" UClass D_10388260;
 
-UObject *func_10371630(u32 Size, UObject *InOuter, FName Name, unsigned long Flags) {
+extern "C" UObject *func_10371630(u32 Size, UObject *InOuter, FName Name, unsigned long Flags) {
     return UObject::StaticAllocateObject(&D_10388260, InOuter, Name, Flags, NULL, GError, NULL, 0);
 }

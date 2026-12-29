@@ -6,7 +6,7 @@ struct C_10027D91 {
 };
 
 
-int __stdcall func_10027460(int a0, int a1, int a2) {
+extern "C" int __stdcall func_10027460(int a0, int a1, int a2) {
     extern int D_100423B0;
     D_100423B0 = a0;
     return 1;
@@ -19,7 +19,7 @@ extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
 extern void *D_10044750, *D_1004474C;
 #pragma optimize("s",on)
 #pragma optimize("y",on)
-int func_100277F3() {
+extern "C" int func_100277F3() {
  int* t=func_100287F0(32,4);
  D_1004474C=D_10044750=_imp__EncodePointer(t);
  if(!t) return 24;

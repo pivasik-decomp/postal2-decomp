@@ -48,10 +48,13 @@ void func_10068234(int param_1, int param_2)
   return;
 }
 
+#pragma optimize("s", on)
+#pragma optimize("y", on)
 void func_10068286(int a0) {
     int func_100682A6(...);
     func_100682A6(a0, 1, 0);
 }
+#pragma optimize("", on)
 
 void func_10068297(void) {
     int func_100682A6(...);

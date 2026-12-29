@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-void func_10187F2F(void) {
+extern "C" void func_10187F2F(void) {
     int func_101821C7(...);
     func_101821C7(10);
 }
@@ -10,9 +10,11 @@ void func_10187F2F(void) {
 extern "C" int __cdecl func_10187FBE(int fh);
 extern "C" int* __cdecl func_10180086();
 extern "C" void __cdecl func_10180065(unsigned long err);
-extern "C" __declspec(dllimport) int __stdcall SetFilePointerEx(void* hFile, long long liDistanceToMove, long long* lpNewFilePointer, unsigned long dwMoveMethod);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
-extern "C" char* _D_10042C48[];
+extern "C" int (__stdcall* _imp__SetFilePointerEx)(void*, long long, long long*, unsigned long);
+extern "C" unsigned long (__stdcall* _imp__GetLastError)(void);
+extern unsigned char* D_1019F9D8[];
+#pragma optimize("s", on)
+#pragma optimize("y", off)
 long long func_1018804B(int fh, long long pos, unsigned long mthd) {
   int h = func_10187FBE(fh);
   if (h == -1) {
@@ -20,15 +22,16 @@ long long func_1018804B(int fh, long long pos, unsigned long mthd) {
     return -1;
   }
   long long newpos;
-  if (!SetFilePointerEx((void*)h, pos, &newpos, mthd)) {
-    func_10180065(GetLastError());
+  if (!_imp__SetFilePointerEx((void*)h, pos, &newpos, mthd)) {
+    func_10180065(_imp__GetLastError());
     return -1;
   }
-  _D_10042C48[fh >> 5][(fh & 0x1f) * 0x40 + 4] &= ~2;
+  D_1019F9D8[fh >> 5][(fh & 0x1f) * 0x40 + 4] &= ~2;
   return newpos;
 }
+#pragma optimize("", on)
 
-void func_101881B3(undefined4 param_1, undefined4 param_2, undefined4 param_3)
+extern "C" void func_101881B3(undefined4 param_1, undefined4 param_2, undefined4 param_3)
 {
   int func_101880BE(...);
   func_101880BE(param_1,param_2,param_3,0);
@@ -37,7 +40,7 @@ void func_101881B3(undefined4 param_1, undefined4 param_2, undefined4 param_3)
 
 extern unsigned char* D_1019F9D8[];
 extern "C" void (__stdcall* _imp__LeaveCriticalSection)(void*);
-void func_10188025(int fd) {
+extern "C" void func_10188025(int fd) {
     _imp__LeaveCriticalSection(D_1019F9D8[fd>>5]+(fd&31)*64+12);
 }
 
@@ -50,7 +53,7 @@ extern "C" int* func_10180086();
 extern "C" int* func_10180052();
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-int func_10187F38(int fd) {
+extern "C" int func_10187F38(int fd) {
  if(fd>=0 && static_cast<unsigned int>(fd)<D_101A14A4) {
   int block=fd>>5, offset=(fd&31)*64;
   DotIoInfo10* p=reinterpret_cast<DotIoInfo10*>(D_1019F9D8[block]);
@@ -71,7 +74,7 @@ int func_10187F38(int fd) {
 extern int D_1019B110;
 void func_10188400();
 extern "C" int (__stdcall* _imp__WriteConsoleW)(void*,const void*,unsigned int,unsigned int*,void*);
-unsigned short func_101881CB(unsigned short c) {
+extern "C" unsigned short func_101881CB(unsigned short c) {
     if(D_1019B110==-2) func_10188400();
     if(D_1019B110==-1) return 0xffff;
     unsigned int wrote;
@@ -90,7 +93,7 @@ extern "C" int func_10188244(int);
 extern "C" void func_10181686(void*);
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-int func_10187DC7(int* fp) {
+extern "C" int func_10187DC7(int* fp) {
  int ret=-1;
  if(!fp){*func_10180086()=22;func_10182022();return -1;}
  if(*(unsigned char*)(fp+3)&0x83) {
@@ -102,3 +105,30 @@ int func_10187DC7(int* fp) {
  fp[3]=0;return ret;
 }
 #pragma optimize("",on)
+
+struct IoInfo_10187FBE {
+    int osfhnd;
+    unsigned char osfile;
+    unsigned char pad[0x3b];
+};
+extern "C" int * __cdecl func_10180052(void);
+extern "C" void __cdecl func_10182022(void);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_10187FBE(int fh) {
+    if (fh == -2) {
+        *func_10180052() = 0;
+        *func_10180086() = 9;
+        return -1;
+    }
+    if (fh >= 0 && (unsigned int)fh < (unsigned int)D_101A14A4) {
+        if ((((IoInfo_10187FBE **)D_1019F9D8)[fh >> 5][fh & 0x1f].osfile & 1)) {
+            return ((IoInfo_10187FBE **)D_1019F9D8)[fh >> 5][fh & 0x1f].osfhnd;
+        }
+    }
+    *func_10180052() = 0;
+    *func_10180086() = 9;
+    func_10182022();
+    return -1;
+}
+#pragma optimize("", on)

@@ -1,11 +1,13 @@
-/* 1 function from 0x1070DE60 to 0x1070DE73, found by Ghidra. */
 #include "common.h"
 
-extern "C" __declspec(dllimport) void __fastcall __imp___0UCommandlet__QAE_XZ(void* self);
+class UCommandlet {
+public:
+    __declspec(dllimport) UCommandlet();
+};
 extern char D_10723568;
 
-void* __fastcall func_1070DE60(void* self) {
-    __imp___0UCommandlet__QAE_XZ(self);
+void* __fastcall func_1070DE60(UCommandlet* self) {
+    self->UCommandlet::UCommandlet();
     *(void**)self = &D_10723568;
     return self;
 }

@@ -2,4 +2,4 @@
 #include "common.h"
 
 extern "C" void func_100253D0(void*,void*,int);
-void __fastcall func_10023AC0(char* self,void*,void* ar){func_100253D0(ar,*(void**)(self+4),24**(int*)(self+8));}
+extern "C" void __fastcall func_10023AC0(char* self,void*,void* ar){func_100253D0(ar,*(void**)(self+4),24**(int*)(self+8));}

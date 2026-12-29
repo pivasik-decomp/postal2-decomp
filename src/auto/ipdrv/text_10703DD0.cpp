@@ -2,4 +2,4 @@
 #include "common.h"
 
 struct P{u32 a[6];};
-P* __fastcall func_10703DD0(P* self,void*,const P* other){*self=*other;return self;}
+extern "C" P* __fastcall func_10703DD0(P* self,void*,const P* other){*self=*other;return self;}

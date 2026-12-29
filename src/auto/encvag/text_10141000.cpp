@@ -68,12 +68,10 @@ void func_10141460(int a0, int a1, short* a2, short* a3) {
 }
 
 void __stdcall func_10141970(char* p) {
-  *(short*)p = 0x700;
-  p += 2;
-  *(int*)p = 0x77777777;
-  *(int*)(p + 4) = 0x77777777;
-  *(int*)(p + 8) = 0x77777777;
-  *(short*)(p + 12) = 0x77777777;
+  unsigned short* q = (unsigned short*)p;
+  *q++ = 0x700;
+  for (int i = 0; i < 7; i++)
+    q[i] = 0x7777;
 }
 
 void* __fastcall func_10141A5B(void* self) {

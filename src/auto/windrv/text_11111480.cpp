@@ -1,2 +1,25 @@
-/* 1 function from 0x11111480 to 0x111114E5, found by Ghidra. */
 #include "common.h"
+
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+};
+
+class __declspec(dllimport) UClient : public UObject {
+public:
+    virtual ~UClient();
+    unsigned char pad[0x84];
+};
+
+class FExec {
+public:
+    virtual void Exec();
+};
+
+class Sub : public UClient, public FExec {
+public:
+    virtual ~Sub() { ConditionalDestroy(); }
+};
+
+void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }

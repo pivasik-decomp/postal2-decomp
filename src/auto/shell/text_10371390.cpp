@@ -1,11 +1,14 @@
-/* 1 function from 0x10371390 to 0x103713A3, found by Ghidra. */
 #include "common.h"
+class UObject {
+public:
+    __declspec(dllimport) UObject();
+};
+extern "C" char D_1037F380;
+inline void* operator new(unsigned int, void* p) { return p; }
 
-extern "C" __declspec(dllimport) void __fastcall __imp___0UObject__QAE_XZ(void* self);
-extern char D_1037F380;
-
-void* __fastcall func_10371390(void* self) {
-    __imp___0UObject__QAE_XZ(self);
+extern "C" void* __fastcall func_10371390(void* self, void*) {
+    __assume(self != 0);
+    new (self) UObject();
     *(void**)self = &D_1037F380;
     return self;
 }

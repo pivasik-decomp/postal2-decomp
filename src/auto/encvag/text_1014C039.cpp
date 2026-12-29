@@ -767,3 +767,94 @@ extern L18TLS D_1015E060;
 extern "C" int (__stdcall *_imp__CallNextHookEx)(void*,int,unsigned int,int);
 int __stdcall func_1014C05E(int code,unsigned int w,int l){if(!func_101547A1()[0x14]&&(code>=0||code==0x8001)){V10_C05E* wnd=(V10_C05E*)func_1014BC00();if(wnd)return wnd->hook(code,l);}void** tls=D_1015E060.func_101541F1(func_10141B31);return _imp__CallNextHookEx(tls[12],code,w,l);}
 #pragma optimize("", on)
+
+
+
+extern "C" unsigned char* __cdecl func_101547C7();
+#pragma optimize("sy", on)
+extern "C" void* __stdcall func_1014C849(void* val) {
+    unsigned char* p = func_101547C7();
+    void* prev = *(void**)(p + 0x28);
+    *(void**)(p + 0x28) = val;
+    return prev;
+}
+#pragma optimize("", on)
+
+#pragma optimize("sy", on)
+struct C_1014CC24 {
+    char* m_pchData;
+    void func_1014CB83();
+    void func_1014CB49(int n);
+    void func_1014CC24(int n);
+};
+void C_1014CC24::func_1014CC24(int n) {
+    long* hdr = (long*)m_pchData;
+    if (hdr[-3] > 1 || n > hdr[-1]) {
+        func_1014CB83();
+        func_1014CB49(n);
+    }
+}
+#pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+struct B4_CWnd_V98 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37();
+    virtual void v98(int n);
+};
+struct B4_App_M { int pad; B4_CWnd_V98* m_pMainWnd; };
+extern "C" void __cdecl func_1014C57B() {
+    ((B4_App_M*)func_101547A1())->m_pMainWnd->v98(1);
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("sy", on)
+struct B4_CWnd_V98b {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37();
+    virtual void v98(int n);
+};
+struct B4_App_Mb { int pad; B4_CWnd_V98b* m_pMainWnd; };
+extern "C" void __cdecl func_1014C590() {
+    ((B4_App_Mb*)func_101547A1())->m_pMainWnd->v98(-1);
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("sy", on)
+struct B8_Menu { int pad; void* m_hMenu; };
+struct B8_Wnd { char pad[0x1c]; void* m_hWnd; };
+struct B8_CmdUI { int f0; int f4; unsigned int m_nID; B8_Menu* m_pMenu; int m_pSubMenu; B8_Wnd* m_pOther; };
+extern "C" unsigned long (__stdcall *_imp__CheckMenuItem)(void*, unsigned int, unsigned int);
+extern "C" long (__stdcall *_imp__SendMessageA)(void*, unsigned int, unsigned int, long);
+void __fastcall func_1014C6D0(B8_CmdUI* self, int, int nCheck) {
+    if (self->m_pMenu) {
+        if (!self->m_pSubMenu)
+            _imp__CheckMenuItem(self->m_pMenu->m_hMenu, self->m_nID, 0x400 | (nCheck ? 8 : 0));
+    } else {
+        long (__stdcall *pfn)(void*, unsigned int, unsigned int, long) = _imp__SendMessageA;
+        if (pfn(self->m_pOther->m_hWnd, 0x87, 0, 0) & 0x2000)
+            pfn(self->m_pOther->m_hWnd, 0xf1, nCheck, 0);
+    }
+}
+#pragma optimize("", on)

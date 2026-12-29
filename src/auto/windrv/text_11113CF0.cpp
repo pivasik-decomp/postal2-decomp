@@ -2,6 +2,6 @@
 #include "common.h"
 
 #pragma optimize("y", off)
-u32 func_11113CF0(int a, int b) {
+extern "C" u32 func_11113CF0(int a, int b) {
     return (a - 1 + b) & ~(b - 1);
 }

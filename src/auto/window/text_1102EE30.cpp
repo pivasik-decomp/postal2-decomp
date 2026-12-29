@@ -1,7 +1,34 @@
-/* 1 function from 0x1102EE30 to 0x1102EEAF, found by Ghidra. */
 #include "common.h"
 
-extern "C" void D_110014CE();
-class FString{public:int x[3];__declspec(dllimport) FString(const FString&);__declspec(dllimport) FString& operator=(const FString&);__declspec(dllimport) int operator==(const FString&)const;__declspec(dllimport) int operator==(const wchar_t*)const;};
-struct P48{int v[12];};
-char* __fastcall func_1102EE30(char* self,void*,const char* other){reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_110014CE)(self+0,other+0);*(int*)(self+60)=*(const int*)(other+60);*(int*)(self+64)=*(const int*)(other+64);*(P48*)(self+0x44)=*(const P48*)(other+0x44);*( FString*)(self+116)=*(const FString*)(other+116);*(int*)(self+128)=*(const int*)(other+128);*(int*)(self+132)=*(const int*)(other+132);*(int*)(self+136)=*(const int*)(other+136);*(int*)(self+140)=*(const int*)(other+140);return self;}
+struct Sub_14CE {
+    char pad[0x3C];
+    Sub_14CE& D_110014CE(const Sub_14CE&);
+};
+class FString {
+public:
+    char pad[0xC];
+    __declspec(dllimport) FString& operator=(const FString&);
+};
+struct blk48 { int a[12]; };
+
+class Obj_1102EE30 : public Sub_14CE {
+public:
+    int f3C, f40;
+    blk48 f44;
+    FString f74;
+    int f80, f84, f88, f8C;
+    Obj_1102EE30& func_1102EE30(const Obj_1102EE30& other);
+};
+
+Obj_1102EE30& Obj_1102EE30::func_1102EE30(const Obj_1102EE30& other) {
+    Sub_14CE::D_110014CE(other);
+    f3C = other.f3C;
+    f40 = other.f40;
+    f44 = other.f44;
+    f74 = other.f74;
+    f80 = other.f80;
+    f84 = other.f84;
+    f88 = other.f88;
+    f8C = other.f8C;
+    return *this;
+}

@@ -1,15 +1,9 @@
-/* 1 function from 0x10703500 to 0x1070350D, found by Ghidra. */
 #include "common.h"
-
-class FString {
-public:
-    __declspec(dllimport) FString(void);
-};
-
-class func_10703500 : public FString {
-public:
-    func_10703500(void);
-};
-
-func_10703500::func_10703500(void) {
+__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
+class FString { public: int d[3]; __declspec(dllimport) FString(); };
+struct Obj { FString s; };
+extern "C" Obj* __fastcall func_10703500(Obj* self) {
+    __assume(self != 0);
+    new (&self->s) FString();
+    return self;
 }

@@ -68,7 +68,7 @@ void func_1002C41C(int a0) {
     D_100435F0 = a0;
 }
 
-int func_1002C786(int);
+extern "C" int func_1002C786(int);
 int func_1002C429(void) {
     extern int D_10044754;
     if (D_10044754 == 0) {
@@ -114,7 +114,7 @@ void func_1002CCD8(int* p) {
 
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-void func_1002CD6D(int param_1)
+extern "C" void func_1002CD6D(int param_1)
 {
   extern undefined D_10040D88;
   int func_1002B416(...);
@@ -204,7 +204,7 @@ unsigned int func_1002C447(unsigned int codepage) {
 }
 
 void func_1002CCD8(unsigned int*);
-unsigned int* func_1002CEC7(unsigned int*);
+extern "C" unsigned int* func_1002CEC7(unsigned int*);
 extern unsigned int D_10040A20[];
 void func_1002CD6D(unsigned int*);
 unsigned int* func_1002CFE7(unsigned int** slot,unsigned int* value) {
@@ -270,7 +270,7 @@ extern "C" int func_1002F2C8(void*,int,unsigned int,const unsigned char*,int,uns
 struct DotCPInfo_func_1002C54E { unsigned int MaxCharSize; unsigned char DefaultChar[2],LeadByte[12]; };
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-void func_1002C54E(unsigned char* obj) {
+extern "C" void func_1002C54E(unsigned char* obj) {
  DotCPInfo_func_1002C54E cp;
  unsigned short types[256];
  unsigned char upper[256],lower[256],src[256];
@@ -296,3 +296,147 @@ void func_1002C54E(unsigned char* obj) {
  }
 }
 #pragma optimize("",on)
+
+struct MbcInfo_func_1002C4EF {
+    int refcount;
+    int mbcodepage;
+    int ismbcodepage;
+    unsigned short mbulinfo[6];
+    unsigned char mbctype[257];
+    unsigned char mbcasemap[256];
+    int mblcid;
+};
+extern "C" void * __cdecl func_1002DBF0(void *dst, int val, unsigned int sz);
+extern "C" unsigned char D_10040598[0x220];
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" void __cdecl func_1002C4EF(MbcInfo_func_1002C4EF *info) {
+    func_1002DBF0(info->mbctype, 0, sizeof(info->mbctype));
+    info->mbcodepage = 0;
+    info->ismbcodepage = 0;
+    info->mblcid = 0;
+    for (int i = 0; i < 6; i++)
+        info->mbulinfo[i] = 0;
+    for (int i = 0; i < 257; i++)
+        info->mbctype[i] = D_10040598[0x18 + i];
+    for (int i = 0; i < 256; i++)
+        info->mbcasemap[i] = D_10040598[0x119 + i];
+}
+#pragma optimize("", on)
+
+
+extern "C" void *D_10042C40;
+extern "C" int D_10043678;
+extern "C" void *(__stdcall* _imp__HeapAlloc)(void*, unsigned int, unsigned int);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" void *__cdecl func_1002CC56(unsigned int num, unsigned int size, int *errno_tmp) {
+    if (num > 0 && (0xffffffe0u / num) < size) {
+        *(int*)func_1002C177() = 12;
+        return 0;
+    }
+    unsigned int total = num * size;
+    if (total == 0)
+        total = 1;
+    void *pvReturn = 0;
+    for (;;) {
+        pvReturn = 0;
+        if (total <= 0xffffffe0u) {
+            pvReturn = _imp__HeapAlloc(D_10042C40, 8, total);
+            if (pvReturn != 0)
+                return pvReturn;
+        }
+        if (D_10043678 == 0) {
+            if (errno_tmp)
+                *errno_tmp = 12;
+            return pvReturn;
+        }
+        if (func_1002C1CB(total) == 0) {
+            if (errno_tmp)
+                *errno_tmp = 12;
+            return 0;
+        }
+    }
+}
+#pragma optimize("", on)
+
+
+
+extern "C" void __cdecl func_1002BF29(void);
+extern "C" void __cdecl func_1002BF86(int rterrnum);
+extern "C" __declspec(noreturn) void __cdecl func_10028408(int status);
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" void *__cdecl func_1002CB19(unsigned int size) {
+    void *res;
+    if (size > 0xffffffe0u) {
+        func_1002C1CB(size);
+        *(int*)func_1002C177() = 12;
+        return 0;
+    }
+    for (;;) {
+        if (D_10042C40 == 0) {
+            func_1002BF29();
+            func_1002BF86(0x1e);
+            func_10028408(0xff);
+        }
+        res = _imp__HeapAlloc(D_10042C40, 0, size ? size : 1);
+        if (res != 0)
+            return res;
+        if (D_10043678 == 0) {
+            *(int*)func_1002C177() = 12;
+            break;
+        }
+        if (func_1002C1CB(size) == 0) {
+            *(int*)func_1002C177() = 12;
+            break;
+        }
+    }
+    return 0;
+}
+#pragma optimize("", on)
+
+
+/* _func_1002C481 */
+extern "C" int D_1004360C;
+extern "C" __declspec(dllimport) unsigned int __cdecl GetOEMCP(void);
+extern "C" __declspec(dllimport) unsigned int __cdecl GetACP(void);
+struct LocInfo_func_1002C481 {
+    int refcount;
+    unsigned int lc_codepage;
+};
+struct Ptd_func_1002C481 {
+    unsigned char pad[0x70];
+    unsigned int ownlocale;
+};
+struct LocaleUpdate_func_1002C481 {
+    LocInfo_func_1002C481 *locinfo;
+    void *mbcinfo;
+    Ptd_func_1002C481 *ptd;
+    bool updated;
+    LocaleUpdate_func_1002C481* func_10029C5D(void *plocinfo);
+    LocaleUpdate_func_1002C481(void *plocinfo) {
+        func_10029C5D(plocinfo);
+    }
+    ~LocaleUpdate_func_1002C481() {
+        if (updated)
+            ptd->ownlocale &= ~2u;
+    }
+};
+
+extern "C" int __cdecl func_1002C481(int codepage) {
+    LocaleUpdate_func_1002C481 _loc_update(0);
+    D_1004360C = 0;
+    if (codepage == -2) {
+        D_1004360C = 1;
+        return (int)GetOEMCP();
+    } else if (codepage == -3) {
+        D_1004360C = 1;
+        return (int)GetACP();
+    } else if (codepage == -4) {
+        D_1004360C = 1;
+        return (int)_loc_update.locinfo->lc_codepage;
+    } else {
+        return codepage;
+    }
+}

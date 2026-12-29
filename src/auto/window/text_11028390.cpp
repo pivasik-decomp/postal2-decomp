@@ -1,8 +1,22 @@
-/* 1 function from 0x11028390 to 0x110283ED, found by Ghidra. */
 #include "common.h"
-
-class FArray {public:void* Data;int ArrayNum,ArrayMax;__declspec(dllimport) FArray();__declspec(dllimport) void Empty(int,int);__declspec(dllimport) int Add(int,int);};
-inline void* operator new(unsigned int,void* p){return p;}
-extern int D_1104B7E4,D_11053610;
-struct Window{volatile int vt;int hwnd,name,flags2,flags,owner,a,b;char array[12];char pad[12];int state38;};
-Window* __fastcall func_11028390(Window* self,void*,int name,u16 id,int owner){self->flags&=~3u;self->name=name;self->vt=(int)&D_1104B7E4;self->hwnd=0;self->flags2=0x20000000;self->owner=owner;self->a=0;self->b=0;FArray* storage=(FArray*)self->array;__assume(storage!=0);new(storage) FArray;*(u16*)((char*)self+0xc)=id;self->state38=0;self->vt=(int)&D_11053610;return self;}
+extern "C" int D_1104B7E4;
+extern "C" int D_11053610;
+class FArray { public: int d[3]; __declspec(dllimport) FArray(); };
+struct WWin {
+    void* vptr; void* hWnd; int Name;
+    unsigned short ControlId; unsigned short Pad0e;
+    unsigned int b0:1, b1:1; void* OwnerWindow; int f18; int f1c;
+    FArray f20; int f2c, f30, f34; int f38;
+    __forceinline WWin(int InName, unsigned short InControlId, void* InOwner)
+        : vptr(&D_1104B7E4), hWnd(0), Name(InName), ControlId(0), Pad0e(0x2000),
+          b0(0), b1(0), OwnerWindow(InOwner), f18(0), f1c(0) {
+        ControlId = InControlId;
+        f38 = 0;
+        vptr = &D_11053610;
+    }
+};
+__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
+extern "C" WWin* __fastcall func_11028390(WWin* self, int, int InName, unsigned short InControlId, void* InOwner) {
+    __assume(self != 0);
+    return new (self) WWin(InName, InControlId, InOwner);
+}

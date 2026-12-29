@@ -2,6 +2,6 @@
 #include "common.h"
 
 #pragma optimize("y", off)
-int func_11113CE0(int x) {
+extern "C" int func_11113CE0(int x) {
   return x < 0 ? -x : x;
 }

@@ -1,28 +1,70 @@
-/* 2 functions from 0x10174420 to 0x1017456C, found by Ghidra. */
 #include "common.h"
 
-class AInfo {public: __declspec(dllimport) AInfo& operator=(const AInfo&);};
-extern void* __fastcall func_10173A50(void*,void*,const void*);
-void* __fastcall func_10174520(unsigned char* self,void*,const unsigned char* src) {
- *reinterpret_cast<AInfo*>(self)=*reinterpret_cast<const AInfo*>(src);
- reinterpret_cast<void* (__thiscall*)(void*,const void*)>(&func_10173A50)(self+0x268,src+0x268);
- *reinterpret_cast<unsigned*>(self+0x274)=*reinterpret_cast<const unsigned*>(src+0x274);
- struct Flag{unsigned bit:1;};reinterpret_cast<Flag*>(self+0x278)->bit=reinterpret_cast<const Flag*>(src+0x278)->bit;
- return self;
+class AActor {
+public:
+    __declspec(dllimport) AActor& operator=(const AActor&);
+};
+class AInfo {
+public:
+    __declspec(dllimport) AInfo& operator=(const AInfo&);
+};
+struct FStringNoInit {
+    int d[3];
+    __declspec(dllimport) FStringNoInit& operator=(const FStringNoInit&);
+};
+struct Sub_10173A50 {
+    int d[3];
+    Sub_10173A50& Assign(const Sub_10173A50&);
+};
+
+struct Obj_10174420 : public AActor {
+    char pad[0x268];
+    unsigned int b268 : 1;
+    FStringNoInit f26c;
+    int f278;
+    int f27c;
+    unsigned int b280 : 1;
+    int f284;
+    int f288;
+    int f28c;
+    unsigned int b290 : 1;
+    int f294;
+    unsigned int b298_0 : 1;
+    unsigned int b298_1 : 1;
+    unsigned int b298_2 : 1;
+    int f29c;
+};
+
+struct Obj_10174520 : public AInfo {
+    char pad[0x268];
+    Sub_10173A50 f268;
+    int f274;
+    unsigned int b278 : 1;
+};
+
+extern "C" Obj_10174420* __fastcall func_10174420(Obj_10174420* self, void*, const Obj_10174420* other) {
+    self->AActor::operator=(*other);
+    self->b268 = other->b268;
+    self->f26c = other->f26c;
+    self->f278 = other->f278;
+    self->f27c = other->f27c;
+    self->b280 = other->b280;
+    self->f284 = other->f284;
+    self->f288 = other->f288;
+    self->f28c = other->f28c;
+    self->b290 = other->b290;
+    self->f294 = other->f294;
+    self->b298_0 = other->b298_0;
+    self->b298_1 = other->b298_1;
+    self->b298_2 = other->b298_2;
+    self->f29c = other->f29c;
+    return self;
 }
 
-
-class AActor {public:unsigned char base[0x268];__declspec(dllimport) AActor& operator=(const AActor&);};
-struct FStringNoInit {unsigned int data[3];__declspec(dllimport) FStringNoInit& operator=(const FStringNoInit&);};
-struct DerivedActor:AActor {
- unsigned flag268:1; unsigned:31;
- FStringNoInit string26c;unsigned a278,a27c;
- unsigned flag280:1;unsigned:31;
- unsigned a284,a288,a28c;
- unsigned flag290:1;unsigned:31;
- unsigned a294;
- unsigned b0:1,b1:1,b2:1;unsigned:29;
- unsigned a29c;
- DerivedActor& func_10174420(const DerivedActor&);
-};
-DerivedActor& DerivedActor::func_10174420(const DerivedActor& o){AActor::operator=(o);flag268=o.flag268;string26c=o.string26c;a278=o.a278;a27c=o.a27c;flag280=o.flag280;a284=o.a284;a288=o.a288;a28c=o.a28c;flag290=o.flag290;a294=o.a294;b0=o.b0;b1=o.b1;b2=o.b2;a29c=o.a29c;return *this;}
+extern "C" Obj_10174520* __fastcall func_10174520(Obj_10174520* self, void*, const Obj_10174520* other) {
+    self->AInfo::operator=(*other);
+    self->f268.Assign(other->f268);
+    self->f274 = other->f274;
+    self->b278 = other->b278;
+    return self;
+}

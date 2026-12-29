@@ -1,7 +1,14 @@
-/* 1 function from 0x1102DFF0 to 0x1102E051, found by Ghidra. */
 #include "common.h"
-
-extern "C" void D_110025A9();
-extern "C" void D_1100168B();
-class FPreferencesInfo{public:__declspec(dllimport) FPreferencesInfo& operator=(const FPreferencesInfo&);};
-char* __fastcall func_1102DFF0(char* self,void*,const char* other){*(int*)(self+8)=*(const int*)(other+8);*(int*)(self+12)=*(const int*)(other+12);*(int*)(self+16)=*(const int*)(other+16);*(int*)(self+20)=*(const int*)(other+20);*(int*)(self+24)=*(const int*)(other+24);*(int*)(self+28)=*(const int*)(other+28);*(int*)(self+32)=*(const int*)(other+32);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_1100168B)(self+36,other+36);reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_110025A9)(self+48,other+48);*( FPreferencesInfo*)(self+60)=*(const FPreferencesInfo*)(other+60);return self;}
+struct Sub1 { char pad[0xC]; Sub1& D_1100168B(const Sub1&); };
+struct Sub2 { char pad[0xC]; Sub2& D_110025A9(const Sub2&); };
+class FPreferencesInfo { public: __declspec(dllimport) FPreferencesInfo& operator=(const FPreferencesInfo&); char pad[0x10]; };
+class Obj_1102DFF0 {
+public:
+    int f00, f04, f08, f0C, f10, f14, f18, f1C, f20;
+    Sub1 f24; Sub2 f30; FPreferencesInfo f3C;
+    Obj_1102DFF0& func_1102DFF0(const Obj_1102DFF0& o);
+};
+Obj_1102DFF0& Obj_1102DFF0::func_1102DFF0(const Obj_1102DFF0& o) {
+    f08 = o.f08; f0C = o.f0C; f10 = o.f10; f14 = o.f14; f18 = o.f18; f1C = o.f1C; f20 = o.f20;
+    f24.D_1100168B(o.f24); f30.D_110025A9(o.f30); f3C = o.f3C; return *this;
+}

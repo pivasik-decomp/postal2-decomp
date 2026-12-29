@@ -4,14 +4,14 @@
 
 #pragma optimize("s", on)
 extern "C" void func_10376C4A(int);
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
+extern "C" void (__stdcall * _imp__EnterCriticalSection)(void *);
 void func_103791EE(int a0, u8 *a1) {
     if (a0 < 0x14) {
         func_10376C4A(a0 + 0x10);
         *(u32 *)(a1 + 0xc) |= 0x8000;
         return;
     }
-    EnterCriticalSection(a1 + 0x20);
+    _imp__EnterCriticalSection(a1 + 0x20);
 }
 
 void func_103792DF(int param_1) {
@@ -69,7 +69,7 @@ extern int func_103796D8(const void*); extern unsigned D_103812A8[]; unsigned fu
 
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-void func_10376DB4(int);
+extern "C" void func_10376DB4(int);
 extern "C" void (__stdcall* _imp__LeaveCriticalSection)(void*);
 void func_10379258(int idx,unsigned char* stream) {
     if(idx<20) {
@@ -110,3 +110,208 @@ int func_10379750(int loc,int flags,int src,int len,int dst,int count) {
  return _imp__LCMapStringW(func_10379726(loc),flags,src,len,dst,count);
 }
 #pragma optimize("",on)
+
+
+/* batch2_stream1: 100.0% ordinary match (wcscpy_s) */
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" void __cdecl func_10376C0F(void);
+extern "C" int * __cdecl func_10377017(void);
+extern "C" int __cdecl func_10379361(wchar_t *dst, unsigned int sizeInWords, const wchar_t *src) {
+    wchar_t *p;
+    unsigned int available;
+    if (!dst || sizeInWords == 0) {
+        *func_10377017() = 22;
+        func_10376C0F();
+        return 22;
+    }
+    if (!src) {
+        *dst = 0;
+        *func_10377017() = 22;
+        func_10376C0F();
+        return 22;
+    }
+    p = dst;
+    available = sizeInWords;
+    while ((*p++ = *src++) != 0 && --available > 0) {
+    }
+    if (available == 0) {
+        *dst = 0;
+        *func_10377017() = 34;
+        func_10376C0F();
+        return 34;
+    }
+    return 0;
+}
+#pragma optimize("", on)
+
+
+/* batch2_stream1: 100.0% ordinary match (wcscat_s) */
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_103792F5(wchar_t *dst, unsigned int sizeInWords, const wchar_t *src) {
+    wchar_t *p;
+    unsigned int available;
+    if (!dst || sizeInWords == 0) {
+        *func_10377017() = 22;
+        func_10376C0F();
+        return 22;
+    }
+    if (!src) {
+        *dst = 0;
+        *func_10377017() = 22;
+        func_10376C0F();
+        return 22;
+    }
+    p = dst;
+    available = sizeInWords;
+    do {
+        if (*p == 0) break;
+        p++;
+    } while (--available > 0);
+    if (available == 0) {
+        *dst = 0;
+        *func_10377017() = 22;
+        func_10376C0F();
+        return 22;
+    }
+    while ((*p++ = *src++) != 0 && --available > 0) {
+    }
+    if (available == 0) {
+        *dst = 0;
+        *func_10377017() = 34;
+        func_10376C0F();
+        return 34;
+    }
+    return 0;
+}
+#pragma optimize("", on)
+
+
+/* batch2_stream1: 100.0% ordinary match (_set_error_mode) */
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int D_1038A418;
+extern "C" int __cdecl func_10379494(int em) {
+    int retval = 0;
+    switch (em) {
+    case 0:
+    case 1:
+    case 2:
+        retval = D_1038A418;
+        D_1038A418 = em;
+        break;
+    case 3:
+        retval = D_1038A418;
+        break;
+    default:
+        *func_10377017() = 22;
+        func_10376C0F();
+        return -1;
+    }
+    return retval;
+}
+#pragma optimize("", on)
+
+/* batch3_stream1: 100.0% ordinary match (wcsncpy_s) */
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_103793D6(wchar_t *dst, unsigned int sizeInWords, const wchar_t *src, unsigned int count) {
+    wchar_t *p;
+    unsigned int available;
+    if (count == 0 && dst == 0 && sizeInWords == 0) {
+        return 0;
+    }
+    if (dst == 0 || sizeInWords == 0) {
+        *func_10377017() = 22;
+        func_10376C0F();
+        return 22;
+    }
+    if (count == 0) {
+        *dst = 0;
+        return 0;
+    }
+    if (src == 0) {
+        *dst = 0;
+        *func_10377017() = 22;
+        func_10376C0F();
+        return 22;
+    }
+    p = dst;
+    available = sizeInWords;
+    if (count == (unsigned int)-1) {
+        while ((*p++ = *src++) != 0 && --available > 0) {
+        }
+    } else {
+        while ((*p++ = *src++) != 0 && --available > 0 && --count > 0) {
+        }
+        if (count == 0) {
+            *p = 0;
+        }
+    }
+    if (available == 0) {
+        if (count == (unsigned int)-1) {
+            dst[sizeInWords - 1] = 0;
+            return 80;
+        }
+        *dst = 0;
+        *func_10377017() = 34;
+        func_10376C0F();
+        return 34;
+    }
+    return 0;
+}
+
+/* batch3_stream1: 100.0% ordinary match (_unlock_file / _lock_file) */
+struct b3s1_iobuf {
+    char *_ptr;
+    int _cnt;
+    char *_base;
+    int _flag;
+    int _file;
+    int _charbuf;
+    int _bufsiz;
+    char *_tmpfname;
+};
+extern "C" b3s1_iobuf D_10387AA8[];
+extern "C" b3s1_iobuf D_10387D08[];
+extern "C" void __cdecl func_10376DB4(int locknum);
+extern "C" void __cdecl func_10376C4A(int locknum);
+extern "C" void (__stdcall *_imp__LeaveCriticalSection)(void *lpCS);
+extern "C" void (__stdcall *_imp__EnterCriticalSection)(void *lpCS);
+extern "C" void __cdecl func_1037921E(b3s1_iobuf *pf) {
+    if (pf >= D_10387AA8 && pf <= D_10387D08) {
+        pf->_flag &= ~0x8000;
+        func_10376DB4((int)(pf - D_10387AA8) + 16);
+    } else {
+        _imp__LeaveCriticalSection((char *)pf + 0x20);
+    }
+}
+extern "C" void __cdecl func_103791AF(b3s1_iobuf *pf) {
+    if (pf >= D_10387AA8 && pf <= D_10387D08) {
+        func_10376C4A((int)(pf - D_10387AA8) + 16);
+        pf->_flag |= 0x8000;
+    } else {
+        _imp__EnterCriticalSection((char *)pf + 0x20);
+    }
+}
+#pragma optimize("", on)
+
+/* batch10_stream1: _func_1037979C (clone of _func_1002E357 / _func_101840B4, _wcsnicmp) */
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+extern "C" int __cdecl func_1037979C(const unsigned short *first, const unsigned short *last, unsigned int count) {
+    unsigned short f, l;
+    int result = 0;
+    if (count) {
+        do {
+            f = ((*first >= L'A') && (*first <= L'Z')) ? (*first - L'A' + L'a') : *first;
+            l = ((*last >= L'A') && (*last <= L'Z')) ? (*last - L'A' + L'a') : *last;
+            first++;
+            last++;
+        } while (--count && f && (f == l));
+        result = (int)(f - l);
+    }
+    return result;
+}
+#pragma optimize("", on)

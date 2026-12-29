@@ -16,7 +16,7 @@ undefined4 func_101CA370(int param_1)
 }
 
 #include "common.h"
-int func_101CA2D0(unsigned kind,int n){switch(kind){case 3:return n/2;case 1:case 5:return n*4;case 0:case 7:case 8:case 9:return n;case 2:case 10:return n*2;case 4:return n*3;default:return 0;}}
+extern "C" int func_101CA2D0(unsigned kind,int n){switch(kind){case 3:return n/2;case 1:case 5:return n*4;case 0:case 7:case 8:case 9:return n;case 2:case 10:return n*2;case 4:return n*3;default:return 0;}}
 
 #include "common.h"
-char* func_101CA200(char* data,unsigned format,int pitch,int x,int y){switch(format){case 3:return data+(y/4)*pitch+x*2;case 7:case 8:return data+(y/4)*pitch+x*4;case 1:case 5:return data+y*pitch+x*4;case 4:case 11:return data+y*pitch+x*3;case 2:case 10:return data+y*pitch+x*2;case 0:case 9:return data+y*pitch+x;default:return data;}}
+extern "C" char* func_101CA200(char* data,unsigned format,int pitch,int x,int y){switch(format){case 3:return data+(y/4)*pitch+x*2;case 7:case 8:return data+(y/4)*pitch+x*4;case 1:case 5:return data+y*pitch+x*4;case 4:case 11:return data+y*pitch+x*3;case 2:case 10:return data+y*pitch+x*2;case 0:case 9:return data+y*pitch+x;default:return data;}}

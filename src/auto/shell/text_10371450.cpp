@@ -1,11 +1,14 @@
-/* 1 function from 0x10371450 to 0x10371463, found by Ghidra. */
 #include "common.h"
+class UMatSubAction {
+public:
+    __declspec(dllimport) UMatSubAction();
+};
+extern "C" char D_1037F290;
+inline void* operator new(unsigned int, void* p) { return p; }
 
-extern "C" __declspec(dllimport) void __fastcall __imp___0UMatSubAction__QAE_XZ(void* self);
-extern char D_1037F290;
-
-void* __fastcall func_10371450(void* self) {
-    __imp___0UMatSubAction__QAE_XZ(self);
+extern "C" void* __fastcall func_10371450(void* self, void*) {
+    __assume(self != 0);
+    new (self) UMatSubAction();
     *(void**)self = &D_1037F290;
     return self;
 }

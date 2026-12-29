@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-int func_10178430(int param_1)
+extern "C" int func_10178430(int param_1)
 {
   extern undefined D_1019E720;
   undefined *puVar1;

@@ -1,2 +1,25 @@
 /* 2 functions from 0x102B03F0 to 0x102B0414, found by Ghidra. */
 #include "common.h"
+
+class FArchive { public: __declspec(dllimport) virtual ~FArchive(); };
+extern "C" __declspec(naked) void func_102B03F0(void) {
+    __asm {
+        mov ecx, dword ptr [ebp-0x10]
+        jmp dword ptr [FArchive::~FArchive]
+    }
+}
+
+extern "C" void __fastcall func_102A1B3E(int);
+extern "C" char D_102F13E4[];
+extern "C" void func_102A1B4E(void);
+extern "C" __declspec(naked) void func_102B03F9(void) {
+    __asm {
+        mov edx, dword ptr [esp+0x8]
+        lea eax, [edx+0xc]
+        mov ecx, dword ptr [edx-0xc]
+        xor ecx, eax
+        call func_102A1B3E
+        mov eax, offset D_102F13E4
+        jmp func_102A1B4E
+    }
+}

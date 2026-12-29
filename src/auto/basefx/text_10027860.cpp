@@ -12,8 +12,9 @@ void func_10027860(void) {
     func_10028687();
 }
 
-int func_1002791E(int x) {
-    int func_10027822(int);
+extern "C" int func_10027822(int);
+extern "C" int func_1002791E(int x) {
+
     return (func_10027822(x) != 0) - 1;
 }
 
@@ -25,7 +26,7 @@ u32 *func_10027CB8(u32 *param_1, u32 param_2) {
     return param_1;
 }
 
-int func_10027D32(int param_1) {
+extern "C" int func_10027D32(int param_1) {
     int *p = *(int **)(func_10028B6C() + 0x98);
     if (p != 0) {
         do {
@@ -84,18 +85,18 @@ extern "C" void func_10029D06();
 extern "C" void func_1002A67A();
 extern "C" void func_1002A5E2();
 extern "C" void func_1002A6CD();
-extern void* D_10040084;
-extern void* D_10040080;
-extern void* D_10040088;
-extern void* D_1004008C;
-extern void* D_10040090;
-extern void* D_10040094;
-extern void* D_10040098;
-extern void* D_1004009C;
-extern void* D_100400A0;
-extern void* D_100400A4;
+extern "C" void* D_10040084;
+extern "C" void* D_10040080;
+extern "C" void* D_10040088;
+extern "C" void* D_1004008C;
+extern "C" void* D_10040090;
+extern "C" void* D_10040094;
+extern "C" void* D_10040098;
+extern "C" void* D_1004009C;
+extern "C" void* D_100400A0;
+extern "C" void* D_100400A4;
 #pragma optimize("y",on)
-void func_10027DF3() {
+extern "C" void func_10027DF3() {
  D_10040084=reinterpret_cast<void*>(func_1002A5D1);
  D_10040080=reinterpret_cast<void*>(func_10029CE5);
  D_10040088=reinterpret_cast<void*>(func_1002A662);
@@ -111,7 +112,7 @@ void func_10027DF3() {
 
 extern "C" void func_1002A783();
 #pragma optimize("y",off)
-void func_10027DDC(int mode) {
+extern "C" void func_10027DDC(int mode) {
  func_10027DF3();
  if(mode) func_1002A783();
  __asm fnclex
@@ -167,7 +168,7 @@ extern "C" void __fastcall func_10027933(unsigned int);
 extern "C" int func_10029A0D(int,int,int,int,int,int,int*,int);
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-int func_100279A5(int exception,int* frame,int context) {
+extern "C" int func_100279A5(int exception,int* frame,int context) {
  __asm cld
  func_10027933(frame[2]^(unsigned int)frame);
  return func_10029A0D(exception,frame[4],context,0,frame[3],frame[5],frame,0);

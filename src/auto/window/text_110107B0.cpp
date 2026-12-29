@@ -1,8 +1,11 @@
-/* 1 function from 0x110107B0 to 0x110107BD, found by Ghidra. */
 #include "common.h"
-
-extern "C" __declspec(dllimport) void* __fastcall __imp___0FArray__QAE_XZ(void* self);
-void* __fastcall func_110107B0(void* self) {
-  __imp___0FArray__QAE_XZ(self);
-  return self;
+struct __declspec(dllimport) FArray { FArray(); };
+struct Sub {
+    FArray a;
+    Sub() {}
+};
+__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
+extern "C" void* __fastcall func_110107B0(void* self) {
+    __assume(self != 0);
+    return new (self) Sub();
 }

@@ -2,4 +2,4 @@
 #include "common.h"
 
 struct Archive {virtual void slot0();virtual void Serialize(void*,int);};
-unsigned char func_1070DC00(Archive* a){unsigned char v;a->Serialize(&v,1);return v;}
+extern "C" unsigned char func_1070DC00(Archive* a){unsigned char v;a->Serialize(&v,1);return v;}

@@ -3,7 +3,7 @@
 
 extern __declspec(dllimport) unsigned long GCRCTable[];
 
-unsigned long func_10917FE0(const unsigned short* data)
+extern "C" unsigned long func_10917FE0(const unsigned short* data)
 {
     struct Character {
         static __forceinline unsigned short Upper(unsigned short ch)

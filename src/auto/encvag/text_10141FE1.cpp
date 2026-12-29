@@ -59,3 +59,28 @@ extern "C" int __stdcall func_101420D8(int h) {
     return result;
 }
 #pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+
+struct B9_PT { long x, y; };
+extern "C" void* (__stdcall *_imp__WindowFromPoint)(B9_PT);
+extern "C" void* (__stdcall *_imp__GetParent)(void*);
+extern "C" int (__stdcall *_imp__ScreenToClient)(void*, B9_PT*);
+extern "C" int (__stdcall *_imp__IsWindowEnabled)(void*);
+extern "C" int __stdcall func_10150031(void*, int);
+extern "C" void* __stdcall func_1015007B(void*, long, long);
+extern "C" void* __stdcall func_101421E8(void*, B9_PT* pPt) {
+    B9_PT pt = *pPt;
+    void* hWnd = _imp__WindowFromPoint(pt);
+    if (!hWnd) return hWnd;
+    void* hParent = _imp__GetParent(hWnd);
+    if (hParent && func_10150031(hParent, 2))
+        return hParent;
+    _imp__ScreenToClient(hWnd, &pt);
+    void* hChild = func_1015007B(hWnd, pt.x, pt.y);
+    if (hChild && !_imp__IsWindowEnabled(hChild))
+        return hChild;
+    return hWnd;
+}
+#pragma optimize("", on)

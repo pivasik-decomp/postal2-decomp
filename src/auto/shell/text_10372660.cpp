@@ -8,7 +8,7 @@ public:
     static UClass* StaticClass() { return &PrivateStaticClass; }
 };
 
-void* func_10372660(void* object)
+extern "C" void* func_10372660(void* object)
 {
     struct ClassTest
     {

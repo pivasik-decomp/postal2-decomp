@@ -4,7 +4,7 @@
 
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-undefined4 func_1017E7B3(int *param_1)
+extern "C" undefined4 func_1017E7B3(int *param_1)
 {
   int func_1017E23C(...);
   int iVar1;
@@ -28,7 +28,7 @@ extern "C" int func_1017E532(int,int*,int,int,int,int,int);
 extern "C" void __stdcall func_1017D079(int,int*);
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-void func_1017E738(int a,int* frame,int c,int d,int e0,int* data,int match,int* record,int mode,int* outer) {
+extern "C" void func_1017E738(int a,int* frame,int c,int d,int e0,int* data,int match,int* record,int mode,int* outer) {
  if(match)func_1017ED66(a,frame,data,match);
  if(!outer)func_1017D0AB(frame,a);
  else func_1017D0AB(outer,a);

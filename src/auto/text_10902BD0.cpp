@@ -2,7 +2,7 @@
 #include "common.h"
 #include "ghidra.h"
 
-longdouble func_10902BD0(float param_1)
+extern "C" longdouble func_10902BD0(float param_1)
 {
   return (longdouble)param_1 * (longdouble)param_1;
 }

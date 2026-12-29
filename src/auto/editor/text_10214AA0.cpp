@@ -1,11 +1,14 @@
 #include "common.h"
+#include "transfer_property.h"
 
-extern "C" __declspec(dllimport) void __fastcall __imp___1UTexture__UAE_XZ(void* self);
-extern "C" __declspec(dllimport) void __cdecl __imp___3UObject__SAXPAXI_Z(void* p, unsigned int size);
-void* __fastcall func_10214AA0(void* self, void* edx, unsigned int flags) {
-    __imp___1UTexture__UAE_XZ(self);
+class UTexture : public UObject {
+public:
+    __declspec(dllimport) virtual ~UTexture();
+};
+void* __fastcall func_10214AA0(UTexture* self, void* edx, unsigned int flags) {
+    self->UTexture::~UTexture();
     if (flags & 1) {
-        __imp___3UObject__SAXPAXI_Z(self, 0xc4);
+        UObject::operator delete(self, 0xc4);
     }
     return self;
 }

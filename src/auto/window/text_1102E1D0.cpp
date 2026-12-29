@@ -1,6 +1,11 @@
-/* 1 function from 0x1102E1D0 to 0x1102E20D, found by Ghidra. */
 #include "common.h"
-
-class FString{public:__declspec(dllimport) FString& operator=(const FString&);};
-extern "C" void D_11001EA1();
-char* __fastcall func_1102E1D0(char* dst,void*,const char* src){reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_11001EA1)(dst,src);*(FString*)(dst+80)=*(const FString*)(src+80);*(u32*)(dst+92)=*(const u32*)(src+92);*(u32*)(dst+96)=*(const u32*)(src+96);*(u32*)(dst+100)=*(const u32*)(src+100);*(u32*)(dst+104)=*(const u32*)(src+104);return dst;}
+struct Base { char pad[0x50]; Base& D_11001EA1(const Base&); };
+class FString { public: char pad[0xC]; __declspec(dllimport) FString& operator=(const FString&); };
+class Obj_1102E1D0 : public Base {
+public:
+    FString f50; int f5C, f60, f64, f68;
+    Obj_1102E1D0& func_1102E1D0(const Obj_1102E1D0& o);
+};
+Obj_1102E1D0& Obj_1102E1D0::func_1102E1D0(const Obj_1102E1D0& o) {
+    Base::D_11001EA1(o); f50 = o.f50; f5C = o.f5C; f60 = o.f60; f64 = o.f64; f68 = o.f68; return *this;
+}

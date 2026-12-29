@@ -1,4 +1,3 @@
-/* 1 function from 0x10906520 to 0x10906546, found by Ghidra. */
 #include "common.h"
 
 class FMalloc {
@@ -8,11 +7,14 @@ public:
     virtual void Free(void *Original) = 0;
 };
 __declspec(dllimport) extern FMalloc *GMalloc;
-extern "C" __declspec(dllimport) void __fastcall __imp___1WConfigProperties__UAE_XZ(void* self);
+class WConfigProperties {
+public:
+    __declspec(dllimport) virtual ~WConfigProperties();
+};
 
 #pragma optimize("s", on)
-void* __fastcall func_10906520(void* self, void* edx, unsigned int flags) {
-    __imp___1WConfigProperties__UAE_XZ(self);
+extern "C" void* __fastcall func_10906520(WConfigProperties* self, void*, unsigned int flags) {
+    self->WConfigProperties::~WConfigProperties();
     if (flags & 1) {
         GMalloc->Free(self);
     }

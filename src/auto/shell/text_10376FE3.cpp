@@ -3,7 +3,7 @@
 #include "ghidra.h"
 
 u32 *func_10376FE3(void);
-u32 func_1037702A(u32);
+extern "C" u32 func_1037702A(u32);
 u32 *func_10377017(void);
 #pragma optimize("y", on)
 u32 *func_10376FE3(void) {
@@ -15,7 +15,7 @@ u32 *func_10376FE3(void) {
 }
 #pragma optimize("",on)
 
-void func_10376FF6(u32 param_1) {
+extern "C" void func_10376FF6(u32 param_1) {
     *func_10376FE3() = param_1;
     u32 v = func_1037702A(param_1);
     *func_10377017() = v;
@@ -31,17 +31,17 @@ u32 *func_10377017(void) {
 }
 #pragma optimize("",on)
 
-void func_10377091(int a0) {
+extern "C" void func_10377091(int a0) {
     extern int D_1038A390;
     D_1038A390 = a0;
 }
 
-void func_1037709E(int a0) {
+extern "C" void func_1037709E(int a0) {
     extern int D_1038A394;
     D_1038A394 = a0;
 }
 
-void func_103770B8(int a0) {
+extern "C" void func_103770B8(int a0) {
     extern int D_1038A398;
     extern int D_1038A39C;
     extern int D_1038A3A0;
@@ -54,13 +54,13 @@ void func_103770B8(int a0) {
 
 struct R{int a,key,c;};extern unsigned D_1037F9D0; R* func_1037728F(int key,R* first){R* p=first;unsigned n=D_1037F9D0;do{if(p->key==key)goto done;++p;}while(p<first+n);done:if(p>=first+n||p->key!=key)return 0;return p;}
 
-void func_103772C9(int a0) {
+extern "C" void func_103772C9(int a0) {
     extern int D_1038A3AC;
     D_1038A3AC = a0;
 }
 
-int func_10377633(int);
-int func_103772D6(void) {
+extern "C" int func_10377633(int);
+extern "C" int func_103772D6(void) {
     extern int D_1038B514;
     if (D_1038B514 == 0) {
         func_10377633(-3);
@@ -69,17 +69,17 @@ int func_103772D6(void) {
     return 0;
 }
 
-void func_1037762A(void) {
+extern "C" void func_1037762A(void) {
     int func_10376DB4(...);
     func_10376DB4(13);
 }
 
-void func_103777A5(void) {
+extern "C" void func_103777A5(void) {
     int func_10376DB4(...);
     func_10376DB4(13);
 }
 
-void func_10377B7D(void) {
+extern "C" void func_10377B7D(void) {
     extern u32 D_1038B468;
     D_1038B468 = 0;
 }
@@ -87,7 +87,7 @@ void func_10377B7D(void) {
 extern "C" long __stdcall InterlockedIncrement(long*);
 extern "C" int _D_100408B4;
 extern "C" long __cdecl _InterlockedIncrement(long volatile*);
-void func_10377B85(int* p) {
+extern "C" void func_10377B85(int* p) {
   _InterlockedIncrement((long*)p);
   if (p[0x1e]) _InterlockedIncrement((long*)p[0x1e]);
   if (p[0x20]) _InterlockedIncrement((long*)p[0x20]);
@@ -103,7 +103,7 @@ void func_10377B85(int* p) {
 
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-void func_10377C1A(int param_1)
+extern "C" void func_10377C1A(int param_1)
 {
   extern undefined D_10387D38;
   int func_10376275(...);
@@ -168,21 +168,21 @@ void func_10377C1A(int param_1)
 }
 #pragma optimize("",on)
 
-void func_10377E8B(void) {
+extern "C" void func_10377E8B(void) {
     int func_10376DB4(...);
     func_10376DB4(12);
 }
 
 extern void* D_1038A390;
 extern "C" void* (__stdcall* _imp__DecodePointer)(void*);
-int func_1037706B(unsigned int arg) {
+extern "C" int func_1037706B(unsigned int arg) {
     typedef int (__cdecl* Handler)(unsigned int);
     Handler callback=reinterpret_cast<Handler>(_imp__DecodePointer(D_1038A390));
     return callback && callback(arg)!=0;
 }
 
 extern unsigned int D_10380730,D_1038072C,D_10380728,D_10380724;
-unsigned int func_103772F4(unsigned int codepage) {
+extern "C" unsigned int func_103772F4(unsigned int codepage) {
     switch(codepage) {
         case 950: return D_10380730;
         case 949: return D_1038072C;
@@ -193,10 +193,10 @@ unsigned int func_103772F4(unsigned int codepage) {
 }
 
 void func_10377B85(unsigned int*);
-unsigned int* func_10377D74(unsigned int*);
+extern "C" unsigned int* func_10377D74(unsigned int*);
 extern unsigned int D_103879D0[];
 void func_10377C1A(unsigned int*);
-unsigned int* func_10377E94(unsigned int** slot,unsigned int* value) {
+extern "C" unsigned int* func_10377E94(unsigned int** slot,unsigned int* value) {
     if(!value||!slot) return 0;
     unsigned int* old=*slot;
     if(old!=value) {
@@ -212,7 +212,7 @@ unsigned int* func_10377E94(unsigned int** slot,unsigned int* value) {
 
 extern int D_1038A3A0;
 #pragma optimize("y",on)
-void* func_103770AB() { return _imp__DecodePointer(reinterpret_cast<void*>(D_1038A3A0)); }
+extern "C" void* func_103770AB() { return _imp__DecodePointer(reinterpret_cast<void*>(D_1038A3A0)); }
 #pragma optimize("y",off)
 
 extern "C" int _D_10387864;
@@ -259,7 +259,7 @@ extern "C" int func_1037A058(void*,int,unsigned int,const unsigned char*,int,uns
 struct DotCPInfo_func_103773FB { unsigned int MaxCharSize; unsigned char DefaultChar[2],LeadByte[12]; };
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-void func_103773FB(unsigned char* obj) {
+extern "C" void func_103773FB(unsigned char* obj) {
  DotCPInfo_func_103773FB cp;
  unsigned short types[256];
  unsigned char upper[256],lower[256],src[256];
@@ -285,3 +285,33 @@ void func_103773FB(unsigned char* obj) {
  }
 }
 #pragma optimize("",on)
+
+
+/* batch2_stream1: 100.0% ordinary match (mbcinfo reset) */
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+struct b2s1_mbcinfo {
+    int refcount;
+    int mbcodepage;
+    int ismbcodepage;
+    unsigned short mbulinfo[6];
+    unsigned char mbctype[257];
+    unsigned char mbcasemap[256];
+    char pad[3];
+    int mblcid;
+};
+extern "C" b2s1_mbcinfo D_10387548;
+extern "C" void * __cdecl func_10378A90(void *dst, int val, unsigned int n);
+extern "C" void __cdecl func_1037739C(b2s1_mbcinfo *p) {
+    func_10378A90(p->mbctype, 0, sizeof(p->mbctype));
+    p->mbcodepage = 0;
+    p->ismbcodepage = 0;
+    p->mblcid = 0;
+    for (int i = 0; i < 6; ++i)
+        p->mbulinfo[i] = 0;
+    for (int i = 0; i < 257; ++i)
+        p->mbctype[i] = D_10387548.mbctype[i];
+    for (int i = 0; i < 256; ++i)
+        p->mbcasemap[i] = D_10387548.mbcasemap[i];
+}
+#pragma optimize("", on)

@@ -5,8 +5,9 @@ extern "C" u8 *func_1017E23C(void);
 int __stdcall func_1017E410(int, int, int);
 #pragma optimize("s", on)
 #pragma optimize("y", off)
-int func_1017CD66(int x) {
-    int func_1017CC6A(int);
+extern "C" int func_1017CC6A(int);
+extern "C" int func_1017CD66(int x) {
+
     return (func_1017CC6A(x) != 0) - 1;
 }
 #pragma optimize("", on)
@@ -23,7 +24,7 @@ u32 *func_1017D100(u32 *param_1, u32 param_2) {
 }
 
 #pragma optimize("s", on)
-int func_1017D17A(int param_1) {
+extern "C" int func_1017D17A(int param_1) {
     int *p = *(int **)(func_1017E23C() + 0x98);
     if (p != 0) {
         do {
@@ -53,10 +54,10 @@ void func_1017D12A(DotThreadChainW7_func_1017D12A* node) {
 
 extern "C" int* func_1017DEC0(unsigned int,unsigned int);
 extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
-extern void *D_101A14B0, *D_101A14AC;
+extern "C" void *D_101A14B0, *D_101A14AC;
 #pragma optimize("s",on)
 #pragma optimize("y",on)
-int func_1017CC3B() {
+extern "C" int func_1017CC3B() {
  int* t=func_1017DEC0(32,4);
  D_101A14AC=D_101A14B0=_imp__EncodePointer(t);
  if(!t) return 24;
@@ -115,7 +116,7 @@ extern "C" void __fastcall func_1017CD7B(unsigned int);
 extern "C" int func_1017F0DD(int,int,int,int,int,int,int*,int);
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-int func_1017CDED(int exception,int* frame,int context) {
+extern "C" int func_1017CDED(int exception,int* frame,int context) {
  __asm cld
  func_1017CD7B(frame[2]^(unsigned int)frame);
  return func_1017F0DD(exception,frame[4],context,0,frame[3],frame[5],frame,0);

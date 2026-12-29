@@ -10,8 +10,9 @@ struct C_103730BB {
 extern "C" u8 *func_10373E6C(void);
 #pragma optimize("s", on)
 #pragma optimize("y", off)
-int func_10372C48(int x) {
-    int func_10372B4C(int);
+extern "C" int func_10372B4C(int);
+extern "C" int func_10372C48(int x) {
+
     return (func_10372B4C(x) != 0) - 1;
 }
 #pragma optimize("", on)
@@ -24,7 +25,7 @@ u32 *func_10372FE2(u32 *param_1, u32 param_2) {
 }
 
 #pragma optimize("s", on)
-int func_1037305C(int param_1) {
+extern "C" int func_1037305C(int param_1) {
     int *p = *(int **)(func_10373E6C() + 0x98);
     if (p != 0) {
         do {
@@ -68,17 +69,17 @@ int __fastcall func_103730C9(const char* self,void*,const char* other) {
     return !func_10374E60(other+9,self+9);
 }
 
-int __stdcall func_1037317D(void*,int,void*);
-int func_10375C24(void*,int);
-int func_10373420(void* module,int reason,void* reserved,void* arg4,int arg5) {
+extern "C" int __stdcall func_1037317D(void*,int,void*);
+extern "C" int func_10375C24(void*,int);
+extern "C" int func_10373420(void* module,int reason,void* reserved,void* arg4,int arg5) {
     if(reason==1) func_1037317D(module,0,reserved);
     return func_10375C24(arg4,arg5);
 }
 
 extern "C" unsigned char* func_10373E6C();
-void func_10373445();
+extern "C" void func_10373445();
 struct DotThreadChainW7_func_1037300C { void* value; DotThreadChainW7_func_1037300C* next; };
-void func_1037300C(DotThreadChainW7_func_1037300C* node) {
+extern "C" void func_1037300C(DotThreadChainW7_func_1037300C* node) {
     typedef DotThreadChainW7_func_1037300C Entry;
     if(node==*reinterpret_cast<Entry**>(func_10373E6C()+0x98)) {
         *reinterpret_cast<Entry**>(func_10373E6C()+0x98)=node->next;
@@ -101,18 +102,18 @@ extern "C" void func_10375006();
 extern "C" void func_1037597A();
 extern "C" void func_103758E2();
 extern "C" void func_103759CD();
-extern void* D_10387044;
-extern void* D_10387040;
-extern void* D_10387048;
-extern void* D_1038704C;
-extern void* D_10387050;
-extern void* D_10387054;
-extern void* D_10387058;
-extern void* D_1038705C;
-extern void* D_10387060;
-extern void* D_10387064;
+extern "C" void* D_10387044;
+extern "C" void* D_10387040;
+extern "C" void* D_10387048;
+extern "C" void* D_1038704C;
+extern "C" void* D_10387050;
+extern "C" void* D_10387054;
+extern "C" void* D_10387058;
+extern "C" void* D_1038705C;
+extern "C" void* D_10387060;
+extern "C" void* D_10387064;
 #pragma optimize("y",on)
-void func_1037311D() {
+extern "C" void func_1037311D() {
  D_10387044=reinterpret_cast<void*>(func_103758D1);
  D_10387040=reinterpret_cast<void*>(func_10374FE5);
  D_10387048=reinterpret_cast<void*>(func_10375962);
@@ -128,10 +129,10 @@ void func_1037311D() {
 
 extern "C" int* func_10373AF0(unsigned int,unsigned int);
 extern "C" void* (__stdcall* _imp__EncodePointer)(void*);
-extern void *D_1038B510, *D_1038B50C;
+extern "C" void *D_1038B510, *D_1038B50C;
 #pragma optimize("s",on)
 #pragma optimize("y",on)
-int func_10372B1D() {
+extern "C" int func_10372B1D() {
  int* t=func_10373AF0(32,4);
  D_1038B50C=D_1038B510=_imp__EncodePointer(t);
  if(!t) return 24;
@@ -142,7 +143,7 @@ int func_10372B1D() {
 
 extern "C" void func_10375A83();
 #pragma optimize("y",off)
-void func_10373106(int mode) {
+extern "C" void func_10373106(int mode) {
  func_1037311D();
  if(mode) func_10375A83();
  __asm fnclex
@@ -174,7 +175,7 @@ __declspec(safebuffers) void __stdcall func_10372C6C(void** volatile argument,un
 
 struct DotTryBlockW24func_10372EDD {int a,low,high,x,y;};
 struct DotFuncInfoW24func_10372EDD {unsigned pad[3];unsigned count;DotTryBlockW24func_10372EDD* table;};
-void func_10373445();
+extern "C" void func_10373445();
 #pragma optimize("s",on)
 #pragma optimize("y",off)
 DotTryBlockW24func_10372EDD* func_10372EDD(DotFuncInfoW24func_10372EDD* info,int depth,int state,unsigned* low,unsigned* high) {
@@ -198,7 +199,7 @@ extern "C" void __fastcall func_10372C5D(unsigned int);
 extern "C" int func_10374D0D(int,int,int,int,int,int,int*,int);
 #pragma optimize("s",on)
 #pragma optimize("y",off)
-int func_10372CCF(int exception,int* frame,int context) {
+extern "C" int func_10372CCF(int exception,int* frame,int context) {
  __asm cld
  func_10372C5D(frame[2]^(unsigned int)frame);
  return func_10374D0D(exception,frame[4],context,0,frame[3],frame[5],frame,0);

@@ -1,3 +1,9 @@
 #include "common.h"
-
-class FString{public:int p[3];__declspec(dllimport) FString();};class func_10703570{public:int a,b;FString m;func_10703570();};func_10703570::func_10703570(){}
+__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
+class FString { public: int d[3]; __declspec(dllimport) FString(); };
+struct Obj { int f0, f4; FString s; };
+extern "C" Obj* __fastcall func_10703570(Obj* self) {
+    __assume(self != 0);
+    new (&self->s) FString();
+    return self;
+}

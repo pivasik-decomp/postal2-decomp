@@ -1,5 +1,11 @@
-/* 1 function from 0x10703D00 to 0x10703D5B, found by Ghidra. */
 #include "common.h"
-
-extern "C" void D_1070114F();
-template<class T>class TArray{public:__declspec(dllimport) TArray& operator=(const TArray&);};char* __fastcall func_10703D00(char* self,void*,const char* b){reinterpret_cast<void (__thiscall*)(void*,const void*)>(&D_1070114F)(self,b);self[0x284]=b[0x284];*(int*)(self+648)=*(const int*)(b+648);*(int*)(self+652)=*(const int*)(b+652);*(int*)(self+656)=*(const int*)(b+656);*(TArray<unsigned char>*)(self+0x294)=*(const TArray<unsigned char>*)(b+0x294);return self;}
+struct Base { char pad[0x284]; Base& D_1070114F(const Base&); };
+template<class T> class TArray { public: char pad[0xC]; __declspec(dllimport) TArray<T>& operator=(const TArray<T>&); };
+class Obj_10703D00 : public Base {
+public:
+    unsigned char f284; int f288, f28C, f290; TArray<unsigned char> f294;
+    Obj_10703D00& func_10703D00(const Obj_10703D00& o);
+};
+Obj_10703D00& Obj_10703D00::func_10703D00(const Obj_10703D00& o) {
+    Base::D_1070114F(o); f284 = o.f284; f288 = o.f288; f28C = o.f28C; f290 = o.f290; f294 = o.f294; return *this;
+}

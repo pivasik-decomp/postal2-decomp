@@ -337,3 +337,97 @@ void __stdcall func_10154A85(int);
 void __stdcall func_10154AF5(int);
 void __fastcall func_101513CD(int* self,void*,int delta){func_10154A85(2);self[40]+=delta;if(self[40]>0){void* old=_imp__SetCursor(D_1015FE1C);if(delta>0 && self[40]==1)self[41]=(int)old;}else{self[40]=0;_imp__SetCursor((void*)self[41]);}func_10154AF5(2);}
 #pragma optimize("", on)
+
+
+#pragma optimize("sy", on)
+extern "C" void* __stdcall func_1014EACA(void*);
+extern "C" int __stdcall func_10151BD9(void* target, void* cur) {
+    do {
+        if (target == cur) return 1;
+        cur = func_1014EACA(cur);
+    } while (cur);
+    return 0;
+}
+#pragma optimize("", on)
+
+#pragma optimize("sy", on)
+extern "C" unsigned char* __cdecl func_101547A1();
+extern "C" void func_10141AC7();
+struct List_func_10151911 { void func_10153D47(void*); };
+struct Holder_func_10151911 { char pad[8]; List_func_10151911 m_8; };
+struct TLS_func_10151911 { Holder_func_10151911* func_101541F1(void (*fn)()); };
+struct C_func_10151911 { void func_10151911(); };
+void C_func_10151911::func_10151911() {
+    TLS_func_10151911* t = (TLS_func_10151911*)(func_101547A1() + 0x1070);
+    Holder_func_10151911* h = t->func_101541F1(func_10141AC7);
+    h->m_8.func_10153D47(this);
+}
+#pragma optimize("", on)
+#pragma optimize("sy", on)
+extern "C" unsigned char* __cdecl func_101547A1();
+extern "C" void func_10141AC7();
+struct List_func_10151935 { void func_10153D5A(void*); };
+struct Holder_func_10151935 { char pad[8]; List_func_10151935 m_8; };
+struct TLS_func_10151935 { Holder_func_10151935* func_101541F1(void (*fn)()); };
+struct C_func_10151935 { void func_10151935(); };
+void C_func_10151935::func_10151935() {
+    TLS_func_10151935* t = (TLS_func_10151935*)(func_101547A1() + 0x1070);
+    Holder_func_10151935* h = t->func_101541F1(func_10141AC7);
+    h->m_8.func_10153D5A(this);
+}
+#pragma optimize("", on)
+
+#pragma optimize("sy", on)
+struct B5_Win_A0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void vA0(unsigned int id, int bFlag);
+};
+struct B5_App_A0 { int pad; B5_Win_A0* m_pMainWnd; };
+struct B5_View_A0 {
+    char pad[0x8c];
+    unsigned int f8c;
+    unsigned int f90;
+    int func_1014FA70();
+};
+int __fastcall func_10151AF8(B5_View_A0* self, int, int, unsigned int nID) {
+    if (!nID) {
+        if (self->func_1014FA70())
+            nID = self->f90 + 0x10000;
+        else
+            nID = self->f8c + 0x20000;
+    }
+    if (nID) {
+        ((B5_App_A0*)func_101547A1())->m_pMainWnd->vA0(nID, 1);
+        return 1;
+    }
+    return 0;
+}
+#pragma optimize("", on)
+
+
+
+#pragma optimize("sy", on)
+
+struct B8_1D26 { char pad[0xa0]; unsigned int m_nDisableCount; void** m_pDisabled; };
+extern "C" int (__stdcall *_imp__IsWindow)(void*);
+extern "C" int (__stdcall *_imp__EnableWindow)(void*, int);
+void __fastcall func_10151D26(B8_1D26* self) {
+    if (self->m_nDisableCount && --self->m_nDisableCount <= 0 && self->m_pDisabled) {
+        for (int i = 0; self->m_pDisabled[i] != 0; i++) {
+            if (_imp__IsWindow(self->m_pDisabled[i]))
+                _imp__EnableWindow(self->m_pDisabled[i], 1);
+        }
+        func_1014C899(self->m_pDisabled);
+        self->m_pDisabled = 0;
+    }
+}
+#pragma optimize("", on)

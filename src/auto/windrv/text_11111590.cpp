@@ -2,6 +2,6 @@
 #include "common.h"
 
 #pragma optimize("y", off)
-int func_11111590(int a0, int a1) {
+extern "C" int func_11111590(int a0, int a1) {
     return a1;
 }

@@ -2,5 +2,5 @@
 #include "common.h"
 
 #pragma optimize("",off)
-u32 func_10902B70(u32 a,u32 b){return a<=b?a:b;}
+extern "C" u32 func_10902B70(u32 a,u32 b){return a<=b?a:b;}
 #pragma optimize("",on)

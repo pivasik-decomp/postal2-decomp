@@ -3,5 +3,5 @@
 
 #pragma optimize("",off)
 class UClass;class UPackageMap;class UObject{public:__declspec(dllimport) static UClass* StaticLoadClass(UClass*,UObject*,const wchar_t*,const wchar_t*,unsigned long,UPackageMap*);};class URenderDevice{public:__declspec(dllimport) static UClass* StaticClass();};
-UClass* func_10902AC0(UObject* a,const wchar_t* b,const wchar_t* c,unsigned long d,UPackageMap* e){return UObject::StaticLoadClass(URenderDevice::StaticClass(),a,b,c,d,e);}
+extern "C" UClass* func_10902AC0(UObject* a,const wchar_t* b,const wchar_t* c,unsigned long d,UPackageMap* e){return UObject::StaticLoadClass(URenderDevice::StaticClass(),a,b,c,d,e);}
 #pragma optimize("",on)
