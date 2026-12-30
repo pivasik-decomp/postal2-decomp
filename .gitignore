@@ -78,8 +78,7 @@ decompiled.c
 decompiled_manifest.json
 eh_vtable_rtti.json
 
-# --- decompdecomp local state, tools, backups & archives ---
-tools/
+# --- decompdecomp local state, backups & archives ---
 .decomp.wtf.json
 .decomp-wtf/
 .delta_backup*/

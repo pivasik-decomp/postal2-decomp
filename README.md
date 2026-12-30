@@ -43,7 +43,28 @@ Counted strictly from **pure non-stub C/C++ files** (`0` occurrences of `__asm`,
 
 ## Contents
 
-- `src/auto/`, `include/`, `config/postal2/` — main 14 game/editor/driver modules.
-- `core/` — `Core.dll` (`1,412` pure C/C++ units + starter stubs).
-- `d3ddrv/` — `D3DDrv.dll` (`76` pure C/C++ units + starter stubs).
-- `engine/` — `Engine.dll` (`1,326` pure C/C++ units + starter stubs).
+- `src/auto/`, `include/`, `config/postal2/`, `tools/` — main 14 game/editor/driver modules and `decompdecomp` build scripts (`configure.py`, `compile.py`, `delink.py`, `names.py`, etc.).
+- `core/` — `Core.dll` (`1,412` pure C/C++ units + starter stubs, `include/`, `config/core/`, `tools/`).
+- `d3ddrv/` — `D3DDrv.dll` (`76` pure C/C++ units + starter stubs, `include/`, `config/d3ddrv/`, `tools/`).
+- `engine/` — `Engine.dll` (`1,326` pure C/C++ units + starter stubs, `include/`, `config/engine/`, `tools/`).
+
+## Building (WIP)
+
+This is a **matching decompilation** repository: each `.cpp` unit compiles into an isolated COFF `.obj` for byte-level comparison against the original binary with `objdiff`. It does **not** yet link into a standalone playable `Postal2.exe` / `.dll`.
+
+You must supply your own:
+- Original game binaries in `orig/` (not included in this repo).
+- Original MSVC compilers (`VS2013 Express RTM` / `own-18.0.21005` as default and `VC6 12.00.8168` for `6.0` entries in `config/postal2/file_compilers.json`; a handful of files also reference `7.1`, `9.0SP1`, or `14.16`), plus `wibo` / `wine`, `ninja`, and `objdiff-cli`.
+
+```bash
+python3 tools/configure.py postal2 \
+  --msvc /path/to/msvc6 \
+  --wibo /path/to/wibo \
+  --own own-18.0.21005=wine,/path/to/vs2013/VC/bin/cl.exe,/path/to/vs2013/VC/include
+ninja
+```
+
+Notes:
+- File and function names (`text_<addr>.cpp`, `func_<addr>`) are auto-generated address-based names used during matching; full refactoring into named files/classes comes later.
+- Alongside the `6,806` verified pure non-stub C/C++ files listed above, `src/auto/` still contains older in-progress files (`__asm` / `naked` / `_emit`) and starter stubs pending conversion.
+- `core/`, `d3ddrv/`, and `engine/` are standalone `decompdecomp` subprojects; their `tools/names.py` do not yet include the `source_aliases.json` support present in the root `tools/names.py`.
