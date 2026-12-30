@@ -1,23 +1,26 @@
-/* 1 function from 0x1048F030 to 0x1048F08E */
-#include "common.h"
-
-struct Entry { float Dist; void* Obj; };
+struct Entry1048F030 {
+    float d;
+    void* p;
+};
 struct S1048F030 {
     char pad0[0x150];
-    void* Default;
+    void* p150;
     char pad1[0x38];
-    Entry* Data;
-    int Num;
+    Entry1048F030* Data;
+    int ArrayNum;
+    void* func_1048F030(float x);
 };
-
-extern "C" void* __fastcall func_1048F030(S1048F030* self, int, float Dist) {
-    void* Best = 0;
-    float BestDist = 0.0f;
-    for (int i = 0; i < self->Num; i++) {
-        if (self->Data[i].Dist > BestDist && self->Data[i].Dist <= Dist) {
-            Best = self->Data[i].Obj;
-            BestDist = self->Data[i].Dist;
+void* S1048F030::func_1048F030(float x) {
+    void* best = 0;
+    float bestD = 0.0f;
+    for (int i = 0; i < ArrayNum; i++) {
+        if (Data[i].d > bestD && Data[i].d <= x) {
+            best = Data[i].p;
+            bestD = Data[i].d;
         }
     }
-    return Best ? Best : self->Default;
+    if (best) {
+        return best;
+    }
+    return p150;
 }

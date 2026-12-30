@@ -1,7 +1,7 @@
-/* Batch 219 - 100.0% zero-alias match */
-struct Obj { char pad[0x6E]; unsigned char Count; unsigned char Mask; };
-extern "C" int __fastcall func_105554C0(Obj* self, int edx, unsigned int Flag) {
-    if (self->Count > 0 && !((Flag | 0x21) & self->Mask))
-        return 1;
-    return 0;
+struct S105554C0 {
+    char pad[0x6e]; unsigned char b6e; unsigned char b6f;
+    int func_105554C0(unsigned char mask) const;
+};
+int S105554C0::func_105554C0(unsigned char mask) const {
+    return b6e > 0 && !(b6f & (mask | 0x21));
 }

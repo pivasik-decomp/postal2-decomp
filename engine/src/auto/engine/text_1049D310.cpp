@@ -1,6 +1,4 @@
-/* Engine Shard B Wave 3 - 100.0% match */
-struct Out { int a, b, c, d, e, f; };
-extern "C" int __cdecl func_1049D310(Out* o) {
-    o->a = 1; o->b = 0; o->c = 4; o->d = 2; o->e = 2; o->f = 4;
+extern "C" int func_1049D310(int* out) {
+    out[0] = 1; out[1] = 0; out[2] = 4; out[3] = 2; out[4] = 2; out[5] = 4;
     return 3;
 }

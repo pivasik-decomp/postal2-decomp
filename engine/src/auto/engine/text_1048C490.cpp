@@ -1,28 +1,17 @@
-/* Engine Shard B - 100.0% match */
 class UObject {
 public:
     char pad[0x28];
-    __declspec(dllimport) UObject& operator=(const UObject& other);
+    __declspec(dllimport) UObject& operator=(const UObject&);
 };
-struct MyObj : UObject {
-    int f28, f2c, f30, f34, f38, f3c, f40, f44, f48, f4c, f50, f54, f58, f5c, f60;
+struct S : UObject {
+    int m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14;
 };
-extern "C" MyObj* __fastcall func_1048C490(MyObj* self, int edx, const MyObj* other) {
+S* __fastcall func_1048C490(S* self, int edx, const S* other) {
     self->UObject::operator=(*other);
-    self->f28 = other->f28;
-    self->f2c = other->f2c;
-    self->f30 = other->f30;
-    self->f34 = other->f34;
-    self->f38 = other->f38;
-    self->f3c = other->f3c;
-    self->f40 = other->f40;
-    self->f44 = other->f44;
-    self->f48 = other->f48;
-    self->f4c = other->f4c;
-    self->f50 = other->f50;
-    self->f54 = other->f54;
-    self->f58 = other->f58;
-    self->f5c = other->f5c;
-    self->f60 = other->f60;
+    self->m0 = other->m0;   self->m1 = other->m1;   self->m2 = other->m2;
+    self->m3 = other->m3;   self->m4 = other->m4;   self->m5 = other->m5;
+    self->m6 = other->m6;   self->m7 = other->m7;   self->m8 = other->m8;
+    self->m9 = other->m9;   self->m10 = other->m10; self->m11 = other->m11;
+    self->m12 = other->m12; self->m13 = other->m13; self->m14 = other->m14;
     return self;
 }

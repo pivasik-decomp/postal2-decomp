@@ -1,2 +1,10 @@
-/* 1 function from 0x10467910 to 0x10467919, found by Ghidra. */
-#include "common.h"
+class __declspec(dllimport) FArray {
+public:
+    void Shrink(int ElementSize);
+};
+struct S10467910 : public FArray {
+    void func_10467910();
+};
+void S10467910::func_10467910() {
+    Shrink(1);
+}

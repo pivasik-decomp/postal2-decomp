@@ -1,11 +1,8 @@
-/* Batch 216 - 100.0% zero-alias match */
-struct Obj {
-    char pad[624];
-    int Stride;
-    char pad2[100];
-    int* Bits;
+struct S10457880 {
+    char pad0[0x270]; int Stride; char pad1[0x64]; int* Bits;
+    int func_10457880(int X, int Y);
 };
-extern "C" int __fastcall func_10457880(Obj* self, int edx, int X, int Y) {
-    int Idx = X + Y * self->Stride;
-    return (self->Bits[Idx >> 5] & (1 << (Idx & 31))) != 0;
+int S10457880::func_10457880(int X, int Y) {
+    int i = Y * Stride + X;
+    return (Bits[i >> 5] & (1 << (i & 31))) != 0;
 }

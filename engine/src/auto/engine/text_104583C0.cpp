@@ -1,27 +1,27 @@
-/* Engine Shard B - 100.0% match */
-class FName {
+class __declspec(dllimport) FName {
 public:
-    int index;
-    __declspec(dllimport) int operator==(const FName& other) const;
+    int Index;
+    int operator==(const FName& Other) const;
 };
-struct Entry {
-    FName name;
-    char pad[0x2c - sizeof(FName)];
+struct Elem44 {
+    FName Name;
+    char pad[0x28];
 };
-struct Entry2 {
+struct Elem88 {
     char pad[0x58];
 };
-struct Container {
-    char pad[0x38];
-    Entry2* data2;
-    char pad2[0x44 - 0x38 - 4];
-    Entry* data;
-    int num;
+struct S104583C0 {
+    char pad0[0x38];
+    Elem88* Out;
+    char pad1[0x8];
+    Elem44* Data;
+    int ArrayNum;
+    Elem88* func_104583C0(FName N);
 };
-extern "C" Entry2* __fastcall func_104583C0(Container* self, int edx, FName name) {
-    for (int i = 0; i < self->num; ++i) {
-        if (name == self->data[i].name) {
-            return &self->data2[i];
+Elem88* S104583C0::func_104583C0(FName N) {
+    for (int i = 0; i < ArrayNum; i++) {
+        if (N == Data[i].Name) {
+            return &Out[i];
         }
     }
     return 0;

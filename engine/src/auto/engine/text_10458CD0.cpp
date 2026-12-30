@@ -1,2 +1,8 @@
-/* 1 function from 0x10458CD0 to 0x10458CD9, found by Ghidra. */
-#include "common.h"
+struct S10458CD0 {
+    char pad[0x30];
+    unsigned int flags;
+    int func_10458CD0();
+};
+int S10458CD0::func_10458CD0() {
+    return (flags >> 1) & 1;
+}

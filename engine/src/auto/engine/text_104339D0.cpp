@@ -1,14 +1,14 @@
 class __declspec(dllimport) UObject {
 public:
-    unsigned char pad[0x28];
+    unsigned char Data[0x28];
     UObject& operator=(const UObject&);
 };
-struct C_104339D0 : public UObject {
-    unsigned int f_28;
-    C_104339D0& operator=(const C_104339D0&);
+struct UObj_104339D0 : public UObject {
+    int f28;
+    UObj_104339D0& operator=(const UObj_104339D0& o);
 };
-C_104339D0& C_104339D0::operator=(const C_104339D0& Other) {
-    UObject::operator=(Other);
-    f_28 = Other.f_28;
+UObj_104339D0& UObj_104339D0::operator=(const UObj_104339D0& o) {
+    UObject::operator=(o);
+    f28 = o.f28;
     return *this;
 }

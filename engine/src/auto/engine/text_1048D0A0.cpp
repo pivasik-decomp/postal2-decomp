@@ -1,51 +1,46 @@
-/* Engine Shard B Wave 2 - 100.0% match */
 class USubsystem {
 public:
     char pad[0x2c];
-    __declspec(dllimport) USubsystem& operator=(const USubsystem& other);
+    __declspec(dllimport) USubsystem& operator=(const USubsystem&);
 };
-struct SubA {
-    int a, b, c;
-    void func_1048BDE0(const SubA* other);
-};
-struct SubB {
-    int a, b, c;
-    void func_10426850(const SubB* other);
-};
+extern "C" {
+    void __fastcall func_1048BDE0(void*, int, const void*);
+    void __stdcall func_10426850(const void*);
+}
 #pragma pack(push, 4)
-struct MySys : USubsystem {
-    SubA a2c;
-    int f38, f3c, f40;
-    double f44;
-    int f4c, f50, f54, f58, f5c, f60, f64, f68, f6c, f70, f74, f78, f7c;
-    int f80, f84, f88, f8c;
-    SubB b90;
+struct S : USubsystem {
+    char m2c[0x0c];
+    int m38, m3c, m40;
+    double m44;
+    int m4c, m50, m54, m58, m5c, m60, m64, m68, m6c, m70, m74, m78, m7c;
+    int m80, m84, m88, m8c;
+    char m90[0x0c];
 };
 #pragma pack(pop)
-extern "C" MySys* __fastcall func_1048D0A0(MySys* self, int edx, const MySys* other) {
+S* __fastcall func_1048D0A0(S* self, int edx, const S* other) {
     self->USubsystem::operator=(*other);
-    self->a2c.func_1048BDE0(&other->a2c);
-    self->f38 = other->f38;
-    self->f3c = other->f3c;
-    self->f40 = other->f40;
-    self->f44 = other->f44;
-    self->f4c = other->f4c;
-    self->f50 = other->f50;
-    self->f54 = other->f54;
-    self->f58 = other->f58;
-    self->f5c = other->f5c;
-    self->f60 = other->f60;
-    self->f64 = other->f64;
-    self->f68 = other->f68;
-    self->f6c = other->f6c;
-    self->f70 = other->f70;
-    self->f74 = other->f74;
-    self->f78 = other->f78;
-    self->f7c = other->f7c;
-    self->f80 = other->f80;
-    self->f84 = other->f84;
-    self->f88 = other->f88;
-    self->f8c = other->f8c;
-    self->b90.func_10426850(&other->b90);
+    ((void (__thiscall*)(void*, const void*))func_1048BDE0)(self->m2c, other->m2c);
+    self->m38 = other->m38;
+    self->m3c = other->m3c;
+    self->m40 = other->m40;
+    self->m44 = other->m44;
+    self->m4c = other->m4c;
+    self->m50 = other->m50;
+    self->m54 = other->m54;
+    self->m58 = other->m58;
+    self->m5c = other->m5c;
+    self->m60 = other->m60;
+    self->m64 = other->m64;
+    self->m68 = other->m68;
+    self->m6c = other->m6c;
+    self->m70 = other->m70;
+    self->m74 = other->m74;
+    self->m78 = other->m78;
+    self->m7c = other->m7c;
+    self->m80 = other->m80;
+    self->m84 = other->m84;
+    self->m88 = other->m88;
+    self->m8c = other->m8c;
+    ((void (__thiscall*)(void*, const void*))func_10426850)(self->m90, other->m90);
     return self;
 }

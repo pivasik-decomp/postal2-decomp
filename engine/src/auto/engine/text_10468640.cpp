@@ -1,2 +1,7 @@
-/* 1 function from 0x10468640 to 0x10468648, found by Ghidra. */
-#include "common.h"
+struct S10468640 {
+    int func_10468640(int a);
+};
+int S10468640::func_10468640(int a) {
+    (void)a;
+    return 1;
+}

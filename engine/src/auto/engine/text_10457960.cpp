@@ -1,2 +1,12 @@
-/* 1 function from 0x10457960 to 0x10457969, found by Ghidra. */
-#include "common.h"
+class __declspec(dllimport) UObject {
+public:
+    unsigned long GetIndex() const;
+};
+struct S10457960 {
+    char pad[0x50];
+    UObject* obj;
+    unsigned long func_10457960();
+};
+unsigned long S10457960::func_10457960() {
+    return obj->GetIndex();
+}

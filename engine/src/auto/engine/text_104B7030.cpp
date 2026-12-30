@@ -1,15 +1,17 @@
-/* Batch 217 - 100.0% zero-alias match */
-struct Obj {
-    char pad[0xC];
-    int A;
-    int B;
-    void* Target;
-    void (__thiscall *Fn)(void*, int, int);
-};
-extern "C" void __fastcall func_104B7030(Obj* self, int edx, int p1, int p2, int a, int b) {
-    if (a == self->A && b == self->B) {
-        self->A = 0;
-        self->B = 0;
-        self->Fn(self->Target, p1, p2);
+struct CallResult_104B7030 {
+    void* vtbl;
+    int flags;
+    int pad;
+    unsigned long long hCall;
+    void* pObj;
+    void (__thiscall *fn)(void*, void*, int);
+    void __thiscall Run(void* pvParam, bool bIOFailure, unsigned long long hSteamAPICall) {
+        if (hSteamAPICall == hCall) {
+            hCall = 0;
+            ((void (__thiscall *)(void*, void*, bool))fn)(pObj, pvParam, bIOFailure);
+        }
     }
+};
+void __declspec(dllexport) force_emit_104B7030(CallResult_104B7030* p, void* a, bool b, unsigned long long c) {
+    p->Run(a, b, c);
 }

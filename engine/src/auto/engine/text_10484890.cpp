@@ -1,24 +1,24 @@
-/* Engine Shard B - 100.0% match */
-struct FILE;
-extern "C" __declspec(dllimport) int __cdecl fclose(FILE* f);
-extern "C" __declspec(dllimport) void __cdecl free(void* p);
-struct MyState {
-    FILE* f;
-    int pad0;
-    void* p8;
-    char pad1[0x183c - 0xc];
-    void* a[2];
-    void* b[2];
-    void* c[2];
+extern "C" {
+    __declspec(dllimport) int __cdecl fclose(void*);
+    __declspec(dllimport) void __cdecl free(void*);
+}
+struct Vid {
+    void* fp;
+    char pad0[0x04];
+    void* hdr;
+    char pad1[0x1830];
+    void* y[2];
+    void* u[2];
+    void* v[2];
 };
-extern "C" void __cdecl func_10484890(MyState* s) {
-    if (!s) return;
-    fclose(s->f);
-    for (int i = 0; i < 2; ++i) {
-        if (s->a[i]) free(s->a[i]);
-        if (s->b[i]) free(s->b[i]);
-        if (s->c[i]) free(s->c[i]);
+extern "C" void __cdecl func_10484890(Vid* vid) {
+    if (!vid) return;
+    fclose(vid->fp);
+    for (int i = 0; i < 2; i++) {
+        if (vid->y[i]) free(vid->y[i]);
+        if (vid->u[i]) free(vid->u[i]);
+        if (vid->v[i]) free(vid->v[i]);
     }
-    if (s->p8) free(s->p8);
-    free(s);
+    if (vid->hdr) free(vid->hdr);
+    free(vid);
 }

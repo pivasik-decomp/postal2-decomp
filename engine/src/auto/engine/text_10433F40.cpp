@@ -1,15 +1,18 @@
-/* Engine Shard A Wave 3 - 100.0% match */
+struct FBlk8 { unsigned char Data[8]; };
+struct FBlk10 { unsigned char Data[16]; };
 class __declspec(dllimport) UObject {
 public:
+    unsigned char Data[0x28];
     UObject& operator=(const UObject&);
-    unsigned char _uobj_pad[0x28];
 };
-class C_10433F40 : public UObject {
-public:
-    int f28;
-    unsigned b0 : 1;
+struct UObj_10433F40 : public UObject {
+    int f_28;
+    unsigned int f_2c : 1;
+    UObj_10433F40& operator=(const UObj_10433F40& o);
 };
-C_10433F40& __fastcall func_10433F40(C_10433F40* self, int edx, const C_10433F40& o) {
-    *self = o;
-    return *self;
+UObj_10433F40& UObj_10433F40::operator=(const UObj_10433F40& o) {
+    UObject::operator=(o);
+    f_28 = o.f_28;
+    f_2c = o.f_2c;
+    return *this;
 }

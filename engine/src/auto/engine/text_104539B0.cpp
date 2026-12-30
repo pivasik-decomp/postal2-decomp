@@ -1,2 +1,8 @@
-/* 1 function from 0x104539B0 to 0x104539B9, found by Ghidra. */
-#include "common.h"
+extern "C" const float D_106512E0;
+struct S104539B0 {
+    float func_104539B0(int a);
+};
+float S104539B0::func_104539B0(int a) {
+    (void)a;
+    return D_106512E0;
+}

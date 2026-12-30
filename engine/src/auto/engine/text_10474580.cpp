@@ -1,11 +1,5 @@
-/* 1 function from 0x10474580 to 0x1047460A */
-#include "common.h"
-
-struct FMat4 { float M[4][4]; };
-struct FVec3 { float X, Y, Z; };
-
-extern "C" void __cdecl func_10474580(FVec3* out, const FMat4* m, const FVec3* v) {
-    out->X = m->M[0][0] * v->X + m->M[0][1] * v->Y + m->M[0][2] * v->Z;
-    out->Y = m->M[1][0] * v->X + m->M[1][1] * v->Y + m->M[1][2] * v->Z;
-    out->Z = m->M[2][0] * v->X + m->M[2][1] * v->Y + m->M[2][2] * v->Z;
+extern "C" void __cdecl func_10474580(float* out, const float* m, const float* v) {
+    out[0] = m[1] * v[1] + m[0] * v[0] + m[2] * v[2];
+    out[1] = m[5] * v[1] + m[4] * v[0] + m[6] * v[2];
+    out[2] = m[8] * v[0] + m[9] * v[1] + m[10] * v[2];
 }

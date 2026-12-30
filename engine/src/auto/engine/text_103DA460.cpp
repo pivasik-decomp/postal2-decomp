@@ -1,12 +1,15 @@
-/* Engine Shard A Wave 6 - 100.0% zero-alias FArray::Add new */
-struct Elem_103DA460 { unsigned char d[60]; };
 class __declspec(dllimport) FArray {
+protected:
+    void* Data; int ArrayNum; int ArrayMax;
 public:
-    void* Data;
-    int ArrayNum;
-    int ArrayMax;
     int Add(int Count, int ElementSize);
 };
-extern "C" void* __cdecl func_103DA460(unsigned int, FArray& Array) {
-    return (Elem_103DA460*)Array.Data + Array.Add(1, sizeof(Elem_103DA460));
+struct Elem_3c { unsigned char Data[0x3c]; };
+template<class T> class TArray : public FArray {
+public:
+    T& operator()(int i) { return ((T*)Data)[i]; }
+    int Add(int n = 1) { return FArray::Add(n, sizeof(T)); }
+};
+extern "C" void* __cdecl func_103DA460(unsigned int /*Size*/, TArray<Elem_3c>& A) {
+    return &A(A.Add(1));
 }

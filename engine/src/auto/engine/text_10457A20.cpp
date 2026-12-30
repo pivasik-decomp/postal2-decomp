@@ -1,6 +1,5 @@
-/* Engine Shard B Wave 3 - 100.0% match */
-struct Out { int a, b, c, d, e, f; };
-extern "C" int __fastcall func_10457A20(void* self, int edx, Out* o) {
-    o->a = 1; o->b = 0; o->c = 1; o->d = 1; o->e = 2; o->f = 4;
+struct S10457A20 { int func_10457A20(int* out); };
+int S10457A20::func_10457A20(int* out) {
+    out[0] = 1; out[1] = 0; out[2] = 1; out[3] = 1; out[4] = 2; out[5] = 4;
     return 3;
 }

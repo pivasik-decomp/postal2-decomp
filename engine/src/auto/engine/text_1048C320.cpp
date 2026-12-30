@@ -1,26 +1,33 @@
-/* Engine Shard B - 100.0% match */
-struct FBitWriter {
+struct __declspec(dllimport) FBitWriter {
     char pad[0x50];
-    __declspec(dllimport) FBitWriter& operator=(const FBitWriter& other);
+    FBitWriter& operator=(const FBitWriter& rhs);
 };
-struct MyWriter : FBitWriter {
-    int f50, f54;
-    double f58;
-    int f60, f64, f68, f6c, f70;
-    unsigned char f74, f75, f76;
+struct S1048C320 : public FBitWriter {
+    int f50;
+    int f54;
+    double d58;
+    int f60;
+    int f64;
+    int f68;
+    int f6c;
+    int f70;
+    unsigned char b74;
+    unsigned char b75;
+    unsigned char b76;
+    S1048C320& func_1048C320(const S1048C320& rhs);
 };
-extern "C" MyWriter* __fastcall func_1048C320(MyWriter* self, int edx, const MyWriter* other) {
-    self->FBitWriter::operator=(*other);
-    self->f50 = other->f50;
-    self->f54 = other->f54;
-    self->f58 = other->f58;
-    self->f60 = other->f60;
-    self->f64 = other->f64;
-    self->f68 = other->f68;
-    self->f6c = other->f6c;
-    self->f70 = other->f70;
-    self->f74 = other->f74;
-    self->f75 = other->f75;
-    self->f76 = other->f76;
-    return self;
+S1048C320& S1048C320::func_1048C320(const S1048C320& rhs) {
+    FBitWriter::operator=(rhs);
+    f50 = rhs.f50;
+    f54 = rhs.f54;
+    d58 = rhs.d58;
+    f60 = rhs.f60;
+    f64 = rhs.f64;
+    f68 = rhs.f68;
+    f6c = rhs.f6c;
+    f70 = rhs.f70;
+    b74 = rhs.b74;
+    b75 = rhs.b75;
+    b76 = rhs.b76;
+    return *this;
 }

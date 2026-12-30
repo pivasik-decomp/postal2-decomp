@@ -1,36 +1,37 @@
-/* Engine Shard B Wave 2 - 100.0% match */
-class FVector {
+class __declspec(dllimport) FVector {
 public:
     float X, Y, Z;
     FVector() {}
     FVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    __declspec(dllimport) FVector SafeNormal() const;
+    FVector operator-(const FVector& V) const {
+        return FVector(X - V.X, Y - V.Y, Z - V.Z);
+    }
+    FVector SafeNormal() const;
 };
-struct Sub {
-    char pad[0x2a0];
-    FVector loc;
-    int func_1046B4A0(FVector v, int arg);
+struct Base10522020 {
+    char pad0[0x2a0];
+    FVector Loc;
+    int func_1046B4A0(FVector V, int Arg);
 };
-struct Self {
-    char pad[0x3c];
-    unsigned char mode;
-    char pad2[0xe0 - 0x3d];
-    FVector loc;
-    char pad3[0x268 - 0xec];
-    Sub* sub;
-    int func_1046ABD0(FVector v, int arg);
-    void func_10522020(FVector v, int arg);
+struct S10522020 {
+    char pad0[0x3c];
+    unsigned char Mode;
+    char pad1[0xe0 - 0x3d];
+    FVector Loc;
+    char pad2[0x268 - 0xec];
+    Base10522020* Base;
+    void func_1046ABD0(FVector V, int Arg);
+    void func_10522020(FVector V, int Arg);
 };
-void Self::func_10522020(FVector v, int arg) {
-    if (this->sub) {
-        FVector diff(this->sub->loc.X - this->loc.X, this->sub->loc.Y - this->loc.Y, this->sub->loc.Z - this->loc.Z);
-        FVector n = diff.SafeNormal();
-        if (this->mode == 1) {
-            v.Z = 0.0f;
-            n.Z = 0.0f;
+void S10522020::func_10522020(FVector V, int Arg) {
+    if (Base) {
+        FVector Dir = (Base->Loc - Loc).SafeNormal();
+        if (Mode == 1) {
+            V.Z = 0.0f;
+            Dir.Z = 0.0f;
         }
-        if (this->sub->func_1046B4A0(v, arg))
+        if (Base->func_1046B4A0(V, Arg))
             return;
     }
-    this->func_1046ABD0(v, arg);
+    func_1046ABD0(V, Arg);
 }

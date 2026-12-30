@@ -1,19 +1,18 @@
-/* Engine Shard B - 100.0% match */
-struct BaseObj {
-    BaseObj* func_104321C0(const BaseObj* other);
+extern "C" {
+    void __fastcall func_104321C0(void*, int, const void*);
+}
+struct S {
     char pad[0x1b8];
+    int m0, m1, m2, m3, m4, m5, m6;
 };
-struct MyObj : BaseObj {
-    int f1b8, f1bc, f1c0, f1c4, f1c8, f1cc, f1d0;
-};
-extern "C" MyObj* __fastcall func_104FD8F0(MyObj* self, int edx, const MyObj* other) {
-    self->func_104321C0(other);
-    self->f1b8 = other->f1b8;
-    self->f1bc = other->f1bc;
-    self->f1c0 = other->f1c0;
-    self->f1c4 = other->f1c4;
-    self->f1c8 = other->f1c8;
-    self->f1cc = other->f1cc;
-    self->f1d0 = other->f1d0;
+S* __fastcall func_104FD8F0(S* self, int edx, const S* other) {
+    ((void (__thiscall*)(void*, const void*))func_104321C0)(self, other);
+    self->m0 = other->m0;
+    self->m1 = other->m1;
+    self->m2 = other->m2;
+    self->m3 = other->m3;
+    self->m4 = other->m4;
+    self->m5 = other->m5;
+    self->m6 = other->m6;
     return self;
 }

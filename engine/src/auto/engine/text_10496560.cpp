@@ -1,7 +1,4 @@
-/* Engine Shard B Wave 3 - 100.0% match */
-struct V3 { int x, y, z; };
-extern "C" int __cdecl func_10496560(const V3* a, const V3* b) {
-    if (a->x == b->x && a->y == b->y && a->z == b->z)
-        return 0;
-    return 1;
+struct S12 { int a, b, c; };
+extern "C" int func_10496560(const S12* x, const S12* y) {
+    return x->a != y->a || x->b != y->b || x->c != y->c;
 }

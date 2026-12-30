@@ -1,24 +1,25 @@
-/* Engine Shard B - 100.0% match */
-struct UObject {
-    __declspec(dllimport) unsigned long GetIndex() const;
+class __declspec(dllimport) UObject {
+public:
+    unsigned long GetIndex() const;
 };
-struct TPair {
-    int HashNext;
+struct Pair104E9C60 {
+    int Next;
     UObject* Key;
     void* Value;
 };
-struct TMap {
-    TPair* Pairs;
-    int Num;
-    int Max;
+struct S104E9C60 {
+    Pair104E9C60* Pairs;
+    int ArrayNum;
+    int ArrayMax;
     int* Hash;
     int HashCount;
+    void* func_104E9C60(UObject* const& Key);
 };
-extern "C" void* __fastcall func_104E9C60(TMap* self, int edx, UObject* const* Key) {
-    unsigned long h = (*Key) ? (*Key)->GetIndex() : 0;
-    for (int i = self->Hash[h & (self->HashCount - 1)]; i != -1; i = self->Pairs[i].HashNext) {
-        if (self->Pairs[i].Key == *Key) {
-            return self->Pairs[i].Value;
+void* S104E9C60::func_104E9C60(UObject* const& Key) {
+    unsigned int h = Key ? Key->GetIndex() : 0;
+    for (int i = Hash[h & (HashCount - 1)]; i != -1; i = Pairs[i].Next) {
+        if (Pairs[i].Key == Key) {
+            return Pairs[i].Value;
         }
     }
     return 0;

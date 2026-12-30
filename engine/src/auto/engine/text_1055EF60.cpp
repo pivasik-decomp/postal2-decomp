@@ -1,46 +1,15 @@
-/* Batch 220 - 100.0% zero-alias exec* native */
-struct FFrame;
-struct FStateFrame {
-    char pad[0x28];
-    int LatentAction;
+struct FStateFrame { char pad[0x28]; int f28; };
+class __declspec(dllimport) UObject {
+public:
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20(); virtual void a21(); virtual void a22(); virtual void a23(); virtual void a24(); virtual void a25(); virtual void a26(); virtual void a27(); virtual void a28(); virtual void a29(); virtual void a30(); virtual void a31(); virtual void a32(); virtual void a33(); virtual void a34(); virtual void a35(); virtual void a36(); virtual void a37(); virtual void a38(); virtual void a39(); virtual void a40(); virtual void a41(); virtual void a42(); virtual void a43(); virtual void a44(); virtual void a45(); virtual void a46(); virtual void a47(); virtual void a48(); virtual void a49(); virtual void a50();
+    virtual int vCC(int n);
+    char pad[0xb4];
+    float fB8;
+    FStateFrame* GetStateFrame();
+    void func_1055EF60(int a, int b);
 };
-struct UObject {
-    virtual void v0();
-    __declspec(dllimport) FStateFrame* GetStateFrame();
-};
-typedef void (UObject::*Native)(FFrame& Stack, void* const Result);
-__declspec(dllimport) extern Native GNatives[];
-struct FFrame {
-    char pad[0x8];
-    UObject* Object;
-    unsigned char* Code;
-    __forceinline void Step(UObject* Context, void* const Result) {
-        int B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
+void UObject::func_1055EF60(int a, int b) {
+    if (vCC((int)fB8)) {
+        GetStateFrame()->f28 = 0;
     }
-};
-#define P_GET_VAR(typ, var) typ var = 0; Stack.Step(Stack.Object, &var)
-#define P_FINISH Stack.Code++; if (*Stack.Code == 0x42) Stack.Step(Stack.Object, 0)
-
-struct AActor {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
-    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
-    virtual void vC0(); virtual void vC4(); virtual void vC8();
-    virtual int IsAnimating(int Channel);
-    char pad[0xB4];
-    float AnimFrame;
-};
-extern "C" void __fastcall func_1055EF60(AActor* self, int edx, FFrame& Stack, void* const Result) {
-    if (self->IsAnimating((int)self->AnimFrame))
-        ((UObject*)self)->GetStateFrame()->LatentAction = 0;
 }

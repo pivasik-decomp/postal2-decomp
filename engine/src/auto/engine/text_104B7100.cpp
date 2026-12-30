@@ -1,13 +1,15 @@
-/* Batch 219 - 100.0% zero-alias match */
-struct Obj {
-    char pad[0xC];
-    int A;
-    int B;
-    void* Target;
-    void (__thiscall *Fn)(void*, int, int);
+struct CallResult_104B7100 {
+    void* vtbl;
+    int flags;
+    int pad;
+    unsigned long long hCall;
+    void* pObj;
+    void (__thiscall *fn)(void*, void*, bool);
+    void __thiscall Run(void* pvParam) {
+        hCall = 0;
+        fn(pObj, pvParam, false);
+    }
 };
-extern "C" void __fastcall func_104B7100(Obj* self, int edx, int p1) {
-    self->A = 0;
-    self->B = 0;
-    self->Fn(self->Target, p1, 0);
+void __declspec(dllexport) force_emit_104B7100(CallResult_104B7100* p, void* a) {
+    p->Run(a);
 }

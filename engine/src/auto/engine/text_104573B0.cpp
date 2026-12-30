@@ -1,22 +1,21 @@
-/* Batch 215 - 100.0% zero-alias match */
-struct Pair {
-    int HashNext;
+struct Pair104573B0 {
+    int Next;
     unsigned short Key;
     unsigned short Value;
 };
-struct Map {
-    Pair* Pairs;
-    int pad04;
-    int pad08;
+struct S104573B0 {
+    Pair104573B0* Pairs;
+    int ArrayNum;
+    int ArrayMax;
     int* Hash;
     int HashCount;
+    unsigned short* func_104573B0(const unsigned short& K);
 };
-extern "C" unsigned short* __fastcall func_104573B0(Map* self, int edx, const unsigned short* Key) {
-    int iHash = self->Hash[*Key & (self->HashCount - 1)];
-    while (iHash != -1) {
-        if (self->Pairs[iHash].Key == *Key)
-            return &self->Pairs[iHash].Value;
-        iHash = self->Pairs[iHash].HashNext;
+unsigned short* S104573B0::func_104573B0(const unsigned short& K) {
+    for (int i = Hash[K & (HashCount - 1)]; i != -1; i = Pairs[i].Next) {
+        if (Pairs[i].Key == K) {
+            return &Pairs[i].Value;
+        }
     }
     return 0;
 }

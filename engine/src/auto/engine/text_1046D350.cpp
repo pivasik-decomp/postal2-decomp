@@ -1,10 +1,7 @@
-/* Engine Shard B Wave 3 - 100.0% match */
-struct Obj {
-    char pad[0x34];
-    int a, b;
-    unsigned int mask;
-    int d;
+struct S1046D350 {
+    char pad[0x34]; int f34, f38; unsigned int f3c; int f40;
+    int func_1046D350(int a, int b, unsigned int c, int d);
 };
-extern "C" int __fastcall func_1046D350(const Obj* self, int edx, int a, int b, unsigned int m, int d) {
-    return (self->a >= a && self->b >= b && (self->mask & m) == self->mask && self->d <= d);
+int S1046D350::func_1046D350(int a, int b, unsigned int c, int d) {
+    return f34 >= a && f38 >= b && (f3c & c) == f3c && f40 <= d;
 }

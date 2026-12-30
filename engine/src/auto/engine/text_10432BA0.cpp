@@ -1,9 +1,12 @@
-struct Inner_10432BA0 { int data[2]; };
-struct C_10432BA0 {
-    Inner_10432BA0 m;
-    C_10432BA0& operator=(const C_10432BA0& Other);
+struct FBlk8 { unsigned char Data[8]; };
+struct FBlk10 { unsigned char Data[16]; };
+struct S_10432BA0 {
+    int f_0;
+    int f_4;
+    S_10432BA0& operator=(const S_10432BA0& o);
 };
-C_10432BA0& C_10432BA0::operator=(const C_10432BA0& Other) {
-    m = Other.m;
+S_10432BA0& S_10432BA0::operator=(const S_10432BA0& o) {
+    f_0 = o.f_0;
+    f_4 = o.f_4;
     return *this;
 }

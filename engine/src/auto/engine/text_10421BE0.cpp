@@ -1,28 +1,28 @@
-/* Engine Shard A Wave 6 - 100.0% TArray::operator= */
+inline void* operator new(unsigned int, void* p) { return p; }
+inline void operator delete(void*, void*) {}
 class __declspec(dllimport) FArray {
+protected:
+    void* Data; int ArrayNum; int ArrayMax;
 public:
-    void* Data;
-    int ArrayNum;
-    int ArrayMax;
-    void Empty(int ElementSize, int Slack);
+    void Empty(int ElementSize, int Slack = 0);
     int Add(int Count, int ElementSize);
 };
-
-class Arr_10421BE0 : public FArray {
+struct Elem_1 { unsigned char Data[0x1]; };
+template<class T> class TArray : public FArray {
 public:
-    Arr_10421BE0& Copy(const Arr_10421BE0& Other) {
+    T& operator()(int i) { return ((T*)Data)[i]; }
+    const T& operator()(int i) const { return ((const T*)Data)[i]; }
+    void Empty(int Slack = 0) { FArray::Empty(sizeof(T), Slack); }
+    int Add(int n = 1) { return FArray::Add(n, sizeof(T)); }
+    TArray& operator=(const TArray& Other) {
         if (this != &Other) {
-            Empty(sizeof(unsigned char), Other.ArrayNum);
-            for (int i = 0; i < Other.ArrayNum; i++) {
-                int idx = Add(1, sizeof(unsigned char));
-                unsigned char* dst = (unsigned char*)Data + idx;
-                if (dst)
-                    *dst = ((unsigned char*)Other.Data)[i];
-            }
+            Empty(Other.ArrayNum);
+            for (int i = 0; i < Other.ArrayNum; i++)
+                new(*this) T(Other(i));
         }
         return *this;
     }
 };
-Arr_10421BE0& __fastcall func_10421BE0(Arr_10421BE0* self, int edx, const Arr_10421BE0& o) {
-    return self->Copy(o);
-}
+template<class T> inline void* operator new(unsigned int, TArray<T>& A) { return &A(A.Add()); }
+template<class T> inline void operator delete(void*, TArray<T>&) {}
+template TArray<Elem_1>& TArray<Elem_1>::operator=(const TArray<Elem_1>&);

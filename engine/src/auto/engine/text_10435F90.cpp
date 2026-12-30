@@ -1,20 +1,27 @@
-/* Engine Shard A - 100.0% match */
+struct FBlk8 { unsigned char Data[8]; };
+struct FBlk10 { unsigned char Data[16]; };
 class __declspec(dllimport) UObject {
 public:
+    unsigned char Data[0x28];
     UObject& operator=(const UObject&);
-    unsigned char _uobj_pad[0x28];
 };
-
-class C_10435F90 : public UObject {
-public:
-    int f28;
-    unsigned b0 : 1;
-    unsigned char f30;
-    int f34;
-    int f38;
-    int f3c;
+struct UObj_10435F90 : public UObject {
+    int f_28;
+    unsigned int f_2c : 1;
+    unsigned char f_30;
+    unsigned char pad_0[0x3];
+    int f_34;
+    int f_38;
+    int f_3c;
+    UObj_10435F90& operator=(const UObj_10435F90& o);
 };
-C_10435F90& __fastcall func_10435F90(C_10435F90* self, int edx, const C_10435F90& o) {
-    *self = o;
-    return *self;
+UObj_10435F90& UObj_10435F90::operator=(const UObj_10435F90& o) {
+    UObject::operator=(o);
+    f_28 = o.f_28;
+    f_2c = o.f_2c;
+    f_30 = o.f_30;
+    f_34 = o.f_34;
+    f_38 = o.f_38;
+    f_3c = o.f_3c;
+    return *this;
 }

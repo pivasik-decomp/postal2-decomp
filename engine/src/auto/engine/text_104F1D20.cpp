@@ -1,6 +1,8 @@
-/* Batch 219 - 100.0% zero-alias match */
-struct Obj { char pad[0x3C]; unsigned char Mode; };
-extern "C" int __fastcall func_104F1D20(Obj* self, int edx) {
-    unsigned char m = self->Mode;
-    return m == 1 || m == 2 || m == 3 || m == 4 || m == 5 || m == 6;
+struct S104F1D20 {
+    char pad[0x3c]; unsigned char b3c;
+    int func_104F1D20() const;
+};
+int S104F1D20::func_104F1D20() const {
+    unsigned char v = b3c;
+    return v == 1 || v == 2 || v == 3 || v == 4 || v == 5 || v == 6;
 }

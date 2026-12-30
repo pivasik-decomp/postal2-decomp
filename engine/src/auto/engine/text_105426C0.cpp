@@ -1,9 +1,7 @@
-/* Batch 215 - 100.0% zero-alias match */
-struct Comp { int Type; int Offset; };
-extern "C" int __stdcall func_105426C0(Comp* C) {
-    C[0].Type = 1; C[0].Offset = 0;
-    C[1].Type = 4; C[1].Offset = 2;
-    C[2].Type = 2; C[2].Offset = 4;
-    C[3].Type = 2; C[3].Offset = 5;
+extern "C" int __stdcall func_105426C0(int* out) {
+    out[0] = 1; out[1] = 0;
+    out[2] = 4; out[3] = 2;
+    out[4] = 2; out[5] = 4;
+    out[6] = 2; out[7] = 5;
     return 4;
 }

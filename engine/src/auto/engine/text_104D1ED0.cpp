@@ -1,29 +1,29 @@
-/* Engine Shard B Wave 2 - 100.0% match */
+extern "C" unsigned int __cdecl func_10469630(const wchar_t*);
 class FString {
 public:
-    char pad[0xc];
+    char pad[0x0c];
     __declspec(dllimport) const wchar_t* operator*() const;
-    __declspec(dllimport) int operator==(const FString& other) const;
+    __declspec(dllimport) int operator==(const FString& Other) const;
 };
-extern "C" unsigned long __cdecl func_10469630(const wchar_t* s);
-struct TPair {
+struct Pair24 {
     int HashNext;
     FString Key;
-    int Value[5];
+    char Value[0x14];
 };
-struct TMap {
-    TPair* Pairs;
-    int Num;
-    int Max;
+struct Map24 {
+    Pair24* Data;
+    int ArrayNum;
+    int ArrayMax;
     int* Hash;
     int HashCount;
+    void* Find(const FString& Key);
 };
-extern "C" void* __fastcall func_104D1ED0(TMap* self, int edx, const FString* Key) {
-    unsigned long h = func_10469630(**Key);
-    for (int i = self->Hash[h & (self->HashCount - 1)]; i != -1; i = self->Pairs[i].HashNext) {
-        if (self->Pairs[i].Key == *Key) {
-            return &self->Pairs[i].Value;
-        }
+void* Map24::Find(const FString& Key) {
+    unsigned int h = func_10469630(*Key);
+    int iHash = h & (HashCount - 1);
+    for (int i = Hash[iHash]; i != -1; i = Data[i].HashNext) {
+        if (Data[i].Key == Key)
+            return &Data[i].Value;
     }
     return 0;
 }

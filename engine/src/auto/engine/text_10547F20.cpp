@@ -1,19 +1,19 @@
-/* Engine Shard B Wave 3 - 100.0% match */
-struct Obj {
-    int* begin;
-    int* end;
-    int w, h;
-    int extra;
-    int zero;
-    int buf[1];
+struct S10547F20 {
+    int* p00;
+    int* p04;
+    int w;
+    int h;
+    int v10;
+    int v14;
+    int data[1];
+    S10547F20* func_10547F20(int a, int b, int c);
 };
-extern "C" Obj* __fastcall func_10547F20(Obj* self, int edx, int w, int h, int extra) {
-    self->w = w;
-    self->h = h;
-    self->extra = extra;
-    self->zero = 0;
-    int* p = self->buf;
-    self->begin = p;
-    self->end = p + w * h;
-    return self;
+S10547F20* S10547F20::func_10547F20(int a, int b, int c) {
+    w = a;
+    h = b;
+    v10 = c;
+    v14 = 0;
+    p00 = data;
+    p04 = p00 + a * b;
+    return this;
 }

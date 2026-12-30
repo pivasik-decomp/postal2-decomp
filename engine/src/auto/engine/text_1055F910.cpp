@@ -1,30 +1,30 @@
-/* Engine Shard B Wave 2 - 100.0% match */
-struct DataObj {
-    virtual ~DataObj();
+struct DelObj {
+    virtual ~DelObj();
 };
-struct Holder {
+struct NodeA {
     char pad[0x28];
-    DataObj* data;
+    DelObj* p28;
 };
-struct Sub {
+struct NodeB {
     char pad[0xc4];
-    Holder* holder;
+    NodeA* pC4;
 };
-struct AActor {
+struct S1055F910 {
+    char pad0[0x2d4];
+    NodeA* p2d4;
+    char pad1[0x1c];
+    NodeB* p2f4;
     void func_1048EA90();
-    char pad[0x2d4];
-    Holder* h1;
-    char pad2[0x2f4 - 0x2d8];
-    Sub* s2;
+    void func_1055F910();
 };
-extern "C" void __fastcall func_1055F910(AActor* self, int edx) {
-    if (self->h1 && self->h1->data) {
-        delete self->h1->data;
-        self->h1->data = 0;
+void S1055F910::func_1055F910() {
+    if (p2d4 && p2d4->p28) {
+        delete p2d4->p28;
+        p2d4->p28 = 0;
     }
-    if (self->s2 && self->s2->holder && self->s2->holder->data) {
-        delete self->s2->holder->data;
-        self->s2->holder->data = 0;
+    if (p2f4 && p2f4->pC4 && p2f4->pC4->p28) {
+        delete p2f4->pC4->p28;
+        p2f4->pC4->p28 = 0;
     }
-    self->func_1048EA90();
+    func_1048EA90();
 }

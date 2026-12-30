@@ -1,19 +1,20 @@
-/* Batch 215 - 100.0% zero-alias match */
-struct Obj {
+struct S1053B200 {
     char pad[0x304];
-    int Items[64];
+    int items[64];
     char pad2[0x10];
-    int Count;
+    int count;
+    void func_1053B200(int v);
 };
-extern "C" void __fastcall func_1053B200(Obj* self, int edx, int Val) {
+void S1053B200::func_1053B200(int v) {
     int i;
-    for (i = 0; i < self->Count; i++) {
-        if (self->Items[i] == Val)
+    for (i = 0; i < count; i++) {
+        if (items[i] == v) {
             break;
+        }
     }
-    if (i == self->Count) {
-        self->Items[self->Count] = Val;
-        self->Count++;
+    if (i == count) {
+        items[count] = v;
+        count++;
     }
-    self->Count %= 64;
+    count %= 64;
 }

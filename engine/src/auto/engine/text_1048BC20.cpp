@@ -1,2 +1,4 @@
-/* 1 function from 0x1048BC20 to 0x1048BC28, found by Ghidra. */
-#include "common.h"
+extern "C" void* __cdecl func_1048BC20(void* a, void* b) {
+    (void)a;
+    return b;
+}

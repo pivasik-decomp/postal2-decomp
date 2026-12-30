@@ -1,12 +1,12 @@
-/* Engine Shard B Wave 3 - 100.0% match */
-struct Node {
-    char pad[0x74];
-    Node* next;
+struct S1045E350 {
+    char pad[0x74]; S1045E350* Outer;
+    int func_1045E350(S1045E350* Other);
 };
-extern "C" int __fastcall func_1045E350(Node* self, int edx, Node* target) {
-    for (Node* n = self; n; n = n->next) {
-        if (n == target)
+int S1045E350::func_1045E350(S1045E350* Other) {
+    for (S1045E350* p = this; p; p = p->Outer) {
+        if (p == Other) {
             return 1;
+        }
     }
     return 0;
 }

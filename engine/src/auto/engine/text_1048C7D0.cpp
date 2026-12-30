@@ -1,21 +1,23 @@
-/* Engine Shard B - 100.0% match */
-struct BaseObj {
-    BaseObj* func_1048C490(const BaseObj* other);
+struct Base1048C7D0 {
     char pad[0x64];
+    Base1048C7D0& func_1048C490(const Base1048C7D0& rhs);
 };
-struct MyObj : BaseObj {
-    int f64, f68;
-    unsigned short buf[256];
-    int f26c, f270;
+struct S1048C7D0 : public Base1048C7D0 {
+    int f64;
+    int f68;
+    unsigned short a6c[256];
+    int f26c;
+    int f270;
+    S1048C7D0& func_1048C7D0(const S1048C7D0& rhs);
 };
-extern "C" MyObj* __fastcall func_1048C7D0(MyObj* self, int edx, const MyObj* other) {
-    self->func_1048C490(other);
-    self->f64 = other->f64;
-    self->f68 = other->f68;
-    for (int i = 0; i < 256; ++i) {
-        self->buf[i] = other->buf[i];
+S1048C7D0& S1048C7D0::func_1048C7D0(const S1048C7D0& rhs) {
+    func_1048C490(rhs);
+    f64 = rhs.f64;
+    f68 = rhs.f68;
+    for (int i = 0; i < 256; i++) {
+        a6c[i] = rhs.a6c[i];
     }
-    self->f26c = other->f26c;
-    self->f270 = other->f270;
-    return self;
+    f26c = rhs.f26c;
+    f270 = rhs.f270;
+    return *this;
 }

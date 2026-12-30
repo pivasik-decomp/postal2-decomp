@@ -1,7 +1,6 @@
-/* Engine Shard B Wave 3 - 100.0% match */
 struct FVector { float X, Y, Z; };
-extern "C" void __stdcall func_10479630(FVector* v, float s, const FVector* d) {
-    v->X += d->X * s;
-    v->Y += d->Y * s;
-    v->Z += d->Z * s;
+extern "C" void __stdcall func_10479630(FVector* a, float s, const FVector* b) {
+    a->X += b->X * s;
+    a->Y += b->Y * s;
+    a->Z += b->Z * s;
 }

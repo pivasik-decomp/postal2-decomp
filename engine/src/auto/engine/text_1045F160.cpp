@@ -1,44 +1,7 @@
-/* Engine Shard B Wave 3 - 100.0% match */
-struct Child {
-    virtual int v0();
-    virtual int v1();
-    virtual int v2();
-    virtual int v3();
-    virtual int v4();
-    virtual int v5();
-    virtual int v6();
-    virtual int v7();
-    virtual int v8();
-    virtual int v9();
-    virtual int v10();
-    virtual int v11();
-    virtual int v12();
-    virtual int v13();
-    virtual int v14();
-    virtual int v15();
-    virtual int v16();
-    virtual int v17();
-    virtual int v18();
-    virtual int v19();
-    virtual int v20();
-    virtual int v21();
-    virtual int v22();
-    virtual int v23();
-    virtual int v24();
-    virtual int v25();
-    virtual int v26();
-    virtual int v27();
-    virtual int v28();
-    virtual int v29();
-    virtual int v30();
-};
-struct Obj {
-    char pad[0x3c];
-    Child* a;
-    Child* b;
-};
-extern "C" int __fastcall func_1045F160(const Obj* self, int edx) {
-    int vb = self->b ? self->b->v30() : 0;
-    int va = self->a ? self->a->v30() : 0;
-    return va >= vb ? va : vb;
+struct Sub1045F160 { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void b29(); virtual int Val(); };
+struct S1045F160 { char pad[0x3c]; Sub1045F160* p3c; Sub1045F160* p40; int func_1045F160(); };
+int S1045F160::func_1045F160() {
+    int a = p40 ? p40->Val() : 0;
+    int b = p3c ? p3c->Val() : 0;
+    return b >= a ? b : a;
 }

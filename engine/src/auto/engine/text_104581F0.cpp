@@ -1,35 +1,36 @@
-struct MatList {
+struct ArrObj {
     char pad[0x6c];
-    void** data;
-    int num;
+    void** Items;
+    int Count;
 };
-struct Node {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual MatList* GetList();
-    virtual void v37();
-    virtual void* GetMat(int i);
+struct S104581F0 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c();
+    virtual ArrObj* v90();
+    virtual void v94();
+    virtual void* v98(int Idx);
     char pad[0x178 - 4];
-    void** skins;
-    int numSkins;
+    void** Items;
+    int Count;
+    void* func_104581F0(int Idx, S104581F0* Other);
 };
-extern "C" void* __fastcall func_104581F0(Node* self, int edx, int idx, Node* other) {
-    if (other && other->GetMat(idx))
-        return other->GetMat(idx);
-    if (idx && self->GetList()->num > idx)
-        return self->GetList()->data[idx];
-    if (other && other->numSkins)
-        return other->skins[0];
-    if (idx >= 0 && self->GetList()->num > idx)
-        return self->GetList()->data[idx];
-    if (idx >= self->GetList()->num && self->GetList()->num > 0)
-        return self->GetList()->data[0];
+void* S104581F0::func_104581F0(int Idx, S104581F0* Other) {
+    if (Other && Other->v98(Idx))
+        return Other->v98(Idx);
+    if (Idx && v90()->Count > Idx)
+        return v90()->Items[Idx];
+    if (Other && Other->Count)
+        return Other->Items[0];
+    if (Idx >= 0 && v90()->Count > Idx)
+        return v90()->Items[Idx];
+    if (Idx >= v90()->Count && v90()->Count > 0)
+        return v90()->Items[0];
     return 0;
 }

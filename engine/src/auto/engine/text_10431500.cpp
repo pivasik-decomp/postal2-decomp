@@ -1,11 +1,11 @@
-/* Engine Shard A Wave 3 - 100.0% zero-reloc match */
-struct Q_10431500 { int a, b; };
+struct FBlk10 { unsigned char Data[16]; };
+struct FVec12 { float X, Y, Z; };
 struct S_10431500 {
-    int v[16];
-    Q_10431500 q;
-    int tail;
+    FBlk10 a, b, c, d;
+    FVec12 e;
+    S_10431500& operator=(const S_10431500& o);
 };
-S_10431500& __fastcall func_10431500(S_10431500* self, int edx, const S_10431500& o) {
-    *self = o;
-    return *self;
+S_10431500& S_10431500::operator=(const S_10431500& o) {
+    a = o.a; b = o.b; c = o.c; d = o.d; e = o.e;
+    return *this;
 }

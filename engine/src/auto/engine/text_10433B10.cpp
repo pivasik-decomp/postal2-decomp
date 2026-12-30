@@ -1,16 +1,18 @@
+struct FBlk8 { unsigned char Data[8]; };
+struct FBlk10 { unsigned char Data[16]; };
 class __declspec(dllimport) UObject {
 public:
-    unsigned char pad[0x28];
+    unsigned char Data[0x28];
     UObject& operator=(const UObject&);
 };
-struct C_10433B10 : public UObject {
-    unsigned int f_28;
-    unsigned int f_2c;
-    C_10433B10& operator=(const C_10433B10&);
+struct UObj_10433B10 : public UObject {
+    int f_28;
+    int f_2c;
+    UObj_10433B10& operator=(const UObj_10433B10& o);
 };
-C_10433B10& C_10433B10::operator=(const C_10433B10& Other) {
-    UObject::operator=(Other);
-    f_28 = Other.f_28;
-    f_2c = Other.f_2c;
+UObj_10433B10& UObj_10433B10::operator=(const UObj_10433B10& o) {
+    UObject::operator=(o);
+    f_28 = o.f_28;
+    f_2c = o.f_2c;
     return *this;
 }

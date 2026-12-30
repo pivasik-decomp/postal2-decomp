@@ -1,36 +1,38 @@
-/* Engine Shard B Wave 2 - 100.0% match */
-struct FMemStack {
-    __declspec(dllimport) unsigned char* PushBytes(int AllocSize, int Align);
+class FMemStack {
+public:
+    __declspec(dllimport) unsigned char* PushBytes(int AllocSize, int Alignment);
 };
-extern "C" FMemStack D_10762594;
+extern "C" {
+    extern FMemStack D_10762594;
+}
 struct Node {
     void* actor;
     Node* next;
     Node(void* a, Node* n) : actor(a), next(n) {}
-    void* operator new(unsigned int Size, FMemStack& Mem) {
-        return Mem.PushBytes(Size, 8);
-    }
-    void operator delete(void*, FMemStack&) {}
 };
-struct Zone {
+static inline void* operator new(unsigned int sz, FMemStack& s) {
+    return s.PushBytes(sz, 8);
+}
+static inline void operator delete(void*, FMemStack&) {}
+struct TagObj {
     char pad[0x28];
     unsigned int flags;
 };
 struct Level {
-    char pad[0xfc];
-    Node* list;
-    int pad2;
-    unsigned int mark;
+    char pad0[0xfc];
+    Node* head;
+    char pad1[0x04];
+    int tag;
 };
 struct Actor {
-    char pad[0x74];
-    Zone* zone;
-    char pad2[0x84 - 0x78];
+    char pad0[0x74];
+    TagObj* base;
+    char pad1[0x0c];
     Level* level;
 };
-extern "C" int __fastcall func_104E9AB0(Actor* self, int edx) {
-    if (self->zone && (((self->zone->flags >> 5) & 1) != self->level->mark)) {
-        self->level->list = new (D_10762594) Node(self, self->level->list);
+int __fastcall func_104E9AB0(Actor* self, int edx) {
+    if (self->base && ((self->base->flags >> 5) & 1) != self->level->tag) {
+        self->level->head = new(D_10762594) Node(self, self->level->head);
         return 0;
     }
     return 1;

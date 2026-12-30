@@ -1,14 +1,22 @@
-/* Batch 215 - 100.0% zero-alias match */
-struct Obj { char pad[0x34]; unsigned char State; char pad2[0xF]; float Min; float Max; };
-extern "C" int __fastcall func_1055E3A0(Obj* self, int edx, float Val, int Unused) {
-    if (self->State == 2) {
-        self->State = 3;
+struct S1055E3A0 {
+    char pad0[0x34];
+    unsigned char state;
+    char pad1[0xf];
+    float f44;
+    float f48;
+    int func_1055E3A0(float t, int unused);
+};
+int S1055E3A0::func_1055E3A0(float t, int unused) {
+    if (state == 2) {
+        state = 3;
         return 0;
     }
-    if (Val > self->Min && Val <= self->Max) {
-        self->State = 1;
-    } else if (Val > self->Max) {
-        self->State = 2;
+    if (t > f44 && t <= f48) {
+        state = 1;
+        return 1;
+    }
+    if (t > f48) {
+        state = 2;
     }
     return 1;
 }

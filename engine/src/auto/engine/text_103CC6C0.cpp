@@ -1,10 +1,11 @@
-/* Engine Shard A Wave 5 - 100.0% zero-alias GRegisterNative init */
 class UObject;
 struct FFrame;
 typedef void (UObject::*Native)(FFrame&, void* const);
-__declspec(dllimport) unsigned char __cdecl GRegisterNative(int iNative, const Native& Func);
-extern "C" Native D_107474CC;
-extern "C" unsigned char D_107D6B70;
-extern "C" void __cdecl func_103CC6C0() {
-    D_107D6B70 = GRegisterNative(311, D_107474CC);
+__declspec(dllimport) unsigned char GRegisterNative(int iNative, const Native& Func);
+extern "C" {
+    extern Native D_107474CC;
+    extern unsigned char D_107D6B70;
+}
+extern "C" void func_103CC6C0() {
+    D_107D6B70 = GRegisterNative(0x137, D_107474CC);
 }

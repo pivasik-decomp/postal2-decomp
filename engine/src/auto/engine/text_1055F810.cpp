@@ -1,47 +1,48 @@
-/* Engine Shard B Wave 2 - 100.0% match */
-class FVector {
+class __declspec(dllimport) FVector {
 public:
     float X, Y, Z;
-    __declspec(dllimport) FVector operator*(const FVector& o) const;
+    FVector() {}
+    FVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
+    FVector operator*(const FVector& V) const;
 };
-struct Actor {
+struct A1055F810 {
     char pad[0xe0];
-    FVector loc;
+    FVector Loc;
 };
-struct Self {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
-    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
-    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
-    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
-    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
-    virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
-    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75();
-    virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
-    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83();
-    virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87();
-    virtual void v88();
-    char pad[0x40c - 4];
-    Actor* owner;
-    int func_1055F460(FVector a, Actor* b, float c, FVector* d);
-    void func_10469F90(Actor* a, int b, int c, FVector d, FVector e, int f, int g, int h);
-    void func_1055F810(Actor* a, int b, int c, FVector d, float e, int f, int g, int h);
+struct S1055F810 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c();
+    virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
+    virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc();
+    virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc();
+    virtual void vd0(); virtual void vd4(); virtual void vd8(); virtual void vdc();
+    virtual void ve0(); virtual void ve4(); virtual void ve8(); virtual void vec();
+    virtual void vf0(); virtual void vf4(); virtual void vf8(); virtual void vfc();
+    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c();
+    virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c();
+    virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c();
+    virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c();
+    virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c();
+    virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c();
+    virtual void v160();
+    char pad[0x408];
+    A1055F810* p40c;
+    int func_1055F460(FVector Loc, A1055F810* a, float b, FVector& Scale);
+    void func_10469F90(A1055F810* a, int p0c, int p10, FVector Loc, FVector Scaled, int p24, int p28, int p2c);
+    void func_1055F810(A1055F810* a, int p0c, int p10, FVector d, float b, int p24, int p28, int p2c);
 };
-void Self::func_1055F810(Actor* a, int b, int c, FVector d, float e, int f, int g, int h) {
-    this->v88();
-    FVector mult = {1.0f, 1.0f, 1.0f};
-    if (this->func_1055F460(this->owner->loc, a, e, &mult) || !f) {
-        this->func_10469F90(a, b, c, a->loc, d * mult, f, g, h);
+void S1055F810::func_1055F810(A1055F810* a, int p0c, int p10, FVector d, float b, int p24, int p28, int p2c) {
+    v160();
+    FVector Scale(1.0f, 1.0f, 1.0f);
+    if (func_1055F460(p40c->Loc, a, b, Scale) || !p24) {
+        func_10469F90(a, p0c, p10, a->Loc, d * Scale, p24, p28, p2c);
     }
 }

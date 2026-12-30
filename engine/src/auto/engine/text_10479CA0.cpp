@@ -1,11 +1,9 @@
-/* 1 function from 0x10479CA0 to 0x10479D19 */
-#include "common.h"
-
-struct FMatrix4 { float M[4][4]; };
-
-extern "C" void __stdcall func_10479CA0(FMatrix4* m) {
-    m->M[0][0] = 1.0f; m->M[0][1] = 0.0f; m->M[0][2] = 0.0f; m->M[0][3] = 0.0f;
-    m->M[1][0] = 0.0f; m->M[1][1] = 1.0f; m->M[1][2] = 0.0f; m->M[1][3] = 0.0f;
-    m->M[2][0] = 0.0f; m->M[2][1] = 0.0f; m->M[2][2] = 1.0f; m->M[2][3] = 0.0f;
-    m->M[3][0] = 0.0f; m->M[3][1] = 0.0f; m->M[3][2] = 0.0f; m->M[3][3] = 1.0f;
+struct Mat79CA0 {
+    void SetIdentity(float* m);
+};
+void Mat79CA0::SetIdentity(float* m) {
+    m[0] = 1.0f;  m[1] = 0.0f;  m[2] = 0.0f;  m[3] = 0.0f;
+    m[4] = 0.0f;  m[5] = 1.0f;  m[6] = 0.0f;  m[7] = 0.0f;
+    m[8] = 0.0f;  m[9] = 0.0f;  m[10] = 1.0f; m[11] = 0.0f;
+    m[12] = 0.0f; m[13] = 0.0f; m[14] = 0.0f; m[15] = 1.0f;
 }

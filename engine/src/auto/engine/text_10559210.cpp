@@ -1,44 +1,44 @@
-/* Engine Shard B Wave 2 - 100.0% match */
 class FVector {
 public:
     float X, Y, Z;
+    FVector() {}
+    FVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
 };
-class FBox {
+class __declspec(dllimport) FBox {
 public:
-    float a, b, c;
-    __declspec(dllimport) FVector GetCenter() const;
+    FVector Min;
+    FVector Max;
+    unsigned char IsValid;
+    FVector GetCenter() const;
 };
-struct NodeItem {
-    unsigned char func_105505D0(FVector a, FVector b);
+struct Elem10559210 {
+    int func_105505D0(FVector Center, FVector Extent);
 };
-struct Node {
-    NodeItem* item;
-    Node* next;
+struct Node10559210 {
+    Elem10559210* Data;
+    Node10559210* Next;
 };
-struct Self {
-    int pad;
-    Node* list1;
-    Node* list2;
-    int func_10559210(FBox box, FVector endPt, int unused);
+struct S10559210 {
+    int pad0;
+    Node10559210* List1;
+    Node10559210* List2;
+    int func_10559210(FBox Box);
 };
-int Self::func_10559210(FBox box, FVector endPt, int unused) {
-    FVector c = box.GetCenter();
-    FVector diff;
-    diff.X = endPt.X - c.X;
-    diff.Y = endPt.Y - c.Y;
-    diff.Z = endPt.Z - c.Z;
-    int hit = 0;
-    for (Node* n = this->list1; n; n = n->next) {
-        if (n->item->func_105505D0(c, diff) & 1) {
-            hit = 1;
+int S10559210::func_10559210(FBox Box) {
+    FVector Center = Box.GetCenter();
+    FVector Extent(Box.Max.X - Center.X, Box.Max.Y - Center.Y, Box.Max.Z - Center.Z);
+    int bHit = 0;
+    for (Node10559210* N = List1; N; N = N->Next) {
+        if (N->Data->func_105505D0(Center, Extent) & 1) {
+            bHit = 1;
             break;
         }
     }
-    if (!hit) return 0;
-    for (Node* n = this->list2; n; n = n->next) {
-        if (!(n->item->func_105505D0(c, diff) & 2)) {
+    if (!bHit)
+        return 0;
+    for (Node10559210* N = List2; N; N = N->Next) {
+        if (!(N->Data->func_105505D0(Center, Extent) & 2))
             return 0;
-        }
     }
     return 1;
 }
