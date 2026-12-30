@@ -1,2 +1,14 @@
-/* 1 function from 0x101562F0 to 0x101562FE, found by Ghidra. */
-#include "common.h"
+struct Node {
+    char pad[0x2c];
+    Node* Next;
+};
+struct Iter {
+    int pad;
+    Node* Current;
+    void PostStep();
+    void Advance();
+};
+void Iter::Advance() {
+    Current = Current->Next;
+    PostStep();
+}

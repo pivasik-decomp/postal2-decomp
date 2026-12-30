@@ -1,2 +1,2 @@
-/* 1 function from 0x10135020 to 0x10135024, found by Ghidra. */
-#include "common.h"
+struct S { char pad[0x40]; int Pos; int Tell() const; };
+int S::Tell() const { return Pos; }

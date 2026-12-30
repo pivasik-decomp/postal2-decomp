@@ -1,2 +1,2 @@
-/* 1 function from 0x10144980 to 0x10144984, found by Ghidra. */
-#include "common.h"
+struct S { int pad0; int pad1; int Index; void Next(); };
+void S::Next() { Index++; }

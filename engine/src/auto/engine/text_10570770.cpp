@@ -2,12 +2,12 @@ class __declspec(dllimport) FArchive {
 public:
     FArchive& ByteOrderSerialize(void* V, int Length);
 };
-
-struct FPair10570770 {
-    unsigned short A;
-    unsigned short B;
+struct Struct10570770 {
+    short A;
+    short B;
 };
-
-extern "C" FArchive& __cdecl func_10570770(FArchive& Ar, FPair10570770& P) {
-    return Ar.ByteOrderSerialize(&P.A, 2).ByteOrderSerialize(&P.B, 2);
+FArchive& __cdecl func_10570770(FArchive& Ar, Struct10570770& S) {
+    Ar.ByteOrderSerialize(&S.A, sizeof(short));
+    Ar.ByteOrderSerialize(&S.B, sizeof(short));
+    return Ar;
 }

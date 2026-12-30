@@ -1,2 +1,3 @@
-/* 6 functions from 0x105EE550 to 0x105EE5A2, found by Ghidra. */
-#include "common.h"
+extern "C" __int64 __stdcall func_105EE550(__int64 a, __int64 b) {
+    return a * b;
+}

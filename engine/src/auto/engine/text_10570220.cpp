@@ -1,26 +1,14 @@
 class __declspec(dllimport) FArchive {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual FArchive& operator<<(void*& V);
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
+    virtual void v10(); virtual void v14(); virtual void v18();
+    virtual FArchive& operator<<(int& Obj);
     FArchive& ByteOrderSerialize(void* V, int Length);
 };
-
-extern "C" FArchive& __cdecl func_105707B0(FArchive& Ar, void* P);
-
-struct FObj10570220 {
-    void* A;
-    int B;
-    char C[0x2c];
-    int D;
-    int E;
-};
-
-extern "C" FArchive& __cdecl func_10570220(FArchive& Ar, FObj10570220& O) {
-    FArchive& Ar1 = (Ar << O.A);
-    Ar1.ByteOrderSerialize(&O.B, 4);
-    FArchive& Ar2 = func_105707B0(Ar1, O.C);
-    Ar2.ByteOrderSerialize(&O.E, 4);
-    Ar2.ByteOrderSerialize(&O.D, 4);
-    return Ar2;
+inline FArchive& operator<<(FArchive& Ar, float& F) { return Ar.ByteOrderSerialize(&F, sizeof(F)); }
+struct SubObj { char pad[0x2c]; };
+struct S10570220 { int f0; float f4; SubObj f8; float f34; float f38; };
+extern FArchive& __cdecl SerSub(FArchive& Ar, SubObj& S);
+FArchive& __cdecl func_10570220(FArchive& Ar, S10570220& S) {
+    return SerSub(Ar << S.f0 << S.f4, S.f8) << S.f38 << S.f34;
 }

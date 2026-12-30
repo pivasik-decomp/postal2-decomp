@@ -1,2 +1,8 @@
-/* 1 function from 0x1063D020 to 0x1063D02B, found by Ghidra. */
-#include "common.h"
+class UClass {
+public:
+    __declspec(dllimport) virtual ~UClass();
+};
+extern "C" UClass D_107BBD28;
+extern "C" void __cdecl dtor_1063D020() {
+    D_107BBD28.UClass::~UClass();
+}

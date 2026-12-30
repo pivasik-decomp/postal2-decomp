@@ -1,2 +1,7 @@
-/* 1 function from 0x1063DC70 to 0x1063DC7A, found by Ghidra. */
-#include "common.h"
+struct StaticObj {
+    void Destroy();
+};
+extern "C" StaticObj D_1093C66C;
+extern "C" void __cdecl dtor_1063DC70() {
+    D_1093C66C.Destroy();
+}

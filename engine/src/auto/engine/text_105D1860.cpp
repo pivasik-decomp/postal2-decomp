@@ -1,67 +1,56 @@
-extern const float D_1066F984;
-
-class FVector {
+extern "C" const float D_1066F984;
+inline float AbsF(float F) { *(int*)&F &= 0x7fffffff; return F; }
+class __declspec(dllimport) FVector {
 public:
     float X, Y, Z;
-    FVector() {}
-    FVector(float InX, float InY, float InZ) : X(InX), Y(InY), Z(InZ) {}
-    inline FVector operator+(const FVector& V) const {
-        return FVector(X + V.X, Y + V.Y, Z + V.Z);
+    FVector operator*(float Scale) const;
+    float BoxPushOut(const FVector& Normal) const {
+        return AbsF(Normal.X * X) + AbsF(Normal.Y * Y) + AbsF(Normal.Z * Z);
     }
-    __declspec(dllimport) FVector operator*(float Scale) const;
 };
-
-class FPlane : public FVector {
+class __declspec(dllimport) FPlane : public FVector {
 public:
     float W;
-    __declspec(dllimport) float PlaneDot(const FVector& P) const;
+    float PlaneDot(const FVector& P) const;
 };
-
-struct FCheckResult {
-    int pad0;           // 0x00
-    int Field4;         // 0x04
-    FVector Location;   // 0x08
-    FVector Normal;     // 0x14
-    int Field20;        // 0x20
-    float Time;         // 0x24
-    int Item;           // 0x28
+struct HitResult {
+    int p00;
+    int Actor;
+    FVector Location;
+    FVector Normal;
+    int Material;
+    int Primitive;
+    int Item;
 };
-
-static inline float AbsF(float V) {
-    *(int*)&V &= 0x7fffffff;
-    return V;
-}
-
-static inline float FBoxPushOut(const FVector& N, const FVector& S) {
-    return AbsF(N.X * S.X) + AbsF(N.Y * S.Y) + AbsF(N.Z * S.Z);
-}
-
-class FObj105D1860 {
-public:
-    FCheckResult* Hit;      // 0x00
-    int Field4;             // 0x04
-    int Field8;             // 0x08
-    char padC[0x3c - 0x0c];
-    FVector Extent;         // 0x3c
-    char pad48[0x584 - 0x48];
-    FVector Start;          // 0x584
-    float BestDist;         // 0x590
-
-    int __thiscall Check(const FPlane* Plane, int Item);
+struct Obj105D1860 {
+    HitResult* Hit;
+    int Material;
+    int Actor;
+    char p0c[0x30];
+    FVector Extent;
+    char p48[0x584 - 0x48];
+    FVector Start;
+    float BestDist;
+    int func_105D1860(const FPlane& Plane, int Item);
 };
-
-int __thiscall FObj105D1860::Check(const FPlane* Plane, int Item) {
-    float PushOut = FBoxPushOut(*Plane, Extent);
-    float Dist = Plane->PlaneDot(Start);
-    if (Dist > 0.0f && Dist < BestDist && Dist < PushOut) {
-        FVector Scaled(Plane->X * D_1066F984, Plane->Y * D_1066F984, Plane->Z * D_1066F984);
+int Obj105D1860::func_105D1860(const FPlane& Plane, int Item) {
+    float Push = Extent.BoxPushOut(Plane);
+    float Dist = Plane.PlaneDot(Start);
+    if (Dist > 0.0f && Dist < BestDist && Dist < Push) {
         BestDist = Dist;
-        Hit->Location = Start + Scaled * (PushOut - Dist);
-        Hit->Normal = *(const FVector*)Plane;
-        Hit->Field4 = Field8;
-        Hit->Field20 = Field4;
+        FVector Scaled;
+        Scaled.X = Plane.X * D_1066F984;
+        Scaled.Y = Plane.Y * D_1066F984;
+        Scaled.Z = Plane.Z * D_1066F984;
+        FVector Offset = Scaled * (Push - Dist);
+        Hit->Location.X = Start.X + Offset.X;
+        Hit->Location.Y = Start.Y + Offset.Y;
+        Hit->Location.Z = Start.Z + Offset.Z;
+        Hit->Normal = Plane;
+        Hit->Actor = Actor;
+        Hit->Material = Material;
         Hit->Item = Item;
-        Hit->Time = 0.0f;
+        Hit->Primitive = 0;
     }
-    return PushOut > Dist;
+    return Dist < Push;
 }

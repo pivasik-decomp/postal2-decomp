@@ -2344,6 +2344,13 @@
     "optional": true,
     "source_sha256": "8c9e59be23b5c1ba1ce0429450b75be3f60726db75525eeb26606ec56996e4a4"
   },
+  "src/auto/core/text_1010F490.cpp": {
+    "aliases": {
+      "_func_1010F490": "?StaticInitFlag@@YAXXZ"
+    },
+    "optional": true,
+    "source_sha256": "caa85009f21c262c37b4d7da46be1ac1ab1aea0bcd8018a6da638c3589902b65"
+  },
   "src/auto/core/text_1010F4B0.cpp": {
     "aliases": {
       "_func_1010F4B0": "??__EGPrivateStaticClass@@YAXXZ"
@@ -2799,6 +2806,13 @@
     "optional": true,
     "source_sha256": "5df56a448176d0dcd9ca4f1106faa88961c46bcc46ea68520d831839f9099774"
   },
+  "src/auto/core/text_10113710.cpp": {
+    "aliases": {
+      "_func_10113710": "??0Base@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "6bf0681b0b8e3e90a8b435ab5029949728ca96d7269722745685a2d95d46b4f8"
+  },
   "src/auto/core/text_10113720.cpp": {
     "aliases": {
       "@func_10113720@8": "?GetSelf@S@@QAEPAU1@XZ"
@@ -2875,6 +2889,13 @@
     ],
     "optional": true,
     "source_sha256": "25b9b445d8c862fc0fcdf3fa5754c2c07efe70fc63d15663f3ff058d59b26f80"
+  },
+  "src/auto/core/text_10113910.cpp": {
+    "aliases": {
+      "_func_10113910": "??0Base@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "6bf0681b0b8e3e90a8b435ab5029949728ca96d7269722745685a2d95d46b4f8"
   },
   "src/auto/core/text_10113920.cpp": {
     "aliases": {
@@ -4801,12 +4822,26 @@
     "optional": true,
     "source_sha256": "015752f755e0e3fdadfad4ca9cdca67b7b0c628e2326d27d8bf97f04f167af4b"
   },
+  "src/auto/core/text_1011FF50.cpp": {
+    "aliases": {
+      "_func_1011FF50": "??BFIter@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "6f2428081f5142dea647d54d88967e1421affa5afcbb19601d91b25f29209b87"
+  },
   "src/auto/core/text_1011FF60.cpp": {
     "aliases": [
       "FString::operator int"
     ],
     "optional": true,
     "source_sha256": "f9f4e209a4e9fa0eda97cab5521290f14164462a44767f8d0c605acad630e971"
+  },
+  "src/auto/core/text_1011FF70.cpp": {
+    "aliases": {
+      "_func_1011FF70": "?Get@S@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "86932066a3fcd716c8ab919d98523c9936d0b657b2eb408e905f2a60675c0e45"
   },
   "src/auto/core/text_1011FF80.cpp": {
     "aliases": {
@@ -4926,6 +4961,13 @@
     },
     "optional": true,
     "source_sha256": "688206fff367e6286cdadc97101d8be69859497363a887312ccdf183220fa0e4"
+  },
+  "src/auto/core/text_10121BE0.cpp": {
+    "aliases": {
+      "_func_10121BE0": "?Advance@Iter@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "99e49c2cb9ca161afa2c0cce5abe68c7308a6196325bf81d620c128469bbe8dc"
   },
   "src/auto/core/text_10121C00.cpp": {
     "aliases": {
@@ -5249,6 +5291,20 @@
     "optional": true,
     "source_sha256": "863ba582b18bd7eb9db2477e8ed87ed51e9d33849692e13bd732f04fccf7d976"
   },
+  "src/auto/core/text_10123150.cpp": {
+    "aliases": {
+      "_func_10123150": "??RTArray8@@QAEAAUElem8@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "72159c5e9a9d183cbf862c4db5a183ec6d411ae309c84eeead0b4e067ee0e294"
+  },
+  "src/auto/core/text_10123170.cpp": {
+    "aliases": {
+      "_func_10123170": "??RTArray8@@QAEAAUElem8@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "72159c5e9a9d183cbf862c4db5a183ec6d411ae309c84eeead0b4e067ee0e294"
+  },
   "src/auto/core/text_10123190.cpp": {
     "aliases": {
       "_func_10123190": "??RTArray36@@QAEAAUElem36@@H@Z"
@@ -5277,6 +5333,20 @@
     "optional": true,
     "source_sha256": "d977e14c2e38b38e2e1fc3bf8c3ab229d7b58ff08a2e9b5b618244ba0037e917"
   },
+  "src/auto/core/text_10123210.cpp": {
+    "aliases": {
+      "_func_10123210": "??RTArray8@@QAEAAUElem8@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "72159c5e9a9d183cbf862c4db5a183ec6d411ae309c84eeead0b4e067ee0e294"
+  },
+  "src/auto/core/text_10123230.cpp": {
+    "aliases": {
+      "_func_10123230": "??RTArray8@@QAEAAUElem8@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "72159c5e9a9d183cbf862c4db5a183ec6d411ae309c84eeead0b4e067ee0e294"
+  },
   "src/auto/core/text_10123250.cpp": {
     "aliases": {
       "_func_10123250": "??RTArrayX@@QAEAAUElemX@@H@Z"
@@ -5291,6 +5361,13 @@
     "optional": true,
     "source_sha256": "422e1835b15ce70f6e002b997665af42e27056a9930ddeed52eb3113bea0d0a9"
   },
+  "src/auto/core/text_10123290.cpp": {
+    "aliases": {
+      "_func_10123290": "??RTArray16@@QAEAAUElem16@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "6bc2ab63fae4c89a802329258b124f0a833d3fef5180834cbbbc78ea90402935"
+  },
   "src/auto/core/text_101232B0.cpp": {
     "aliases": {
       "_func_101232B0": "??RTArrayX@@QAEAAUElemX@@H@Z"
@@ -5304,6 +5381,20 @@
     },
     "optional": true,
     "source_sha256": "422e1835b15ce70f6e002b997665af42e27056a9930ddeed52eb3113bea0d0a9"
+  },
+  "src/auto/core/text_101232F0.cpp": {
+    "aliases": {
+      "_func_101232F0": "??RTArray8@@QAEAAUElem8@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "72159c5e9a9d183cbf862c4db5a183ec6d411ae309c84eeead0b4e067ee0e294"
+  },
+  "src/auto/core/text_10123310.cpp": {
+    "aliases": {
+      "_func_10123310": "??RTArray8@@QAEAAUElem8@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "72159c5e9a9d183cbf862c4db5a183ec6d411ae309c84eeead0b4e067ee0e294"
   },
   "src/auto/core/text_10123330.cpp": {
     "aliases": {
@@ -5690,6 +5781,55 @@
     "optional": true,
     "source_sha256": "54f10f84573630dbe691ee0e11b201ae69a3e09828ca1f461360d2e2eff1988b"
   },
+  "src/auto/core/text_10126410.cpp": {
+    "aliases": {
+      "@func_10126410@12": "??_ES@@UAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "563911418ec7094b46734ecbe89c6fb96fb8b6ab41cf7aef604d4e31c54353af"
+  },
+  "src/auto/core/text_10127090.cpp": {
+    "aliases": {
+      "@func_10127090@12": "??_ES@@UAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "75df449b3adee508ea8f7829b8ae39988117cf158411841acd30d7ed88b1e89e"
+  },
+  "src/auto/core/text_10127380.cpp": {
+    "aliases": {
+      "@func_10127380@12": "??_ES@@UAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "47db151ac72d6f69f639c3a0892f04fec5fe9305870fa45603319a8f29cf0cbb"
+  },
+  "src/auto/core/text_10127EC0.cpp": {
+    "aliases": {
+      "@func_10127EC0@12": "??_ES@@UAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "4b0bb4e4e09057bbe5e55ad1ad4a59173542be2027f09abe197f17fb6044dfde"
+  },
+  "src/auto/core/text_10127F30.cpp": {
+    "aliases": {
+      "@func_10127F30@12": "??_ES@@UAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "d23bc2472ca3134d252f78268db19bf1f1d92c38f7242c72232d46f5cb8ff8ed"
+  },
+  "src/auto/core/text_10128410.cpp": {
+    "aliases": {
+      "@func_10128410@12": "??_ES@@UAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "75df449b3adee508ea8f7829b8ae39988117cf158411841acd30d7ed88b1e89e"
+  },
+  "src/auto/core/text_10128580.cpp": {
+    "aliases": {
+      "@func_10128580@8": "?DoDefault@S@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "c41ebb9d663cc9d8cf927878805f30a61eaea559ecba1f4f8a8e9fd6a160bbac"
+  },
   "src/auto/core/text_101285A0.cpp": {
     "aliases": {
       "_func_101285A0": "?Del@S_101285A0@@QAEPAXI@Z"
@@ -5907,6 +6047,20 @@
     "optional": true,
     "source_sha256": "1ea1a809719024919940a167d05f4a58572dc9e2c97df1317dd32aa58f5f95ad"
   },
+  "src/auto/core/text_1012ADB0.cpp": {
+    "aliases": {
+      "_func_1012ADB0@12": "?ErrorRet0@@YGHHHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "e4d1ae0d0ef29ad45baf2c3c53d371bebc4fcaaceaa64128655d905710cd9bdb"
+  },
+  "src/auto/core/text_1012ADD0.cpp": {
+    "aliases": {
+      "_func_1012ADD0@12": "?ErrorRet0@@YGHHHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "e4d1ae0d0ef29ad45baf2c3c53d371bebc4fcaaceaa64128655d905710cd9bdb"
+  },
   "src/auto/core/text_1012B1A0.cpp": {
     "aliases": {
       "_func_1012B1A0@12": "?Fn@@YGHHHH@Z"
@@ -5927,6 +6081,13 @@
     },
     "optional": true,
     "source_sha256": "de1d7e8e00cc1b8118793ad33cdcb6805097a1faafaf2b404a2cad991726c778"
+  },
+  "src/auto/core/text_1012BA00.cpp": {
+    "aliases": {
+      "_func_1012BA00": "?ErrorStub@@YAXXZ"
+    },
+    "optional": true,
+    "source_sha256": "dca38ac7cbf6026a0c0f3920eb0554284adf14fd7f1c63ec1902705bc0741008"
   },
   "src/auto/core/text_1012BA20.cpp": {
     "aliases": {
@@ -6439,6 +6600,20 @@
     "optional": true,
     "source_sha256": "611b412740a47529a8042176f610cac2b21a8684157c3e1765a9ad4018fdcd8b"
   },
+  "src/auto/core/text_1012D270.cpp": {
+    "aliases": {
+      "@func_1012D270@8": "_D_10102A8B"
+    },
+    "optional": true,
+    "source_sha256": "acfa2cd09a20410dfa6eb612d95346d430532845424ca3da1b187b0ac4da3acf"
+  },
+  "src/auto/core/text_1012D300.cpp": {
+    "aliases": {
+      "@func_1012D300@8": "_D_1010436D"
+    },
+    "optional": true,
+    "source_sha256": "389cc4e94dd2d01a273e0ce106517a97ac3bc5a4cbd195d9a3279a66290b99e8"
+  },
   "src/auto/core/text_1012D340.cpp": {
     "aliases": {
       "@func_1012D340": "?GetNonParallel@FVector@@QAE?AU1@XZ"
@@ -6635,6 +6810,13 @@
     "optional": true,
     "source_sha256": "7fc9b80e2206b98eefedace5f5749fa1e4eee25891c51e60ebd7c1514bc0ab0c"
   },
+  "src/auto/core/text_1012E0B0.cpp": {
+    "aliases": {
+      "_func_1012E0B0": "?ErrorStub@@YAXXZ"
+    },
+    "optional": true,
+    "source_sha256": "dca38ac7cbf6026a0c0f3920eb0554284adf14fd7f1c63ec1902705bc0741008"
+  },
   "src/auto/core/text_1012E0D0.cpp": {
     "aliases": [
       "FString::InStr(FString const &,int)"
@@ -6648,6 +6830,13 @@
     },
     "optional": true,
     "source_sha256": "3600ec9090f814db138e151b09f6fcdc4f2c1c867604c5f8c54515d709bd8118"
+  },
+  "src/auto/core/text_1012E230.cpp": {
+    "aliases": {
+      "_func_1012E230": "?ErrorStub@@YAXXZ"
+    },
+    "optional": true,
+    "source_sha256": "dca38ac7cbf6026a0c0f3920eb0554284adf14fd7f1c63ec1902705bc0741008"
   },
   "src/auto/core/text_1012E250.cpp": {
     "aliases": {
@@ -7692,6 +7881,13 @@
     "optional": true,
     "source_sha256": "e0e4e3e699ac944cfe4e01d6a8144187a0c5be47e65cc65509ed44950ef240c7"
   },
+  "src/auto/core/text_10135020.cpp": {
+    "aliases": {
+      "@func_10135020@8": "?Tell@S@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "889af5f195a374c5ccdcc14c298e99eccf72cf2921c939756493fcd9bdce2e2b"
+  },
   "src/auto/core/text_10135040.cpp": {
     "aliases": {
       "@func_10135040@8": "?Fn@S@@QAEHXZ"
@@ -8350,6 +8546,13 @@
     "optional": true,
     "source_sha256": "f14db7da98496ee515d7ed04494da654630ef103fafbba87bacf8a69b307af9d"
   },
+  "src/auto/core/text_1013CDD0.cpp": {
+    "aliases": {
+      "_func_1013CDD0": "?CastCheckedObj@@YAPAUUObject@@PAU1@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ba2cffdcd479ee717dddb5d2dd21c2d8239ec913dd720a9e0ef2347dcb70940e"
+  },
   "src/auto/core/text_1013CE50.cpp": {
     "aliases": {
       "_func_1013CE50": "_func_1013CE50"
@@ -8440,6 +8643,69 @@
     },
     "optional": true,
     "source_sha256": "888e033adfb2eaf1b845dde291989559bc1698ef139c4dddb1635adc13b6efe0"
+  },
+  "src/auto/core/text_1013F5A0.cpp": {
+    "aliases": {
+      "_func_1013F5A0": "??BFIter@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "6f2428081f5142dea647d54d88967e1421affa5afcbb19601d91b25f29209b87"
+  },
+  "src/auto/core/text_1013F5B0.cpp": {
+    "aliases": {
+      "_func_1013F5B0": "??BFIter@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "6f2428081f5142dea647d54d88967e1421affa5afcbb19601d91b25f29209b87"
+  },
+  "src/auto/core/text_1013F5C0.cpp": {
+    "aliases": {
+      "_func_1013F5C0": "?Get@S@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "86932066a3fcd716c8ab919d98523c9936d0b657b2eb408e905f2a60675c0e45"
+  },
+  "src/auto/core/text_1013F5D0.cpp": {
+    "aliases": {
+      "_func_1013F5D0": "?Get@S@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "86932066a3fcd716c8ab919d98523c9936d0b657b2eb408e905f2a60675c0e45"
+  },
+  "src/auto/core/text_1013F5E0.cpp": {
+    "aliases": {
+      "_func_1013F5E0": "?Get@S@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "86932066a3fcd716c8ab919d98523c9936d0b657b2eb408e905f2a60675c0e45"
+  },
+  "src/auto/core/text_1013F5F0.cpp": {
+    "aliases": {
+      "_func_1013F5F0": "?Get@S@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "86932066a3fcd716c8ab919d98523c9936d0b657b2eb408e905f2a60675c0e45"
+  },
+  "src/auto/core/text_1013F600.cpp": {
+    "aliases": {
+      "_func_1013F600": "?Get@S@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "86932066a3fcd716c8ab919d98523c9936d0b657b2eb408e905f2a60675c0e45"
+  },
+  "src/auto/core/text_1013F610.cpp": {
+    "aliases": {
+      "_func_1013F610": "?Advance@Iter@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "99e49c2cb9ca161afa2c0cce5abe68c7308a6196325bf81d620c128469bbe8dc"
+  },
+  "src/auto/core/text_1013F630.cpp": {
+    "aliases": {
+      "_func_1013F630": "?Advance@Iter@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "99e49c2cb9ca161afa2c0cce5abe68c7308a6196325bf81d620c128469bbe8dc"
   },
   "src/auto/core/text_1013F650.cpp": {
     "aliases": {
@@ -8574,12 +8840,26 @@
     "optional": true,
     "source_sha256": "143dab1e0ef2e44dae787e5c2fcfd66e133ca9bd5c0aab8bf7488de62c804033"
   },
+  "src/auto/core/text_101448E0.cpp": {
+    "aliases": {
+      "_func_101448E0": "?IdentityInt@@YAHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "0acbe29d8a9549a69d63578f949f7e6c6080d68d11a39deb43dc3b810870c7f0"
+  },
   "src/auto/core/text_101448F0.cpp": {
     "aliases": {
       "_func_101448F0": "?func_101448F0@Iter@@QBE_NXZ"
     },
     "optional": true,
     "source_sha256": "23a73d581b34be906985bd2fa575a98ca8ee30a77526d8b83e944c94364baa20"
+  },
+  "src/auto/core/text_10144910.cpp": {
+    "aliases": {
+      "_func_10144910": "??BFIter@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "a285a168e7126a6ba30be26721b0c9b2d9d30507cabd05c7fbee74a64b441ad8"
   },
   "src/auto/core/text_10144930.cpp": {
     "aliases": {
@@ -8594,6 +8874,20 @@
     },
     "optional": true,
     "source_sha256": "5754d4e50a004f304d230142f17a083f2d7cd1b1828e8bf8c27b6d92b6587652"
+  },
+  "src/auto/core/text_10144970.cpp": {
+    "aliases": {
+      "_func_10144970": "?Next@S@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "cbf06fa15d2167ee7319a153a45f6316df294ac3f4d8ddcf6d56fdd1655ab95f"
+  },
+  "src/auto/core/text_10144980.cpp": {
+    "aliases": {
+      "_func_10144980": "?Next@S@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "7f2fac2612422513c480b1cd0090265a1374dbc98ad13adc923e9b19c8487940"
   },
   "src/auto/core/text_10144990.cpp": {
     "aliases": {
@@ -9953,12 +10247,47 @@
     "optional": true,
     "source_sha256": "9b77b0a80112cd73f5ed938f5c5cf8dd08b706a73d1b31c33282c6c929164922"
   },
+  "src/auto/core/text_10155F70.cpp": {
+    "aliases": {
+      "_func_10155F70": "?CastCheckedObj@@YAPAUUObject@@PAU1@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ba2cffdcd479ee717dddb5d2dd21c2d8239ec913dd720a9e0ef2347dcb70940e"
+  },
   "src/auto/core/text_10156220.cpp": {
     "aliases": {
       "@func_10156220@12": "?Init@TFieldIter@@QAEPAU1@PAUUStruct@@@Z"
     },
     "optional": true,
     "source_sha256": "db2f2e6cb76f82b427bbe8b2716edc45b7ef0d34ff6dc101d462fcc0454a54ed"
+  },
+  "src/auto/core/text_10156260.cpp": {
+    "aliases": {
+      "_func_10156260": "??BFIter@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "6f2428081f5142dea647d54d88967e1421affa5afcbb19601d91b25f29209b87"
+  },
+  "src/auto/core/text_10156270.cpp": {
+    "aliases": {
+      "_func_10156270": "?Get@S@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "86932066a3fcd716c8ab919d98523c9936d0b657b2eb408e905f2a60675c0e45"
+  },
+  "src/auto/core/text_10156280.cpp": {
+    "aliases": {
+      "_func_10156280": "?Get@S@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "86932066a3fcd716c8ab919d98523c9936d0b657b2eb408e905f2a60675c0e45"
+  },
+  "src/auto/core/text_101562F0.cpp": {
+    "aliases": {
+      "_func_101562F0": "?Advance@Iter@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "99e49c2cb9ca161afa2c0cce5abe68c7308a6196325bf81d620c128469bbe8dc"
   },
   "src/auto/core/text_101565E0.cpp": {
     "aliases": {
@@ -10170,6 +10499,13 @@
     "optional": true,
     "source_sha256": "76945e85886c3c34a33835c59e3a30b38b62a5401253b1466e2092ef30174637"
   },
+  "src/auto/core/text_1015FC60.cpp": {
+    "aliases": {
+      "_func_1015FC60": "?IdentityShort@@YAGG@Z"
+    },
+    "optional": true,
+    "source_sha256": "54adbb6f01bfd65d8261c8e6c12ffc77bfab659ccef86110880490a6ef247f4b"
+  },
   "src/auto/core/text_10160220.cpp": {
     "aliases": {
       "_func_10160220": "?func_10160220@@YAXHHH@Z"
@@ -10267,6 +10603,13 @@
     ],
     "optional": true,
     "source_sha256": "598d94f3e0e82b3983f1767b11548f07ceae66298c1c40c181d12299c762155b"
+  },
+  "src/auto/core/text_10162940.cpp": {
+    "aliases": {
+      "_func_10162940": "?IdentityShort@@YAGG@Z"
+    },
+    "optional": true,
+    "source_sha256": "54adbb6f01bfd65d8261c8e6c12ffc77bfab659ccef86110880490a6ef247f4b"
   },
   "src/auto/core/text_10162950.cpp": {
     "aliases": {
@@ -10429,6 +10772,20 @@
     "optional": true,
     "source_sha256": "ea5179cde3a9648e1aae77cd636cf903ce107ead1cbde6d8b51014265724163c"
   },
+  "src/auto/core/text_10169EF0.cpp": {
+    "aliases": {
+      "_func_10169EF0": "?CastCheckedObj@@YAPAUUObject@@PAU1@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ba2cffdcd479ee717dddb5d2dd21c2d8239ec913dd720a9e0ef2347dcb70940e"
+  },
+  "src/auto/core/text_10169F70.cpp": {
+    "aliases": {
+      "_func_10169F70": "?CastCheckedObj@@YAPAUUObject@@PAU1@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ba2cffdcd479ee717dddb5d2dd21c2d8239ec913dd720a9e0ef2347dcb70940e"
+  },
   "src/auto/core/text_1016A010.cpp": {
     "aliases": {
       "_func_1016A010": "_func_1016A010"
@@ -10485,6 +10842,13 @@
     "optional": true,
     "source_sha256": "dd5b6308aef7939e45875602706ad740373a6604a2513c997a56887c9e6df32c"
   },
+  "src/auto/core/text_1016C5F0.cpp": {
+    "aliases": {
+      "_func_1016C5F0": "?LoadObjectHelper@@YAPAXPAX0PB_W1@Z"
+    },
+    "optional": true,
+    "source_sha256": "33be4c84572f713604db48ba034cef576b23bbc7e645ade7458bc1fc49f68c84"
+  },
   "src/auto/core/text_1016C620.cpp": {
     "aliases": {
       "_func_1016C620": "?Fn@@YAPAXIPAX@Z"
@@ -10499,12 +10863,33 @@
     "optional": true,
     "source_sha256": "04beb0919d3ff452fd58d4ec3f92cb809f98c1d58f5003f49de8d80c901df1fd"
   },
+  "src/auto/core/text_1016D350.cpp": {
+    "aliases": {
+      "_func_1016D350": "?Get@S@@QBEPAXXZ"
+    },
+    "optional": true,
+    "source_sha256": "922c583bacf7a338282da1a38891f13310ee7b43d0fa8a778dcb5e0a6e481c97"
+  },
+  "src/auto/core/text_1016D360.cpp": {
+    "aliases": {
+      "_func_1016D360": "?Get@S@@QBEPAXXZ"
+    },
+    "optional": true,
+    "source_sha256": "922c583bacf7a338282da1a38891f13310ee7b43d0fa8a778dcb5e0a6e481c97"
+  },
   "src/auto/core/text_1016D370.cpp": {
     "aliases": {
       "@func_1016D370@12": "?At@FArray@@QAEAAHH@Z"
     },
     "optional": true,
     "source_sha256": "863ba582b18bd7eb9db2477e8ed87ed51e9d33849692e13bd732f04fccf7d976"
+  },
+  "src/auto/core/text_1016D390.cpp": {
+    "aliases": {
+      "_func_1016D390": "??RTArray16@@QAEAAUElem16@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "6bc2ab63fae4c89a802329258b124f0a833d3fef5180834cbbbc78ea90402935"
   },
   "src/auto/core/text_1016D3B0.cpp": {
     "aliases": {
@@ -10527,12 +10912,26 @@
     "optional": true,
     "source_sha256": "c2f36822aaad9a650782e8ec0ef3cc8534516583a634a30d99656bfce63664c8"
   },
+  "src/auto/core/text_1016D400.cpp": {
+    "aliases": {
+      "_func_1016D400": "??RTArray16@@QAEAAUElem16@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "6bc2ab63fae4c89a802329258b124f0a833d3fef5180834cbbbc78ea90402935"
+  },
   "src/auto/core/text_1016D420.cpp": {
     "aliases": {
       "_func_1016D420": "??RTArrayX@@QAEAAUElemX@@H@Z"
     },
     "optional": true,
     "source_sha256": "cc083e2943f4fdd84cf6698a453f3ffc21bd1c5776360bedc80327d83a669e8a"
+  },
+  "src/auto/core/text_1016D440.cpp": {
+    "aliases": {
+      "@func_1016D440@12": "??_ES@@UAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "775b86c0aab8ebc92a2969ebd4b127df8b368da4b2a6d6880c8ebd3a5c5a3411"
   },
   "src/auto/core/text_1016DA40.cpp": {
     "aliases": {
@@ -10583,6 +10982,13 @@
     "optional": true,
     "source_sha256": "79b1f09d14ec5b1a05830900b1eb64a94c35ec910b939278e3ef68bed4bfc7d9"
   },
+  "src/auto/core/text_10170140.cpp": {
+    "aliases": {
+      "@func_10170140@12": "?Find@TMapStrVal@@QBEPAPAXABUFString@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "e772504a59acc591517d0e6d618b6722513455f3b91d566cbfbd328acb1612e3"
+  },
   "src/auto/core/text_10170200.cpp": {
     "aliases": [
       "UObject::FindFunction"
@@ -10604,12 +11010,33 @@
     "optional": true,
     "source_sha256": "9e4f2b35438f5bbcbcbc94487f4de1af9f6e66e92f1d4eb7313b475aa8c60c16"
   },
+  "src/auto/core/text_10170570.cpp": {
+    "aliases": {
+      "_func_10170570": "?Tell@S@@QBEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "889af5f195a374c5ccdcc14c298e99eccf72cf2921c939756493fcd9bdce2e2b"
+  },
   "src/auto/core/text_10170930.cpp": {
     "aliases": [
       "UObject::GetInitialized"
     ],
     "optional": true,
     "source_sha256": "e7ca3e0113a468b3fa7ccccdb4c85fa83433be9a3a2d64eb55b854ec79398699"
+  },
+  "src/auto/core/text_10171CE0.cpp": {
+    "aliases": {
+      "_func_10171CE0": "?CallIfNonNull@@YAXPAUS@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ea76a94df466ca19937a7ba7390962e286875ca7b0d380b3d0c955e31148ea17"
+  },
+  "src/auto/core/text_10171D00.cpp": {
+    "aliases": {
+      "_func_10171D00": "?CallIfNonNull@@YAXPAUS@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ea76a94df466ca19937a7ba7390962e286875ca7b0d380b3d0c955e31148ea17"
   },
   "src/auto/core/text_10172190.cpp": {
     "aliases": {
@@ -10680,6 +11107,20 @@
     },
     "optional": true,
     "source_sha256": "3264a42c31a2036138f49d3764b4dacaa436daee65f4d3901ec26e58af8fcf92"
+  },
+  "src/auto/core/text_10174A90.cpp": {
+    "aliases": {
+      "_func_10174A90@4": "?Remove@TMapStr28@@QAEHPB_W@Z"
+    },
+    "optional": true,
+    "source_sha256": "efd152285e44f06771da9af6de23a1e4049c21606caa0c93c548e9b2a7bbdd4d"
+  },
+  "src/auto/core/text_101783A0.cpp": {
+    "aliases": {
+      "_func_101783A0@8": "?Set@TMapStrObj@@QAEPAPAUUObject@@PB_WABQAU2@@Z"
+    },
+    "optional": true,
+    "source_sha256": "47928e852b4174273648696ea71a519b97c39a62b1eb53e54e13afc01e53702e"
   },
   "src/auto/core/text_1017C360.cpp": {
     "aliases": [
@@ -11052,12 +11493,33 @@
     "optional": true,
     "source_sha256": "ede0701387acbb130d7f77df6af4e2e95f1a01eab5cc0c84057dbd5eee8f5ade"
   },
+  "src/auto/core/text_10183B30.cpp": {
+    "aliases": {
+      "_func_10183B30@4": "?CtrlCHandler@@YGHI@Z"
+    },
+    "optional": true,
+    "source_sha256": "fada2a1703676c2eb27545614f8e6af333d72ae36c669438dd40cc0babc85681"
+  },
+  "src/auto/core/text_10183C80.cpp": {
+    "aliases": {
+      "_func_10183C80": "?CallInit@@YAXXZ"
+    },
+    "optional": true,
+    "source_sha256": "176d6ab83e364b4d88227a2f19b2562a415d9f1ba847962ce10de061eb75fa2a"
+  },
   "src/auto/core/text_10184C70.cpp": {
     "aliases": {
       "@func_10184C70@16": "_D_101017C6"
     },
     "optional": true,
     "source_sha256": "4cb2e943b19a1568aca0d4c3c944744bcb9d645900c6b99df962808b010845f9"
+  },
+  "src/auto/core/text_10185200.cpp": {
+    "aliases": {
+      "@func_10185200@8": "_D_10103AD5"
+    },
+    "optional": true,
+    "source_sha256": "d56a0be956eac37dc5d455b62f30a45c9cb4f890132b5e856b54506d12419962"
   },
   "src/auto/core/text_10188E20.cpp": {
     "aliases": {
@@ -11101,6 +11563,13 @@
     "optional": true,
     "source_sha256": "2bc462f09b3c431b9d4116854859b3edc99700d4c6ca4d008ef46eb361c42cda"
   },
+  "src/auto/core/text_10189310.cpp": {
+    "aliases": {
+      "@func_10189352@12": "??_Etype_info@@UAEPAXI@Z"
+    },
+    "optional": true,
+    "source_sha256": "ec594a259bc88f535a7fdb6cc1dd3081d0131ed4f4f0aebb5a1fd25c3d98bce9"
+  },
   "src/auto/core/text_1018A1D0.cpp": {
     "aliases": {
       "_func_1018A1D0": "___FindPESection"
@@ -11114,5 +11583,12 @@
     },
     "optional": true,
     "source_sha256": "d1bf0f9cc5cb7215b5e0b1ae305103c5968036531d9c26f5bf2cb87874c9ac17"
+  },
+  "src/auto/core/text_1018A3AE.cpp": {
+    "aliases": {
+      "_func_1018A3B4": "?my_initterm@@YAXXZ"
+    },
+    "optional": true,
+    "source_sha256": "8374212f98b0a297ae5c6be3b7a890b3dfb13dfcfc1e312ea8c02f088b897108"
   }
 }

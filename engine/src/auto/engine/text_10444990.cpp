@@ -1,2 +1,23 @@
-/* 1 function from 0x10444990 to 0x104449F3, found by Ghidra. */
-#include "common.h"
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned int, const wchar_t*);
+    virtual void* Realloc(void*, unsigned int, const wchar_t*);
+    virtual void Free(void*);
+};
+__declspec(dllimport) extern FMalloc* GMalloc;
+class __declspec(dllimport) UObject {
+public:
+    static void operator delete(void* Object, unsigned int Size);
+    virtual ~UObject();
+};
+inline void operator delete[](void* p) { GMalloc->Free(p); }
+class FObj_10444990 : public UObject {
+public:
+    unsigned char Data[0x374 - 4];
+    FObj_10444990();
+    virtual ~FObj_10444990();
+};
+void __declspec(dllexport) ForceVdd_10444990(FObj_10444990* p) {
+    new FObj_10444990[2];
+    delete[] p;
+}

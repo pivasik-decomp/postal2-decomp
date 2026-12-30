@@ -1,2 +1,8 @@
-/* 1 function from 0x10479DE0 to 0x10479E1C, found by Ghidra. */
-#include "common.h"
+struct FVec { float X, Y, Z; };
+extern "C" float __stdcall func_10479DE0(const FVec* V) {
+    float Sum = 0.0f;
+    Sum += V->X * V->X;
+    Sum += V->Y * V->Y;
+    Sum += V->Z * V->Z;
+    return Sum;
+}

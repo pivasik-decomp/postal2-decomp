@@ -1,2 +1,19 @@
-/* 1 function from 0x104C24E0 to 0x104C24EF, found by Ghidra. */
-#include "common.h"
+template<class T> class TArray {
+public:
+    T* Data;
+    int ArrayNum;
+    int ArrayMax;
+};
+struct FIter_104C24E0;
+class UObject {
+    __declspec(dllimport) static TArray<UObject*> GObjObjects;
+    friend struct FIter_104C24E0;
+};
+struct FIter_104C24E0 {
+    int pad0;
+    int Index;
+    UObject* __thiscall func_104C24E0() const;
+};
+UObject* FIter_104C24E0::func_104C24E0() const {
+    return UObject::GObjObjects.Data[Index];
+}

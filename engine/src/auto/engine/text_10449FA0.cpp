@@ -1,2 +1,19 @@
-/* 1 function from 0x10449FA0 to 0x10449FFE, found by Ghidra. */
-#include "common.h"
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned int, const wchar_t*);
+    virtual void* Realloc(void*, unsigned int, const wchar_t*);
+    virtual void Free(void*);
+};
+__declspec(dllimport) extern FMalloc* GMalloc;
+inline void operator delete(void* p) { GMalloc->Free(p); }
+inline void operator delete[](void* p) { GMalloc->Free(p); }
+class FObj_10449FA0 {
+public:
+    unsigned char Data[0x68 - 4];
+    FObj_10449FA0();
+    virtual ~FObj_10449FA0();
+};
+void __declspec(dllexport) ForceVdd_10449FA0(FObj_10449FA0* p) {
+    new FObj_10449FA0[2];
+    delete[] p;
+}

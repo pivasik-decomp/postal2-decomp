@@ -1,2 +1,6 @@
-/* 1 function from 0x10479500 to 0x1047951D, found by Ghidra. */
-#include "common.h"
+struct FVec12 { float X, Y, Z; };
+extern "C" void __stdcall func_10479500(FVec12* Dst, const FVec12* Src) {
+    Dst->X = Src->X;
+    Dst->Y = Src->Y;
+    Dst->Z = Src->Z;
+}

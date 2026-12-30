@@ -1,2 +1,3 @@
-/* 1 function from 0x104965E0 to 0x104965F0, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_104965E0(unsigned char A, unsigned char B) {
+    return A != B;
+}

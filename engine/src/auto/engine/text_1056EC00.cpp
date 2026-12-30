@@ -1,3 +1,10 @@
-struct Inner { virtual void v0(); };
-struct Outer { void* vtbl; Inner* P; };
-extern "C" void __fastcall func_1056EC00(Outer* self) { self->P->v0(); }
+struct Inner_1056EC00 {
+    
+    virtual void Target();
+};
+struct Outer_1056EC00 {
+    void* vtbl;
+    Inner_1056EC00* Inner;
+    void Forward() { Inner->Target(); }
+};
+void force_1056EC00(Outer_1056EC00* o) { o->Forward(); }

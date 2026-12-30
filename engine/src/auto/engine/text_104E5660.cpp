@@ -1,2 +1,9 @@
-/* 1 function from 0x104E5660 to 0x104E566E, found by Ghidra. */
-#include "common.h"
+struct FArr { int Data; int Num; };
+struct FIter104E5660 {
+    FArr* Arr;
+    int Index;
+    int __thiscall func_104E5660() const;
+};
+int FIter104E5660::func_104E5660() const {
+    return Index < Arr->Num;
+}

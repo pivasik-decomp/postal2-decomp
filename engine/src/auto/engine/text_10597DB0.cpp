@@ -12,7 +12,7 @@ class TArray : public FArray {
 public:
     T& operator()(int i) { return ((T*)Data)[i]; }
     int Num() const { return ArrayNum; }
-    void AddZeroed(int n = 1) { if (n > 0) FArray::AddZeroed(sizeof(T), n); }
+    void AddZeroed(int n = 1) { FArray::AddZeroed(sizeof(T), n); }
     void Empty(int Slack = 0) { FArray::Empty(sizeof(T), Slack); }
 };
 
@@ -36,7 +36,8 @@ public:
 
 void __thiscall FStatTracker10597DB0::Update(int StatId, int WindowSize) {
     unsigned int& Val = D_1093A504[StatId];
-    Entries.AddZeroed(StatId - Entries.Num() + 1);
+    if (StatId + 1 > Entries.Num())
+        Entries.AddZeroed(StatId + 1 - Entries.Num());
     if (Entries(StatId).WindowSize != WindowSize) {
         Entries(StatId).WindowSize = WindowSize;
         Entries(StatId).Samples.Empty(0);

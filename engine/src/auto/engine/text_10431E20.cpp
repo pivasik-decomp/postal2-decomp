@@ -1,2 +1,13 @@
-/* 1 function from 0x10431E20 to 0x10431E38, found by Ghidra. */
-#include "common.h"
+struct FBlk8 { unsigned char Data[8]; };
+struct FBlk10 { unsigned char Data[16]; };
+struct S_10431E20 {
+    unsigned char pad_0[0x4];
+    int f_4;
+    int f_8;
+    S_10431E20& operator=(const S_10431E20& o);
+};
+S_10431E20& S_10431E20::operator=(const S_10431E20& o) {
+    f_4 = o.f_4;
+    f_8 = o.f_8;
+    return *this;
+}

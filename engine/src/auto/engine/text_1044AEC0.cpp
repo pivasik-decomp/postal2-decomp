@@ -1,2 +1,23 @@
-/* 1 function from 0x1044AEC0 to 0x1044AF1D, found by Ghidra. */
-#include "common.h"
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned int, const wchar_t*);
+    virtual void* Realloc(void*, unsigned int, const wchar_t*);
+    virtual void Free(void*);
+};
+__declspec(dllimport) extern FMalloc* GMalloc;
+class __declspec(dllimport) UObject {
+public:
+    static void operator delete(void* Object, unsigned int Size);
+    virtual ~UObject();
+};
+inline void operator delete[](void* p) { GMalloc->Free(p); }
+class FObj_1044AEC0 : public UObject {
+public:
+    unsigned char Data[0x44 - 4];
+    FObj_1044AEC0();
+    virtual ~FObj_1044AEC0();
+};
+void __declspec(dllexport) ForceVdd_1044AEC0(FObj_1044AEC0* p) {
+    new FObj_1044AEC0[2];
+    delete[] p;
+}

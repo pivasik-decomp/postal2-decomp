@@ -1,16 +1,14 @@
-class FStr105B2C00 {
-public:
-    FStr105B2C00& __thiscall assign_len(const char* Ptr, unsigned int Count);
-    FStr105B2C00& __thiscall assign(const char* Ptr);
+extern "C" unsigned int strlen(const char*);
+#pragma intrinsic(strlen)
+extern "C" void __fastcall func_105B2C50(void* Self, int Edx, const char* Str, int Len);
+struct Obj105B2C00 {
+    void func_105B2C00(const char* Str);
 };
-
-static inline unsigned int MyStrLen(const char* S) {
-    if (*S == 0) return 0;
-    const char* P = S;
-    while (*P) ++P;
-    return (unsigned int)(P - S);
-}
-
-FStr105B2C00& __thiscall FStr105B2C00::assign(const char* Ptr) {
-    return assign_len(Ptr, MyStrLen(Ptr));
+void Obj105B2C00::func_105B2C00(const char* Str) {
+    if (*Str) {
+        int Len = (int)strlen(Str);
+        func_105B2C50(this, 0, Str, Len);
+    } else {
+        func_105B2C50(this, 0, Str, 0);
+    }
 }

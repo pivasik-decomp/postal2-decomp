@@ -3,6 +3,8 @@ class FArray {
 public:
     __declspec(dllimport) void CountBytes(FArchive& Ar, int ElementSize);
 };
-extern "C" void __fastcall func_104BEA10(FArray* self, int edx, FArchive& Ar) {
-    self->CountBytes(Ar, 20);
-}
+class TArr_104BEA10 : public FArray {
+public:
+    void DoCount(FArchive& Ar) { CountBytes(Ar, 20); }
+};
+void force_104BEA10(TArr_104BEA10* a, FArchive& ar) { a->DoCount(ar); }

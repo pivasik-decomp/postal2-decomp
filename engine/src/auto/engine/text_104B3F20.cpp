@@ -1,17 +1,19 @@
-/* Batch 233 - GMalloc deleting dtor (37 B) */
 class FMalloc {
 public:
-    virtual void v00(); virtual void v04();
-    virtual void Free(void* Original);
+    virtual void* Malloc(unsigned int, const wchar_t*) = 0;
+    virtual void* Realloc(void*, unsigned int, const wchar_t*) = 0;
+    virtual void Free(void*) = 0;
 };
 __declspec(dllimport) extern FMalloc* GMalloc;
-struct S {
-    void dtor();
+void* operator new(unsigned int s);
+void operator delete(void* p) { GMalloc->Free(p); }
+class Base {
+public:
+    virtual ~Base();
 };
-extern "C" void* __fastcall func_104B3F20(S* self, int edx, unsigned int flags) {
-    self->dtor();
-    if (flags & 1) {
-        GMalloc->Free(self);
-    }
-    return self;
-}
+class Sub : public Base {
+public:
+    virtual void dummy();
+};
+void Sub::dummy() {}
+Sub* force() { return new Sub(); }

@@ -1,18 +1,16 @@
 template<class T> class TArray {
 public:
     T* Data;
+    int Num;
+    int Max;
 };
-struct Holder_104B3AF0;
-class __declspec(dllimport) UObject {
-private:
-    static TArray<UObject*> GObjObjects;
-    friend struct Holder_104B3AF0;
+class UObject {
+public:
+    __declspec(dllimport) static TArray<UObject*> GObjObjects;
 };
-struct Holder_104B3AF0 {
-    int Pad;
+struct ObjRef {
+    void* vtbl;
     int Index;
-    UObject* Get();
+    UObject* Get() { return UObject::GObjObjects.Data[Index]; }
 };
-UObject* Holder_104B3AF0::Get() {
-    return UObject::GObjObjects.Data[Index];
-}
+UObject* force_104B3AF0(ObjRef* r) { return r->Get(); }

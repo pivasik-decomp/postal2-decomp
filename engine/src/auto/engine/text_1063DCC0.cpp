@@ -1,2 +1,8 @@
-/* 1 function from 0x1063DCC0 to 0x1063DCCB, found by Ghidra. */
-#include "common.h"
+class FString {
+public:
+    __declspec(dllimport) ~FString();
+};
+extern "C" FString D_1093DDC8;
+extern "C" void __cdecl dtor_1063DCC0() {
+    D_1093DDC8.FString::~FString();
+}

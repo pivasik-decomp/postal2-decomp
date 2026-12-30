@@ -1,2 +1,8 @@
-/* 1 function from 0x1063D400 to 0x1063D40B, found by Ghidra. */
-#include "common.h"
+class UClass {
+public:
+    __declspec(dllimport) virtual ~UClass();
+};
+extern "C" UClass D_107D4BD8;
+extern "C" void __cdecl dtor_1063D400() {
+    D_107D4BD8.UClass::~UClass();
+}

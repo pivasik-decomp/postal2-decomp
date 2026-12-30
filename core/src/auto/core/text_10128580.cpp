@@ -1,2 +1,2 @@
-/* 1 function from 0x10128580 to 0x10128588, found by Ghidra. */
-#include "common.h"
+struct S { void Do(int A); void DoDefault(); };
+void S::DoDefault() { Do(0); }

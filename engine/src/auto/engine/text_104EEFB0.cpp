@@ -1,2 +1,9 @@
-/* 1 function from 0x104EEFB0 to 0x104EEFC1, found by Ghidra. */
-#include "common.h"
+extern "C" int D_107DD6C8;
+struct FObj_104EEFB0 {
+    void __thiscall func_103F9400(int* P);
+    FObj_104EEFB0* __thiscall func_104EEFB0();
+};
+FObj_104EEFB0* FObj_104EEFB0::func_104EEFB0() {
+    func_103F9400(&D_107DD6C8);
+    return this;
+}

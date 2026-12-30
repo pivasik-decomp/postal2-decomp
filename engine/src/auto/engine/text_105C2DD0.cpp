@@ -1,33 +1,26 @@
-/* 1 function from 0x105C2DD0 to 0x105C2E90 */
-#include "common.h"
-struct TexObj { u8 pad[0x38]; u8 Format; u8 pad2[7]; s32 USize; s32 VSize; };
-#pragma pack(push, 4)
-struct TexWrapper {
-    u8 pad[0x14];
-    TexWrapper* __thiscall Ctor(TexObj* tex);
-    u32* __thiscall Lock(s32 flag);
+struct FColor { unsigned char B, G, R, A; };
+struct Tex { char pad[0x38]; unsigned char Format; char pad2[0x07]; int Width; int Height; };
+struct LockHelper { char pad[0x14]; LockHelper(Tex* T); unsigned int* GetData(int A); };
+struct Obj105C2DD0 {
+    char pad[0x11b4];
+    int W;
+    int H;
+    void func_105C2DD0(int X, int Y, Tex* T, FColor& C);
 };
-#pragma pack(pop)
-struct TerrainCD {
-    u8 pad[0x11B4]; s32 Width; s32 Height;
-    void __fastcall func_105C2DD0(s32 unused, s32 x, s32 y, TexObj* tex, u8* color);
-};
-inline u32 GetPixel(TexObj* tex, s32 x, s32 y) {
-    TexWrapper w;
-    w.Ctor(tex);
-    u32* p = w.Lock(0); if (p && tex->Format == 5) return *(p + (y * tex->USize + x));
-    return 0;
-}
-void __fastcall TerrainCD::func_105C2DD0(s32, s32 x, s32 y, TexObj* tex, u8* color) {
-    s32 tx = (tex->USize * x) / Width;
-    s32 ty = (tex->VSize * y) / Height;
-    s32 sx = (tex->USize * tx) / Width;
-    s32 sy = (tex->VSize * ty) / Height;
-    u32 val = GetPixel(tex, sx, sy);
-    color[3] = (u8)(val >> 24);
-    TexWrapper w2;
-    w2.Ctor(tex);
-    u32* p2 = w2.Lock(0);
-    if (p2 && tex->Format == 5)
-        ((u32*)p2)[ty * tex->USize + tx] = *(u32*)color;
+void Obj105C2DD0::func_105C2DD0(int X, int Y, Tex* T, FColor& C) {
+    int tx = (T->Width * X) / W;
+    int ty = (T->Height * Y) / H;
+    int tx2 = (T->Width * tx) / W;
+    int ty2 = (T->Height * ty) / H;
+    FColor Out;
+    *(unsigned int*)&Out = 0;
+    LockHelper L1(T);
+    unsigned int* D1 = L1.GetData(0);
+    if (D1 && T->Format == 5)
+        *(unsigned int*)&Out = D1[ty2 * T->Width + tx2];
+    C.A = Out.A;
+    LockHelper L2(T);
+    unsigned int* D2 = L2.GetData(0);
+    if (D2 && T->Format == 5)
+        D2[ty * T->Width + tx] = *(unsigned int*)&C;
 }

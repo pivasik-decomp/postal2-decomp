@@ -1,2 +1,2 @@
-/* 1 function from 0x1013F5F0 to 0x1013F5F4, found by Ghidra. */
-#include "common.h"
+struct S { int pad; int Val; int Get() const; };
+int S::Get() const { return Val; }

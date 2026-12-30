@@ -1,2 +1,7 @@
-/* 1 function from 0x1016C5F0 to 0x1016C617, found by Ghidra. */
-#include "common.h"
+extern void* GError;
+extern char GPrivateStaticClass;
+extern void* __cdecl StaticLoadObject(void* Class, void* InOuter, const wchar_t* Name, const wchar_t* Filename, unsigned int LoadFlags, void* Sandbox, int bAllow, void* Unused);
+
+void* __cdecl LoadObjectHelper(void* Dummy, void* Outer, const wchar_t* Name, const wchar_t* Filename) {
+    return StaticLoadObject(&GPrivateStaticClass, Outer, Name, Filename, 0, GError, 0, 0);
+}

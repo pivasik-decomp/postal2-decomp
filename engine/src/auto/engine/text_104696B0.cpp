@@ -1,2 +1,3 @@
-/* 1 function from 0x104696B0 to 0x104696C7, found by Ghidra. */
-#include "common.h"
+extern "C" int func_104696B0(wchar_t c) {
+    return (c >= L'a' && c <= L'z') ? (c - 0x20) : c;
+}

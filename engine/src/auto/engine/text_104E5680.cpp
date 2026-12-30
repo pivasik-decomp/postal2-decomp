@@ -1,2 +1,9 @@
-/* 1 function from 0x104E5680 to 0x104E5691, found by Ghidra. */
-#include "common.h"
+struct FItem68 { unsigned char b[68]; };
+struct FObj104E5680 {
+    FItem68** Arr;
+    int Idx;
+    FItem68* __thiscall func_104E5680() const;
+};
+FItem68* FObj104E5680::func_104E5680() const {
+    return &(*Arr)[Idx];
+}

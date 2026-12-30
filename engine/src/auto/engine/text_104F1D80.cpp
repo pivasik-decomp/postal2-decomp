@@ -1,2 +1,11 @@
-/* 1 function from 0x104F1D80 to 0x104F1D98, found by Ghidra. */
-#include "common.h"
+__declspec(dllimport) extern unsigned long GUglyHackFlags;
+class FArchive;
+class UObject {
+public:
+    __declspec(dllimport) virtual void Serialize(FArchive& Ar);
+    void __thiscall func_104F1D80(FArchive& Ar);
+};
+void UObject::func_104F1D80(FArchive& Ar) {
+    if (!(GUglyHackFlags & 8))
+        UObject::Serialize(Ar);
+}

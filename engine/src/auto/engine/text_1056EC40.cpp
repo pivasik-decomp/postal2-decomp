@@ -1,33 +1,10 @@
-struct Inner_text_1056EC40 {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void v6() = 0;
-    virtual void v7() = 0;
-    virtual void v8() = 0;
-    virtual void v9() = 0;
-    virtual void v10() = 0;
-    virtual void v11() = 0;
-    virtual void v12() = 0;
-    virtual void v13() = 0;
-    virtual void v14() = 0;
-    virtual void v15() = 0;
-    virtual void v16() = 0;
-    virtual void v17() = 0;
-    virtual void v18() = 0;
-    virtual void v19() = 0;
-    virtual void v20() = 0;
-    virtual void v21() = 0;
-    virtual void v22(int) = 0;
+struct Inner_1056EC40 {
+    virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void p10();virtual void p11();virtual void p12();virtual void p13();virtual void p14();virtual void p15();virtual void p16();virtual void p17();virtual void p18();virtual void p19();virtual void p20();virtual void p21();
+    virtual void Target(int a);
 };
-struct Outer_text_1056EC40 {
-    int Pad;
-    Inner_text_1056EC40* Ptr;
-    void Forward(int a);
+struct Outer_1056EC40 {
+    void* vtbl;
+    Inner_1056EC40* Inner;
+    void Forward(int a) { Inner->Target(a); }
 };
-void Outer_text_1056EC40::Forward(int a) {
-    Ptr->v22(a);
-}
+void force_1056EC40(Outer_1056EC40* o, int a) { o->Forward(a); }

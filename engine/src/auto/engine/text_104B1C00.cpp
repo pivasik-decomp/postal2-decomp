@@ -1,19 +1,14 @@
-/* Batch 231 - CCallback ctor 0x51d (48 B) */
-extern "C" void* D_1065D524;
-struct CCallbackBase {
-    void* vtbl;
-    unsigned char Flags;
-    char pad[3];
-    int iCallback;
-    int a, b, c, d;
+struct CCallbackBase_104B1C00 {
+    virtual void Run(void* pvParam) = 0;
+    unsigned char m_nCallbackFlags;
+    int m_iCallback;
+    CCallbackBase_104B1C00() : m_nCallbackFlags(0), m_iCallback(0) {}
 };
-extern "C" CCallbackBase* __fastcall func_104B1C00(CCallbackBase* self) {
-    self->Flags = 0;
-    self->vtbl = &D_1065D524;
-    self->a = 0;
-    self->b = 0;
-    self->c = 0;
-    self->d = 0;
-    self->iCallback = 0x51d;
-    return self;
-}
+struct CCallResult_104B1C00 : public CCallbackBase_104B1C00 {
+    unsigned long long m_hAPICall;
+    void* m_pObj;
+    void* m_Func;
+    CCallResult_104B1C00() : m_hAPICall(0), m_pObj(0), m_Func(0) { m_iCallback = 0x51d; }
+    virtual void Run(void* pvParam) {}
+};
+CCallResult_104B1C00* force_emit_104B1C00() { return new CCallResult_104B1C00(); }

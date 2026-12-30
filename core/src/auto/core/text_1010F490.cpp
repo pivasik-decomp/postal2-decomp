@@ -1,2 +1,6 @@
-/* 1 function from 0x1010F490 to 0x1010F4A5, found by Ghidra. */
-#include "common.h"
+extern char GObjName;
+extern unsigned char GFlag;
+extern unsigned char __cdecl InitHelper(int Id, void* Obj);
+void __cdecl StaticInitFlag() {
+    GFlag = InitHelper(-1, &GObjName);
+}

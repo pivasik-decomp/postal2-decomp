@@ -1,18 +1,17 @@
-/* Batch 231 - UFont::GetCharSize (69 B) */
-struct FFontCharacter { char pad[0x8]; int USize; int VSize; int pad10; };
-struct UFont {
-    char pad0[0x28];
-    FFontCharacter* Characters;
-    int CharactersNum;
-    unsigned short RemapChar(unsigned short ch);
+struct Entry { int a, b, c, d, e; };
+struct Container {
+    char pad[0x28];
+    Entry* Data;
+    int Num;
+    unsigned short __thiscall Find(int key);
 };
-extern "C" void __cdecl func_104A93B0(UFont* Font, unsigned short Ch, int& Width, int& Height) {
-    Width = 0;
-    Height = 0;
-    unsigned short idx = Font->RemapChar(Ch);
-    if ((int)idx < Font->CharactersNum) {
-        FFontCharacter& Char = Font->Characters[idx];
-        Width = Char.USize;
-        Height = Char.VSize;
+extern "C" void func_104A93B0(Container* Self, int Key, int* OutC, int* OutD) {
+    *OutC = 0;
+    *OutD = 0;
+    int idx = Self->Find(Key);
+    if (idx < Self->Num) {
+        Entry& e = Self->Data[idx];
+        *OutC = e.c;
+        *OutD = e.d;
     }
 }

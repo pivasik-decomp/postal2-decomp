@@ -1,28 +1,16 @@
-/* Batch 229 - text_104A8660 (UCanvas::DrawText) */
-class FPlane {
-public:
+struct FPlane {
     float X, Y, Z, W;
-    __declspec(dllimport) FPlane(float InX, float InY, float InZ, float InW);
-    __declspec(dllimport) FPlane(const FPlane& Other);
+    __declspec(dllimport) FPlane(float x, float y, float z, float w);
+    __declspec(dllimport) FPlane(const FPlane& o);
 };
-struct FColor {
-    unsigned char B, G, R, A;
+struct FColor { unsigned char B, G, R, A; };
+struct Canvas {
+    char pad[0x4c]; float ClipX; float ClipY;
+    char pad2[0xc]; FColor Color;
+    void DrawText(const wchar_t* Text, float X, float Y, int bCenter, int Flag);
 };
-struct UCanvas {
-    char pad0[0x4C];
-    float ClipX;
-    float ClipY;
-    char pad1[0x60 - 0x54];
-    FColor DrawColor;
-};
-extern "C" void __cdecl func_104A8BB0(UCanvas* self, const unsigned short* Text, float X, float Y, int ClipX, int ClipY, int bCenter, FPlane Color, int bNoWrap, int Flags);
-
-extern "C" void __fastcall func_104A8660(UCanvas* self, int edx, const unsigned short* Text, float X, float Y, int bCenter, int Flags) {
-    FPlane Color(
-        self->DrawColor.R / 255.0f,
-        self->DrawColor.G / 255.0f,
-        self->DrawColor.B / 255.0f,
-        self->DrawColor.A / 255.0f
-    );
-    func_104A8BB0(self, Text, X, Y, (int)self->ClipX, (int)self->ClipY, Flags, Color, 1, 0);
+extern "C" void func_104A8BB0(Canvas*, const wchar_t*, float, float, int, int, int, FPlane, int, int);
+void Canvas::DrawText(const wchar_t* Text, float X, float Y, int bCenter, int Flag) {
+    FPlane P(Color.R / 255.0f, Color.G / 255.0f, Color.B / 255.0f, Color.A / 255.0f);
+    func_104A8BB0(this, Text, X, Y, (int)ClipX, (int)ClipY, Flag, P, 1, 0);
 }

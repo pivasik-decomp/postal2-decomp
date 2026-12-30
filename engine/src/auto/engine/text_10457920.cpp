@@ -1,2 +1,6 @@
-/* 1 function from 0x10457920 to 0x10457930, found by Ghidra. */
-#include "common.h"
+struct FObj10457920 {
+    void __thiscall func_10457920(int* Out, int unused) const;
+};
+void FObj10457920::func_10457920(int* Out, int unused) const {
+    *Out = 0;
+}

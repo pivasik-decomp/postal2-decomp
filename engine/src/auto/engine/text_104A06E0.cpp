@@ -2,6 +2,8 @@ class FArray {
 public:
     __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-extern "C" int __fastcall func_104A06E0(FArray* self, int edx, int Count) {
-    return self->Add(Count, 4);
-}
+class TArr_104A06E0 : public FArray {
+public:
+    int DoAdd(int Count) { return Add(Count, 4); }
+};
+int force_104A06E0(TArr_104A06E0* a, int c) { return a->DoAdd(c); }

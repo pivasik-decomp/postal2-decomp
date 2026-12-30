@@ -1,16 +1,16 @@
-/* Batch 233 - UEnum scalar deleting dtor (37 B) */
 class UObject {
 public:
     __declspec(dllimport) static void operator delete(void* Object, unsigned int Size);
 };
 class UEnum : public UObject {
 public:
+    char pad[0x3c];
     __declspec(dllimport) virtual ~UEnum();
 };
-extern "C" UEnum* __fastcall func_104A43E0(UEnum* self, int edx, unsigned int flags) {
-    self->UEnum::~UEnum();
-    if (flags & 1) {
-        UObject::operator delete(self, 0x40);
-    }
-    return self;
-}
+class Sub_104A43E0 : public UEnum {
+public:
+    virtual void dummy();
+};
+void Sub_104A43E0::dummy() {}
+void* operator new(unsigned int s);
+Sub_104A43E0* force_104A43E0() { return new Sub_104A43E0(); }

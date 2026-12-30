@@ -1,2 +1,4 @@
-/* 1 function from 0x10473D70 to 0x10473D98, found by Ghidra. */
-#include "common.h"
+extern "C" double __cdecl sqrt(double);
+extern "C" float __cdecl func_10473D70(float x) {
+    return (float)sqrt(x);
+}

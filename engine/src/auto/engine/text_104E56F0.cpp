@@ -1,2 +1,8 @@
-/* 1 function from 0x104E56F0 to 0x104E56FD, found by Ghidra. */
-#include "common.h"
+struct FItem_104E56F0 { unsigned char b[44]; };
+struct FObj_104E56F0 {
+    FItem_104E56F0* Data;
+    FItem_104E56F0* __thiscall func_104E56F0(int Idx) const;
+};
+FItem_104E56F0* FObj_104E56F0::func_104E56F0(int Idx) const {
+    return &Data[Idx];
+}

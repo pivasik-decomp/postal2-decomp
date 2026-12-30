@@ -1,2 +1,7 @@
-/* 1 function from 0x10171D00 to 0x10171D12, found by Ghidra. */
-#include "common.h"
+struct S {
+    void Method();
+};
+void __cdecl CallIfNonNull(S* Obj) {
+    if (Obj)
+        Obj->Method();
+}

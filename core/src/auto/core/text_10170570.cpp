@@ -1,2 +1,2 @@
-/* 1 function from 0x10170570 to 0x10170574, found by Ghidra. */
-#include "common.h"
+struct S { char pad[0x40]; int Pos; int Tell() const; };
+int S::Tell() const { return Pos; }

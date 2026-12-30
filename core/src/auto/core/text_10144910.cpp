@@ -1,2 +1,13 @@
-/* 1 function from 0x10144910 to 0x1014491F, found by Ghidra. */
-#include "common.h"
+struct FArr {
+    void* Data;
+    int ArrayNum;
+};
+struct FIter {
+    int pad0;
+    FArr* Arr;
+    int Index;
+    operator int() const;
+};
+FIter::operator int() const {
+    return Index < Arr->ArrayNum;
+}

@@ -1,2 +1,3 @@
-/* 1 function from 0x1016D350 to 0x1016D35C, found by Ghidra. */
-#include "common.h"
+extern void** GPool;
+struct S { int pad; int Index; void* Get() const; };
+void* S::Get() const { return GPool[Index]; }

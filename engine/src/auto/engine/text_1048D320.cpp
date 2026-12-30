@@ -1,2 +1,8 @@
-/* 1 function from 0x1048D320 to 0x1048D332, found by Ghidra. */
-#include "common.h"
+struct FItem_1048D320 { unsigned char b[12]; };
+struct FObj_1048D320 {
+    FItem_1048D320* Data;
+    FItem_1048D320* __thiscall func_1048D320(int Idx) const;
+};
+FItem_1048D320* FObj_1048D320::func_1048D320(int Idx) const {
+    return &Data[Idx];
+}

@@ -1,2 +1,12 @@
-/* 1 function from 0x10453930 to 0x10453945, found by Ghidra. */
-#include "common.h"
+enum EName { NAME_None = 0 };
+class FName {
+public:
+    int Index;
+    __declspec(dllimport) FName(EName N);
+};
+struct FObj10453930 {
+    FName __thiscall func_10453930(int unused) const;
+};
+FName FObj10453930::func_10453930(int unused) const {
+    return FName(NAME_None);
+}

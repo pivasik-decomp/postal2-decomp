@@ -1,2 +1,5 @@
-/* 1 function from 0x1012E230 to 0x1012E249, found by Ghidra. */
-#include "common.h"
+extern void* GError;
+extern void __cdecl Logf(void* Log, const wchar_t* Fmt, ...);
+void __cdecl ErrorStub() {
+    Logf(GError, L"Error: %s", L"Unsupported");
+}

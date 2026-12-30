@@ -1,23 +1,18 @@
-/* Batch 233 - CCallback unregister dtor (54 B) */
-extern "C" void* D_1065D480;
-extern "C" __declspec(dllimport) void __cdecl SteamAPI_UnregisterCallback(void* pCallback);
+extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallback(void* p);
 class FMalloc {
 public:
-    virtual void v00(); virtual void v04();
-    virtual void Free(void* Original);
+    virtual void* Malloc(unsigned int, const wchar_t*) = 0;
+    virtual void* Realloc(void*, unsigned int, const wchar_t*) = 0;
+    virtual void Free(void*) = 0;
 };
 __declspec(dllimport) extern FMalloc* GMalloc;
+void operator delete(void* p) { GMalloc->Free(p); }
 struct CCallbackBase {
-    void* vtbl;
-    unsigned char Flags;
+    virtual ~CCallbackBase();
+    int m_nCallbackFlags;
 };
-extern "C" CCallbackBase* __fastcall func_104B3ED0(CCallbackBase* self, int edx, unsigned int flags) {
-    self->vtbl = &D_1065D480;
-    if ((self->Flags & 1) != 0) {
-        SteamAPI_UnregisterCallback(self);
-    }
-    if ((flags & 1) != 0) {
-        GMalloc->Free(self);
-    }
-    return self;
+CCallbackBase::~CCallbackBase() {
+    if (m_nCallbackFlags & 1)
+        SteamAPI_UnregisterCallback(this);
 }
+void force_emit(CCallbackBase* p) { delete p; }

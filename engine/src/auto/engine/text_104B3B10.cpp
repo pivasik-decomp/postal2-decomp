@@ -1,3 +1,7 @@
-struct Elem { char d[8]; };
-struct Arr { Elem* Data; };
-extern "C" Elem* __fastcall func_104B3B10(Arr* self, int edx, int i) { return &self->Data[i]; }
+struct E_104B3B10 { char data[8]; };
+class TArr_104B3B10 {
+    E_104B3B10* Data;
+public:
+    E_104B3B10& operator()(int i) { return Data[i]; }
+};
+E_104B3B10& force_104B3B10(TArr_104B3B10* a, int i) { return (*a)(i); }

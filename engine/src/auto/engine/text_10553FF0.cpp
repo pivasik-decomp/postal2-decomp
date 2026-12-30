@@ -1,2 +1,8 @@
-/* 1 function from 0x10553FF0 to 0x10553FFD, found by Ghidra. */
-#include "common.h"
+struct FObj10553FF0 {
+    unsigned char pad[0x98];
+    int Num;
+    int __thiscall func_10553FF0() const;
+};
+int FObj10553FF0::func_10553FF0() const {
+    return Num * 24;
+}

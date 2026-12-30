@@ -1,2 +1,10 @@
-/* 1 function from 0x104E9A80 to 0x104E9A8F, found by Ghidra. */
-#include "common.h"
+struct FArr { int Data; int Num; };
+struct FIter104E9A80 {
+    int pad0;
+    FArr* Arr;
+    int Index;
+    int __thiscall func_104E9A80() const;
+};
+int FIter104E9A80::func_104E9A80() const {
+    return Index < Arr->Num;
+}

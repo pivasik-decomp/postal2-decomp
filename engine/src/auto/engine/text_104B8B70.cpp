@@ -1,3 +1,6 @@
-extern "C" void* _D_10641148[];
-struct S { void* vtbl; };
-extern "C" S* __fastcall func_104B8B70(S* self) { self->vtbl = _D_10641148; return self; }
+struct S_104B8B70 {
+    virtual void dummy();
+    S_104B8B70() {}
+};
+void S_104B8B70::dummy() {}
+S_104B8B70* force_104B8B70() { return new S_104B8B70(); }

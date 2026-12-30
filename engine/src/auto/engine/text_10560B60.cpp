@@ -1,78 +1,20 @@
-/* Batch 229 - text_10560B60 */
 struct FStateFrame { char pad[0x28]; int LatentAction; };
-class UObject {
-public:
+struct UMeshInstance { virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void p10();virtual void p11();virtual void p12();virtual void p13();virtual void p14();virtual void p15();virtual void p16();virtual void p17();virtual void p18();virtual void p19();virtual void p20();virtual void p21();virtual void p22();virtual void p23();virtual void p24();virtual void p25();virtual void p26();virtual void p27();virtual void p28();virtual void p29();virtual void p30();virtual void p31();virtual void p32();virtual void p33();virtual void p34(); virtual void Update(void* Actor); };
+struct AnimHelper { virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();virtual void p6();virtual void p7();virtual void p8();virtual void p9();virtual void p10();virtual void p11();virtual void p12();virtual void p13();virtual void p14();virtual void p15();virtual void p16();virtual void p17();virtual void p18();virtual void p19();virtual void p20();virtual void p21();virtual void p22();virtual void p23();virtual void p24();virtual void p25();virtual void p26();virtual void p27();virtual void p28();virtual void p29();virtual void p30();virtual void p31();virtual void p32();virtual void p33();virtual void p34();virtual void p35();virtual void p36();virtual void p37();virtual void p38();virtual void p39();virtual void p40();virtual void p41();virtual void p42();virtual void p43();virtual void p44();virtual void p45();virtual void p46();virtual void p47();virtual void p48();virtual void p49();virtual void p50();virtual void p51();virtual void p52();virtual void p53();virtual void p54();virtual void p55();virtual void p56();virtual void p57(); virtual int IsAnimating(int Channel); virtual int IsAnimFinished(int Channel); virtual void StopAnimating(int Channel); };
+struct AActor {
     __declspec(dllimport) FStateFrame* GetStateFrame();
+    char pad0[0x6c]; AnimHelper* Anim;
+    char pad1[0x48]; float Channel;
+    char pad2[0x90]; UMeshInstance* MeshInst;
+    int __thiscall CheckAnim(int Ch);
+    void TickAnim();
 };
-struct UMeshInstance {
-    char pad[0xE8];
-    virtual int vE8(int ch);
-    virtual int vEC(int ch);
-    virtual void vF0(int ch);
-};
-struct AActor;
-struct UMesh {
-    char pad[0x8C];
-    virtual UMeshInstance* MeshGetInstance(const AActor* Actor);
-};
-struct AActor : public UObject {
-    char pad0[0x6C];
-    UMesh* Mesh;
-    char pad1[0xB8 - 0x70];
-    float fB8;
-    char pad2[0x14C - 0xBC];
-    UMesh* Mesh2;
-    int helper(int ch);
-};
-struct UMeshReal {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(const AActor*);
-};
-struct UMeshInstReal {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
-    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
-    virtual void vC0(); virtual void vC4(); virtual void vC8(); virtual void vCC();
-    virtual void vD0(); virtual void vD4(); virtual void vD8(); virtual void vDC();
-    virtual void vE0(); virtual void vE4();
-    virtual int vE8(int ch);
-    virtual int vEC(int ch);
-    virtual void vF0(int ch);
-};
-struct AActorFixed : public UObject {
-    char pad0[0x6C - 0];
-    UMeshInstReal* MeshInst;
-    char pad1[0xB8 - 0x70];
-    float fB8;
-    char pad2[0x14C - 0xBC];
-    UMeshReal* Mesh;
-    int helper(int ch);
-};
-
-extern "C" void __fastcall func_10560B60(AActorFixed* self, int edx) {
-    if (self->Mesh) {
-        self->Mesh->v8C((const AActor*)self);
-        if (self->MeshInst->vE8((int)self->fB8)) {
-            self->MeshInst->vF0((int)self->fB8);
-        }
-        if (self->helper((int)self->fB8) && !self->MeshInst->vEC((int)self->fB8)) {
-            self->GetStateFrame()->LatentAction = 0x181;
-        }
+void AActor::TickAnim() {
+    if (MeshInst) {
+        MeshInst->Update(this);
+        if (Anim->IsAnimating((int)Channel))
+            Anim->StopAnimating((int)Channel);
+        if (CheckAnim((int)Channel) && !Anim->IsAnimFinished((int)Channel))
+            GetStateFrame()->LatentAction = 0x181;
     }
 }

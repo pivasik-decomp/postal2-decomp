@@ -1,7 +1,10 @@
-struct Pair { int A; int B; };
-extern "C" Pair* __fastcall func_104AAC50(Pair* self, int edx, const Pair* Other) {
-    (void)edx;
-    self->A = Other->A;
-    self->B = Other->B;
-    return self;
-}
+struct Pair8 {
+    int a;
+    int b;
+    Pair8& operator=(const Pair8& o) {
+        a = o.a;
+        b = o.b;
+        return *this;
+    }
+};
+Pair8& force_104AAC50(Pair8* d, const Pair8& s) { return (*d = s); }

@@ -1,2 +1,8 @@
-/* 1 function from 0x10457900 to 0x1045790F, found by Ghidra. */
-#include "common.h"
+struct FObj10457900 {
+    unsigned char pad[0x38];
+    int P;
+    void __thiscall func_10457900(int* Out, int unused) const;
+};
+void FObj10457900::func_10457900(int* Out, int unused) const {
+    *Out = P;
+}

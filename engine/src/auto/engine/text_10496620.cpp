@@ -1,2 +1,3 @@
-/* 1 function from 0x10496620 to 0x10496630, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_10496620(int A, int B) {
+    return A != B;
+}

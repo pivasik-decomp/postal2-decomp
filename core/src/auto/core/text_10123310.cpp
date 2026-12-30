@@ -1,2 +1,10 @@
-/* 1 function from 0x10123310 to 0x1012331F, found by Ghidra. */
-#include "common.h"
+struct Elem8 { char pad[8]; };
+struct TArray8 {
+    Elem8* Data;
+    int ArrayNum;
+    int ArrayMax;
+    Elem8& operator()(int i);
+};
+Elem8& TArray8::operator()(int i) {
+    return Data[i];
+}

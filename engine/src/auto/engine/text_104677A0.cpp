@@ -1,2 +1,8 @@
-/* 1 function from 0x104677A0 to 0x104677AD, found by Ghidra. */
-#include "common.h"
+struct FObj_104677A0 {
+    unsigned char pad[0x5c];
+    int Val;
+    void __thiscall func_104677A0(int InVal);
+};
+void FObj_104677A0::func_104677A0(int InVal) {
+    Val = InVal;
+}

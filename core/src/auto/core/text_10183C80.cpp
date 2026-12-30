@@ -1,2 +1,3 @@
-/* 1 function from 0x10183C80 to 0x10183C8D, found by Ghidra. */
-#include "common.h"
+struct S { void Init(int Flags); };
+extern S GObj;
+void __cdecl CallInit() { GObj.Init(0); }

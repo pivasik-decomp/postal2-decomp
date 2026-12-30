@@ -1,2 +1,4 @@
-/* 1 function from 0x10479710 to 0x1047972E, found by Ghidra. */
-#include "common.h"
+extern "C" double __cdecl cos(double);
+extern "C" float __cdecl func_10479710(float x) {
+    return (float)cos(x);
+}

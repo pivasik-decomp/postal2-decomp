@@ -1,10 +1,9 @@
-/* Batch 232 - Cast IsA helper (38 B) */
 class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int IsA(UClass* SomeBaseClass) const;
+    __declspec(dllimport) int IsA(UClass* SomeBase) const;
 };
-extern "C" UClass D_1091B330;
-extern "C" UObject* __cdecl func_104AAB70(UObject* Src) {
+extern UClass D_1091B330;
+extern "C" UObject* func_104AAB70(UObject* Src) {
     return (Src && Src->IsA(&D_1091B330)) ? Src : 0;
 }

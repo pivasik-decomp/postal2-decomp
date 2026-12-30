@@ -1,8 +1,8 @@
-struct Obj {
-    virtual void v0(); virtual void v1(); virtual void v2();
-    virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void v6(void* p);
+class FArchive {
+public:
+    virtual void p0();virtual void p1();virtual void p2();virtual void p3();virtual void p4();virtual void p5();
+    virtual FArchive& operator<<(void*& Obj);
 };
-extern "C" void __cdecl func_104B3A90(Obj* obj, void* p) {
-    obj->v6(p);
+extern "C" FArchive& func_104B3A90(FArchive& Ar, void*& Obj) {
+    return Ar << Obj;
 }

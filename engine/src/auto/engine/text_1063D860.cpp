@@ -1,2 +1,8 @@
-/* 1 function from 0x1063D860 to 0x1063D86B, found by Ghidra. */
-#include "common.h"
+class FMemStack {
+public:
+    __declspec(dllimport) void Exit();
+};
+extern "C" FMemStack D_1091F5E0;
+extern "C" void __cdecl dtor_1063D860() {
+    D_1091F5E0.Exit();
+}

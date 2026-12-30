@@ -1,2 +1,9 @@
-/* 1 function from 0x104C2210 to 0x104C2221, found by Ghidra. */
-#include "common.h"
+extern "C" int D_107B4938;
+struct FObj_104C2210 {
+    void __thiscall func_103F9400(int* P);
+    FObj_104C2210* __thiscall func_104C2210();
+};
+FObj_104C2210* FObj_104C2210::func_104C2210() {
+    func_103F9400(&D_107B4938);
+    return this;
+}

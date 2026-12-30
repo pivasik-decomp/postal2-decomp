@@ -1,2 +1,13 @@
-/* 1 function from 0x10453280 to 0x104532A8, found by Ghidra. */
-#include "common.h"
+extern "C" void __stdcall func_10453280(
+    void* dest,
+    void* src,
+    int size,
+    int count,
+    void (__thiscall *copy)(void*, void*))
+{
+    while (--count >= 0) {
+        copy(dest, src);
+        dest = (char*)dest + size;
+        src = (char*)src + size;
+    }
+}

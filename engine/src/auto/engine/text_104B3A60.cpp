@@ -1,1 +1,3 @@
-extern "C" void* __cdecl func_104B3A60(void* a, void* b) { return b; }
+extern "C" void* func_104B3A60(void*, void* b) {
+    return b;
+}

@@ -1,20 +1,25 @@
+class FName { public: int Index; };
 class __declspec(dllimport) FArchive {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual FArchive& operator<<(void*& V);
+    virtual void pad0();
+    virtual void pad1();
+    virtual void pad2();
+    virtual void pad3();
+    virtual void pad4();
+    virtual void pad5();
+    virtual void pad6();
+    virtual FArchive& operator<<(FName&);
     FArchive& ByteOrderSerialize(void* V, int Length);
 };
-
-struct FObj105702D0 {
-    void* A;
-    int B;
-    int C;
+struct Struct105702D0 {
+    FName Name;
+    int Val1;
+    int Val2;
+    friend FArchive& operator<<(FArchive& Ar, Struct105702D0& S);
 };
-
-extern "C" FArchive& __cdecl func_105702D0(FArchive& Ar, FObj105702D0& O) {
-    FArchive& Ar1 = (Ar << O.A);
-    Ar1.ByteOrderSerialize(&O.B, 4);
-    Ar1.ByteOrderSerialize(&O.C, 4);
-    return Ar1;
+FArchive& operator<<(FArchive& Ar, Struct105702D0& S) {
+    Ar << S.Name;
+    Ar.ByteOrderSerialize(&S.Val1, sizeof(int));
+    Ar.ByteOrderSerialize(&S.Val2, sizeof(int));
+    return Ar;
 }

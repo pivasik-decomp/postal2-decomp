@@ -1,2 +1,9 @@
-/* 1 function from 0x1053C290 to 0x1053C2A8, found by Ghidra. */
-#include "common.h"
+extern "C" void __cdecl func_10469380(void* A, void* B, int Size);
+struct FObj1053C290 {
+    int pad0;
+    unsigned char Data[0x60];
+    void __thiscall func_1053C290(void* Dst);
+};
+void FObj1053C290::func_1053C290(void* Dst) {
+    func_10469380(Dst, Data, 0x60);
+}

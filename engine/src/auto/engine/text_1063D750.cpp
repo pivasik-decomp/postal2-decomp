@@ -1,2 +1,15 @@
-/* 1 function from 0x1063D750 to 0x1063D792, found by Ghidra. */
-#include "common.h"
+struct Sub {
+    void destroy();
+    ~Sub() { destroy(); }
+};
+
+struct GlobalObj {
+    Sub s;
+    ~GlobalObj() {}
+};
+
+extern GlobalObj g_obj;
+
+void __cdecl dtor_1063D750() {
+    g_obj.~GlobalObj();
+}

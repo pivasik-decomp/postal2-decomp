@@ -1,2 +1,8 @@
-/* 1 function from 0x10457CA0 to 0x10457CAA, found by Ghidra. */
-#include "common.h"
+struct FObj_10457CA0 {
+    unsigned char pad[0x3c];
+    int Num;
+    int __thiscall func_10457CA0() const;
+};
+int FObj_10457CA0::func_10457CA0() const {
+    return Num * 40;
+}

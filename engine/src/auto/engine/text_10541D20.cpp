@@ -1,2 +1,3 @@
-/* 1 function from 0x10541D20 to 0x10541D39, found by Ghidra. */
-#include "common.h"
+extern "C" unsigned short __cdecl func_10541D20(unsigned short A, unsigned short B) {
+    return A <= B ? A : B;
+}

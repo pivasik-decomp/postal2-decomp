@@ -1,2 +1,3 @@
-/* 1 function from 0x10185200 to 0x10185209, found by Ghidra. */
-#include "common.h"
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
+struct FCriticalSection { void* CS; void Unlock(); };
+void FCriticalSection::Unlock() { LeaveCriticalSection(CS); }

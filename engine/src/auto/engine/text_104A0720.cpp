@@ -1,12 +1,17 @@
-/* Batch 232 - TArray<int>::AddItem (31 B) */
 class FArray {
-public:
+protected:
     void* Data;
     int ArrayNum;
     int ArrayMax;
+public:
     __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-extern "C" void __fastcall func_104A0720(FArray* self, int edx, const int& Item) {
-    int i = self->Add(1, 4);
-    ((int*)self->Data)[i] = Item;
-}
+class TArr_104A0720 : public FArray {
+public:
+    int AddItem(const int& Item) {
+        int i = Add(1, 4);
+        ((int*)Data)[i] = Item;
+        return i;
+    }
+};
+int force_104A0720(TArr_104A0720* a, const int& v) { return a->AddItem(v); }

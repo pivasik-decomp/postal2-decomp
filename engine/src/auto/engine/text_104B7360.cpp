@@ -1,11 +1,11 @@
-typedef void (__fastcall *FnPtr_text_104B7360)(void*, int, int);
-struct Obj_text_104B7360 {
-    int Pad0;
-    int Pad1;
-    int Pad2;
-    void* Target;
-    FnPtr_text_104B7360 Fn;
+struct CB_104B7360 {
+    void* vtbl;
+    int flags;
+    int pad;
+    void* pObj;
+    void (__thiscall *fn)(void*, void*);
+    void __thiscall Run(void* pvParam) {
+        fn(pObj, pvParam);
+    }
 };
-extern "C" void __fastcall func_104B7360(Obj_text_104B7360* self, int unused, int a) {
-    self->Fn(self->Target, unused, a);
-}
+void force_104B7360(CB_104B7360* p, void* a) { p->Run(a); }

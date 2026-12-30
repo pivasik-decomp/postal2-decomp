@@ -1,2 +1,5 @@
-/* 1 function from 0x10488D60 to 0x10488D77, found by Ghidra. */
-#include "common.h"
+extern "C" void __cdecl func_10488D60(float& A, float& B) {
+    float T = A;
+    A = B;
+    B = T;
+}

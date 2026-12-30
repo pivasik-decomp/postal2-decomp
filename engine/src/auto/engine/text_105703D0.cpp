@@ -1,13 +1,12 @@
-
 class __declspec(dllimport) FArchive {
 public:
     FArchive& ByteOrderSerialize(void* V, int Length);
 };
-struct FObj105703D0 { int A; int B; int C; int D; };
-extern "C" FArchive& __cdecl func_105703D0(FArchive& Ar, FObj105703D0& O) {
-    Ar.ByteOrderSerialize(&O.A, 4);
-    Ar.ByteOrderSerialize(&O.B, 4);
-    Ar.ByteOrderSerialize(&O.C, 4);
-    Ar.ByteOrderSerialize(&O.D, 4);
+struct S105703D0 { float A, B, C, D; };
+FArchive& __cdecl func_105703D0(FArchive& Ar, S105703D0& S) {
+    Ar.ByteOrderSerialize(&S.A, 4);
+    Ar.ByteOrderSerialize(&S.B, 4);
+    Ar.ByteOrderSerialize(&S.C, 4);
+    Ar.ByteOrderSerialize(&S.D, 4);
     return Ar;
 }

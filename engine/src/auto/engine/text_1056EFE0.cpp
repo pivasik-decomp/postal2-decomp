@@ -1,14 +1,10 @@
-struct Inner_text_1056EFE0 {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3(int) = 0;
+struct Inner_1056EFE0 {
+    virtual void p0();virtual void p1();virtual void p2();
+    virtual void Target(int a);
 };
-struct Outer_text_1056EFE0 {
-    int Pad;
-    Inner_text_1056EFE0* Ptr;
-    void Forward(int a);
+struct Outer_1056EFE0 {
+    void* vtbl;
+    Inner_1056EFE0* Inner;
+    void Forward(int a) { Inner->Target(a); }
 };
-void Outer_text_1056EFE0::Forward(int a) {
-    Ptr->v3(a);
-}
+void force_1056EFE0(Outer_1056EFE0* o, int a) { o->Forward(a); }
