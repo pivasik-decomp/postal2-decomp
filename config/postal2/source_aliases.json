@@ -32095,6 +32095,19 @@
     "target_sha256": "572e12b4d32297969cb7e7c0084d5f4f212941e28ea06db65a07c6014263a116",
     "unit": "editor/text_102A2B20"
   },
+  "src/auto/editor/text_102A2B70.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_102A2B70"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "repacked_from": "src/auto/editor/w50_102A2B70.cpp",
+    "source_sha256": "a5ffd0c71668751415d064ffa6ee520cf0e0eae2cf5fc0ff5f1887d37ef45a6c",
+    "target_path": "build/postal2/target/editor/text_102A2B70.obj",
+    "target_sha256": "fd8ac5031d1ad76a61da712d99ca1102f3b14e38d8975b635f58db0c3aab66f5",
+    "unit": "editor/text_102A2B70"
+  },
   "src/auto/editor/text_102A2C30.cpp": {
     "defined_aliases_optional": [],
     "functions": [
@@ -43551,6 +43564,32 @@
     "target_sha256": "2b04eb69651c862a603d5732e96198c3efb5591301355067ec8a74860fa97236",
     "unit": "text_10904480"
   },
+  "src/auto/text_10904930.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_10904930@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "repacked_from": "src/auto/w51_10904930.cpp",
+    "source_sha256": "6f33ee5aab4e2f805f574c0b31e684c1f8d4df2a101a328fab947eb90bd7c4d3",
+    "target_path": "build/postal2/target/text_10904930.obj",
+    "target_sha256": "2dedd2624f9bbcc0b9143a614d9e162ecfbfa09aa46315baaee9a4e9465cda54",
+    "unit": "text_10904930"
+  },
+  "src/auto/text_109049A0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_109049A0@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "repacked_from": "src/auto/w51_109049A0.cpp",
+    "source_sha256": "6f33ee5aab4e2f805f574c0b31e684c1f8d4df2a101a328fab947eb90bd7c4d3",
+    "target_path": "build/postal2/target/text_109049A0.obj",
+    "target_sha256": "244ce9de56d7802ef89d31b15df2ecc1d19a0ef432b34bd8178a623cabf066c9",
+    "unit": "text_109049A0"
+  },
   "src/auto/text_10904A10.cpp": {
     "candidate_fingerprint": "4ac4bcaf48b3cd3bd489731a4a6cac9d406b7222e7d00fd7773394f4e563edab",
     "functions": [
@@ -47791,6 +47830,19 @@
     "target_path": "build/postal2/target/text_1091B670.obj",
     "target_sha256": "80d9f94ad7b30b4918a5d97b0b15c7c2bb0ada81df842a98c7cf7733b346ebdf",
     "unit": "text_1091B670"
+  },
+  "src/auto/text_1091B6C0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1091B6C0"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "repacked_from": "src/auto/w50_1091B6C0.cpp",
+    "source_sha256": "a5ffd0c71668751415d064ffa6ee520cf0e0eae2cf5fc0ff5f1887d37ef45a6c",
+    "target_path": "build/postal2/target/text_1091B6C0.obj",
+    "target_sha256": "3e2150ce2458f2088b12f2664e6a005335965773fd4d31a0aa3a9c546dc9d16b",
+    "unit": "text_1091B6C0"
   },
   "src/auto/text_1091B780.cpp": {
     "defined_aliases_optional": {},
@@ -57226,6 +57278,19 @@
     "target_sha256": "0d3d782c99bc3c95cfb91ccfe40250eac38739b751d42d29e538754c068b1fa3",
     "unit": "window/text_11028770"
   },
+  "src/auto/window/text_110287A0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "@func_110287A0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "repacked_from": "src/auto/window/w47_110287A0.cpp",
+    "source_sha256": "b062ea9ad973ba21ea1f18ea754e936d5713fdfd2f46cb450675edae18ed0869",
+    "target_path": "build/postal2/target/window/text_110287A0.obj",
+    "target_sha256": "5d63bb37a579eb344bb25769eaf1d0c5834510fd0e2ec64d38087be44b8c6f40",
+    "unit": "window/text_110287A0"
+  },
   "src/auto/window/text_11028840.cpp": {
     "defined_aliases_optional": {
       "??0TSub@@QAE@XZ": "@func_11028840@4"
@@ -66188,6 +66253,19 @@
     "target_path": "build/postal2/target/window/text_1103E190.obj",
     "target_sha256": "2eae558081ffa681dea29fc6031614f219cc93649a7952ad24211e6a8f0afa7c",
     "unit": "window/text_1103E190"
+  },
+  "src/auto/window/text_1103E5B0.cpp": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_1103E5B0"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "repacked_from": "src/auto/window/w50_1103E5B0.cpp",
+    "source_sha256": "a5ffd0c71668751415d064ffa6ee520cf0e0eae2cf5fc0ff5f1887d37ef45a6c",
+    "target_path": "build/postal2/target/window/text_1103E5B0.obj",
+    "target_sha256": "e0e759d0a33f30bacae4006d4121e0f849c6e562afc13af5404fd2879fcc78ad",
+    "unit": "window/text_1103E5B0"
   },
   "src/auto/window/text_1103E670.cpp": {
     "defined_aliases_optional": [],

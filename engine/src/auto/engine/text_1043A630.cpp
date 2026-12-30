@@ -1,52 +1,18 @@
+// Auto-matched FArchive::ByteOrderSerialize helper
 class __declspec(dllimport) FArchive {
 public:
-    virtual void Serialize(void* V, int Length);
     FArchive& ByteOrderSerialize(void* V, int Length);
-    int Ver();
-    int IsLoading();
 };
-
-class FCompactIndex {
-public:
-    int Value;
+struct FBos_1043A630 {
+    unsigned short f_0;
+    unsigned short f_2;
+    unsigned short f_4;
+    unsigned short f_6;
 };
-
-__declspec(dllimport) FArchive& __cdecl operator<<(FArchive& Ar, FCompactIndex& I);
-
-struct FVector {
-    float X, Y, Z;
-};
-
-struct FColor {
-    unsigned char B, G, R, A;
-};
-
-inline FArchive& operator<<(FArchive& Ar, float& F) {
-    Ar.ByteOrderSerialize(&F, sizeof(F));
+extern "C" FArchive& func_1043A630(FArchive& Ar, FBos_1043A630& S) {
+    Ar.ByteOrderSerialize(&S.f_0, 2);
+    Ar.ByteOrderSerialize(&S.f_2, 2);
+    Ar.ByteOrderSerialize(&S.f_4, 2);
+    Ar.ByteOrderSerialize(&S.f_6, 2);
     return Ar;
-}
-inline FArchive& operator<<(FArchive& Ar, int& I) {
-    Ar.ByteOrderSerialize(&I, sizeof(I));
-    return Ar;
-}
-inline FArchive& operator<<(FArchive& Ar, unsigned short& W) {
-    Ar.ByteOrderSerialize(&W, sizeof(W));
-    return Ar;
-}
-inline FArchive& operator<<(FArchive& Ar, unsigned char& B) {
-    Ar.Serialize(&B, 1);
-    return Ar;
-}
-inline FArchive& operator<<(FArchive& Ar, FVector& V) {
-    return Ar << V.X << V.Y << V.Z;
-}
-inline FArchive& operator<<(FArchive& Ar, FColor& C) {
-    return Ar << C.R << C.G << C.B << C.A;
-}
-
-struct S_1043A630 {
-    unsigned short A, B, C, D;
-};
-extern "C" FArchive& __cdecl func_1043A630(FArchive& Ar, S_1043A630& S) {
-    return Ar << S.A << S.B << S.C << S.D;
 }

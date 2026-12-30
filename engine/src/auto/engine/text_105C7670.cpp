@@ -1,2 +1,13 @@
-/* 5 functions from 0x105C7670 to 0x105C84A5, found by Ghidra. */
-#include "common.h"
+// --- repacked from src/auto/engine/text_105C8490.cpp (0x105C8490) ---
+class __declspec(dllimport) FBox {
+public:
+    float pad[6];
+    unsigned char IsValid;
+    FBox(int);
+};
+struct Obj105C8490 {
+    FBox func_105C8490();
+};
+FBox Obj105C8490::func_105C8490() {
+    return FBox(0);
+}

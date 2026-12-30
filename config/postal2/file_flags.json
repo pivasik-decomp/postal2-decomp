@@ -9379,7 +9379,11 @@
     "/Oy-"
   ],
   "src/auto/editor/text_102A2B70.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
   ],
   "src/auto/editor/text_102A2C30.cpp": [
     "/O2",
@@ -16358,10 +16362,18 @@
     "/Oy-"
   ],
   "src/auto/text_10904930.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
   ],
   "src/auto/text_109049A0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
   ],
   "src/auto/text_10904A10.cpp": [
     "/Oy-"
@@ -17124,7 +17136,11 @@
     "/GR-"
   ],
   "src/auto/text_1091B6C0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
   ],
   "src/auto/text_1091B780.cpp": [
     "/O2",
@@ -20526,7 +20542,11 @@
     "/Oy-"
   ],
   "src/auto/window/text_110287A0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
   ],
   "src/auto/window/text_11028840.cpp": [
     "/Oy-"
@@ -22696,7 +22716,11 @@
     "/Oy-"
   ],
   "src/auto/window/text_1103E5B0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
   ],
   "src/auto/window/text_1103E670.cpp": [
     "/O2",

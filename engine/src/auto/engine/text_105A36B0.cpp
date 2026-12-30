@@ -1,2 +1,3 @@
-/* 4 functions from 0x105A36B0 to 0x105A39FF, found by Ghidra. */
-#include "common.h"
+// --- repacked from src/auto/engine/text_105A39F0.cpp (0x105A39F0) ---
+struct Obj105A39F0 { int func_105A39F0(const Obj105A39F0* Other) const; };
+int Obj105A39F0::func_105A39F0(const Obj105A39F0* Other) const { return this == Other; }

@@ -1,55 +1,42 @@
+// Auto-matched FArchive::ByteOrderSerialize helper
 class __declspec(dllimport) FArchive {
 public:
-    virtual void Serialize(void* V, int Length);
     FArchive& ByteOrderSerialize(void* V, int Length);
-    int Ver();
-    int IsLoading();
 };
-
-class FCompactIndex {
-public:
-    int Value;
+struct FBos_1043A810 {
+    int f_0;
+    int f_4;
+    int f_8;
+    int f_C;
+    int f_10;
+    int f_14;
+    int f_18;
+    int f_1C;
+    int f_20;
+    int f_24;
+    int f_28;
+    int f_2C;
+    int f_30;
+    int f_34;
+    int f_38;
+    int f_3C;
 };
-
-__declspec(dllimport) FArchive& __cdecl operator<<(FArchive& Ar, FCompactIndex& I);
-
-struct FVector {
-    float X, Y, Z;
-};
-
-struct FColor {
-    unsigned char B, G, R, A;
-};
-
-inline FArchive& operator<<(FArchive& Ar, float& F) {
-    Ar.ByteOrderSerialize(&F, sizeof(F));
+extern "C" FArchive& func_1043A810(FArchive& Ar, FBos_1043A810& S) {
+    Ar.ByteOrderSerialize(&S.f_0, 4);
+    Ar.ByteOrderSerialize(&S.f_4, 4);
+    Ar.ByteOrderSerialize(&S.f_8, 4);
+    Ar.ByteOrderSerialize(&S.f_C, 4);
+    Ar.ByteOrderSerialize(&S.f_10, 4);
+    Ar.ByteOrderSerialize(&S.f_14, 4);
+    Ar.ByteOrderSerialize(&S.f_18, 4);
+    Ar.ByteOrderSerialize(&S.f_1C, 4);
+    Ar.ByteOrderSerialize(&S.f_20, 4);
+    Ar.ByteOrderSerialize(&S.f_24, 4);
+    Ar.ByteOrderSerialize(&S.f_28, 4);
+    Ar.ByteOrderSerialize(&S.f_2C, 4);
+    Ar.ByteOrderSerialize(&S.f_30, 4);
+    Ar.ByteOrderSerialize(&S.f_34, 4);
+    Ar.ByteOrderSerialize(&S.f_38, 4);
+    Ar.ByteOrderSerialize(&S.f_3C, 4);
     return Ar;
-}
-inline FArchive& operator<<(FArchive& Ar, int& I) {
-    Ar.ByteOrderSerialize(&I, sizeof(I));
-    return Ar;
-}
-inline FArchive& operator<<(FArchive& Ar, unsigned short& W) {
-    Ar.ByteOrderSerialize(&W, sizeof(W));
-    return Ar;
-}
-inline FArchive& operator<<(FArchive& Ar, unsigned char& B) {
-    Ar.Serialize(&B, 1);
-    return Ar;
-}
-inline FArchive& operator<<(FArchive& Ar, FVector& V) {
-    return Ar << V.X << V.Y << V.Z;
-}
-inline FArchive& operator<<(FArchive& Ar, FColor& C) {
-    return Ar << C.R << C.G << C.B << C.A;
-}
-
-struct S_1043A810 {
-    FVector A;
-    FVector B;
-    float C[10];
-};
-extern "C" FArchive& __cdecl func_1043A810(FArchive& Ar, S_1043A810& S) {
-    return Ar << S.A << S.B << S.C[0] << S.C[1] << S.C[2] << S.C[3] << S.C[4]
-              << S.C[5] << S.C[6] << S.C[7] << S.C[8] << S.C[9];
 }
