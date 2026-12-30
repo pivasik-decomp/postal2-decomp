@@ -1,2 +1,5 @@
-/* 5 functions from 0x10595560 to 0x10595A98, found by Ghidra. */
-#include "common.h"
+// --- repacked from src/auto/engine/text_10595A90.cpp (0x10595A90) ---
+extern "C" void* __cdecl func_10595A90(void* A, void* B) {
+    (void)A;
+    return B;
+}

@@ -1,2 +1,4 @@
-/* 3 functions from 0x105B20B0 to 0x105B249A, found by Ghidra. */
-#include "common.h"
+// --- repacked from src/auto/engine/text_105B2490.cpp (0x105B2490) ---
+extern "C" void* __stdcall func_105B2490(void* Val) {
+    return Val;
+}

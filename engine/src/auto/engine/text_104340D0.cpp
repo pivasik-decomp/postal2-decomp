@@ -1,18 +1,18 @@
-struct FBlk8 { unsigned char Data[8]; };
-struct FBlk10 { unsigned char Data[16]; };
+// Auto-matched UObject derived operator= (FV3 movq+mov fusion)
+#pragma pack(push, 4)
 class __declspec(dllimport) UObject {
 public:
-    unsigned char Data[0x28];
-    UObject& operator=(const UObject&);
+    unsigned char _base[0x28];
+    UObject& operator=(const UObject& O);
 };
-struct UObj_104340D0 : public UObject {
-    FBlk8 f_28;
-    int f_30;
-    UObj_104340D0& operator=(const UObj_104340D0& o);
+class FDer_104340D0 : public UObject {
+public:
+    struct FV3_28 { int a, b, c; } f_28;
+    FDer_104340D0& operator=(const FDer_104340D0& O);
 };
-UObj_104340D0& UObj_104340D0::operator=(const UObj_104340D0& o) {
-    UObject::operator=(o);
-    f_28 = o.f_28;
-    f_30 = o.f_30;
+FDer_104340D0& FDer_104340D0::operator=(const FDer_104340D0& O) {
+    UObject::operator=(O);
+    f_28 = O.f_28;
     return *this;
 }
+#pragma pack(pop)

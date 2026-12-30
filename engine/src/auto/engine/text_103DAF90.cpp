@@ -1,3 +1,4 @@
-float ClampFloat(float X, float Lo, float Hi) {
-    return X < Lo ? Lo : (X < Hi ? X : Hi);
+// Auto-matched Clamp<float>
+extern "C" float func_103DAF90(float X, float Min, float Max) {
+    return X < Min ? Min : X < Max ? X : Max;
 }

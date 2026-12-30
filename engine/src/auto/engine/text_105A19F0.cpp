@@ -1,2 +1,4 @@
-/* 4 functions from 0x105A19F0 to 0x105A1B78, found by Ghidra. */
-#include "common.h"
+// --- repacked from src/auto/engine/text_105A1B70.cpp (0x105A1B70) ---
+extern "C" void* __cdecl func_105A1B70(void* A) {
+    return A;
+}

@@ -1,19 +1,19 @@
-/* Engine Shard B Wave 2 - 100.0% match */
-extern "C" void* D_1066ED10;
-extern "C" unsigned int D_10775ADC;
-struct Obj {
-    void* vtbl;
-    int arg;
-    unsigned __int64 id;
-    int flag;
+
+extern "C" void* _D_1066ED10;
+extern "C" unsigned int _D_10775ADC;
+inline unsigned __int64 MakeCacheID(unsigned char Type) {
+    return (((unsigned __int64)_D_10775ADC++) << 8) + Type;
+}
+struct FNode2 {
+    void* Vtbl;
+    void* Parent;
+    unsigned __int64 CacheID;
+    int Field10;
+    FNode2(void* InParent);
 };
-extern "C" Obj* __fastcall func_10541DC0(Obj* self, int edx, int arg) {
-    self->arg = arg;
-    self->vtbl = &D_1066ED10;
-    unsigned int n = D_10775ADC;
-    unsigned __int64 id = ((unsigned __int64)n << 8) + 0xe2;
-    D_10775ADC = n + 1;
-    self->id = id;
-    self->flag = 0x7fff;
-    return self;
+FNode2::FNode2(void* InParent) {
+    Parent = InParent;
+    Vtbl = &_D_1066ED10;
+    CacheID = MakeCacheID(0xE2);
+    Field10 = 0x7FFF;
 }

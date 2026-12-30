@@ -1,12 +1,12 @@
 // --- repacked from src/auto/engine/text_1058C6E0.cpp (0x1058C6E0) ---
 struct Entry1058C6E0 {
     int pad0;
-    float* Vals;    // 0x04
+    float* Vals;
     char pad8[0x24 - 0x08];
-    float MinVal;   // 0x24
-    float MaxVal;   // 0x28
+    float MinVal;
+    float MaxVal;
     int pad2c;
-    int Flag;       // 0x30
+    int Flag;
 };
 struct Obj1058C6E0 {
     char pad0[0x1c];
@@ -19,9 +19,9 @@ void func_1058C6E0(Obj1058C6E0* O) {
         if (E->Flag) {
             E->MinVal = 0.0f;
             E->MaxVal = 0.0f;
-            for (int j = 0; j < 256; ++j) {
-                if (E->Vals[j] < E->MinVal) E->MinVal = E->Vals[j];
-                if (E->Vals[j] > E->MaxVal) E->MaxVal = E->Vals[j];
+            for (unsigned int j = 0; j < 256; ++j) {
+                E->MinVal = (E->MinVal <= E->Vals[j]) ? E->MinVal : E->Vals[j];
+                E->MaxVal = (E->MaxVal >= E->Vals[j]) ? E->MaxVal : E->Vals[j];
             }
         }
     }

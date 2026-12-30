@@ -1,67 +1,42 @@
-/* Batch 235 - execSetRelativeLocation (522 B) - 100.0% zero-alias */
-typedef unsigned char BYTE;
-typedef unsigned int DWORD;
-typedef int UBOOL;
+
+struct FFrame;
+struct UObject { void Dummy(); };
+typedef void (UObject::*NativeFn)(FFrame&, void* const);
+extern __declspec(dllimport) NativeFn GNatives[];
 
 enum EName { NAME_None = 0 };
-
-class FName {
-public:
+struct FName {
     int Index;
     __declspec(dllimport) FName(EName);
     __declspec(dllimport) int operator!=(const FName& Other) const;
 };
 
-class FRotator {
-public:
-    int Pitch, Yaw, Roll;
-};
+struct FRotator { int Pitch, Yaw, Roll; };
 
 struct FVector {
     float X, Y, Z;
     __declspec(dllimport) FVector();
-    FVector(float InX, float InY, float InZ) : X(InX), Y(InY), Z(InZ) {}
+    FVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
     FVector operator+(const FVector& V) const { return FVector(X + V.X, Y + V.Y, Z + V.Z); }
     FVector operator-(const FVector& V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
     FVector operator*(float Scale) const { return FVector(X * Scale, Y * Scale, Z * Scale); }
+    friend FVector operator*(float Scale, const FVector& V) { return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale); }
 };
 
-class FCoords {
-public:
-    FVector Origin, XAxis, YAxis, ZAxis;
+struct FCoords {
+    FVector Origin;
+    FVector XAxis;
+    FVector YAxis;
+    FVector ZAxis;
     __declspec(dllimport) FCoords operator/(const FRotator& R) const;
 };
 
-class FGlobalMath {
-public:
-    char pad[0x18];
+struct FGlobalMath {
+    char Pad[0x18];
     FCoords UnitCoords;
 };
+extern __declspec(dllimport) FGlobalMath GMath;
 
-__declspec(dllimport) extern FGlobalMath GMath;
-
-class UObject {
-public:
-    virtual ~UObject();
-};
-
-struct FFrame {
-    void* vftable;
-    void* Node;
-    UObject* Object;
-    BYTE* Code;
-    __forceinline void Step(UObject* Context, void* const Result);
-};
-
-typedef void (UObject::*Native)(FFrame& Stack, void* const Result);
-__declspec(dllimport) Native GNatives[];
-
-__forceinline void FFrame::Step(UObject* Context, void* const Result) {
-    int B = *Code++;
-    (Context->*GNatives[B])(*this, Result);
-}
-
-struct AActor;
 struct ULevel {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -73,45 +48,50 @@ struct ULevel {
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual UBOOL FarMoveActor(AActor* Actor, FVector DestLocation, UBOOL test, UBOOL bNoCheck, UBOOL bAttachedMove);
+    virtual int FarMoveActor(UObject* Actor, FVector DestLocation, int bTest, int bNoCheck, int bAttachedMove);
 };
 
-struct AActor : public UObject {
-    char pad0[0x84 - 4];
+struct FFrame {
+    char Pad0[0x08];
+    UObject* Object;
+    unsigned char* Code;
+    void Step(UObject* Context, void* const Result) {
+        int B = *Code++;
+        (Context->*GNatives[B])(*this, Result);
+    }
+};
+
+struct AActor {
+    char Pad0[0x84];
     ULevel* XLevel;
-    char pad1[0x9c - 0x88];
+    char Pad1[0x14];
     AActor* Base;
-    char pad2[0xe0 - 0xa0];
+    char Pad2[0x40];
     FVector Location;
     FRotator Rotation;
-    char pad3[0x120 - 0xf8];
+    char Pad3[0x28];
     FVector RelativeLocation;
-    char pad4[0x138 - 0x12c];
+    char Pad4[0x0c];
     FName AttachTag;
+    void execSetRelativeLocation(FFrame& Stack, void* const Result);
 };
 
-#define P_GET_VECTOR(var) FVector var; Stack.Step(Stack.Object, &var);
-#define P_FINISH Stack.Code++; if (*Stack.Code == 0x42) Stack.Step(Stack.Object, 0);
-
-extern "C" void __fastcall func_10569AD0(AActor* self, int edx, FFrame& Stack, void* const Result) {
-    (void)edx;
-    P_GET_VECTOR(NewLocation);
-    P_FINISH;
-
-    if (self->AttachTag != NAME_None) {
-        self->RelativeLocation = NewLocation;
-        *(UBOOL*)Result = 1;
+void AActor::execSetRelativeLocation(FFrame& Stack, void* const Result) {
+    FVector NewLocation;
+    Stack.Step(Stack.Object, &NewLocation);
+    Stack.Code++;
+    if (*Stack.Code == 0x42) Stack.Step(Stack.Object, 0);
+    if (AttachTag != NAME_None) {
+        RelativeLocation = NewLocation;
+        *(int*)Result = 1;
         return;
     }
-    if (self->Base) {
-        FCoords Coords = GMath.UnitCoords / self->Base->Rotation;
-        FVector Z = Coords.ZAxis * NewLocation.Z;
-        FVector Y = Coords.YAxis * NewLocation.Y;
-        FVector X = Coords.XAxis * NewLocation.X;
-        NewLocation = self->Base->Location + X + Y + Z;
-        *(UBOOL*)Result = self->XLevel->FarMoveActor(self, NewLocation, 0, 0, 1);
-        if (self->Base) {
-            self->RelativeLocation = self->Location - self->Base->Location;
+    if (Base) {
+        FCoords C = GMath.UnitCoords / Base->Rotation;
+        NewLocation = Base->Location + NewLocation.X * C.XAxis + NewLocation.Y * C.YAxis + NewLocation.Z * C.ZAxis;
+        *(int*)Result = XLevel->FarMoveActor((UObject*)this, NewLocation, 0, 0, 1);
+        if (Base) {
+            RelativeLocation = Location - Base->Location;
         }
     }
 }

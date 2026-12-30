@@ -258,6 +258,19 @@ float __stdcall func_1038CC30(const char* obj) {
     return *(const float*)(obj + 0x20);
 }
 
+// --- repacked from src/auto/engine/func_1038CC40.c (0x1038CC40) ---
+typedef struct Src { int pad[9]; float f24, f28, f2c, f30, f34, f38; } Src;
+typedef struct Mat3 { float m[3][3]; } Mat3;
+void __stdcall func_1038CC40(const Src *src, Mat3 *dst) {
+    dst->m[0][0] = 1.0f; dst->m[0][1] = 0.0f; dst->m[0][2] = 0.0f;
+    dst->m[1][0] = 0.0f; dst->m[1][1] = 1.0f; dst->m[1][2] = 0.0f;
+    dst->m[2][0] = 0.0f; dst->m[2][1] = 0.0f; dst->m[2][2] = 1.0f;
+    dst->m[0][0] = src->f24; dst->m[1][1] = src->f30; dst->m[2][2] = src->f38;
+    dst->m[1][0] = dst->m[0][1] = src->f28;
+    dst->m[2][0] = dst->m[0][2] = src->f2c;
+    dst->m[2][1] = dst->m[1][2] = src->f34;
+}
+
 // --- repacked from src/auto/engine/w3_func_1038CCA0.c (0x1038CCA0) ---
 float __stdcall func_1038CCA0(const char* obj) {
     return *(const float*)(obj + 0x3c);

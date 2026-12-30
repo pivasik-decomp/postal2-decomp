@@ -1,20 +1,23 @@
-struct FBlk8 { unsigned char Data[8]; };
-struct FBlk10 { unsigned char Data[16]; };
+#pragma pack(push, 4)
 class __declspec(dllimport) UObject {
 public:
-    unsigned char Data[0x28];
-    UObject& operator=(const UObject&);
+    unsigned char _base[0x28];
+    UObject& operator=(const UObject& O);
 };
-struct UObj_10437380 : public UObject {
-    FBlk10 f_28;
-    FBlk8 f_38;
-    int f_40;
-    UObj_10437380& operator=(const UObj_10437380& o);
+struct F16_10437380 { int a, b, c, d; };
+struct F12_10437380 { int a, b, c; };
+class FDer_10437380 : public UObject {
+public:
+    F16_10437380 f_28;
+    F12_10437380 f_38;
+    F16_10437380 f_44;
+    FDer_10437380& operator=(const FDer_10437380& O);
 };
-UObj_10437380& UObj_10437380::operator=(const UObj_10437380& o) {
-    UObject::operator=(o);
-    f_28 = o.f_28;
-    f_38 = o.f_38;
-    f_40 = o.f_40;
+FDer_10437380& FDer_10437380::operator=(const FDer_10437380& O) {
+    UObject::operator=(O);
+    f_28 = O.f_28;
+    f_38 = O.f_38;
+    f_44 = O.f_44;
     return *this;
 }
+#pragma pack(pop)

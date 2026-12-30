@@ -1,6 +1,50 @@
 #include <string.h>
 #include <stdlib.h>
 
+// --- repacked from src/auto/engine/func_1038B230.c (0x1038B230) ---
+struct Obj {
+    int pad0[2];
+    void *a8;
+    void *ac;
+    void *a10;
+    void *a14;
+    void *a18;
+    void *a1c;
+    void *a20;
+    void *a24;
+    int pad28[2];
+    void *a30;
+    void *a34;
+    int a38;
+    int pad3c[5];
+    int a50;
+};
+extern void *(__stdcall *D_10757758)(int);
+extern void *(__stdcall *D_10757754)(int);
+extern void *__stdcall func_103A9300(int);
+extern void *func_103A96C0(void);
+extern void __stdcall func_1038B2D0(struct Obj *);
+extern void __stdcall func_1038B1E0(struct Obj *, int);
+
+struct Obj *__stdcall func_1038B230(int p1, int p2) {
+    struct Obj *o = (struct Obj *)D_10757758(0x5c);
+    o->a8 = D_10757754(0xc);
+    o->ac = D_10757754(0xc);
+    o->a10 = D_10757754(0xc);
+    o->a14 = D_10757754(0xc);
+    o->a18 = func_103A9300(0x11);
+    o->a1c = func_103A9300(0x11);
+    o->a20 = func_103A9300(0x11);
+    o->a24 = func_103A9300(0x11);
+    o->a50 = 0x100;
+    o->a30 = D_10757758(0x2000);
+    o->a34 = func_103A96C0();
+    func_1038B2D0(o);
+    func_1038B1E0(o, p1);
+    o->a38 = p2;
+    return o;
+}
+
 // --- repacked from src/auto/engine/w4_func_1038B2D0.c (0x1038B2D0) ---
 typedef struct Node { struct Node *next; int count; struct Node *prev; } Node;
 typedef struct {

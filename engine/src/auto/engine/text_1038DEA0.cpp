@@ -68,6 +68,22 @@ void __stdcall func_1038E370(Obj *o, int i, float x, float y, float z) {
     v->z = z;
 }
 
+// --- repacked from src/auto/engine/func_1038E3A0.c (0x1038E3A0) ---
+typedef struct Obj_1038E3A0 {
+    unsigned char pad00[0x10]; int f10;
+    float f14, f18, f1c, f20, f24, f28;
+    unsigned char pad2c[0x30]; float f5c, f60;
+} Obj_1038E3A0;
+void __stdcall func_1038E3A0(Obj_1038E3A0 *o, float s) {
+    float *f = &o->f14;
+    f[0] *= s; f[1] *= s; f[2] *= s;
+    f[3] *= s; f[4] *= s; f[5] *= s;
+    if (o->f10 == 7) {
+        o->f5c *= s;
+        o->f60 *= s;
+    }
+}
+
 // --- repacked from src/auto/engine/w15_func_1038E400.c (0x1038E400) ---
 void __stdcall func_1038E400(unsigned char *p, int key, int val) {
     switch (key) {
@@ -89,16 +105,24 @@ void __stdcall func_1038E430(int a0, int a1, int a2) {
 }
 
 // --- repacked from src/auto/engine/func_1038E440.c (0x1038E440) ---
-void __stdcall func_1038E440(int obj, int cmd, int val) {
-    switch (cmd) {
-    case 15:
-        *(int *)(obj + 0x98) = val;
+typedef struct Obj_1038E440 {
+    unsigned char pad00[0x98];
+    int f98;
+    int f9c;
+    unsigned char padA0[0x2c];
+    int fcc;
+} Obj_1038E440;
+
+void __stdcall func_1038E440(Obj_1038E440 *o, int id, int val) {
+    switch (id) {
+    case 0x0f:
+        o->f98 = val;
         break;
-    case 16:
-        *(int *)(obj + 0x9c) = val;
+    case 0x10:
+        o->f9c = val;
         break;
-    case 28:
-        *(int *)(obj + 0xcc) = val;
+    case 0x1c:
+        o->fcc = val;
         break;
     }
 }

@@ -29,3 +29,71 @@ void func_1037CC20(int a, int b, int c, int d, float e) {
     func_1037CB30(a, b, c, d, e, &v1);
     func_1037CB30(a, b, c, d, -e, &v2);
 }
+
+// --- repacked from src/auto/engine/func_1037CCA0.c (0x1037CCA0) ---
+struct Face {
+    int pad0[14];
+    int id;
+};
+struct Ridge {
+    void *vertices;
+    struct Face *top;
+    struct Face *bottom;
+    unsigned int id : 24;
+    unsigned int flags : 8;
+};
+extern char D_10755230[];
+extern char D_10753D64[];
+extern char D_10755224[];
+extern char D_10748140[];
+extern char D_1075520C[];
+extern char D_107551EC[];
+extern void func_10364A60(int, char *, ...);
+extern void func_1037D0D0(int, char *, void *);
+
+void func_1037CCA0(int fp, struct Ridge *r) {
+    func_10364A60(fp, D_10755230, r->id);
+    if (r->flags & 0x02)
+        func_10364A60(fp, D_10753D64);
+    if (r->flags & 0x04)
+        func_10364A60(fp, D_10755224);
+    func_10364A60(fp, D_10748140);
+    func_1037D0D0(fp, D_1075520C, r->vertices);
+    if (r->top && r->bottom) {
+        func_10364A60(fp, D_107551EC, r->top->id, r->bottom->id);
+    }
+}
+
+// --- repacked from src/auto/engine/func_1037CDE0.c (0x1037CDE0) ---
+extern int D_1094AB18;
+extern char D_10755538[];
+extern char D_1074806C[];
+extern void func_1037D8B0(void);
+extern void func_1037D800(void);
+extern void func_10364A60(int, char *, ...);
+extern void func_10364BA0(int, int, int);
+extern void *func_10377FC0(void *, int, int, int *, int *);
+extern int func_1037CEA0(int, void *, void *, int, int);
+extern void func_103609E0(void **);
+
+void func_1037CDE0(int fp, int format, void *facets, int printall, int numfacets) {
+    int dim = 0;
+    void (*printfunc)(void) = 0;
+
+    if (format == 25) {
+        printfunc = func_1037D8B0;
+    } else if (format == 9) {
+        dim = 1;
+        printfunc = func_1037D800;
+    } else if (format == 12) {
+        dim = 2;
+        printfunc = func_1037D800;
+    } else {
+        func_10364A60(D_1094AB18, D_10755538, format);
+        func_10364BA0(1, 0, 0);
+    }
+    format = (int)func_10377FC0(facets, printall, numfacets, &printall, &numfacets);
+    func_10364A60(fp, D_1074806C, func_1037CEA0(0, 0, (void *)format, dim, 0));
+    func_1037CEA0(fp, printfunc, (void *)format, dim, 1);
+    func_103609E0((void **)&format);
+}

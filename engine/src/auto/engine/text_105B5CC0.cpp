@@ -1,2 +1,4 @@
-/* 1 function from 0x105B5CC0 to 0x105B5CC9, found by Ghidra. */
-#include "common.h"
+extern "C" void __cdecl func_105B6350();
+extern "C" void __cdecl func_105B5CC0() {
+    func_105B6350();
+}

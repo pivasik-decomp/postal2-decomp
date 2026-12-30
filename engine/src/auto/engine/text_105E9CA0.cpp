@@ -1,2 +1,5 @@
-/* 8 functions from 0x105E9CA0 to 0x105EA758, found by Ghidra. */
-#include "common.h"
+// --- repacked from src/auto/engine/text_105EA750.cpp (0x105EA750) ---
+extern "C" void* __cdecl func_105EA750(void* A, void* B) {
+    (void)A;
+    return B;
+}

@@ -1,2 +1,109 @@
-/* 1 function from 0x1042ECE0 to 0x1042F073, found by Ghidra. */
-#include "common.h"
+// Auto-matched FBase_1042ECE0 derived operator= (FV3 movq+mov fusion)
+#pragma pack(push, 4)
+class FBase_1042ECE0 {
+public:
+    unsigned char _base[0x268];
+    FBase_1042ECE0& operator=(const FBase_1042ECE0& O);
+};
+class FDer_1042ECE0 : public FBase_1042ECE0 {
+public:
+    unsigned char f_268;
+    unsigned char f_269;
+    unsigned char _pad_2[2];
+    int f_26C;
+    int f_270;
+    int f_274;
+    unsigned int bf_278_0 : 1;
+    unsigned int bf_278_1 : 1;
+    unsigned int bf_278_2 : 1;
+    unsigned int bf_278_3 : 1;
+    unsigned int bf_278_4 : 1;
+    unsigned int bf_278_5 : 1;
+    unsigned int bf_278_6 : 1;
+    unsigned int bf_278_7 : 1;
+    unsigned int bf_278_8 : 1;
+    unsigned int bf_278_9 : 1;
+    unsigned int bf_278_10 : 1;
+    int f_27C;
+    int f_280;
+    unsigned int bf_284_0 : 1;
+    unsigned int bf_284_1 : 1;
+    struct FBlk_288 { int a, b, c, d; } f_288;
+    struct FBlk_298 { int a, b, c, d; } f_298;
+    struct FBlk_2A8 { int a, b, c, d; } f_2A8;
+    struct FBlk_2B8 { int a, b, c, d; } f_2B8;
+    struct FBlk_2C8 { int a, b, c, d; } f_2C8;
+    struct FBlk_2D8 { int a, b, c, d; } f_2D8;
+    struct FV3_2E8 { int a, b, c; } f_2E8;
+    struct FV3_2F4 { int a, b, c; } f_2F4;
+    struct FV3_300 { int a, b, c; } f_300;
+    struct FV3_30C { int a, b, c; } f_30C;
+    struct FV3_318 { int a, b, c; } f_318;
+    struct FV3_324 { int a, b, c; } f_324;
+    struct FV3_330 { int a, b, c; } f_330;
+    struct FV3_33C { int a, b, c; } f_33C;
+    struct FBlk_348 { int a, b, c, d; } f_348;
+    struct FV3_358 { int a, b, c; } f_358;
+    int f_364;
+    struct FBlk_368 { int a, b, c, d; } f_368;
+    struct FBlk_378 { int a, b, c, d; } f_378;
+    struct FBlk_388 { int a, b, c, d; } f_388;
+    struct FBlk_398 { int a, b, c, d; } f_398;
+    struct FBlk_3A8 { int a, b, c, d; } f_3A8;
+    struct FBlk_3B8 { int a, b, c, d; } f_3B8;
+    struct FBlk_3C8 { int a, b, c, d; } f_3C8;
+    struct FBlk_3D8 { int a, b, c, d; } f_3D8;
+    struct FV3_3E8 { int a, b, c; } f_3E8;
+    FDer_1042ECE0& operator=(const FDer_1042ECE0& O);
+};
+FDer_1042ECE0& FDer_1042ECE0::operator=(const FDer_1042ECE0& O) {
+    FBase_1042ECE0::operator=(O);
+    f_268 = O.f_268;
+    f_269 = O.f_269;
+    f_26C = O.f_26C;
+    f_270 = O.f_270;
+    f_274 = O.f_274;
+    bf_278_0 = O.bf_278_0;
+    bf_278_1 = O.bf_278_1;
+    bf_278_2 = O.bf_278_2;
+    bf_278_3 = O.bf_278_3;
+    bf_278_4 = O.bf_278_4;
+    bf_278_5 = O.bf_278_5;
+    bf_278_6 = O.bf_278_6;
+    bf_278_7 = O.bf_278_7;
+    bf_278_8 = O.bf_278_8;
+    bf_278_9 = O.bf_278_9;
+    bf_278_10 = O.bf_278_10;
+    f_27C = O.f_27C;
+    f_280 = O.f_280;
+    bf_284_0 = O.bf_284_0;
+    bf_284_1 = O.bf_284_1;
+    f_288 = O.f_288;
+    f_298 = O.f_298;
+    f_2A8 = O.f_2A8;
+    f_2B8 = O.f_2B8;
+    f_2C8 = O.f_2C8;
+    f_2D8 = O.f_2D8;
+    f_2E8 = O.f_2E8;
+    f_2F4 = O.f_2F4;
+    f_300 = O.f_300;
+    f_30C = O.f_30C;
+    f_318 = O.f_318;
+    f_324 = O.f_324;
+    f_330 = O.f_330;
+    f_33C = O.f_33C;
+    f_348 = O.f_348;
+    f_358 = O.f_358;
+    f_364 = O.f_364;
+    f_368 = O.f_368;
+    f_378 = O.f_378;
+    f_388 = O.f_388;
+    f_398 = O.f_398;
+    f_3A8 = O.f_3A8;
+    f_3B8 = O.f_3B8;
+    f_3C8 = O.f_3C8;
+    f_3D8 = O.f_3D8;
+    f_3E8 = O.f_3E8;
+    return *this;
+}
+#pragma pack(pop)

@@ -1,2 +1,10 @@
-/* 1 function from 0x104404A0 to 0x104404B5, found by Ghidra. */
-#include "common.h"
+struct FElem68_104404A0 { char pad[68]; };
+struct TArr_104404A0 {
+    FElem68_104404A0* Data;
+    int Num;
+    int Max;
+    FElem68_104404A0& operator()(int i);
+};
+FElem68_104404A0& TArr_104404A0::operator()(int i) {
+    return Data[i];
+}

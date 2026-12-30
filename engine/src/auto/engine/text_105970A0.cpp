@@ -4,7 +4,7 @@ public:
     unsigned long GetIndex() const;
 };
 unsigned __int64 __cdecl func_10597710(unsigned int Base, UObject* A, UObject* B) {
-    unsigned __int64 Hi = (unsigned __int64)(B ? B->GetIndex() : 0) << 32;
-    unsigned int Lo = ((A ? A->GetIndex() : 0) << 8) + Base;
-    return Hi + Lo;
+    unsigned int IdA = A ? A->GetIndex() : 0;
+    unsigned __int64 IdB = B ? (unsigned __int64)B->GetIndex() : (unsigned __int64)0;
+    return (IdA << 8) + Base + (IdB << 32);
 }
