@@ -1,16 +1,43 @@
-/* 1 function from 0x10719840 to 0x10719883, found by Ghidra. */
-#include "common.h"
 
-extern "C" int (__stdcall* _imp__QueryPerformanceCounter)(void *);
-extern "C" unsigned (__stdcall* _imp__GetCurrentProcessId)(void);
-extern "C" void (__stdcall* _imp__GetSystemTimeAsFileTime)(void *);
-extern "C" void* func_10719840(unsigned char* base,unsigned int rva) {
-    unsigned char* pe=base+*reinterpret_cast<unsigned int*>(base+0x3c);
-    unsigned int n=*reinterpret_cast<unsigned short*>(pe+6);
-    unsigned char* hdr=pe+0x18+*reinterpret_cast<unsigned short*>(pe+0x14);
-    for(unsigned int i=0;i<n;++i,hdr+=0x28) {
-        unsigned int begin=*reinterpret_cast<unsigned int*>(hdr+0xc);
-        if(rva>=begin && rva<begin+*reinterpret_cast<unsigned int*>(hdr+8)) return hdr;
+struct IMAGE_DOS_HEADER_MIN {
+    unsigned char pad[0x3c];
+    unsigned long e_lfanew;
+};
+struct IMAGE_FILE_HEADER_MIN {
+    unsigned short Machine;
+    unsigned short NumberOfSections;
+    unsigned long TimeDateStamp;
+    unsigned long PointerToSymbolTable;
+    unsigned long NumberOfSymbols;
+    unsigned short SizeOfOptionalHeader;
+    unsigned short Characteristics;
+};
+struct IMAGE_NT_HEADERS_MIN {
+    unsigned long Signature;
+    IMAGE_FILE_HEADER_MIN FileHeader;
+};
+struct IMAGE_SECTION_HEADER_MIN {
+    unsigned char Name[8];
+    unsigned long VirtualSize;
+    unsigned long VirtualAddress;
+    unsigned long SizeOfRawData;
+    unsigned long PointerToRawData;
+    unsigned long PointerToRelocations;
+    unsigned long PointerToLinenumbers;
+    unsigned short NumberOfRelocations;
+    unsigned short NumberOfLinenumbers;
+    unsigned long Characteristics;
+};
+
+extern "C" IMAGE_SECTION_HEADER_MIN* __cdecl func_10719840(unsigned char* base, unsigned long rva) {
+    IMAGE_DOS_HEADER_MIN* dos = (IMAGE_DOS_HEADER_MIN*)base;
+    IMAGE_NT_HEADERS_MIN* nt = (IMAGE_NT_HEADERS_MIN*)(base + dos->e_lfanew);
+    IMAGE_SECTION_HEADER_MIN* sec = (IMAGE_SECTION_HEADER_MIN*)((unsigned char*)nt + 0x18 + nt->FileHeader.SizeOfOptionalHeader);
+    unsigned long count = nt->FileHeader.NumberOfSections;
+    for (unsigned long i = 0; i < count; ++i, ++sec) {
+        if (rva >= sec->VirtualAddress && rva < sec->VirtualAddress + sec->VirtualSize) {
+            return sec;
+        }
     }
     return 0;
 }

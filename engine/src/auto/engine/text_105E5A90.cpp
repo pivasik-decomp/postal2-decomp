@@ -1,2 +1,7 @@
-/* 1 function from 0x105E5A90 to 0x105E5A98, found by Ghidra. */
-#include "common.h"
+class FObj105E5A90 {
+public:
+    int __thiscall AlwaysTrue(int Unused) const;
+};
+int __thiscall FObj105E5A90::AlwaysTrue(int Unused) const {
+    return 1;
+}

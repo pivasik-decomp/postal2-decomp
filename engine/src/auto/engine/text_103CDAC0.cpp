@@ -1,2 +1,5 @@
-/* 1 function from 0x103CDAC0 to 0x103CDACB, found by Ghidra. */
-#include "common.h"
+class __declspec(dllimport) FName {
+public:
+    FName();
+};
+FName G_107D6AA8;

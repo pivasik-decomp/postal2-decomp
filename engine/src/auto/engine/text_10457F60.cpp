@@ -1,2 +1,1 @@
-/* 1 function from 0x10457F60 to 0x10457F74, found by Ghidra. */
-#include "common.h"
+struct S { char pad[0x11b4]; int stride; }; extern "C" int __fastcall func_10457F60(S* self, int edx, int x, int y) { return self->stride * y + x; }

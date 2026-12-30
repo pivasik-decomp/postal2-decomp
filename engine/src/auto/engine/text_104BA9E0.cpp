@@ -1,2 +1,6 @@
-/* 1 function from 0x104BA9E0 to 0x104BA9F7, found by Ghidra. */
-#include "common.h"
+struct Inner { char pad[0x270]; int W; int H; };
+struct Obj { void* vtbl; Inner* Data; };
+extern "C" int __fastcall func_104BA9E0(Obj* self) {
+    Inner* d = self->Data;
+    return (d->H * d->W) * 36;
+}

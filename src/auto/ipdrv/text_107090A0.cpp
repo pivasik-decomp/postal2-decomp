@@ -1,21 +1,26 @@
-/* 1 function from 0x107090A0 to 0x1070918F, found by Ghidra. */
-#include "common.h"
-
+struct rc4_key {
+    unsigned char state[256];
+    unsigned char x;
+    unsigned char y;
+};
 static __forceinline void swap_byte(unsigned char* a, unsigned char* b) {
-    unsigned char tmp = *a;
+    unsigned char t = *a;
     *a = *b;
-    *b = tmp;
+    *b = t;
 }
-extern "C" void __cdecl func_107090A0(unsigned char* buf, int len, unsigned char* state) {
-    unsigned char x = state[256];
-    unsigned char y = state[257];
-    for (short i = 0; i < len; i++) {
-        x = (buf[i] + x + 1) % 256;
-        y = (state[x] + y) % 256;
+extern "C" void __cdecl func_107090A0(unsigned char* buffer_ptr, int buffer_len, rc4_key* key) {
+    unsigned char x = key->x;
+    unsigned char y = key->y;
+    unsigned char* state = &key->state[0];
+    unsigned char xorIndex;
+    short counter;
+    for (counter = 0; counter < buffer_len; counter++) {
+        x = (unsigned char)((x + 1 + buffer_ptr[counter]) % 256);
+        y = (unsigned char)((state[x] + y) % 256);
         swap_byte(&state[x], &state[y]);
-        unsigned char xorIdx = (state[x] + state[y]) % 256;
-        buf[i] ^= state[xorIdx];
+        xorIndex = (unsigned char)((state[x] + state[y]) % 256);
+        buffer_ptr[counter] ^= state[xorIndex];
     }
-    state[256] = x;
-    state[257] = y;
+    key->x = x;
+    key->y = y;
 }

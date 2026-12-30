@@ -1,2 +1,9 @@
-/* 1 function from 0x10440940 to 0x1044094F, found by Ghidra. */
-#include "common.h"
+struct Elem_10440940 { unsigned char pad[8]; };
+struct Arr_10440940 {
+    Elem_10440940* Data;
+    int Num, Max;
+    Elem_10440940& operator()(int i);
+};
+Elem_10440940& Arr_10440940::operator()(int i) {
+    return Data[i];
+}

@@ -1,2 +1,7 @@
-/* 1 function from 0x1012CEB0 to 0x1012CEB4, found by Ghidra. */
-#include "common.h"
+struct S {
+    unsigned char f[16];
+    unsigned char Get() const;
+};
+unsigned char S::Get() const {
+    return f[15];
+}

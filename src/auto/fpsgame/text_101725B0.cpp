@@ -1,46 +1,29 @@
-#include "common.h"
 
-class AAIController {
+#pragma pack(push, 4)
+extern "C" unsigned long D_1018B05C;
+class __declspec(dllimport) AAIController {
 public:
-    virtual ~AAIController();
-    __declspec(dllimport) AAIController(const AAIController&);
-    char pad[0x3B4];
+    AAIController(const AAIController&);
+    unsigned char pad[0x3b8];
 };
-extern "C" void* D_1018B05C;
-
-class func_101725B0 : public AAIController {
+class AFPSAIController : public AAIController {
 public:
-    int f3B8, f3BC, f3C0, f3C4, f3C8, f3CC;
-    unsigned int b0:1, b1:1, b2:1, b3:1, b4:1, b5:1;
-    int f3D4, f3D8, f3DC, f3E0, f3E4, f3E8, f3EC;
-    unsigned int c0:1;
-    int f3F4;
-    func_101725B0(const func_101725B0& other);
+    unsigned int f3b8, f3bc, f3c0, f3c4, f3c8, f3cc;
+    unsigned int b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1;
+    unsigned int f3d4, f3d8, f3dc, f3e0, f3e4, f3e8, f3ec;
+    unsigned int f3f0_0 : 1;
+    unsigned int f3f4;
+    AFPSAIController(const AFPSAIController& o);
 };
-
-func_101725B0::func_101725B0(const func_101725B0& other)
-: AAIController(other)
-{
+#pragma pack(pop)
+AFPSAIController::AFPSAIController(const AFPSAIController& o)
+    : AAIController(o) {
     *(void**)this = &D_1018B05C;
-    f3B8 = other.f3B8;
-    f3BC = other.f3BC;
-    f3C0 = other.f3C0;
-    f3C4 = other.f3C4;
-    f3C8 = other.f3C8;
-    f3CC = other.f3CC;
-    b0 = other.b0;
-    b1 = other.b1;
-    b2 = other.b2;
-    b3 = other.b3;
-    b4 = other.b4;
-    b5 = other.b5;
-    f3D4 = other.f3D4;
-    f3D8 = other.f3D8;
-    f3DC = other.f3DC;
-    f3E0 = other.f3E0;
-    f3E4 = other.f3E4;
-    f3E8 = other.f3E8;
-    f3EC = other.f3EC;
-    c0 = other.c0;
-    f3F4 = other.f3F4;
+    f3b8 = o.f3b8; f3bc = o.f3bc; f3c0 = o.f3c0;
+    f3c4 = o.f3c4; f3c8 = o.f3c8; f3cc = o.f3cc;
+    b0 = o.b0; b1 = o.b1; b2 = o.b2; b3 = o.b3; b4 = o.b4; b5 = o.b5;
+    f3d4 = o.f3d4; f3d8 = o.f3d8; f3dc = o.f3dc;
+    f3e0 = o.f3e0; f3e4 = o.f3e4; f3e8 = o.f3e8; f3ec = o.f3ec;
+    f3f0_0 = o.f3f0_0;
+    f3f4 = o.f3f4;
 }

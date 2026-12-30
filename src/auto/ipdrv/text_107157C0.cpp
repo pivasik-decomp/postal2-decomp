@@ -1,5 +1,44 @@
-/* 1 function from 0x107157C0 to 0x1071583F, found by Ghidra. */
-#include "common.h"
+class __declspec(dllimport) FString {
+public:
+    int operator==(const wchar_t* Other) const;
+    unsigned char pad[12];
+};
 
-class FString{public:int v[3];__declspec(dllimport) FString(const wchar_t*);__declspec(dllimport) FString(const FString&);__declspec(dllimport) FString& operator=(const FString&);__declspec(dllimport) int operator==(const FString&)const;__declspec(dllimport) int operator==(const wchar_t*)const;__declspec(dllimport) const wchar_t* operator*()const;};
-struct Pair{int next;FString key,value;};struct Map{Pair* data;int num,max;int* hash;int count;void D_1070110E(int,int);void D_10701307();int func_107157C0(const wchar_t*);};int Map::func_107157C0(const wchar_t* name){int n=0;for(int i=num-1;i>=0;--i){if(data[i].key==name){D_1070110E(i,1);++n;}}if(n){int desired=num*2+8;int c=count;if(c>desired){do{c/=2;}while(c>desired);count=c;}D_10701307();}return n;}
+struct TPairSS {
+    int HashNext;
+    FString Key;
+    FString Value;
+};
+
+struct TMapSS {
+    TPairSS* Data;
+    int ArrayNum;
+    int ArrayMax;
+    int* Hash;
+    int HashCount;
+    void RemoveAt(int Index, int Count = 1);
+    void Rehash();
+    int Remove(const wchar_t* Key);
+};
+
+int TMapSS::Remove(const wchar_t* Key) {
+    int Count = 0;
+    for (int i = ArrayNum - 1; i >= 0; --i) {
+        if (Data[i].Key == Key) {
+            RemoveAt(i, 1);
+            Count++;
+        }
+    }
+    if (Count) {
+        int Threshold = ArrayNum * 2 + 8;
+        if (HashCount > Threshold) {
+            int NewHashCount = HashCount;
+            while (NewHashCount > Threshold) {
+                NewHashCount /= 2;
+            }
+            HashCount = NewHashCount;
+        }
+        Rehash();
+    }
+    return Count;
+}

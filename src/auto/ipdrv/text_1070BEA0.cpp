@@ -1,28 +1,26 @@
-#include "common.h"
 
-class UNetDriver {
+struct F16 { unsigned int a, b, c, d; };
+class __declspec(dllimport) UNetDriver {
 public:
-    virtual ~UNetDriver();
-    __declspec(dllimport) UNetDriver& operator=(const UNetDriver&);
-    char pad[0x98];
-};
-struct vec4i { int a, b, c, d; };
-
-class Obj_1070BEA0 : public UNetDriver {
-public:
-    int f9C, fA0, fA4, fA8;
-    vec4i fAC;
-    int fBC;
-    Obj_1070BEA0& func_1070BEA0(const Obj_1070BEA0& other);
+    UNetDriver& operator=(const UNetDriver&);
+    unsigned char pad[0x9c];
 };
 
-Obj_1070BEA0& Obj_1070BEA0::func_1070BEA0(const Obj_1070BEA0& other) {
-    UNetDriver::operator=(other);
-    f9C = other.f9C;
-    fA0 = other.fA0;
-    fA4 = other.fA4;
-    fA8 = other.fA8;
-    fAC = other.fAC;
-    fBC = other.fBC;
+class UTcpNetDriver : public UNetDriver {
+public:
+    unsigned int f9c, fa0, fa4, fa8;
+    F16 fac;
+    unsigned int fbc;
+    UTcpNetDriver& operator=(const UTcpNetDriver& o);
+};
+
+UTcpNetDriver& UTcpNetDriver::operator=(const UTcpNetDriver& o) {
+    UNetDriver::operator=(o);
+    f9c = o.f9c;
+    fa0 = o.fa0;
+    fa4 = o.fa4;
+    fa8 = o.fa8;
+    fac = o.fac;
+    fbc = o.fbc;
     return *this;
 }

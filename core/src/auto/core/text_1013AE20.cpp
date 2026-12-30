@@ -1,2 +1,7 @@
-/* 1 function from 0x1013AE20 to 0x1013AE24, found by Ghidra. */
-#include "common.h"
+struct S {
+    int f[20];
+    int Get() const;
+};
+int S::Get() const {
+    return f[19];
+}

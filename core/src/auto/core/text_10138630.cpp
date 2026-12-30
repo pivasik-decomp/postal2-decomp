@@ -1,2 +1,15 @@
-/* 1 function from 0x10138630 to 0x10138642, found by Ghidra. */
-#include "common.h"
+
+struct FString {
+    wchar_t* Data;
+    int ArrayNum;
+    int ArrayMax;
+    FString& operator+=(const wchar_t* Str);
+};
+struct FOutputDeviceString {
+    void* VTable;
+    FString Text;
+    void Serialize(const wchar_t* V, int Event);
+};
+void FOutputDeviceString::Serialize(const wchar_t* V, int Event) {
+    Text += V;
+}

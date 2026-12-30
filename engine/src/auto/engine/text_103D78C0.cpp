@@ -1,2 +1,4 @@
-/* 1 function from 0x103D78C0 to 0x103D78C6, found by Ghidra. */
-#include "common.h"
+extern int G_10761980;
+int* Get_103D78C0() {
+    return &G_10761980;
+}

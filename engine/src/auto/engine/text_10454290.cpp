@@ -1,2 +1,7 @@
-/* 1 function from 0x10454290 to 0x104542A2, found by Ghidra. */
-#include "common.h"
+class FArchive;
+struct FArray {
+    __declspec(dllimport) void CountBytes(FArchive& Ar, int ElementSize);
+};
+extern "C" void __fastcall func_10454290(FArray* self, int edx, FArchive& Ar) {
+    self->CountBytes(Ar, 68);
+}

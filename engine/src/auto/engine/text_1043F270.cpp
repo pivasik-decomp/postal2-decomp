@@ -1,2 +1,9 @@
-/* 1 function from 0x1043F270 to 0x1043F27F, found by Ghidra. */
-#include "common.h"
+struct Elem_1043F270 { unsigned char pad[8]; };
+struct Arr_1043F270 {
+    Elem_1043F270* Data;
+    int Num, Max;
+    Elem_1043F270& operator()(int i);
+};
+Elem_1043F270& Arr_1043F270::operator()(int i) {
+    return Data[i];
+}

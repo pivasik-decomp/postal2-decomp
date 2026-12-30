@@ -1,5 +1,29 @@
-/* 1 function from 0x11111AC0 to 0x11111B06, found by Ghidra. */
-#include "common.h"
-
-extern "C" int (__stdcall *_imp__EnableWindow)(int,int);
-void __fastcall func_11111AC0(char* self,void*,int mask,int enable){for(int i=0;i<*(int*)(self+0x30);++i){char* v=(*(char***)(self+0x2c))[i];if((*(int*)(*(char**)(v+0x30)+0x3f8)&mask)==mask)_imp__EnableWindow(*(int*)(*(char**)(v+0x188)+4),enable);}}
+extern "C" __declspec(dllimport) int __stdcall EnableWindow(void* hWnd, int bEnable);
+struct FClient {
+    unsigned char pad[0x3f8];
+    unsigned int Flags;
+};
+struct FWnd {
+    unsigned char pad[0x4];
+    void* hWnd;
+};
+struct FViewport {
+    unsigned char pad0[0x30];
+    FClient* Client;
+    unsigned char pad1[0x154];
+    FWnd* Wnd;
+};
+struct FViewportMgr {
+    unsigned char pad[0x2c];
+    FViewport** Viewports;
+    int Num;
+    void __thiscall SetEnabled(unsigned int Mask, int bEnable);
+};
+void __thiscall FViewportMgr::SetEnabled(unsigned int Mask, int bEnable) {
+    for (int i = 0; i < Num; ++i) {
+        FViewport* V = Viewports[i];
+        if ((V->Client->Flags & Mask) == Mask) {
+            EnableWindow(V->Wnd->hWnd, bEnable);
+        }
+    }
+}

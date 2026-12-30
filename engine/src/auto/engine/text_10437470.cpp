@@ -1,2 +1,91 @@
-/* 1 function from 0x10437470 to 0x104375CE, found by Ghidra. */
-#include "common.h"
+class __declspec(dllimport) FString {
+public:
+    unsigned char pad[12];
+    FString& operator=(const FString&);
+};
+class __declspec(dllimport) USubsystem {
+public:
+    unsigned char pad[0x28];
+    USubsystem& operator=(const USubsystem&);
+};
+struct C_10437470 : public USubsystem {
+    unsigned char pad_0[0x4];
+    unsigned char f_2c;
+    unsigned char pad_1[0x3];
+    unsigned int f_30;
+    FString f_34;
+    unsigned int f_40;
+    unsigned int f_44;
+    unsigned int f_48;
+    unsigned int f_4c;
+    unsigned int f_50;
+    unsigned int f_54;
+    unsigned int f_58;
+    unsigned int f_5c;
+    unsigned int f_60;
+    unsigned int f_64;
+    unsigned int f_68;
+    unsigned int f_6c;
+    unsigned int f_70;
+    unsigned int f_74;
+    unsigned int f_78;
+    unsigned int f_7c;
+    unsigned int f_80;
+    unsigned int f_84;
+    unsigned int f_88;
+    unsigned int f_8c;
+    unsigned int f_90;
+    unsigned int f_94;
+    unsigned int f_98;
+    unsigned int f_9c;
+    unsigned int f_a0;
+    unsigned int f_a4;
+    unsigned int f_a8;
+    unsigned int f_ac;
+    unsigned int f_b0;
+    unsigned int f_b4;
+    unsigned int f_b8;
+    unsigned int f_bc;
+    unsigned int f_c0;
+    C_10437470& operator=(const C_10437470&);
+};
+C_10437470& C_10437470::operator=(const C_10437470& Other) {
+    USubsystem::operator=(Other);
+    f_2c = Other.f_2c;
+    f_30 = Other.f_30;
+    f_34 = Other.f_34;
+    f_40 = Other.f_40;
+    f_44 = Other.f_44;
+    f_48 = Other.f_48;
+    f_4c = Other.f_4c;
+    f_50 = Other.f_50;
+    f_54 = Other.f_54;
+    f_58 = Other.f_58;
+    f_5c = Other.f_5c;
+    f_60 = Other.f_60;
+    f_64 = Other.f_64;
+    f_68 = Other.f_68;
+    f_6c = Other.f_6c;
+    f_70 = Other.f_70;
+    f_74 = Other.f_74;
+    f_78 = Other.f_78;
+    f_7c = Other.f_7c;
+    f_80 = Other.f_80;
+    f_84 = Other.f_84;
+    f_88 = Other.f_88;
+    f_8c = Other.f_8c;
+    f_90 = Other.f_90;
+    f_94 = Other.f_94;
+    f_98 = Other.f_98;
+    f_9c = Other.f_9c;
+    f_a0 = Other.f_a0;
+    f_a4 = Other.f_a4;
+    f_a8 = Other.f_a8;
+    f_ac = Other.f_ac;
+    f_b0 = Other.f_b0;
+    f_b4 = Other.f_b4;
+    f_b8 = Other.f_b8;
+    f_bc = Other.f_bc;
+    f_c0 = Other.f_c0;
+    return *this;
+}

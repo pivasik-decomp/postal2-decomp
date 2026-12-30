@@ -1,2 +1,4 @@
-/* 1 function from 0x103D9110 to 0x103D9116, found by Ghidra. */
-#include "common.h"
+extern int G_107C30E0;
+int* Get_103D9110() {
+    return &G_107C30E0;
+}

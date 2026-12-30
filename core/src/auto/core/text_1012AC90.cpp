@@ -1,2 +1,3 @@
-/* 1 function from 0x1012AC90 to 0x1012AC95, found by Ghidra. */
-#include "common.h"
+int __stdcall Fn(int a0, int a1, int a2, int a3, int a4, int a5) {
+    return 0;
+}

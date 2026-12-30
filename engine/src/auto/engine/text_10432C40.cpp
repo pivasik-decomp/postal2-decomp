@@ -1,2 +1,20 @@
-/* 1 function from 0x10432C40 to 0x10432C70, found by Ghidra. */
-#include "common.h"
+struct SubObj1 {
+    unsigned char pad[4];
+    SubObj1& operator=(const SubObj1&);
+};
+struct C_10432C40 {
+    unsigned char pad_0[0x4];
+    SubObj1 f_4;
+    unsigned char pad_1[0x8];
+    unsigned int f_10;
+    unsigned int f_14;
+    unsigned int f_18;
+    C_10432C40& operator=(const C_10432C40&);
+};
+C_10432C40& C_10432C40::operator=(const C_10432C40& Other) {
+    f_4 = Other.f_4;
+    f_10 = Other.f_10;
+    f_14 = Other.f_14;
+    f_18 = Other.f_18;
+    return *this;
+}

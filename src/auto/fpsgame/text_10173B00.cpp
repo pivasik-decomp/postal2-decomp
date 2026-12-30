@@ -1,51 +1,74 @@
-#include "common.h"
-
-class AGameInfo {
+#pragma pack(push, 4)
+class __declspec(dllimport) AGameInfo {
 public:
-    virtual ~AGameInfo();
-    __declspec(dllimport) AGameInfo& operator=(const AGameInfo&);
-    char pad[0x3C0];
+    AGameInfo& operator=(const AGameInfo&);
+    unsigned char pad[0x3c4];
 };
-struct Sub_3970 { char pad[0xC]; Sub_3970& func_10173970(const Sub_3970&); };
-struct Sub_39E0 { char pad[0xC]; Sub_39E0& func_101739E0(const Sub_39E0&); };
-class FString { public: char pad[0xC]; __declspec(dllimport) FString& operator=(const FString&); };
-struct FStringNoInit { char pad[0xC]; __declspec(dllimport) FStringNoInit& operator=(const FStringNoInit&); };
-
-struct Elem_10173B00 {
-    int f00;
-    int f04;
+class __declspec(dllimport) FString {
+public:
+    FString& operator=(const FString&);
+    unsigned char pad[12];
+};
+struct __declspec(dllimport) FStringNoInit {
+    FStringNoInit& operator=(const FStringNoInit&);
+    unsigned char pad[12];
+};
+struct FSub3970 {
+    FSub3970& __thiscall operator=(const FSub3970&);
+    unsigned char pad[12];
+};
+struct FSub39E0 {
+    FSub39E0& __thiscall operator=(const FSub39E0&);
+    unsigned char pad[12];
+};
+struct FArrElem {
+    unsigned int f00;
+    unsigned int f04;
     FString f08;
-    int f14, f18, f1C, f20, f24;
-    Elem_10173B00& operator=(const Elem_10173B00& o) {
-        f00 = o.f00; f04 = o.f04; f08 = o.f08;
-        f14 = o.f14; f18 = o.f18; f1C = o.f1C; f20 = o.f20; f24 = o.f24;
+    unsigned int f14, f18, f1c, f20, f24;
+    FArrElem& operator=(const FArrElem& o) {
+        f00 = o.f00;
+        f04 = o.f04;
+        f08 = o.f08;
+        f14 = o.f14;
+        f18 = o.f18;
+        f1c = o.f1c;
+        f20 = o.f20;
+        f24 = o.f24;
         return *this;
     }
 };
-
-class Obj_10173B00 : public AGameInfo {
+class AFPSGameInfo : public AGameInfo {
 public:
-    int f3C4, f3C8, f3CC;
-    unsigned int b0:1, b1:1;
-    Sub_3970 f3D4;
-    Sub_39E0 f3E0;
-    int f3EC, f3F0;
-    Elem_10173B00 f3F4[9];
-    FStringNoInit f55C;
-    int f568, f56C, f570, f574;
-    Obj_10173B00& func_10173B00(const Obj_10173B00& o);
+    unsigned int f3c4, f3c8, f3cc;
+    unsigned int b0 : 1, b1 : 1;
+    FSub3970 f3d4;
+    FSub39E0 f3e0;
+    unsigned int f3ec, f3f0;
+    FArrElem f3f4[9];
+    FStringNoInit f55c;
+    unsigned int f568, f56c, f570, f574;
+    AFPSGameInfo& operator=(const AFPSGameInfo& o);
 };
-
-Obj_10173B00& Obj_10173B00::func_10173B00(const Obj_10173B00& o) {
+#pragma pack(pop)
+AFPSGameInfo& AFPSGameInfo::operator=(const AFPSGameInfo& o) {
     AGameInfo::operator=(o);
-    f3C4 = o.f3C4; f3C8 = o.f3C8; f3CC = o.f3CC;
-    b0 = o.b0; b1 = o.b1;
-    f3D4.func_10173970(o.f3D4);
-    f3E0.func_101739E0(o.f3E0);
-    f3EC = o.f3EC; f3F0 = o.f3F0;
-    for (int i = 0; i < 9; ++i)
-        f3F4[i] = o.f3F4[i];
-    f55C = o.f55C;
-    f568 = o.f568; f56C = o.f56C; f570 = o.f570; f574 = o.f574;
+    f3c4 = o.f3c4;
+    f3c8 = o.f3c8;
+    f3cc = o.f3cc;
+    b0 = o.b0;
+    b1 = o.b1;
+    f3d4 = o.f3d4;
+    f3e0 = o.f3e0;
+    f3ec = o.f3ec;
+    f3f0 = o.f3f0;
+    for (int i = 0; i < 9; ++i) {
+        f3f4[i] = o.f3f4[i];
+    }
+    f55c = o.f55c;
+    f568 = o.f568;
+    f56c = o.f56c;
+    f570 = o.f570;
+    f574 = o.f574;
     return *this;
 }

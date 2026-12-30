@@ -1,2 +1,9 @@
-/* 1 function from 0x1043EDD0 to 0x1043EDDF, found by Ghidra. */
-#include "common.h"
+struct Elem_1043EDD0 { unsigned char pad[4]; };
+struct Arr_1043EDD0 {
+    Elem_1043EDD0* Data;
+    int Num, Max;
+    Elem_1043EDD0& operator()(int i);
+};
+Elem_1043EDD0& Arr_1043EDD0::operator()(int i) {
+    return Data[i];
+}

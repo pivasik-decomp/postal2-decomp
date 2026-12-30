@@ -1,2 +1,105 @@
-/* 1 function from 0x10433BF0 to 0x10433E0D, found by Ghidra. */
-#include "common.h"
+struct S12 { int a, b, c; };
+struct S16 { int a, b, c, d; };
+struct BaseSub {
+    unsigned char pad[0x384];
+    BaseSub& operator=(const BaseSub&);
+};
+struct SubObj1 {
+    unsigned char pad[4];
+    SubObj1& operator=(const SubObj1&);
+};
+struct SubObj2 {
+    unsigned char pad[4];
+    SubObj2& operator=(const SubObj2&);
+};
+struct SubObj3 {
+    unsigned char pad[4];
+    SubObj3& operator=(const SubObj3&);
+};
+struct SubObj4 {
+    unsigned char pad[4];
+    SubObj4& operator=(const SubObj4&);
+};
+struct SubObj5 {
+    unsigned char pad[4];
+    SubObj5& operator=(const SubObj5&);
+};
+struct C_10433BF0 : public BaseSub {
+    unsigned int f_384;
+    unsigned int f_388;
+    SubObj1 f_38c;
+    unsigned char pad_0[0x8];
+    unsigned char f_398;
+    unsigned char pad_1[0x3];
+    unsigned int f_39c;
+    unsigned int f_3a0;
+    unsigned int f_3a4;
+    S16 f_3a8;
+    S12 f_3b8;
+    S16 f_3c4;
+    S12 f_3d4;
+    SubObj2 f_3e0;
+    unsigned char pad_2[0x8];
+    SubObj2 f_3ec;
+    unsigned char pad_3[0x8];
+    unsigned int f_3f8;
+    unsigned int f_3fc;
+    unsigned int bf_400_0 : 1;
+    unsigned int bf_400_1 : 1;
+    unsigned int bf_400_2 : 1;
+    unsigned int bf_400_3 : 1;
+    unsigned int f_404;
+    unsigned int f_408;
+    unsigned int f_40c;
+    unsigned int f_410;
+    unsigned int f_414;
+    unsigned int bf_418_0 : 1;
+    unsigned int f_41c;
+    unsigned int f_420;
+    unsigned int f_424;
+    unsigned int f_428;
+    unsigned int f_42c;
+    SubObj3 f_430;
+    unsigned char pad_4[0x8];
+    SubObj4 f_43c;
+    unsigned char pad_5[0x8];
+    SubObj5 f_448;
+    C_10433BF0& operator=(const C_10433BF0&);
+};
+C_10433BF0& C_10433BF0::operator=(const C_10433BF0& Other) {
+    BaseSub::operator=(Other);
+    f_384 = Other.f_384;
+    f_388 = Other.f_388;
+    f_38c = Other.f_38c;
+    f_398 = Other.f_398;
+    f_39c = Other.f_39c;
+    f_3a0 = Other.f_3a0;
+    f_3a4 = Other.f_3a4;
+    f_3a8 = Other.f_3a8;
+    f_3b8 = Other.f_3b8;
+    f_3c4 = Other.f_3c4;
+    f_3d4 = Other.f_3d4;
+    f_3e0 = Other.f_3e0;
+    f_3ec = Other.f_3ec;
+    f_3f8 = Other.f_3f8;
+    f_3fc = Other.f_3fc;
+    bf_400_0 = Other.bf_400_0;
+    bf_400_1 = Other.bf_400_1;
+    bf_400_2 = Other.bf_400_2;
+    bf_400_3 = Other.bf_400_3;
+    f_404 = Other.f_404;
+    f_408 = Other.f_408;
+    f_40c = Other.f_40c;
+    f_410 = Other.f_410;
+    f_414 = Other.f_414;
+    bf_418_0 = Other.bf_418_0;
+    f_41c = Other.f_41c;
+    f_420 = Other.f_420;
+    f_424 = Other.f_424;
+    f_428 = Other.f_428;
+    f_42c = Other.f_42c;
+    f_430 = Other.f_430;
+    f_43c = Other.f_43c;
+    f_448 = Other.f_448;
+    return *this;
+}

@@ -1,2 +1,4 @@
-/* 1 function from 0x1041DD20 to 0x1041DD28, found by Ghidra. */
-#include "common.h"
+struct Tag_1041DD20 { int v; };
+void* operator new(unsigned int Size, Tag_1041DD20* Ptr) {
+    return Ptr;
+}

@@ -1,2 +1,5 @@
-/* 1 function from 0x10488D80 to 0x10488D95, found by Ghidra. */
-#include "common.h"
+extern "C" void __cdecl func_10488D80(int* a, int* b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}

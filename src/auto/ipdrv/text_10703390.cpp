@@ -1,28 +1,23 @@
-#include "common.h"
 
-class AInternetInfo {
+class __declspec(dllimport) AInternetInfo {
 public:
-    virtual ~AInternetInfo();
-    __declspec(dllimport) AInternetInfo(const AInternetInfo&);
-    char pad[0x264];
+    virtual void v0();
+    char pad[0x268 - 4];
+    AInternetInfo(const AInternetInfo&);
 };
-extern "C" void* D_10720E24;
-
-class func_10703390 : public AInternetInfo {
+class AInternetSub : public AInternetInfo {
 public:
-    unsigned char f268;
-    int f26C, f270, f274, f278, f27C;
-    unsigned char f280;
-    func_10703390(const func_10703390& other);
+    unsigned char b1;
+    unsigned int d1, d2, d3, d4, d5;
+    unsigned char b2;
+    AInternetSub(const AInternetSub& o);
 };
-
-func_10703390::func_10703390(const func_10703390& other) : AInternetInfo(other) {
-    *(void**)this = &D_10720E24;
-    f268 = other.f268;
-    f26C = other.f26C;
-    f270 = other.f270;
-    f274 = other.f274;
-    f278 = other.f278;
-    f27C = other.f27C;
-    f280 = other.f280;
+AInternetSub::AInternetSub(const AInternetSub& o) : AInternetInfo(o) {
+    b1 = o.b1;
+    d1 = o.d1;
+    d2 = o.d2;
+    d3 = o.d3;
+    d4 = o.d4;
+    d5 = o.d5;
+    b2 = o.b2;
 }

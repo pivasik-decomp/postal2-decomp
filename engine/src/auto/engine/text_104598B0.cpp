@@ -1,2 +1,5 @@
-/* 1 function from 0x104598B0 to 0x104598C2, found by Ghidra. */
-#include "common.h"
+extern "C" void __fastcall func_103EAD80(void* self);
+extern "C" void __cdecl func_104598B0(void* p) {
+    if (p)
+        func_103EAD80(p);
+}

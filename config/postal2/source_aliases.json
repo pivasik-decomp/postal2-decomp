@@ -662,6 +662,20 @@
     "target_sha256": "28b7ce2e5e0f7f4aaa623c1caf230a10340b7ca7c148fd0892c97f93e7d45988",
     "unit": "basefx/text_100221D0"
   },
+  "src/auto/basefx/text_10022230.cpp": {
+    "defined_aliases_optional": {
+      "??0FStruct94@@QAE@MI@Z": "@func_10022230@16"
+    },
+    "functions": [
+      "@func_10022230@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "a0cc7115f4f9009cc748c0434cb173a4160624192855d4c1bd4596d954125b72",
+    "target_path": "build/postal2/target/basefx/text_10022230.obj",
+    "target_sha256": "434e385157dc6d265c04add0b6658c7edd677cead36df1717e228d89c2fc8960",
+    "unit": "basefx/text_10022230"
+  },
   "src/auto/basefx/text_10022290.cpp": {
     "defined_aliases_optional": {
       "??1Sub@@UAE@XZ": "@func_10022290@8",
@@ -680,6 +694,20 @@
     "target_path": "build/postal2/target/basefx/text_10022290.obj",
     "target_sha256": "fc73252a25549158207afe9bc7470b1cfe7ae6cedccd4b21a824f917254d8855",
     "unit": "basefx/text_10022290"
+  },
+  "src/auto/basefx/text_100223F0.cpp": {
+    "defined_aliases_optional": {
+      "??4ABaseEmitter@@QAEAAV0@ABV0@@Z": "@func_100223F0@12"
+    },
+    "functions": [
+      "@func_100223F0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "5e18613cc6cbacab17d482c6ed92b61f33cb16e2fab3c732395516b3682a83d5",
+    "target_path": "build/postal2/target/basefx/text_100223F0.obj",
+    "target_sha256": "3664a3ed48d1eea610756447a68733c1baa876d071423d08b45555eb82da7520",
+    "unit": "basefx/text_100223F0"
   },
   "src/auto/basefx/text_10022500.cpp": {
     "functions": [
@@ -831,6 +859,20 @@
     "target_sha256": "ad7ad6a78b58057c581c0836eb62345d3f5d6434c1b6e281fa3a6fc4993d98ef",
     "unit": "basefx/text_10023700"
   },
+  "src/auto/basefx/text_100237F0.cpp": {
+    "defined_aliases_optional": {
+      "??4UParticleSub@@QAEAAV0@ABV0@@Z": "@func_100237F0@12"
+    },
+    "functions": [
+      "@func_100237F0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "c4860f26c7ef7857a58abaeaabd371fe6f8fcb338e7184073444d1be1ea1fe96",
+    "target_path": "build/postal2/target/basefx/text_100237F0.obj",
+    "target_sha256": "e813ec05a60c4cebbd24f4e998ed869f2d57fd7d18ac20c106feb065059493e1",
+    "unit": "basefx/text_100237F0"
+  },
   "src/auto/basefx/text_100238A0.cpp": {
     "defined_aliases_optional": {
       "??1Sub@@UAE@XZ": "@func_10023750@8",
@@ -900,6 +942,20 @@
     "target_path": "build/postal2/target/basefx/text_10025E60.obj",
     "target_sha256": "aa15c66d50eed7db5b7194fe2fcc99f9252d25a777c809953dc4f048255bae49",
     "unit": "basefx/text_10025E60"
+  },
+  "src/auto/basefx/text_10025F50_native_w28_10025F50.cpp": {
+    "defined_aliases_optional": {
+      "??4USpriteSub@@QAEAAV0@ABV0@@Z": "@func_10025F50@12"
+    },
+    "functions": [
+      "@func_10025F50@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "a156e30d41090f07fd1125d59e7877f627cd87c8e09b3641d9da3e57963432fd",
+    "target_path": "build/postal2/target/basefx/text_10025F50_native_w28_10025F50.obj",
+    "target_sha256": "13047bb768b56e46d50d48b486805c361d0e5438c41125cc3a53f0703509d549",
+    "unit": "basefx/text_10025F50_native_w28_10025F50"
   },
   "src/auto/basefx/text_10027460.cpp": {
     "functions": [
@@ -1181,6 +1237,17 @@
     "target_path": "build/postal2/target/basefx/text_1002B416.obj",
     "target_sha256": "2ffc4e72ec59ea9814ef86d5ca467e1fc637035718b7b711344dccc00db6f67c",
     "unit": "basefx/text_1002B416"
+  },
+  "src/auto/basefx/text_1002B970.cpp": {
+    "functions": [
+      "_func_1002B970"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "8a61f80c1bddabef059f6d6fb57b38e28f30d94bd8b007a94bb3cdd42a26d1c7",
+    "target_path": "build/postal2/target/basefx/text_1002B970.obj",
+    "target_sha256": "93fb0bc097deba4b3b198d609ee05c513d063ef1be23007d4f928c36c80580ac",
+    "unit": "basefx/text_1002B970"
   },
   "src/auto/basefx/text_1002B9C0.cpp": {
     "defined_aliases_optional": {
@@ -15768,6 +15835,21 @@
     "target_sha256": "fa097c2095ba205afc82af39c8b7a4bcb5b407ee633b64b7cc021cb82ada895e",
     "unit": "editor/text_10230D00"
   },
+  "src/auto/editor/text_10230D70.cpp": {
+    "functions": [
+      "_func_10230D70"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "__real@3a83126f": "_D_102C2374",
+      "__real@3f800000": "_D_102BAF34",
+      "__xmm@7fffffff7fffffff7fffffff7fffffff": "_D_102C0EB0"
+    },
+    "source_sha256": "28adfad0aaaeb8c0b615440d01e355623ef5718727a2925232770c6b96c5517c",
+    "target_path": "build/postal2/target/editor/text_10230D70.obj",
+    "target_sha256": "35b264dd768c60cd4e3033c8f18d89deb24eabd106136ac4c3cf1aab9442306a",
+    "unit": "editor/text_10230D70"
+  },
   "src/auto/editor/text_10231780.cpp": {
     "defined_aliases_optional": {
       "?Get@S@@QAEHXZ": "_func_10231780"
@@ -27281,6 +27363,59 @@
     "target_sha256": "380c550a8438b345bef3555a8a281cbcfccf505dcee1d7d7faa672e19a0c4f6f",
     "unit": "editor/text_1028D560"
   },
+  "src/auto/editor/text_1028D600.cpp": {
+    "functions": [
+      "@func_1028D600@12"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "??_C@_19DINFBLAK@?$AAN?$AAa?$AAm?$AAe?$AA?$AA@": "_D_102D1C14"
+    },
+    "source_sha256": "aba109c0b1b90a39111d885d5a75be6f5939d72cff2287842df0f4edb5a3deda",
+    "target_path": "build/postal2/target/editor/text_1028D600.obj",
+    "target_sha256": "9aa99b499f93ef99457257731628439170f0fd475df4bc7c3a774ec96a8b3544",
+    "unit": "editor/text_1028D600"
+  },
+  "src/auto/editor/text_1028D690.cpp": {
+    "functions": [
+      "@func_1028D690@12"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "??_C@_19DINFBLAK@?$AAN?$AAa?$AAm?$AAe?$AA?$AA@": "_D_102D1C24"
+    },
+    "source_sha256": "78fcc412b9370d87b4c9ea99deac9043696eece06df8a7080a9de7f8b50786ca",
+    "target_path": "build/postal2/target/editor/text_1028D690.obj",
+    "target_sha256": "1a8f676914d4b5182972953f179c83a14db833690de22c170ae01047fbbb0555",
+    "unit": "editor/text_1028D690"
+  },
+  "src/auto/editor/text_1028D730.cpp": {
+    "functions": [
+      "@func_1028D730@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "??_C@_08MBKIMILJ@file?4cpp?$AA@": "_D_102D1C38",
+      "??_C@_0L@NJBKJBOA@maxLen?5?$DO?50?$AA@": "_D_102D1CEC"
+    },
+    "source_sha256": "623fa760904827ebcc721d34627896240222a15259edc164134e4d49f07b094b",
+    "target_path": "build/postal2/target/editor/text_1028D730.obj",
+    "target_sha256": "01a69e150dfc7c684c8114c4458bfacbf84f82be6d97ff15f7a6f9bf43f774ba",
+    "unit": "editor/text_1028D730"
+  },
+  "src/auto/editor/text_1028D7D0.cpp": {
+    "functions": [
+      "@func_1028D7D0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "??_C@_19DINFBLAK@?$AAN?$AAa?$AAm?$AAe?$AA?$AA@": "_D_102D1C04"
+    },
+    "source_sha256": "78e01ba5076bfd6f44f271518c337c1987cc71536a4a0e0edc5d6fb1973f2abd",
+    "target_path": "build/postal2/target/editor/text_1028D7D0.obj",
+    "target_sha256": "77c13ad6c4ab6f7b651f3e1df66474e8dbd7f7bf8392cc4e91105437837eeb1b",
+    "unit": "editor/text_1028D7D0"
+  },
   "src/auto/editor/text_1028D870.cpp": {
     "defined_aliases_optional": {},
     "functions": [
@@ -32873,6 +33008,20 @@
     "unit": "fpsgame/text_10172590",
     "writable_iat_exact": true
   },
+  "src/auto/fpsgame/text_101725B0.cpp": {
+    "defined_aliases_optional": {
+      "??0AFPSAIController@@QAE@ABV0@@Z": "@func_101725B0@12"
+    },
+    "functions": [
+      "@func_101725B0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "0af1edfca4ca64e48dd29a8e31dc72ab3c65b8ed92abb94426404bed4c566f20",
+    "target_path": "build/postal2/target/fpsgame/text_101725B0.obj",
+    "target_sha256": "aa3411cf47c2efe722cf592b6d25804b9538393ba82871cfc55770954ef52234",
+    "unit": "fpsgame/text_101725B0"
+  },
   "src/auto/fpsgame/text_10172710.cpp": {
     "defined_aliases_optional": {
       "??0Sub@@QAE@ABV0@@Z": "@func_10172710@12",
@@ -32972,6 +33121,20 @@
     "target_sha256": "9132956b065652b3c97560eb8a8ae34893cbd0195912abd3198a9d4ce1485006",
     "unit": "fpsgame/text_101729F0",
     "writable_iat_exact": true
+  },
+  "src/auto/fpsgame/text_10172A10.cpp": {
+    "defined_aliases_optional": {
+      "??0FFpsCopy@@QAE@ABU0@@Z": "@func_10172A10@12"
+    },
+    "functions": [
+      "@func_10172A10@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "4f435519bb13235d5096adf094740369e6633d3c0122e79357fd36a697fc9ee0",
+    "target_path": "build/postal2/target/fpsgame/text_10172A10.obj",
+    "target_sha256": "66f35d4eee1ef6a69a54816ad094d9e914e6255f8fce7db0277d47e2f521b36a",
+    "unit": "fpsgame/text_10172A10"
   },
   "src/auto/fpsgame/text_10172AD0.cpp": {
     "defined_aliases_optional": {
@@ -33437,6 +33600,23 @@
     "target_sha256": "f563dd81e7d2985742c2eba2a89422f4c6b6483c3b29c7ab32c183c168fb5577",
     "unit": "fpsgame/text_10173A50"
   },
+  "src/auto/fpsgame/text_10173B00.cpp": {
+    "defined_aliases_optional": {
+      "??4AFPSGameInfo@@QAEAAV0@ABV0@@Z": "@func_10173B00@12"
+    },
+    "functions": [
+      "@func_10173B00@12"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "??4FSub3970@@QAEAAU0@ABU0@@Z": "@func_10173970@12",
+      "??4FSub39E0@@QAEAAU0@ABU0@@Z": "@func_101739E0@12"
+    },
+    "source_sha256": "f2ee24e78519fe89747dfef8c193b1b7f79b228451419f1d8fed4e53f8e71f91",
+    "target_path": "build/postal2/target/fpsgame/text_10173B00.obj",
+    "target_sha256": "c3de37913a5c5f59952c446cac1d3e9571cfd230927497165a72242aae689ea9",
+    "unit": "fpsgame/text_10173B00"
+  },
   "src/auto/fpsgame/text_10173C60.cpp": {
     "functions": [
       "@func_10173C60@12"
@@ -33505,6 +33685,20 @@
     "target_path": "build/postal2/target/fpsgame/text_10174420.obj",
     "target_sha256": "5a94e2af4273515440ae29e164ce27a6ae36ba5da6d17d1b86a1d000f5ce01c5",
     "unit": "fpsgame/text_10174420"
+  },
+  "src/auto/fpsgame/text_10174570.cpp": {
+    "defined_aliases_optional": {
+      "??4UFpsDerived@@QAEAAV0@ABV0@@Z": "@func_10174570@12"
+    },
+    "functions": [
+      "@func_10174570@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "8ce7ef5e39629b965b99f21d4668933c663ad6b9e4f792e6662818949c855427",
+    "target_path": "build/postal2/target/fpsgame/text_10174570.obj",
+    "target_sha256": "3b27ec95ed035c6aaa765fbb81d8e79659c25c8ef8b1bae1219fb59e675ad229",
+    "unit": "fpsgame/text_10174570"
   },
   "src/auto/fpsgame/text_101745C0.cpp": {
     "functions": [
@@ -33748,6 +33942,19 @@
     "target_sha256": "53dfbf334a8fdd8d27c689c5e858ea1ce08a374da1e8d2b9433cc6497e371363",
     "unit": "fpsgame/text_10175690"
   },
+  "src/auto/fpsgame/text_10176FF0.cpp": {
+    "functions": [
+      "_func_10176FF0"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "__imp__GCRCTable": "__imp_?GCRCTable@@3PAKA"
+    },
+    "source_sha256": "4f6bc4e0e1d656b7cb9f40a69cda18c3adecf85120320e53ae567450849c4a4d",
+    "target_path": "build/postal2/target/fpsgame/text_10176FF0.obj",
+    "target_sha256": "006441d829ac18b83b2a5aae4e0c8eb7fe939b431ad4c7aed0c12923d3b0e81b",
+    "unit": "fpsgame/text_10176FF0"
+  },
   "src/auto/fpsgame/text_10177060.cpp": {
     "defined_aliases_optional": {},
     "functions": [
@@ -33902,6 +34109,50 @@
     "target_sha256": "003b8de80e71e62afdca2c3496eed74dfd163293bd7114d3009520365cec89dc",
     "unit": "fpsgame/text_101772A0"
   },
+  "src/auto/fpsgame/text_101772E0.cpp": {
+    "defined_aliases_optional": {
+      "?Update@FActor@@QAEXHH@Z": "@func_101772E0@16"
+    },
+    "functions": [
+      "@func_101772E0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?Check@FTarget@@QAEHPBUFVec@@HM@Z": "@func_1017B0A0@20"
+    },
+    "source_sha256": "7b6b2f1e31c6d2870f60c84e043e57dc0c0120fe737f83aaf6a2834deaf58690",
+    "target_path": "build/postal2/target/fpsgame/text_101772E0.obj",
+    "target_sha256": "d582d272ed99e5bc2123f12ad451b895884acc61b3d31aa3bc850a255e86c3fe",
+    "unit": "fpsgame/text_101772E0"
+  },
+  "src/auto/fpsgame/text_101781F0.cpp": {
+    "defined_aliases_optional": {
+      "?IterateToNext@TFieldIterMin@@QAEXXZ": "@func_101781F0@4"
+    },
+    "functions": [
+      "@func_101781F0@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "31e576e20a5fb3042579e23058e6b0102391db1185e57cf3301cec5487e665f8",
+    "target_path": "build/postal2/target/fpsgame/text_101781F0.obj",
+    "target_sha256": "15b49d2512a98d00662882602ee293b38c506a3c8d07695daab60bc00d4ef5c9",
+    "unit": "fpsgame/text_101781F0"
+  },
+  "src/auto/fpsgame/text_10178EE0.cpp": {
+    "defined_aliases_optional": {
+      "??0FStruct94@@QAE@MI@Z": "@func_10178EE0@16"
+    },
+    "functions": [
+      "@func_10178EE0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "a0cc7115f4f9009cc748c0434cb173a4160624192855d4c1bd4596d954125b72",
+    "target_path": "build/postal2/target/fpsgame/text_10178EE0.obj",
+    "target_sha256": "ab671a875080efeb0f974fe68ab42a6c5d358a8a306db44825a18edcbf11c796",
+    "unit": "fpsgame/text_10178EE0"
+  },
   "src/auto/fpsgame/text_1017C1B0.cpp": {
     "functions": [
       "@func_1017C1B0@24",
@@ -33913,6 +34164,17 @@
     "target_path": "build/postal2/target/fpsgame/text_1017C1B0.obj",
     "target_sha256": "93f8116591ffa5548ff70e7d3a3a98d323a7f76a35adf344c14b7ab857063189",
     "unit": "fpsgame/text_1017C1B0"
+  },
+  "src/auto/fpsgame/text_1017C250.cpp": {
+    "functions": [
+      "@func_1017C250@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "8416521815c5576e19306cce19315c6d8bd25e20117f9c5858cd864a6777b842",
+    "target_path": "build/postal2/target/fpsgame/text_1017C250.obj",
+    "target_sha256": "f2259a7f07b3a8fa2e8d388da454263482f0588ced3f51c9b4026242a82c885a",
+    "unit": "fpsgame/text_1017C250"
   },
   "src/auto/fpsgame/text_1017C2E0.cpp": {
     "functions": [
@@ -34356,6 +34618,17 @@
     "target_sha256": "d9c578dfc747a35a2619eb177712f5f0e8cc6b54839667b2b5266175daad7821",
     "unit": "fpsgame/text_10181686"
   },
+  "src/auto/fpsgame/text_10181BE0.cpp": {
+    "functions": [
+      "_func_10181BE0"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "a4485ee5af9e84de3420640df22e67ddca972119012d17eb0062bf902d27c5d2",
+    "target_path": "build/postal2/target/fpsgame/text_10181BE0.obj",
+    "target_sha256": "40450f47fac6100bee8306d6c05ffd95038b8b8aef3c0d83f89eaed81d5efbe7",
+    "unit": "fpsgame/text_10181BE0"
+  },
   "src/auto/fpsgame/text_10181C30.cpp": {
     "defined_aliases_optional": {
       "__sehtable$_func_10181C30": "_D_10192FC8"
@@ -34530,6 +34803,17 @@
     "unit": "ipdrv/text_10703370",
     "writable_iat_exact": true
   },
+  "src/auto/ipdrv/text_10703390.cpp": {
+    "functions": [
+      "@func_10703390@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "fed4c54a88e96c0def3b1711190de14a99b58ef7d985483561204555fcd02e80",
+    "target_path": "build/postal2/target/ipdrv/text_10703390.obj",
+    "target_sha256": "635b106aa24a0bf2dbb619c2522d502f5cda98fd6986203a4bdd5d3f09692b40",
+    "unit": "ipdrv/text_10703390"
+  },
   "src/auto/ipdrv/text_10703440.cpp": {
     "defined_aliases_optional": {
       "??0Sub@@QAE@ABV0@@Z": "@func_10703440@12",
@@ -34661,6 +34945,36 @@
     "target_sha256": "f4cddb13c5f45cf3c6a54a8c17400bcb2a547a38fc019cfe7192e337e95b48e5",
     "unit": "ipdrv/text_10703C50",
     "writable_iat_exact": true
+  },
+  "src/auto/ipdrv/text_10703C70.cpp": {
+    "defined_aliases_optional": {
+      "??4AServerInfo@@QAEAAV0@ABV0@@Z": "@func_10703C70@12"
+    },
+    "functions": [
+      "@func_10703C70@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "52ef8174fc06817e4779058319cf81f4c8dea45dde71eb3c3594acb1ddbf9bfe",
+    "target_path": "build/postal2/target/ipdrv/text_10703C70.obj",
+    "target_sha256": "ae2a3394fe3eb25969f5fc9bb68ed3972f9a8b47ca8d3b4e93372feae0f1f029",
+    "unit": "ipdrv/text_10703C70"
+  },
+  "src/auto/ipdrv/text_10703D00.cpp": {
+    "defined_aliases_optional": {
+      "??4AIpDrvDerived@@QAEAAV0@ABV0@@Z": "@func_10703D00@12"
+    },
+    "functions": [
+      "@func_10703D00@12"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "??4ABaseD1070114F@@QAEAAV0@ABV0@@Z": "_D_1070114F"
+    },
+    "source_sha256": "b9cc745730d0465cffb975ccb097c48714ca0afd2d34122af62ad32aa748077c",
+    "target_path": "build/postal2/target/ipdrv/text_10703D00.obj",
+    "target_sha256": "9a6cfe913b2dc976e31630f0502e367389646d216345f7d675ff521beb538e5b",
+    "unit": "ipdrv/text_10703D00"
   },
   "src/auto/ipdrv/text_10703E40.cpp": {
     "functions": [
@@ -35070,6 +35384,39 @@
     "target_sha256": "a15267ad0f01f58678d4e4ad099528922138ed4735b5ba03f8fa1612d35be106",
     "unit": "ipdrv/text_10708F20"
   },
+  "src/auto/ipdrv/text_10708FF0.cpp": {
+    "functions": [
+      "_func_10708FF0"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "8a88543091159cd99a53de9bf5a4ef81e77fd46515425601cec9e32ac9659a73",
+    "target_path": "build/postal2/target/ipdrv/text_10708FF0.obj",
+    "target_sha256": "c20298887d04ffc2dbf24d845e1b179c33abea7a33b23e11024c43222c1c3172",
+    "unit": "ipdrv/text_10708FF0"
+  },
+  "src/auto/ipdrv/text_107090A0.cpp": {
+    "functions": [
+      "_func_107090A0"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "cf3d93e8816a911b3cff5b9e93146f0738764673f5191d5098126eb471097a1a",
+    "target_path": "build/postal2/target/ipdrv/text_107090A0.obj",
+    "target_sha256": "692ae5a0280f16f5ed26383a3c6344099a8ccd4a6079bafde0560d1d82e5e57d",
+    "unit": "ipdrv/text_107090A0"
+  },
+  "src/auto/ipdrv/text_107091F0.cpp": {
+    "functions": [
+      "_func_107091F0"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "0a9bb773eac6c67de8b105fabcb0d11fb3c3b0a6747dee3f10cb7c3ffb526098",
+    "target_path": "build/postal2/target/ipdrv/text_107091F0.obj",
+    "target_sha256": "5ea73c506bf58b4573b81ad154894a52115aab33fcd438d26640cd22a09d58c0",
+    "unit": "ipdrv/text_107091F0"
+  },
   "src/auto/ipdrv/text_107098C0.cpp": {
     "functions": [
       "@func_107098C0@4",
@@ -35149,6 +35496,28 @@
     "target_sha256": "438e8d8223b81ca0b50eaf56317011910cf1c1496443885d25944a685ded8070",
     "unit": "ipdrv/text_1070B3C0_catch_legacy"
   },
+  "src/auto/ipdrv/text_1070B900.cpp": {
+    "functions": [
+      "@func_1070B900@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "497f38274074e8645d549a4842cd43bb37a40b1c27597765e6bd40895b596714",
+    "target_path": "build/postal2/target/ipdrv/text_1070B900.obj",
+    "target_sha256": "e980346025ee1780d86a931bc12be990c46f616f915f62c952116ffb2bae7864",
+    "unit": "ipdrv/text_1070B900"
+  },
+  "src/auto/ipdrv/text_1070B9E0.cpp": {
+    "functions": [
+      "@func_1070B9E0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "2383a86dcbfe4cab1d37df5621b6bb945681439502f6e6c9a6bc6f390edd51b2",
+    "target_path": "build/postal2/target/ipdrv/text_1070B9E0.obj",
+    "target_sha256": "a62c2866ba3ddd4f9178379b2942453833d3491f5e112113759937334b43167e",
+    "unit": "ipdrv/text_1070B9E0"
+  },
   "src/auto/ipdrv/text_1070BCF0.cpp": {
     "defined_aliases_optional": {
       "??1Sub@@UAE@XZ": "@func_1070BCF0@4",
@@ -35187,6 +35556,34 @@
     "target_path": "build/postal2/target/ipdrv/text_1070BD70.obj",
     "target_sha256": "13dd36186e33ab915f6a61c9c7a3e15f455ba21294f174a2288faa6ef7850f51",
     "unit": "ipdrv/text_1070BD70"
+  },
+  "src/auto/ipdrv/text_1070BEA0.cpp": {
+    "defined_aliases_optional": {
+      "??4UTcpNetDriver@@QAEAAV0@ABV0@@Z": "@func_1070BEA0@12"
+    },
+    "functions": [
+      "@func_1070BEA0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "32c46ca98e26b536f773e80126f4ff3333a64150358e05ef93a8ab5181a6834e",
+    "target_path": "build/postal2/target/ipdrv/text_1070BEA0.obj",
+    "target_sha256": "f004dc3ea74fb341d4b45140b0085dcb65bfdfbc641d800a4ce97b0d25030649",
+    "unit": "ipdrv/text_1070BEA0"
+  },
+  "src/auto/ipdrv/text_1070BF20.cpp": {
+    "defined_aliases_optional": {
+      "??4UTcpipConnection@@QAEAAV0@ABV0@@Z": "@func_1070BF20@12"
+    },
+    "functions": [
+      "@func_1070BF20@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "1eac6d933b3e706d5453beffd0108da9498cdad00908ea860d20558d8792408d",
+    "target_path": "build/postal2/target/ipdrv/text_1070BF20.obj",
+    "target_sha256": "aebf8a77a2d356278649cfc628e3b3b12ed60b2e9a6731d41907ebc81ec631b0",
+    "unit": "ipdrv/text_1070BF20"
   },
   "src/auto/ipdrv/text_1070BFC0.cpp": {
     "defined_aliases_optional": {
@@ -35863,6 +36260,22 @@
     "target_sha256": "509a7a54099294b7d00be464f008f5a6d67ad58927e2ef8614166f48830bc42d",
     "unit": "ipdrv/text_10712980"
   },
+  "src/auto/ipdrv/text_10713470.cpp": {
+    "defined_aliases_optional": {
+      "?Find@TMapSS@@QAEPAVFString@@ABV2@@Z": "@func_10713470@12"
+    },
+    "functions": [
+      "@func_10713470@12"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "_appStrihash": "_D_107014FB"
+    },
+    "source_sha256": "5c60a2901111f8908e26df00166bafba8c8c77d1d12a5b69d83ea9c5e669d595",
+    "target_path": "build/postal2/target/ipdrv/text_10713470.obj",
+    "target_sha256": "458c10ca51a199411d4b77ddd19feb1be650f60666a84d01c81e9a7109c2f498",
+    "unit": "ipdrv/text_10713470"
+  },
   "src/auto/ipdrv/text_107152A0.cpp": {
     "defined_aliases_optional": {
       "?BuildStr@@YAPB_WUFS0@@UFIn@@@Z": "_func_107152A0",
@@ -35932,6 +36345,23 @@
     "target_sha256": "ab32c9af259fbf9b61a97ec973338930d0907741586cafcea2d2044e155c599c",
     "unit": "ipdrv/text_107152A0"
   },
+  "src/auto/ipdrv/text_107157C0.cpp": {
+    "defined_aliases_optional": {
+      "?Remove@TMapSS@@QAEHPB_W@Z": "@func_107157C0@12"
+    },
+    "functions": [
+      "@func_107157C0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "?Rehash@TMapSS@@QAEXXZ": "_D_10701307",
+      "?RemoveAt@TMapSS@@QAEXHH@Z": "_D_1070110E"
+    },
+    "source_sha256": "68e05fdc851dfec2b8f4437a7446e369f1f4102d77e45a1a8d1989f39ea948d2",
+    "target_path": "build/postal2/target/ipdrv/text_107157C0.obj",
+    "target_sha256": "108e2104275cfcd5f69a4414fffcbb0772c5e465401110ca535f985a470a8fa8",
+    "unit": "ipdrv/text_107157C0"
+  },
   "src/auto/ipdrv/text_10715F40.cpp": {
     "functions": [
       "@func_10715F40@16"
@@ -35944,6 +36374,19 @@
     "target_path": "build/postal2/target/ipdrv/text_10715F40.obj",
     "target_sha256": "db6159f811df9b6745cb28a0f7d966a60d47a6604a02db73bd2ac020a7eccaf4",
     "unit": "ipdrv/text_10715F40"
+  },
+  "src/auto/ipdrv/text_10716290.cpp": {
+    "functions": [
+      "_func_10716290"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "__imp__GCRCTable": "__imp_?GCRCTable@@3PAKA"
+    },
+    "source_sha256": "6103c14f73eccb1afd4542ebf4256ebcb26c6032ed19d25bb4cd968c4e88f9b4",
+    "target_path": "build/postal2/target/ipdrv/text_10716290.obj",
+    "target_sha256": "50cdb02db4b972bad7a9564618c098af86fcd36a628f70fdeee390b4d8d99b74",
+    "unit": "ipdrv/text_10716290"
   },
   "src/auto/ipdrv/text_107163A0.cpp": {
     "defined_aliases_optional": {
@@ -36685,6 +37128,17 @@
     "target_path": "build/postal2/target/ipdrv/text_10719780.obj",
     "target_sha256": "5f6d66389b37c20b720ff3c0eae145b0d2875ae912feaf9047297e70aded24a2",
     "unit": "ipdrv/text_10719780"
+  },
+  "src/auto/ipdrv/text_10719840.cpp": {
+    "functions": [
+      "_func_10719840"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "910729fc608310b2236180421092e781c056519830e5909ebfdb974e68a87b70",
+    "target_path": "build/postal2/target/ipdrv/text_10719840.obj",
+    "target_sha256": "bec4e146b90c801c1690e392e3401c5d76e0fddc566ee30459a7c65579bdbca1",
+    "unit": "ipdrv/text_10719840"
   },
   "src/auto/ipdrv/text_10719890.cpp": {
     "defined_aliases_optional": {
@@ -37438,6 +37892,21 @@
     "target_sha256": "03551f3e8a7e2a9f88b6db16e76a2c4c7479d71d93e68a7dc0410a7c6652e9a5",
     "unit": "shell/text_103712E0"
   },
+  "src/auto/shell/text_10371340.cpp": {
+    "defined_aliases_optional": {
+      "??0UCamEffDerived@@QAE@ABV0@@Z": "@func_10371340@12",
+      "??_7UCamEffDerived@@6B@": "_D_1037F380"
+    },
+    "functions": [
+      "@func_10371340@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "d15e1a4715b02fa1dda2f2f157a127890d9e180ba2491b4dbccd1318a2460f83",
+    "target_path": "build/postal2/target/shell/text_10371340.obj",
+    "target_sha256": "394e892f6f4d537d2e1a5c60b24784fb7359bea3a8f9c14d9d7170967486c586",
+    "unit": "shell/text_10371340"
+  },
   "src/auto/shell/text_10371390.cpp": {
     "functions": [
       "@func_10371390@8"
@@ -37548,6 +38017,34 @@
     "target_path": "build/postal2/target/shell/text_103715D0.obj",
     "target_sha256": "a703667c0c7a02cd5051656af9fd2c7b0f50fe3345b92b11f6b176c152a142e3",
     "unit": "shell/text_103715D0"
+  },
+  "src/auto/shell/text_10371720.cpp": {
+    "defined_aliases_optional": {
+      "??4UShellDerived@@QAEAAV0@ABV0@@Z": "@func_10371720@12"
+    },
+    "functions": [
+      "@func_10371720@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "af0f083f6f657d2153ee35e37b821e298aa59484ac61bae4c00ad6d4e8091cfc",
+    "target_path": "build/postal2/target/shell/text_10371720.obj",
+    "target_sha256": "930d3bd728a1b4ce3993319ca107c4876caab9427f4e6ad83595f338141f7592",
+    "unit": "shell/text_10371720"
+  },
+  "src/auto/shell/text_103717A0.cpp": {
+    "defined_aliases_optional": {
+      "??4UDerivedShell@@QAEAAV0@ABV0@@Z": "@func_103717A0@12"
+    },
+    "functions": [
+      "@func_103717A0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "936c3f42f580c0e4ca94d30535ceadb93dcf466721423afefc09ff7483804812",
+    "target_path": "build/postal2/target/shell/text_103717A0.obj",
+    "target_sha256": "ca1314275f0c0ce8b48238da9951a467e515d075bffbb392b9ce0f1a8252c1c1",
+    "unit": "shell/text_103717A0"
   },
   "src/auto/shell/text_10371820.cpp": {
     "functions": [
@@ -37660,6 +38157,21 @@
     "target_sha256": "fe1e2558e47361d3e889c165e9e096a38b654e8553b174d3891bdae79a947644",
     "unit": "shell/text_10371C30",
     "writable_iat_exact": true
+  },
+  "src/auto/shell/text_10371F00.cpp": {
+    "functions": [
+      "_func_10371F00"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "??_C@_0CD@OOFABJMB@Class?9?$DOIsChildOf?$CIT?3?3StaticClass?$CI@": "_D_1037F738",
+      "??_C@_0L@OOCDADKA@UnObjBas?4h?$AA@": "_D_1037F658",
+      "__imp_?PrivateStaticClass@UFinalBlend@@2VUClass@@A": "__imp_?PrivateStaticClass@UFinalBlend@@0VUClass@@A"
+    },
+    "source_sha256": "41bf0ee3029ae370d5c723e6439a5bb32a7c517ebc4988daae3571b4dc3787dd",
+    "target_path": "build/postal2/target/shell/text_10371F00.obj",
+    "target_sha256": "b742bb8cc6adb7ed4c30a5d28a207dfd32f6aee25cd35376094e839146f98bcd",
+    "unit": "shell/text_10371F00"
   },
   "src/auto/shell/text_103724E0.cpp": {
     "functions": [
@@ -37820,6 +38332,17 @@
     "target_path": "build/postal2/target/shell/text_10374A24.obj",
     "target_sha256": "d749dc47b64ab34ee5939486b1d711eb0ee933fac2bc27b594e2735a3d25b7cf",
     "unit": "shell/text_10374A24"
+  },
+  "src/auto/shell/text_10376810.cpp": {
+    "functions": [
+      "_func_10376810"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "383bcc7fb5cb67097df394830cc91ca8b6af05df6defae3d50a5f42ca633de5e",
+    "target_path": "build/postal2/target/shell/text_10376810.obj",
+    "target_sha256": "95d3f05ead0d6b9bcab36d9af253ec75f0a7bf8ef828bf51d6ce0b56e11d5e17",
+    "unit": "shell/text_10376810"
   },
   "src/auto/shell/text_10376860.cpp": {
     "defined_aliases_optional": {
@@ -44233,6 +44756,40 @@
     "target_sha256": "2dd9092a54eed5cac9beaf6ca2cb6bd81a78ae984cad068c41cb25271a2fd695",
     "unit": "uweb/text_107436B0"
   },
+  "src/auto/uweb/text_107437A0.cpp": {
+    "defined_aliases_optional": {
+      "??_EUObj74@@UAEPAXI@Z": "@func_107437A0@12"
+    },
+    "functions": [
+      "@func_107437A0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "??1UObj74@@UAE@XZ": "_D_10741190",
+      "??_M@YGXPAXIHP6EX0@Z@Z": "_func_107470A2@16"
+    },
+    "source_sha256": "e098c478aa374b1997b8a1fe18d819da42da12b7a5aabee36d596309f5b9f070",
+    "target_path": "build/postal2/target/uweb/text_107437A0.obj",
+    "target_sha256": "af146d8fd962f06613859c4f0aa94d31d8167fe8ca31c0e2dd540db0250ed250",
+    "unit": "uweb/text_107437A0"
+  },
+  "src/auto/uweb/text_10743820.cpp": {
+    "defined_aliases_optional": {
+      "??_EUObj5C@@UAEPAXI@Z": "@func_10743820@12"
+    },
+    "functions": [
+      "@func_10743820@12"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "??1UObj5C@@UAE@XZ": "_D_10741050",
+      "??_M@YGXPAXIHP6EX0@Z@Z": "_func_107470A2@16"
+    },
+    "source_sha256": "d52c71ec499d74a711e540f32838761a75df5f11b128b58812bb446b96990a13",
+    "target_path": "build/postal2/target/uweb/text_10743820.obj",
+    "target_sha256": "aa1eed1cd335c5d4c8d8181c7dd3b3fc20d171e1f6550d307adfb2ed757ab82f",
+    "unit": "uweb/text_10743820"
+  },
   "src/auto/uweb/text_107438A0.cpp": {
     "defined_aliases_optional": {
       "?dtor_sub@@YIPAXPAUSub@@PAXD@Z": "@func_107438A0@12",
@@ -44252,6 +44809,19 @@
     "target_path": "build/postal2/target/uweb/text_107438A0.obj",
     "target_sha256": "ff6a8f000ac3637ed3c303714e7acd8a68a5bb8d6b41adeb3ae60973eb6cc940",
     "unit": "uweb/text_107438A0"
+  },
+  "src/auto/uweb/text_10744000.cpp": {
+    "functions": [
+      "_func_10744000"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "__imp__GCRCTable": "__imp_?GCRCTable@@3PAKA"
+    },
+    "source_sha256": "851502bb418e662e2aa073b327c67680fe0ebfe347a294bd1d94e15dbfd4f751",
+    "target_path": "build/postal2/target/uweb/text_10744000.obj",
+    "target_sha256": "4bdaedb8cd936a92a905f475cf402baa266856c470faedbd6b78b2db8c0b7379",
+    "unit": "uweb/text_10744000"
   },
   "src/auto/uweb/text_107440A0.cpp": {
     "defined_aliases_optional": {
@@ -44346,6 +44916,22 @@
     "target_path": "build/postal2/target/uweb/text_10745B90.obj",
     "target_sha256": "88b5ba68d859428890b00b5558aad07f59d082f497d6372bc4b4395735340665",
     "unit": "uweb/text_10745B90"
+  },
+  "src/auto/uweb/text_10745C80.cpp": {
+    "defined_aliases_optional": {
+      "?Find@TMapSS@@QAEPAVFString@@ABV2@@Z": "@func_10745C80@12"
+    },
+    "functions": [
+      "@func_10745C80@12"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "_appStrihash": "_D_1074114A"
+    },
+    "source_sha256": "5c60a2901111f8908e26df00166bafba8c8c77d1d12a5b69d83ea9c5e669d595",
+    "target_path": "build/postal2/target/uweb/text_10745C80.obj",
+    "target_sha256": "d722f14edd2277b750daedb50d79468be99f81308e4340efd489383aa5b1ea9a",
+    "unit": "uweb/text_10745C80"
   },
   "src/auto/uweb/text_10746A90.cpp": {
     "functions": [
@@ -44595,6 +45181,17 @@
     "target_path": "build/postal2/target/uweb/text_107476F0.obj",
     "target_sha256": "5d93d2f070632fb145ba5d11f3a016eb01d4d8184bb6eab8f91c0d795c833c5f",
     "unit": "uweb/text_107476F0"
+  },
+  "src/auto/uweb/text_10747B00.cpp": {
+    "functions": [
+      "_func_10747B00"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "cf5f7dd7108ec75f6ce002f41e8196d81d5b782c415ba46c2e359d11cd076a0c",
+    "target_path": "build/postal2/target/uweb/text_10747B00.obj",
+    "target_sha256": "2394c977429bb52e1fb08ce0b1f6336bcb0a44f74fdb80f17387e1b7a6d6efe6",
+    "unit": "uweb/text_10747B00"
   },
   "src/auto/uweb/text_10747B50.cpp": {
     "defined_aliases_optional": {
@@ -61486,6 +62083,22 @@
     "target_sha256": "2a66b06f8f60d8240a92c52e843254109fdc17c070a7dc8a3a07d32f19f34f0d",
     "unit": "windrv/text_11111870"
   },
+  "src/auto/windrv/text_11111AC0.cpp": {
+    "defined_aliases_optional": {
+      "?SetEnabled@FViewportMgr@@QAEXIH@Z": "@func_11111AC0@16"
+    },
+    "functions": [
+      "@func_11111AC0@16"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "__imp__EnableWindow@8": "__imp__EnableWindow"
+    },
+    "source_sha256": "e9590d933a3d94d40d30e75decb0e6f422a15d7ffceb7d18948386b862f1eecf",
+    "target_path": "build/postal2/target/windrv/text_11111AC0.obj",
+    "target_sha256": "512959d9e5d736a82788d4078895acf7f5d4ad6ac9475da54fe9ef624a04aa31",
+    "unit": "windrv/text_11111AC0"
+  },
   "src/auto/windrv/text_11111B20.cpp": {
     "functions": [
       "@func_11111B20@16",
@@ -61575,6 +62188,28 @@
     "target_sha256": "b41d969fec30d0b14015e199fe92c7bfe92fe304759e12bd6c7f3cfb0bff681d",
     "unit": "windrv/text_11113030"
   },
+  "src/auto/windrv/text_111130E0.cpp": {
+    "functions": [
+      "@func_111130E0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "1aa42cfc68e845b6692ac8127bdc006c8620ca0e505f0c37ef1a5a6f83a96a10",
+    "target_path": "build/postal2/target/windrv/text_111130E0.obj",
+    "target_sha256": "05640b3d4fc592ca86f8aeb5eb2900684e24c22c453d6188c07b3da613ac83a6",
+    "unit": "windrv/text_111130E0"
+  },
+  "src/auto/windrv/text_11113270.cpp": {
+    "functions": [
+      "@func_11113270@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "59122aa6dd30eae12ab39a53695186fef2a694ecf85dc4409a30c8f533f04daf",
+    "target_path": "build/postal2/target/windrv/text_11113270.obj",
+    "target_sha256": "125c101faea4528a2e7011e3dc30e2e1226ba856b0abf60b7cd2a198e1671a71",
+    "unit": "windrv/text_11113270"
+  },
   "src/auto/windrv/text_11113450.cpp": {
     "defined_aliases_optional": {
       "??0WWindowsViewportWindow@@QAE@XZ": "@func_11113450@4",
@@ -61607,6 +62242,34 @@
     "target_path": "build/postal2/target/windrv/text_11113490.obj",
     "target_sha256": "a2b7e79d8fc265269ab981d88082c73de0fc30407397a0aa6c523e85f6efecc7",
     "unit": "windrv/text_11113490"
+  },
+  "src/auto/windrv/text_111135A0.cpp": {
+    "defined_aliases_optional": {
+      "??4UWindowsClient@@QAEAAV0@ABV0@@Z": "@func_111135A0@12"
+    },
+    "functions": [
+      "@func_111135A0@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "0b94685da43e1a989f799bfa422861bb5ea095c268bb77266001b2335cd8a99f",
+    "target_path": "build/postal2/target/windrv/text_111135A0.obj",
+    "target_sha256": "5ad8a38c90cd096a37e782f706c81c844cc4a4cccdd2f63ef4dc167f9789d34f",
+    "unit": "windrv/text_111135A0"
+  },
+  "src/auto/windrv/text_11113730.cpp": {
+    "defined_aliases_optional": {
+      "??4UWindowsViewport@@QAEAAV0@ABV0@@Z": "@func_11113730@12"
+    },
+    "functions": [
+      "@func_11113730@12"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "879dacb719386fc1303692738e92acfec91ab00409aa3b9d9f4c5fd3f89c2729",
+    "target_path": "build/postal2/target/windrv/text_11113730.obj",
+    "target_sha256": "efba8f5f31e22d58eb85b9ce15766b2b05b3c13de79be8f79de5bdaa3ec5f729",
+    "unit": "windrv/text_11113730"
   },
   "src/auto/windrv/text_11113930.cpp": {
     "defined_aliases_optional": {
@@ -61697,6 +62360,20 @@
     "target_sha256": "76b51f121d074420c43c95fc52937d4c668e1829fb2b0a681f62a792c3a81b69",
     "unit": "windrv/text_11113C50"
   },
+  "src/auto/windrv/text_11113D10.cpp": {
+    "functions": [
+      "_func_11113D10"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "??_C@_0CD@OOFABJMB@Class?9?$DOIsChildOf?$CIT?3?3StaticClass?$CI@": "_D_111240C8",
+      "??_C@_0L@OOCDADKA@UnObjBas?4h?$AA@": "_D_11122724"
+    },
+    "source_sha256": "be674c85d3ad380e8d0f7a3c38714ea00a16aafc3aadef3851cc1a57b3863665",
+    "target_path": "build/postal2/target/windrv/text_11113D10.obj",
+    "target_sha256": "e0bcdd79ca52b1d7f00759a58f25ec82ab8a71b5548a7d96d4f9932b06bf5a99",
+    "unit": "windrv/text_11113D10"
+  },
   "src/auto/windrv/text_11114620.cpp": {
     "functions": [
       "@func_11114620@4",
@@ -61762,6 +62439,21 @@
     "target_path": "build/postal2/target/windrv/text_11115360.obj",
     "target_sha256": "8a5ba2d7c71a24f5d985a9cfeb75896e30373eaffe3856bc099c9021f6f8d615",
     "unit": "windrv/text_11115360"
+  },
+  "src/auto/windrv/text_11116E70.cpp": {
+    "functions": [
+      "@func_11116E70@4"
+    ],
+    "optional": true,
+    "raw_aliases": {
+      "__imp__GetMenu@4": "__imp__GetMenu",
+      "__imp__GetMenuState@12": "__imp__GetMenuState",
+      "__imp__SetWindowPos@28": "__imp__SetWindowPos"
+    },
+    "source_sha256": "7be6e80d436feb1f804226aceb931c97f0bc751abeb85688626fe2c694f4cf94",
+    "target_path": "build/postal2/target/windrv/text_11116E70.obj",
+    "target_sha256": "9917c1de5ddc0a5def4d6ec110c4a34105d8d21449e59c09a850a8a8f66ccc60",
+    "unit": "windrv/text_11116E70"
   },
   "src/auto/windrv/text_111174A0.cpp": {
     "functions": [

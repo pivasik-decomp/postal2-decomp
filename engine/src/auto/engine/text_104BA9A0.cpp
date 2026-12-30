@@ -1,2 +1,1 @@
-/* 1 function from 0x104BA9A0 to 0x104BA9A4, found by Ghidra. */
-#include "common.h"
+struct S { char p[0x10]; int V; }; extern "C" int __fastcall func_104BA9A0(S* self) { return self->V; }

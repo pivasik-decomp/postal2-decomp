@@ -1,2 +1,6 @@
-/* 1 function from 0x105B34A0 to 0x105B34B2, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_105B34A0(const int* P) {
+    if (*P != -1) {
+        return *P;
+    }
+    return 0;
+}

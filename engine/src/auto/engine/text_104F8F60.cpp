@@ -1,2 +1,6 @@
-/* 1 function from 0x104F8F60 to 0x104F8F75, found by Ghidra. */
-#include "common.h"
+struct FArray {
+    __declspec(dllimport) void Insert(int Index, int Count, int ElementSize);
+};
+extern "C" void __fastcall func_104F8F60(FArray* self, int edx, int Index, int Count) {
+    self->Insert(Index, Count, 4);
+}

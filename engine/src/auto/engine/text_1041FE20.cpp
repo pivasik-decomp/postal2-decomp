@@ -1,2 +1,4 @@
-/* 1 function from 0x1041FE20 to 0x1041FE28, found by Ghidra. */
-#include "common.h"
+struct Tag_1041FE20 { int v; };
+void* operator new(unsigned int Size, Tag_1041FE20* Ptr) {
+    return Ptr;
+}

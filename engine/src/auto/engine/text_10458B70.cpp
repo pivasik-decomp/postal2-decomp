@@ -1,2 +1,7 @@
-/* 1 function from 0x10458B70 to 0x10458B84, found by Ghidra. */
-#include "common.h"
+extern "C" int __fastcall func_10458B70(char* self) {
+    if (*(int*)(self + 0x4)) {
+        char* child = *(char**)(self + 0x50);
+        return *(int*)(child + 0x5c);
+    }
+    return *(int*)(self + 0x84);
+}

@@ -1,2 +1,12 @@
-/* 1 function from 0x1063D320 to 0x1063D330, found by Ghidra. */
+/* 1 function from 0x1063D320 */
 #include "common.h"
+
+class __declspec(dllimport) UClass {
+public:
+    virtual ~UClass();
+};
+extern UClass D_107D0438;
+
+extern "C" void __cdecl func_1063D320() {
+    D_107D0438.UClass::~UClass();
+}

@@ -1,31 +1,20 @@
-#include "common.h"
 
-class UNetDriver {
+class IBase0 { public: virtual void f0(); char pad0[0x28 - 4]; };
+class IBase28 { public: virtual void f28(); };
+class __declspec(dllimport) UNetDriver : public IBase0, public IBase28 {
 public:
-    virtual ~UNetDriver();
-    __declspec(dllimport) UNetDriver(const UNetDriver&);
-    char pad[0x98];
+    char pad1[0x9c - 0x2c];
+    UNetDriver(const UNetDriver&);
 };
-extern "C" void* D_10722990;
-extern "C" void* D_10722A48;
-
-struct vec4i { int a, b, c, d; };
-
-class func_1070B900 : public UNetDriver {
+class UTcpNetDriver : public UNetDriver {
 public:
-    int f9C, fA0, fA4, fA8;
-    vec4i fAC;
-    int fBC;
-    func_1070B900(const func_1070B900& other);
+    unsigned int d1, d2, d3, d4;
+    struct S16 { unsigned int x[4]; } s16;
+    unsigned int d5;
+    UTcpNetDriver(const UTcpNetDriver& o);
 };
-
-func_1070B900::func_1070B900(const func_1070B900& other) : UNetDriver(other) {
-    *(void**)this = &D_10722990;
-    *(void**)((char*)this + 0x28) = &D_10722A48;
-    f9C = other.f9C;
-    fA0 = other.fA0;
-    fA4 = other.fA4;
-    fA8 = other.fA8;
-    fAC = other.fAC;
-    fBC = other.fBC;
+UTcpNetDriver::UTcpNetDriver(const UTcpNetDriver& o) : UNetDriver(o) {
+    d1 = o.d1; d2 = o.d2; d3 = o.d3; d4 = o.d4;
+    s16 = o.s16;
+    d5 = o.d5;
 }

@@ -1,2 +1,9 @@
-/* 1 function from 0x105B31B0 to 0x105B31B9, found by Ghidra. */
-#include "common.h"
+class FObj105B31B0 {
+public:
+    char pad0[0x60];
+    int Ptr;
+    bool __thiscall HasPtr() const;
+};
+bool __thiscall FObj105B31B0::HasPtr() const {
+    return Ptr != 0;
+}

@@ -1,2 +1,9 @@
-/* 1 function from 0x1043FD90 to 0x1043FDA2, found by Ghidra. */
-#include "common.h"
+struct Elem_1043FD90 { unsigned char pad[20]; };
+struct Arr_1043FD90 {
+    Elem_1043FD90* Data;
+    int Num, Max;
+    Elem_1043FD90& operator()(int i);
+};
+Elem_1043FD90& Arr_1043FD90::operator()(int i) {
+    return Data[i];
+}

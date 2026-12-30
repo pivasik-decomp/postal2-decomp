@@ -1,2 +1,10 @@
-/* 1 function from 0x105CE570 to 0x105CE578, found by Ghidra. */
-#include "common.h"
+struct FInner105CE570 { char pad0[0x39]; unsigned char Val; };
+class FObj105CE570 {
+public:
+    char pad0[0x0c];
+    FInner105CE570* Inner;
+    int __thiscall GetVal() const;
+};
+int __thiscall FObj105CE570::GetVal() const {
+    return Inner->Val;
+}

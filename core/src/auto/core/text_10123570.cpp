@@ -1,2 +1,7 @@
-/* 1 function from 0x10123570 to 0x1012358E, found by Ghidra. */
-#include "common.h"
+struct FVector {
+    float X, Y, Z;
+    float Dot(const FVector& V) const;
+};
+float FVector::Dot(const FVector& V) const {
+    return X * V.X + Y * V.Y + Z * V.Z;
+}

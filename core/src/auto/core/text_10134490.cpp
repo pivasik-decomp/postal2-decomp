@@ -1,2 +1,3 @@
-/* 1 function from 0x10134490 to 0x10134495, found by Ghidra. */
-#include "common.h"
+int __stdcall Fn(int a0) {
+    return 0;
+}

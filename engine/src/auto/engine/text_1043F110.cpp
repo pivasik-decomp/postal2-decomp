@@ -1,2 +1,9 @@
-/* 1 function from 0x1043F110 to 0x1043F11F, found by Ghidra. */
-#include "common.h"
+struct Elem_1043F110 { unsigned char pad[4]; };
+struct Arr_1043F110 {
+    Elem_1043F110* Data;
+    int Num, Max;
+    Elem_1043F110& operator()(int i);
+};
+Elem_1043F110& Arr_1043F110::operator()(int i) {
+    return Data[i];
+}

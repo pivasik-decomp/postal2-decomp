@@ -1,2 +1,2 @@
-/* 1 function from 0x104AAC40 to 0x104AAC4D, found by Ghidra. */
-#include "common.h"
+struct S { char p[0x100]; int V; };
+extern "C" S* __fastcall func_104AAC40(S* self) { self->V = 0; return self; }

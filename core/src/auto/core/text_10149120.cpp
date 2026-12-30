@@ -1,2 +1,5 @@
-/* 1 function from 0x10149120 to 0x10149131, found by Ghidra. */
-#include "common.h"
+struct FFrame { unsigned char Pad[12]; unsigned char* Code; };
+struct UObject { void execEndCode(FFrame& Stack, void* const Result); };
+void UObject::execEndCode(FFrame& Stack, void* const Result) {
+    Stack.Code = 0;
+}

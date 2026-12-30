@@ -1,2 +1,4 @@
-/* 1 function from 0x1056DF90 to 0x1056DF9E, found by Ghidra. */
-#include "common.h"
+extern "C" void* _D_106721FC[];
+struct Inner { virtual void v0(); virtual void v1(); };
+struct S { void* vtbl; Inner* P; };
+extern "C" void __fastcall func_1056DF90(S* self) { self->vtbl = _D_106721FC; self->P->v1(); }

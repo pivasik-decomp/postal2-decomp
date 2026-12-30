@@ -1,2 +1,1 @@
-/* 1 function from 0x104B4F20 to 0x104B4F26, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_104B4F20() { return 0x18; }

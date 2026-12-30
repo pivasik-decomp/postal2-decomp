@@ -1,2 +1,7 @@
-/* 1 function from 0x104BEA90 to 0x104BEAA2, found by Ghidra. */
-#include "common.h"
+class FArray {
+public:
+    __declspec(dllimport) void Empty(int ElementSize, int Slack);
+};
+extern "C" void __fastcall func_104BEA90(FArray* self, int edx, int Slack) {
+    self->Empty(0x10, Slack);
+}

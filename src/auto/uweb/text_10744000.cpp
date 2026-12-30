@@ -1,24 +1,15 @@
-/* 1 function from 0x10744000 to 0x10744063, found by Ghidra. */
-#include "common.h"
-
-extern __declspec(dllimport) unsigned long GCRCTable[];
-
-unsigned long func_10744000(const unsigned short* data)
-{
-    struct Character {
-        static __forceinline unsigned short Upper(unsigned short ch)
-        {
-            return (unsigned short)(ch - 'a') <= 25 ? (unsigned short)(ch - 32) : ch;
-        }
-    };
-    unsigned long hash = 0;
-    while (*data)
-    {
-        unsigned short ch = Character::Upper(*data++);
-        unsigned char b = (unsigned char)ch;
-        hash = ((hash >> 8) & 0x00ffffff) ^ GCRCTable[(hash ^ b) & 0xff];
-        b = (unsigned char)(ch >> 8);
-        hash = ((hash >> 8) & 0x00ffffff) ^ GCRCTable[(hash ^ b) & 0xff];
+extern "C" __declspec(dllimport) unsigned long GCRCTable[];
+static __forceinline wchar_t appToUpper(wchar_t c) {
+    return (c >= L'a' && c <= L'z') ? (wchar_t)(c + (L'A' - L'a')) : c;
+}
+extern "C" unsigned long __cdecl func_10744000(const wchar_t* Data) {
+    unsigned long CRC = 0;
+    while (*Data) {
+        wchar_t Ch = appToUpper(*Data++);
+        unsigned char B = (unsigned char)Ch;
+        CRC = (CRC >> 8) ^ GCRCTable[(CRC ^ B) & 0xFF];
+        B = (unsigned char)(Ch >> 8);
+        CRC = (CRC >> 8) ^ GCRCTable[(CRC ^ B) & 0xFF];
     }
-    return hash;
+    return CRC;
 }

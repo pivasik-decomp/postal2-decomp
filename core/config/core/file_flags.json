@@ -387,6 +387,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10113F60.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10114100.cpp": [
@@ -873,6 +874,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1011D8F0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1011D900.cpp": [
@@ -951,6 +953,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1011DE60.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1011E010.cpp": [
@@ -1011,12 +1014,14 @@
     "/Oy-"
   ],
   "src/auto/core/text_1011E410.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1011E580.cpp": [
     "/Oy-"
   ],
   "src/auto/core/text_1011E5B0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1011E8E0.cpp": [
@@ -1032,6 +1037,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1011EA50.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1011EBE0.cpp": [
@@ -1074,6 +1080,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1011F030.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1011F120.cpp": [
@@ -1092,6 +1099,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1011F2B0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1011F400.cpp": [
@@ -1503,7 +1511,9 @@
     "/Oy-"
   ],
   "src/auto/core/text_10123570.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/arch:IA32",
+    "/fp:fast"
   ],
   "src/auto/core/text_101235A0.cpp": [
     "/Oy-"
@@ -1779,7 +1789,9 @@
     "/Oy-"
   ],
   "src/auto/core/text_1012A9A0.cpp": [
-    "/Oy-"
+    "/Od",
+    "/Oy-",
+    "/Ob1"
   ],
   "src/auto/core/text_1012AC90.cpp": [
     "/Oy-"
@@ -1914,6 +1926,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1012C520.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012C530.cpp": [
@@ -1926,6 +1939,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1012C6C0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012C6D0.cpp": [
@@ -1971,6 +1985,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1012CCA0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012CCB0.cpp": [
@@ -1983,6 +1998,11 @@
     "/Oy-"
   ],
   "src/auto/core/text_1012CCE0.cpp": [
+    "/O2",
+    "/Oy-"
+  ],
+  "src/auto/core/text_1012CCF0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012CE20.cpp": [
@@ -1995,6 +2015,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1012CEB0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012CEC0.cpp": [
@@ -2019,6 +2040,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1012D020.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D030.cpp": [
@@ -2034,21 +2056,25 @@
     "/Oy-"
   ],
   "src/auto/core/text_1012D070.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D080.cpp": [
     "/Oy-"
   ],
   "src/auto/core/text_1012D090.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D0A0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D0B0.cpp": [
     "/Oy-"
   ],
   "src/auto/core/text_1012D0C0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D0D0.cpp": [
@@ -2097,21 +2123,27 @@
     "/Oy-"
   ],
   "src/auto/core/text_1012D4E0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D4F0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D500.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D510.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D520.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D530.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D540.cpp": [
@@ -2132,6 +2164,10 @@
   "src/auto/core/text_1012D6C0.cpp": [
     "/Oy-"
   ],
+  "src/auto/core/text_1012D7A0.cpp": [
+    "/O2",
+    "/Oy-"
+  ],
   "src/auto/core/text_1012D7E0.cpp": [
     "/Oy-"
   ],
@@ -2139,27 +2175,35 @@
     "/Oy-"
   ],
   "src/auto/core/text_1012D800.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D810.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D820.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D830.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D840.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D850.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D860.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D870.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012D880.cpp": [
@@ -2175,9 +2219,11 @@
     "/Oy-"
   ],
   "src/auto/core/text_1012DD60.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012DF10.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1012E0A0.cpp": [
@@ -2280,6 +2326,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10131450.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10131460.cpp": [
@@ -2307,6 +2354,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10131780.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10131790.cpp": [
@@ -2364,7 +2412,9 @@
     "/Oy-"
   ],
   "src/auto/core/text_10132040.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/arch:SSE2",
+    "/fp:fast"
   ],
   "src/auto/core/text_101322C0.cpp": [
     "/Oy-"
@@ -2577,6 +2627,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_101342A0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10134330.cpp": [
@@ -2652,7 +2703,9 @@
     "/Oy-"
   ],
   "src/auto/core/text_10134920.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/arch:SSE",
+    "/fp:fast"
   ],
   "src/auto/core/text_10134980.cpp": [
     "/Oy-"
@@ -2775,9 +2828,11 @@
     "/Oy-"
   ],
   "src/auto/core/text_10134F30.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10135000.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10135010.cpp": [
@@ -2790,18 +2845,21 @@
     "/Oy-"
   ],
   "src/auto/core/text_10135040.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10135050.cpp": [
     "/Oy-"
   ],
   "src/auto/core/text_10135060.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10135070.cpp": [
     "/Oy-"
   ],
   "src/auto/core/text_101352E0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_101354C0.cpp": [
@@ -2826,6 +2884,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10135D40.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10135E40.cpp": [
@@ -2844,6 +2903,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_101365D0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_101365E0.cpp": [
@@ -2870,6 +2930,12 @@
   "src/auto/core/text_10136A00.cpp": [
     "/Oy-"
   ],
+  "src/auto/core/text_10136A20.cpp": [
+    "/Oy-"
+  ],
+  "src/auto/core/text_10136A50.cpp": [
+    "/Oy-"
+  ],
   "src/auto/core/text_10136A80.cpp": [
     "/Oy-"
   ],
@@ -2877,6 +2943,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10136C30.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10136CB0.cpp": [
@@ -2892,6 +2959,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_101376E0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10137840.cpp": [
@@ -2985,6 +3053,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1013A110.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1013A140.cpp": [
@@ -3006,12 +3075,15 @@
     "/Oy-"
   ],
   "src/auto/core/text_1013A280.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1013A290.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1013A2A0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1013A2B0.cpp": [
@@ -3027,6 +3099,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1013A3E0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1013A490.cpp": [
@@ -3102,9 +3175,11 @@
     "/Oy-"
   ],
   "src/auto/core/text_1013ADC0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1013ADD0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1013ADE0.cpp": [
@@ -3510,6 +3585,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10148B50.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10148CC0.cpp": [
@@ -3519,6 +3595,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10148E90.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10149070.cpp": [
@@ -3537,9 +3614,11 @@
     "/Oy-"
   ],
   "src/auto/core/text_10149400.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10149490.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10149550.cpp": [
@@ -3549,6 +3628,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10149640.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_101497E0.cpp": [
@@ -3558,6 +3638,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10149B30.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10149CB0.cpp": [
@@ -3576,6 +3657,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1014A230.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1014A360.cpp": [
@@ -3759,7 +3841,9 @@
     "/Oy-"
   ],
   "src/auto/core/text_1014D230.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/core/text_1014D2F0.cpp": [
     "/Oy-"
@@ -4083,9 +4167,11 @@
     "/Oy-"
   ],
   "src/auto/core/text_10154DA0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10154EB0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10154F90.cpp": [
@@ -4353,18 +4439,21 @@
     "/Oy-"
   ],
   "src/auto/core/text_10160250.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10160280.cpp": [
     "/Oy-"
   ],
   "src/auto/core/text_101602B0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_101602E0.cpp": [
     "/Oy-"
   ],
   "src/auto/core/text_10160310.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10160340.cpp": [
@@ -4386,6 +4475,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_101605A0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10160640.cpp": [
@@ -4410,6 +4500,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10162950.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10162960.cpp": [
@@ -4443,6 +4534,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10164C50.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10164D60.cpp": [
@@ -4458,6 +4550,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_101657B0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10165830.cpp": [
@@ -4842,6 +4935,11 @@
     "/Oy-"
   ],
   "src/auto/core/text_1017CA10.cpp": [
+    "/O2",
+    "/Oy-"
+  ],
+  "src/auto/core/text_1017CA90.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1017CAD0.cpp": [
@@ -4860,6 +4958,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1017EFE0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1017EFF0.cpp": [
@@ -4896,6 +4995,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_1017F390.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_1017F400.cpp": [
@@ -4992,6 +5092,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_101838F0.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10183B80.cpp": [
@@ -5010,6 +5111,7 @@
     "/Oy-"
   ],
   "src/auto/core/text_10184C70.cpp": [
+    "/O2",
     "/Oy-"
   ],
   "src/auto/core/text_10184E20.cpp": [

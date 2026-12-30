@@ -1,2 +1,9 @@
-/* 1 function from 0x1043FF30 to 0x1043FF3F, found by Ghidra. */
-#include "common.h"
+struct Elem_1043FF30 { unsigned char pad[8]; };
+struct Arr_1043FF30 {
+    Elem_1043FF30* Data;
+    int Num, Max;
+    Elem_1043FF30& operator()(int i);
+};
+Elem_1043FF30& Arr_1043FF30::operator()(int i) {
+    return Data[i];
+}

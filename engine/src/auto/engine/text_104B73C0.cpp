@@ -1,2 +1,9 @@
-/* 1 function from 0x104B73C0 to 0x104B73CF, found by Ghidra. */
-#include "common.h"
+struct IFace_text_104B73C0 {
+    virtual void v0() = 0;
+    virtual void v1(int a) = 0;
+    void Call(int a, int b, int c, int d);
+};
+void IFace_text_104B73C0::Call(int a, int b, int c, int d) {
+    (void)b; (void)c; (void)d;
+    v1(a);
+}

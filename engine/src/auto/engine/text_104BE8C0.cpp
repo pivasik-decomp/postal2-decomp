@@ -1,2 +1,5 @@
-/* 1 function from 0x104BE8C0 to 0x104BE8CF, found by Ghidra. */
-#include "common.h"
+struct Elem { char d[16]; };
+struct Arr { Elem* Data; };
+extern "C" Elem* __fastcall func_104BE8C0(Arr* self, int edx, int i) {
+    return &self->Data[i];
+}

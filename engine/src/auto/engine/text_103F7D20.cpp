@@ -1,10 +1,15 @@
-/* Batch 218 - 100.0% zero-alias match */
-struct S { int a, b, c; float d, e; };
-extern "C" S* __fastcall func_103F7D20(S* self, int edx, int a, int b, int c, float d, float e) {
-    self->a = a;
-    self->b = b;
-    self->c = c;
-    self->d = d;
-    self->e = e;
-    return self;
+struct C_103F7D20 {
+    int f_0;
+    int f_4;
+    int f_8;
+    float f_c;
+    float f_10;
+    C_103F7D20(int a0, int a1, int a2, float a3, float a4);
+};
+C_103F7D20::C_103F7D20(int a0, int a1, int a2, float a3, float a4) {
+    f_0 = a0;
+    f_4 = a1;
+    f_c = a3;
+    f_8 = a2;
+    f_10 = a4;
 }

@@ -1,2 +1,8 @@
-/* 1 function from 0x104BEA10 to 0x104BEA22, found by Ghidra. */
-#include "common.h"
+class FArchive;
+class FArray {
+public:
+    __declspec(dllimport) void CountBytes(FArchive& Ar, int ElementSize);
+};
+extern "C" void __fastcall func_104BEA10(FArray* self, int edx, FArchive& Ar) {
+    self->CountBytes(Ar, 20);
+}

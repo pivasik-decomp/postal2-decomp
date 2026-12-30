@@ -1,2 +1,4 @@
-/* 1 function from 0x1041E210 to 0x1041E218, found by Ghidra. */
-#include "common.h"
+struct Tag_1041E210 { int v; };
+void* operator new(unsigned int Size, Tag_1041E210* Ptr) {
+    return Ptr;
+}

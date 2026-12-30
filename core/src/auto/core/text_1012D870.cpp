@@ -1,2 +1,7 @@
-/* 1 function from 0x1012D870 to 0x1012D875, found by Ghidra. */
-#include "common.h"
+struct S {
+    unsigned short f[7];
+    unsigned short Get() const;
+};
+unsigned short S::Get() const {
+    return f[6];
+}

@@ -1,2 +1,1 @@
-/* 1 function from 0x104B4F10 to 0x104B4F16, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_104B4F10() { return 0x10; }

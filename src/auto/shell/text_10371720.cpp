@@ -1,35 +1,39 @@
-#include "common.h"
-class UObject {
+
+#pragma pack(push, 4)
+struct __declspec(dllimport) FStringNoInit {
+    FStringNoInit& operator=(const FStringNoInit&);
+    unsigned char pad[12];
+};
+class __declspec(dllimport) UObject {
 public:
-    __declspec(dllimport) UObject& operator=(const UObject&);
+    UObject& operator=(const UObject&);
+    unsigned char pad[0x28];
 };
-struct FStringNoInit {
-    int d[3];
-    __declspec(dllimport) FStringNoInit& operator=(const FStringNoInit&);
-};
-struct Obj_10371720 : public UObject {
-    char pad[0x28];
-    int f28;
-    unsigned int b2c : 1;
-    int f30, f34, f38, f3c;
+class UShellDerived : public UObject {
+public:
+    unsigned int f28;
+    unsigned int f2c : 1;
+    unsigned int f30, f34, f38, f3c;
     FStringNoInit f40;
-    int f4c;
-    unsigned int b50 : 1;
-    int f54, f58, f5c;
+    unsigned int f4c;
+    unsigned int f50 : 1;
+    unsigned int f54, f58, f5c;
+    UShellDerived& operator=(const UShellDerived& o);
 };
-extern "C" Obj_10371720* __fastcall func_10371720(Obj_10371720* self, void*, const Obj_10371720* other) {
-    self->UObject::operator=(*other);
-    self->f28 = other->f28;
-    self->b2c = other->b2c;
-    self->f30 = other->f30;
-    self->f34 = other->f34;
-    self->f38 = other->f38;
-    self->f3c = other->f3c;
-    self->f40 = other->f40;
-    self->f4c = other->f4c;
-    self->b50 = other->b50;
-    self->f54 = other->f54;
-    self->f58 = other->f58;
-    self->f5c = other->f5c;
-    return self;
+#pragma pack(pop)
+UShellDerived& UShellDerived::operator=(const UShellDerived& o) {
+    UObject::operator=(o);
+    f28 = o.f28;
+    f2c = o.f2c;
+    f30 = o.f30;
+    f34 = o.f34;
+    f38 = o.f38;
+    f3c = o.f3c;
+    f40 = o.f40;
+    f4c = o.f4c;
+    f50 = o.f50;
+    f54 = o.f54;
+    f58 = o.f58;
+    f5c = o.f5c;
+    return *this;
 }

@@ -1,2 +1,5 @@
-/* 1 function from 0x103CA7C0 to 0x103CA7CB, found by Ghidra. */
-#include "common.h"
+class __declspec(dllimport) FVector {
+public:
+    FVector();
+};
+FVector G_107B6C9C;

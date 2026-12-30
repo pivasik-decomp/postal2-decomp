@@ -1,2 +1,76 @@
-/* 1 function from 0x10433140 to 0x1043322E, found by Ghidra. */
-#include "common.h"
+struct S12 { int a, b, c; };
+struct SubObj1 {
+    unsigned char pad[4];
+    SubObj1& operator=(const SubObj1&);
+};
+struct SubObj2 {
+    unsigned char pad[4];
+    SubObj2& operator=(const SubObj2&);
+};
+struct C_10433140 {
+    unsigned char pad_0[0x4];
+    unsigned int f_4;
+    unsigned int f_8;
+    unsigned int f_c;
+    unsigned int f_10;
+    unsigned int f_14;
+    unsigned int f_18;
+    unsigned int f_1c;
+    unsigned int f_20;
+    S12 f_24;
+    unsigned int f_30;
+    unsigned int f_34;
+    unsigned int f_38;
+    unsigned int f_3c;
+    unsigned int f_40;
+    SubObj1 f_44;
+    unsigned char pad_1[0x8];
+    unsigned int f_50;
+    unsigned int f_54;
+    unsigned int f_58;
+    unsigned int f_5c;
+    unsigned int f_60;
+    SubObj2 f_64;
+    unsigned char pad_2[0x8];
+    unsigned int f_70;
+    unsigned int f_74;
+    unsigned int f_78;
+    unsigned int f_7c;
+    unsigned int f_80;
+    unsigned int f_84;
+    unsigned int f_88;
+    unsigned int f_8c;
+    C_10433140& operator=(const C_10433140&);
+};
+C_10433140& C_10433140::operator=(const C_10433140& Other) {
+    f_4 = Other.f_4;
+    f_8 = Other.f_8;
+    f_c = Other.f_c;
+    f_10 = Other.f_10;
+    f_14 = Other.f_14;
+    f_18 = Other.f_18;
+    f_1c = Other.f_1c;
+    f_20 = Other.f_20;
+    f_24 = Other.f_24;
+    f_30 = Other.f_30;
+    f_34 = Other.f_34;
+    f_38 = Other.f_38;
+    f_3c = Other.f_3c;
+    f_40 = Other.f_40;
+    f_44 = Other.f_44;
+    f_50 = Other.f_50;
+    f_54 = Other.f_54;
+    f_58 = Other.f_58;
+    f_5c = Other.f_5c;
+    f_60 = Other.f_60;
+    f_64 = Other.f_64;
+    f_70 = Other.f_70;
+    f_74 = Other.f_74;
+    f_78 = Other.f_78;
+    f_7c = Other.f_7c;
+    f_80 = Other.f_80;
+    f_84 = Other.f_84;
+    f_88 = Other.f_88;
+    f_8c = Other.f_8c;
+    return *this;
+}

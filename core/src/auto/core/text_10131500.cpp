@@ -1,2 +1,7 @@
-/* 1 function from 0x10131500 to 0x10131504, found by Ghidra. */
-#include "common.h"
+struct S {
+    int f[7];
+    int Get() const;
+};
+int S::Get() const {
+    return f[6];
+}

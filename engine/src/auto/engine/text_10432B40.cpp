@@ -1,2 +1,9 @@
-/* 1 function from 0x10432B40 to 0x10432B5A, found by Ghidra. */
-#include "common.h"
+struct Inner_10432B40 { int data[3]; };
+struct C_10432B40 {
+    Inner_10432B40 m;
+    C_10432B40& operator=(const C_10432B40& Other);
+};
+C_10432B40& C_10432B40::operator=(const C_10432B40& Other) {
+    m = Other.m;
+    return *this;
+}

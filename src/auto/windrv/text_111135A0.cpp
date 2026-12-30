@@ -1,30 +1,31 @@
-#include "common.h"
 
-class UClient { public: __declspec(dllimport) UClient& operator=(const UClient&); };
-class FNotifyHook { public: __declspec(dllimport) FNotifyHook& operator=(const FNotifyHook&); };
-extern "C" char* __fastcall func_111135A0(char* self, void*, const char* other) {
-    *reinterpret_cast<UClient*>(self) = *reinterpret_cast<const UClient*>(other);
-    *reinterpret_cast<FNotifyHook*>(self+0x88) = *reinterpret_cast<const FNotifyHook*>(other ? other+0x88 : 0);
-    *reinterpret_cast<u32*>(self+0x8c) = *reinterpret_cast<const u32*>(other+0x8c);
-    *reinterpret_cast<u32*>(self+0x90) = *reinterpret_cast<const u32*>(other+0x90);
-    *reinterpret_cast<u32*>(self+0x94) = *reinterpret_cast<const u32*>(other+0x94);
-    *reinterpret_cast<u32*>(self+0x98) = *reinterpret_cast<const u32*>(other+0x98);
-    *reinterpret_cast<u32*>(self+0x9c) = *reinterpret_cast<const u32*>(other+0x9c);
-    *reinterpret_cast<u32*>(self+0xa0) = *reinterpret_cast<const u32*>(other+0xa0);
-    *reinterpret_cast<u32*>(self+0xa4) = *reinterpret_cast<const u32*>(other+0xa4);
-    *reinterpret_cast<u32*>(self+0xa8) = *reinterpret_cast<const u32*>(other+0xa8);
-    *reinterpret_cast<u32*>(self+0xac) = *reinterpret_cast<const u32*>(other+0xac);
-    *reinterpret_cast<u32*>(self+0xb0) = *reinterpret_cast<const u32*>(other+0xb0);
-    *reinterpret_cast<u32*>(self+0xb4) = *reinterpret_cast<const u32*>(other+0xb4);
-    *reinterpret_cast<u32*>(self+0xb8) = *reinterpret_cast<const u32*>(other+0xb8);
-    *reinterpret_cast<u32*>(self+0xbc) = *reinterpret_cast<const u32*>(other+0xbc);
-    *reinterpret_cast<u32*>(self+0xc0) = *reinterpret_cast<const u32*>(other+0xc0);
-    *reinterpret_cast<u32*>(self+0xc4) = *reinterpret_cast<const u32*>(other+0xc4);
-    *reinterpret_cast<u32*>(self+0xc8) = *reinterpret_cast<const u32*>(other+0xc8);
-    *reinterpret_cast<u32*>(self+0xcc) = *reinterpret_cast<const u32*>(other+0xcc);
-    *reinterpret_cast<u16*>(self+0xd0) = *reinterpret_cast<const u16*>(other+0xd0);
-    *reinterpret_cast<u16*>(self+0xd2) = *reinterpret_cast<const u16*>(other+0xd2);
-    *reinterpret_cast<u16*>(self+0xd4) = *reinterpret_cast<const u16*>(other+0xd4);
-    *reinterpret_cast<u16*>(self+0xd6) = *reinterpret_cast<const u16*>(other+0xd6);
-    return self;
+#pragma pack(push, 4)
+class __declspec(dllimport) UClient {
+public:
+    UClient& operator=(const UClient&);
+    unsigned char pad[0x88];
+};
+class __declspec(dllimport) FNotifyHook {
+public:
+    FNotifyHook& operator=(const FNotifyHook&);
+    unsigned char pad[4];
+};
+class UWindowsClient : public UClient, public FNotifyHook {
+public:
+    unsigned int f8c, f90, f94, f98, f9c, fa0, fa4, fa8;
+    unsigned int fac, fb0, fb4, fb8, fbc, fc0, fc4, fc8, fcc;
+    unsigned short fd0, fd2, fd4, fd6;
+    UWindowsClient& operator=(const UWindowsClient& o);
+};
+#pragma pack(pop)
+UWindowsClient& UWindowsClient::operator=(const UWindowsClient& o) {
+    UClient::operator=(o);
+    FNotifyHook::operator=(o);
+    f8c = o.f8c; f90 = o.f90; f94 = o.f94; f98 = o.f98;
+    f9c = o.f9c; fa0 = o.fa0; fa4 = o.fa4; fa8 = o.fa8;
+    fac = o.fac; fb0 = o.fb0; fb4 = o.fb4; fb8 = o.fb8;
+    fbc = o.fbc; fc0 = o.fc0; fc4 = o.fc4; fc8 = o.fc8;
+    fcc = o.fcc;
+    fd0 = o.fd0; fd2 = o.fd2; fd4 = o.fd4; fd6 = o.fd6;
+    return *this;
 }

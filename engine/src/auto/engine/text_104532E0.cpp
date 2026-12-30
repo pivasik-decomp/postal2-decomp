@@ -1,2 +1,6 @@
-/* 1 function from 0x104532E0 to 0x104532F2, found by Ghidra. */
-#include "common.h"
+struct FArray {
+    __declspec(dllimport) int Add(int Count, int ElementSize);
+};
+extern "C" int __fastcall func_104532E0(FArray* self, int edx, int Count) {
+    return self->Add(Count, 4);
+}

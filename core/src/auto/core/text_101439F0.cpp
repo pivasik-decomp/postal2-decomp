@@ -1,2 +1,14 @@
-/* 1 function from 0x101439F0 to 0x10143A03, found by Ghidra. */
-#include "common.h"
+
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    void Realloc(int ElementSize);
+    void Shrink4();
+};
+void FArray::Shrink4() {
+    if (ArrayMax != ArrayNum) {
+        ArrayMax = ArrayNum;
+        Realloc(4);
+    }
+}

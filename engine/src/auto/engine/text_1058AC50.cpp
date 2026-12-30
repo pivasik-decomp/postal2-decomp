@@ -1,9 +1,18 @@
-/* Batch 215 - 100.0% zero-alias match */
-struct Comp { int Type; int Offset; };
-extern "C" int __cdecl func_1058AC50(Comp* C) {
-    C[0].Type = 1; C[0].Offset = 0;
-    C[1].Type = 4; C[1].Offset = 2;
-    C[2].Type = 2; C[2].Offset = 4;
-    C[3].Type = 2; C[3].Offset = 5;
+/* 1 function from 0x1058AC50 to 0x1058AC94 */
+#include "common.h"
+
+struct QuadIdx {
+    s32 a, b, c, d, e, f, g, h;
+};
+
+extern "C" s32 __cdecl func_1058AC50(QuadIdx* out) {
+    out->a = 1;
+    out->b = 0;
+    out->c = 4;
+    out->d = 2;
+    out->e = 2;
+    out->f = 4;
+    out->g = 2;
+    out->h = 5;
     return 4;
 }

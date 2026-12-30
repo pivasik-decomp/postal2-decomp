@@ -1,2 +1,3 @@
-/* 1 function from 0x1012D020 to 0x1012D027, found by Ghidra. */
-#include "common.h"
+__int64 __stdcall Fn(int a1) {
+    return 0;
+}

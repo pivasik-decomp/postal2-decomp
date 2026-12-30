@@ -1,28 +1,26 @@
-#include "common.h"
 
-class AInternetInfo {
+class __declspec(dllimport) AInternetInfo {
 public:
-    virtual ~AInternetInfo();
-    __declspec(dllimport) AInternetInfo& operator=(const AInternetInfo&);
-    char pad[0x264];
+    AInternetInfo& operator=(const AInternetInfo&);
+    unsigned char pad[0x268];
 };
 
-class Obj_10703C70 : public AInternetInfo {
+class AServerInfo : public AInternetInfo {
 public:
     unsigned char f268;
-    int f26C, f270, f274, f278, f27C;
+    unsigned int f26c, f270, f274, f278, f27c;
     unsigned char f280;
-    Obj_10703C70& func_10703C70(const Obj_10703C70& other);
+    AServerInfo& operator=(const AServerInfo& o);
 };
 
-Obj_10703C70& Obj_10703C70::func_10703C70(const Obj_10703C70& other) {
-    AInternetInfo::operator=(other);
-    f268 = other.f268;
-    f26C = other.f26C;
-    f270 = other.f270;
-    f274 = other.f274;
-    f278 = other.f278;
-    f27C = other.f27C;
-    f280 = other.f280;
+AServerInfo& AServerInfo::operator=(const AServerInfo& o) {
+    AInternetInfo::operator=(o);
+    f268 = o.f268;
+    f26c = o.f26c;
+    f270 = o.f270;
+    f274 = o.f274;
+    f278 = o.f278;
+    f27c = o.f27c;
+    f280 = o.f280;
     return *this;
 }

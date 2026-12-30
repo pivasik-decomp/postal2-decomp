@@ -1,2 +1,9 @@
-/* 1 function from 0x103D89A0 to 0x103D89AF, found by Ghidra. */
-#include "common.h"
+struct Elem_103D89A0 { unsigned char pad[4]; };
+struct Arr_103D89A0 {
+    Elem_103D89A0* Data;
+    int Num, Max;
+    Elem_103D89A0& operator()(int i);
+};
+Elem_103D89A0& Arr_103D89A0::operator()(int i) {
+    return Data[i];
+}

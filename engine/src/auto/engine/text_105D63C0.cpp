@@ -1,2 +1,8 @@
-/* 1 function from 0x105D63C0 to 0x105D63CD, found by Ghidra. */
-#include "common.h"
+struct FData105D63C0 { char pad0[0x20]; int Val; };
+class FObj105D63C0 {
+public:
+    int __thiscall GetVal(const FData105D63C0* P) const;
+};
+int __thiscall FObj105D63C0::GetVal(const FData105D63C0* P) const {
+    return P->Val;
+}

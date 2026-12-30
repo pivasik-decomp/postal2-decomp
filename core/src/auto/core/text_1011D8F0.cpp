@@ -1,2 +1,9 @@
-/* 1 function from 0x1011D8F0 to 0x1011D8F9, found by Ghidra. */
-#include "common.h"
+struct FArray {
+    FArray& operator=(const FArray& Other);
+};
+struct FInterpCurve : FArray {
+    FInterpCurve& operator=(const FInterpCurve& Other);
+};
+FInterpCurve& FInterpCurve::operator=(const FInterpCurve& Other) {
+    return static_cast<FInterpCurve&>(FArray::operator=(Other));
+}

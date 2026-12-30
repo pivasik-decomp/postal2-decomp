@@ -1,2 +1,7 @@
-/* 1 function from 0x101230D0 to 0x101230DF, found by Ghidra. */
-#include "common.h"
+struct FArray {
+    int* Data;
+    int& At(int i);
+};
+int& FArray::At(int i) {
+    return Data[i];
+}

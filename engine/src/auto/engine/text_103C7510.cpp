@@ -1,2 +1,63 @@
-/* 1 function from 0x103C7510 to 0x103C758A, found by Ghidra. */
-#include "common.h"
+inline void* operator new(unsigned int, void* p) { return p; }
+enum ENativeConstructor { EC_NativeConstructor = 0 };
+
+class __declspec(dllimport) FGuid {
+public:
+    unsigned long A, B, C, D;
+    FGuid(unsigned long InA, unsigned long InB, unsigned long InC, unsigned long InD);
+};
+
+class UClass;
+
+class __declspec(dllimport) UObject {
+public:
+    static UClass* __cdecl StaticClass();
+    static const wchar_t* __cdecl StaticConfigName();
+    void StaticConstructor();
+};
+
+class __declspec(dllimport) UClass {
+public:
+    UClass(
+        ENativeConstructor,
+        unsigned long InSize,
+        unsigned long InClassFlags,
+        UClass* InBase,
+        UClass* InWithin,
+        FGuid InGuid,
+        const wchar_t* InName,
+        const wchar_t* InPackageName,
+        const wchar_t* InClassConfigName,
+        unsigned long InCastFlags,
+        void (__cdecl *InClassConstructor)(void*),
+        void (UObject::*InClassStaticConstructor)()
+    );
+};
+
+extern "C" {
+    extern UClass D_10779240;
+    extern UClass D_107B4938;
+    extern const wchar_t D_10654486[];
+    extern const wchar_t D_10747008[];
+    void __cdecl D_10309895(void*);
+    void __cdecl func_1063CE10();
+    int __cdecl func_105ED3D5(void (__cdecl *Func)());
+}
+
+extern "C" void __cdecl func_103C7510() {
+    new(&D_10779240) UClass(
+        EC_NativeConstructor,
+        0x288,
+        0x0,
+        &D_107B4938,
+        UObject::StaticClass(),
+        FGuid(0x0u, 0x0u, 0x0u, 0x0u),
+        D_10654486,
+        D_10747008,
+        UObject::StaticConfigName(),
+        0x4084004,
+        D_10309895,
+        &UObject::StaticConstructor
+    );
+    func_105ED3D5(func_1063CE10);
+}

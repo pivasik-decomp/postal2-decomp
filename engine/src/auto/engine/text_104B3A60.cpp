@@ -1,2 +1,1 @@
-/* 1 function from 0x104B3A60 to 0x104B3A68, found by Ghidra. */
-#include "common.h"
+extern "C" void* __cdecl func_104B3A60(void* a, void* b) { return b; }

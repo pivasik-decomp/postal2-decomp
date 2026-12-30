@@ -1,4 +1,39 @@
-/* 1 function from 0x101772E0 to 0x10177374, found by Ghidra. */
-#include "common.h"
-
-struct FVector{float X,Y,Z;};struct MovementController{int func_1017B0A0(const FVector&,int,float);};struct NativeObject{char pad[0x28];int value;};struct MovementState{char pad0[0xC];NativeObject* obj;char pad10[0x258];MovementController* controller;char pad26C[0xc];union{unsigned flags;struct{unsigned flagsLow:6;unsigned pending:1;unsigned flagsHigh:25;};};char pad27C[8];FVector primary;char pad290[8];float timer;char pad29C[4];FVector secondary;char pad2AC[0x14c];float tolerance;};void __fastcall func_101772E0(MovementState* self,void*,int,int){MovementController* c=self->controller;if(c && !(0.f>self->timer)){if(self->flags&64){self->pending=!c->func_1017B0A0(self->primary,0,self->tolerance);if(self->flags&64)return;}if(!c->func_1017B0A0(self->secondary,0,self->tolerance))return;}self->obj->value=0;}
+struct FVec { float x, y, z; };
+struct FOuter {
+    unsigned char pad[0x28];
+    unsigned int State;
+};
+struct FTarget {
+    int __thiscall Check(const FVec* V, int Flags, float Dist);
+};
+#pragma pack(push, 4)
+struct FActor {
+    unsigned char pad0[0xc];
+    FOuter* Outer;
+    unsigned char pad1[0x258];
+    FTarget* Target;
+    unsigned char pad2[0x0c];
+    unsigned int b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1;
+    unsigned int bFlag : 1;
+    unsigned char pad3[0x08];
+    FVec Pos1;
+    unsigned char pad4[0x08];
+    float Time;
+    unsigned char pad5[0x04];
+    FVec Pos2;
+    unsigned char pad6[0x14c];
+    float Dist;
+    void __thiscall Update(int a, int b);
+};
+#pragma pack(pop)
+void __thiscall FActor::Update(int a, int b) {
+    FTarget* T = Target;
+    if (!T || Time < 0.0f) {
+        Outer->State = 0;
+        return;
+    }
+    if (bFlag)
+        bFlag = !T->Check(&Pos1, 0, Dist);
+    if (!bFlag && T->Check(&Pos2, 0, Dist))
+        Outer->State = 0;
+}

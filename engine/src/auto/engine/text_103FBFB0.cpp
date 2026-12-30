@@ -1,2 +1,6 @@
-/* 1 function from 0x103FBFB0 to 0x103FBFB9, found by Ghidra. */
-#include "common.h"
+extern int G_1064EB9C;
+struct C_103FBFB0 {
+    int* ptr;
+    C_103FBFB0();
+};
+C_103FBFB0::C_103FBFB0() : ptr(&G_1064EB9C) {}

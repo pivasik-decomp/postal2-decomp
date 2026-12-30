@@ -1,2 +1,3 @@
-/* 1 function from 0x103DAFF0 to 0x103DAFFF, found by Ghidra. */
-#include "common.h"
+int Min_103DAFF0(int A, int B) {
+    return A <= B ? A : B;
+}

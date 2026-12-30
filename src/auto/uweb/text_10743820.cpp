@@ -1,9 +1,20 @@
-/* 1 function from 0x10743820 to 0x1074387D, found by Ghidra. */
-#include "common.h"
-
-class FMalloc { public: virtual void* Malloc(unsigned,const wchar_t*)=0;virtual void* Realloc(void*,unsigned,const wchar_t*)=0;virtual void Free(void*)=0;};
+class FMalloc {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* Original);
+};
 extern __declspec(dllimport) FMalloc* GMalloc;
-class UObject{public:__declspec(dllimport) static void operator delete(void*,unsigned int);};
-class C{public:void D_10741050(); void* func_10743820(unsigned flags);};
-extern void __stdcall func_107470A2(C*,unsigned,int,void(C::*)());
-void* C::func_10743820(unsigned flags){if(flags&2){int* base=(int*)this-1;func_107470A2(this,92,*base,&C::D_10741050);if(flags&1)GMalloc->Free(base);return base;}D_10741050();if(flags&1)UObject::operator delete(this,92);return this;}
+class __declspec(dllimport) UObject {
+public:
+    static void operator delete(void* Object, unsigned int Size);
+};
+inline void __cdecl operator delete[](void* Object) { GMalloc->Free(Object); }
+class UObj5C : public UObject {
+public:
+    unsigned char pad[0x58];
+    UObj5C();
+    virtual ~UObj5C();
+};
+UObj5C::UObj5C() {}
+void* __cdecl MakeArr(int n) { return new UObj5C[n]; }

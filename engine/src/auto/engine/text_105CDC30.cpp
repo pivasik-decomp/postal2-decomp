@@ -1,20 +1,23 @@
-/* Batch 216 - 100.0% zero-alias match */
-struct Sub { char pad[0x1C]; int* Data; };
-struct Obj {
-    char pad[0x38];
-    unsigned char Mode;
-    char pad2[7];
-    int Width;
-    char pad3[0x64];
-    Sub* Info;
+struct FInner105CDC30 {
+    char pad[0x1c];
+    int* Data;
 };
-extern "C" int* __fastcall func_105CDC30(Obj* self, int edx, int* Out, float X, float Y, int Z, int W) {
-    if (self->Mode != 5) {
+struct FObj105CDC30 {
+    char pad0[0x38];
+    unsigned char Mode;
+    char pad1[0x7];
+    int Stride;
+    char pad2[0x64];
+    FInner105CDC30* Inner;
+    int* __thiscall GetCell(int* Out, float X, float Y, int A, int B);
+};
+int* __thiscall FObj105CDC30::GetCell(int* Out, float X, float Y, int A, int B) {
+    if (Mode != 5) {
         *Out = 0;
         return Out;
     }
     int ix = (int)X;
     int iy = (int)Y;
-    *Out = self->Info->Data[ix + iy * self->Width];
+    *Out = Inner->Data[iy * Stride + ix];
     return Out;
 }

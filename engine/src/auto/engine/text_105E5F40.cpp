@@ -1,2 +1,9 @@
-/* 1 function from 0x105E5F40 to 0x105E5F4B, found by Ghidra. */
-#include "common.h"
+class FObj105E5F40 {
+public:
+    char pad0[0x90];
+    int Flag;
+    void __thiscall SetFlag();
+};
+void __thiscall FObj105E5F40::SetFlag() {
+    Flag = 1;
+}

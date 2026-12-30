@@ -1,2 +1,7 @@
-/* 1 function from 0x101365D0 to 0x101365D8, found by Ghidra. */
-#include "common.h"
+struct S {
+    unsigned int f[5];
+    void Unlock();
+};
+void S::Unlock() {
+    f[4] -= 0x1000000;
+}

@@ -1,2 +1,11 @@
-/* 1 function from 0x1017EFE0 to 0x1017EFE7, found by Ghidra. */
-#include "common.h"
+struct Inner {
+    char pad[32];
+    unsigned char Val;
+};
+struct S {
+    Inner* p[10];
+    unsigned char Get() const;
+};
+unsigned char S::Get() const {
+    return p[9]->Val;
+}

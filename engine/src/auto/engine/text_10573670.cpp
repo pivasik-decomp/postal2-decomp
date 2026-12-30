@@ -1,2 +1,9 @@
-/* 1 function from 0x10573670 to 0x10573682, found by Ghidra. */
+/* 1 function from 0x10573670 */
 #include "common.h"
+class __declspec(dllimport) FArray {
+public:
+    void* Data; s32 ArrayNum; s32 ArrayMax;
+    s32 Add(s32 Count, s32 ElementSize);
+};
+struct Arr_10573670 : public FArray { s32 __thiscall func_10573670(s32 Count); };
+s32 __thiscall Arr_10573670::func_10573670(s32 Count) { return Add(Count, 44); }

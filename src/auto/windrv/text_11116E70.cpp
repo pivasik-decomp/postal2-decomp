@@ -1,7 +1,20 @@
-/* 1 function from 0x11116E70 to 0x11116ED0, found by Ghidra. */
-#include "common.h"
 
-extern "C" int (__stdcall *_imp__GetMenu)(int);
-extern "C" unsigned (__stdcall *_imp__GetMenuState)(int,int,int);
-extern "C" int (__stdcall *_imp__SetWindowPos)(int,int,int,int,int,int,unsigned);
-void __fastcall func_11116E70(char* self,void*){int pos=-2;if(_imp__GetMenu(*(int*)(*(char**)(self+0x188)+4))){if(_imp__GetMenuState(_imp__GetMenu(*(int*)(*(char**)(self+0x188)+4)),0x8031,0)&8)pos=-1;}_imp__SetWindowPos(*(int*)(*(char**)(self+0x188)+4),pos,0,0,0,0,0x53);}
+typedef void* HWND;
+typedef void* HMENU;
+extern "C" {
+    __declspec(dllimport) HMENU __stdcall GetMenu(HWND);
+    __declspec(dllimport) unsigned int __stdcall GetMenuState(HMENU, unsigned int, unsigned int);
+    __declspec(dllimport) int __stdcall SetWindowPos(HWND, HWND, int, int, int, int, unsigned int);
+}
+struct WndWrap { int pad; HWND hWnd; };
+struct FWin6E70 {
+    char pad[0x188];
+    WndWrap* w;
+    void UpdateTopMost();
+};
+void FWin6E70::UpdateTopMost() {
+    HWND hInsert = (HWND)-2;
+    if (GetMenu(w->hWnd) && (GetMenuState(GetMenu(w->hWnd), 0x8031, 0) & 0x8))
+        hInsert = (HWND)-1;
+    SetWindowPos(w->hWnd, hInsert, 0, 0, 0, 0, 0x53);
+}

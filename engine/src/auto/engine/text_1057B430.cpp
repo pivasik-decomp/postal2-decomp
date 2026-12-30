@@ -1,48 +1,27 @@
-/* Batch 219 - 100.0% zero-alias match */
-struct Inner {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5C();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6C();
-    virtual void* Get(void* Out, int Idx);
+struct FRet1057B430 { int A, B, C; };
+struct FSub1057B430 {
+    virtual void pad0(); virtual void pad1(); virtual void pad2(); virtual void pad3();
+    virtual void pad4(); virtual void pad5(); virtual void pad6(); virtual void pad7();
+    virtual void pad8(); virtual void pad9(); virtual void pad10(); virtual void pad11();
+    virtual void pad12(); virtual void pad13(); virtual void pad14(); virtual void pad15();
+    virtual void pad16(); virtual void pad17(); virtual void pad18(); virtual void pad19();
+    virtual void pad20(); virtual void pad21(); virtual void pad22(); virtual void pad23();
+    virtual void pad24(); virtual void pad25(); virtual void pad26(); virtual void pad27();
+    virtual FRet1057B430 GetA(int Idx) = 0;
 };
-struct Outer {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88();
-    virtual Inner* GetInner(int Idx);
+struct FObj1057B430 {
+    virtual void pad0(); virtual void pad1(); virtual void pad2(); virtual void pad3();
+    virtual void pad4(); virtual void pad5(); virtual void pad6(); virtual void pad7();
+    virtual void pad8(); virtual void pad9(); virtual void pad10(); virtual void pad11();
+    virtual void pad12(); virtual void pad13(); virtual void pad14(); virtual void pad15();
+    virtual void pad16(); virtual void pad17(); virtual void pad18(); virtual void pad19();
+    virtual void pad20(); virtual void pad21(); virtual void pad22(); virtual void pad23();
+    virtual void pad24(); virtual void pad25(); virtual void pad26(); virtual void pad27();
+    virtual void pad28(); virtual void pad29(); virtual void pad30(); virtual void pad31();
+    virtual void pad32(); virtual void pad33(); virtual void pad34();
+    virtual FSub1057B430* GetSub(int Idx) = 0;
+    FRet1057B430 Call(int Idx);
 };
-extern "C" void* __fastcall func_1057B430(Outer* self, int edx, void* Out, int Idx) {
-    self->GetInner(Idx)->Get(Out, Idx);
-    return Out;
+FRet1057B430 FObj1057B430::Call(int Idx) {
+    return GetSub(Idx)->GetA(Idx);
 }

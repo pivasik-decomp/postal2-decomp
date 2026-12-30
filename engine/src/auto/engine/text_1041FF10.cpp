@@ -1,2 +1,4 @@
-/* 1 function from 0x1041FF10 to 0x1041FF18, found by Ghidra. */
-#include "common.h"
+struct Tag_1041FF10 { int v; };
+void* operator new(unsigned int Size, Tag_1041FF10* Ptr) {
+    return Ptr;
+}

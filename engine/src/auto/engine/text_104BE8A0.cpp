@@ -1,2 +1,8 @@
-/* 1 function from 0x104BE8A0 to 0x104BE8B6, found by Ghidra. */
-#include "common.h"
+class FArchive {
+public:
+    __declspec(dllimport) FArchive& ByteOrderSerialize(void* V, int Length);
+};
+extern "C" FArchive& __cdecl func_104BE8A0(FArchive& Ar, short& V) {
+    Ar.ByteOrderSerialize(&V, 2);
+    return Ar;
+}

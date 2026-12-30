@@ -1,2 +1,4 @@
-/* 1 function from 0x10421860 to 0x10421868, found by Ghidra. */
-#include "common.h"
+struct Tag_10421860 { int v; };
+void* operator new(unsigned int Size, Tag_10421860* Ptr) {
+    return Ptr;
+}

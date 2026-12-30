@@ -1,27 +1,34 @@
 /* 1 function from 0x105BAB90 to 0x105BABE4 */
 #include "common.h"
 
-struct FMip { char pad[0x1C]; unsigned char* Data; };
-struct UTex {
-    char pad0[0x38];
-    unsigned char Format;
-    char pad1[7];
-    int UClamp;
-    char pad2[0x64];
-    FMip* Mips;
-};
-struct ATerrain {
-    char pad0[0x26C];
-    UTex* HeightMap;
+struct MipData {
+    u8 pad0[0x1C];
+    void* Data;
 };
 
-extern "C" unsigned short __fastcall func_105BAB90(ATerrain* self, int, int X, int Y) {
-    UTex* T = self->HeightMap;
-    switch (T->Format) {
+struct HeightTex {
+    u8 pad0[0x38];
+    u8 Format;
+    u8 pad39[7];
+    s32 USize;
+    u8 pad44[0xA8 - 0x44];
+    MipData* Mips;
+};
+
+struct TerrainH {
+    u8 pad0[0x26C];
+    HeightTex* TerrainMap;
+
+    u16 __thiscall func_105BAB90(s32 x, s32 y);
+};
+
+u16 __thiscall TerrainH::func_105BAB90(s32 x, s32 y) {
+    HeightTex* map = TerrainMap;
+    switch (map->Format) {
     case 0:
-        return ((unsigned short)T->Mips->Data[Y * T->UClamp + X]) << 8;
+        return ((u8*)map->Mips->Data)[y * map->USize + x] << 8;
     case 10:
-        return ((unsigned short*)T->Mips->Data)[Y * T->UClamp + X];
+        return ((u16*)map->Mips->Data)[y * map->USize + x];
     default:
         return 0;
     }

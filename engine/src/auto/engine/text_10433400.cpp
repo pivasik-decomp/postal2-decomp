@@ -1,6 +1,9 @@
-/* Batch 217 - 100.0% zero-alias match */
-struct S { char b[64]; };
-extern "C" S* __fastcall func_10433400(S* self, int edx, const S* other) {
-    *self = *other;
-    return self;
+struct Inner_10433400 { int data[16]; };
+struct C_10433400 {
+    Inner_10433400 m;
+    C_10433400& operator=(const C_10433400& Other);
+};
+C_10433400& C_10433400::operator=(const C_10433400& Other) {
+    m = Other.m;
+    return *this;
 }

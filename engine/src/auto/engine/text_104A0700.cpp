@@ -1,2 +1,7 @@
-/* 1 function from 0x104A0700 to 0x104A0712, found by Ghidra. */
-#include "common.h"
+class FArray {
+public:
+    __declspec(dllimport) int Add(int Count, int ElementSize);
+};
+extern "C" int __fastcall func_104A0700(FArray* self, int edx, int Count) {
+    return self->Add(Count, 4);
+}

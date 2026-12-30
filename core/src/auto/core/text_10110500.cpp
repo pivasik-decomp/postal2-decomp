@@ -1,2 +1,3 @@
-/* 1 function from 0x10110500 to 0x1011050F, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_10110500(int A, int B) {
+    return (A <= B) ? A : B;
+}

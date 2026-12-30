@@ -1,2 +1,7 @@
-/* 1 function from 0x104BE9D0 to 0x104BE9E2, found by Ghidra. */
-#include "common.h"
+class FArray {
+public:
+    __declspec(dllimport) int AddZeroed(int ElementSize, int Count);
+};
+extern "C" int __fastcall func_104BE9D0(FArray* self, int edx, int Count) {
+    return self->AddZeroed(20, Count);
+}

@@ -1,2 +1,9 @@
-/* 1 function from 0x10440820 to 0x10440832, found by Ghidra. */
-#include "common.h"
+struct Elem_10440820 { unsigned char pad[20]; };
+struct Arr_10440820 {
+    Elem_10440820* Data;
+    int Num, Max;
+    Elem_10440820& operator()(int i);
+};
+Elem_10440820& Arr_10440820::operator()(int i) {
+    return Data[i];
+}

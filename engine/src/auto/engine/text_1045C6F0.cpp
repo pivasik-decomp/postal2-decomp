@@ -1,2 +1,5 @@
-/* 1 function from 0x1045C6F0 to 0x1045C702, found by Ghidra. */
-#include "common.h"
+extern "C" void __fastcall func_104027B0(void* self);
+extern "C" void __cdecl func_1045C6F0(void* p) {
+    if (p)
+        func_104027B0(p);
+}

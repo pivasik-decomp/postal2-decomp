@@ -1,2 +1,9 @@
-/* 1 function from 0x10440A50 to 0x10440A5D, found by Ghidra. */
-#include "common.h"
+struct Elem_10440A50 { unsigned char pad[104]; };
+struct Arr_10440A50 {
+    Elem_10440A50* Data;
+    int Num, Max;
+    Elem_10440A50& operator()(int i);
+};
+Elem_10440A50& Arr_10440A50::operator()(int i) {
+    return Data[i];
+}

@@ -1,2 +1,4 @@
-/* 1 function from 0x1041DC80 to 0x1041DC88, found by Ghidra. */
-#include "common.h"
+struct Tag_1041DC80 { int v; };
+void* operator new(unsigned int Size, Tag_1041DC80* Ptr) {
+    return Ptr;
+}

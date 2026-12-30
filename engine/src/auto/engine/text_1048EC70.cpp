@@ -1,2 +1,6 @@
-/* 1 function from 0x1048EC70 to 0x1048EC82, found by Ghidra. */
-#include "common.h"
+struct FArray {
+    __declspec(dllimport) void Empty(int ElementSize, int Slack);
+};
+extern "C" void __fastcall func_1048EC70(FArray* self, int edx, int Slack) {
+    self->Empty(4, Slack);
+}

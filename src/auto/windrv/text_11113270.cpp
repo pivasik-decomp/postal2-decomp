@@ -1,44 +1,30 @@
-#include "common.h"
 
-extern "C" {
-typedef union __declspec(intrin_type) __declspec(align(16)) __m128i { int i[4]; } __m128i;
-__m128i _mm_loadl_epi64(const __m128i*);
-void _mm_storel_epi64(__m128i*, __m128i);
-}
-#define U32AT(p,o) (*reinterpret_cast<u32*>((p)+(o)))
-class UViewport {
+class IBase0 { public: virtual void f0(); char pad0[0x28 - 4]; };
+class IBase28 { public: virtual void f28(); };
+class IBase2C { public: virtual void f2c(); };
+class __declspec(dllimport) UViewport : public IBase0, public IBase28, public IBase2C {
 public:
-    char storage[0x188];
-    __declspec(dllimport) UViewport(const UViewport&);
+    char pad1[0x188 - 0x30];
+    UViewport(const UViewport&);
 };
-extern "C" int D_11121A48;
-extern "C" int D_11121B24;
-extern "C" int D_11121B30;
-struct Quad { u32 v[4]; };
-
-extern "C" char* __fastcall func_11113270(char* self, void*, const char* other) {
-    reinterpret_cast<UViewport*>(self)->UViewport::UViewport(*reinterpret_cast<const UViewport*>(other));
-    U32AT(self, 0) = (u32)&D_11121A48;
-    U32AT(self, 0x28) = (u32)&D_11121B24;
-    U32AT(self, 0x2c) = (u32)&D_11121B30;
-    *reinterpret_cast<u32*>(self+0x188) = *reinterpret_cast<const u32*>(other+0x188);
-    *reinterpret_cast<u32*>(self+0x18c) = *reinterpret_cast<const u32*>(other+0x18c);
-    *reinterpret_cast<u32*>(self+0x190) = *reinterpret_cast<const u32*>(other+0x190);
-    *reinterpret_cast<u32*>(self+0x194) = *reinterpret_cast<const u32*>(other+0x194);
-    *reinterpret_cast<u32*>(self+0x198) = *reinterpret_cast<const u32*>(other+0x198);
-    *reinterpret_cast<u32*>(self+0x19c) = *reinterpret_cast<const u32*>(other+0x19c);
-    *reinterpret_cast<u32*>(self+0x1a0) = *reinterpret_cast<const u32*>(other+0x1a0);
-    *reinterpret_cast<u32*>(self+0x1a4) = *reinterpret_cast<const u32*>(other+0x1a4);
-    *reinterpret_cast<u32*>(self+0x1a8) = *reinterpret_cast<const u32*>(other+0x1a8);
-    *reinterpret_cast<u32*>(self+0x1ac) = *reinterpret_cast<const u32*>(other+0x1ac);
-    *reinterpret_cast<u32*>(self+0x1b0) = *reinterpret_cast<const u32*>(other+0x1b0);
-    *reinterpret_cast<u32*>(self+0x1b4) = *reinterpret_cast<const u32*>(other+0x1b4);
-    *reinterpret_cast<u32*>(self+0x1b8) = *reinterpret_cast<const u32*>(other+0x1b8);
-    *reinterpret_cast<u32*>(self+0x1bc) = *reinterpret_cast<const u32*>(other+0x1bc);
-    *reinterpret_cast<Quad*>(self+0x1c0) = *reinterpret_cast<const Quad*>(other+0x1c0);
-    *reinterpret_cast<u32*>(self+0x1d0) = *reinterpret_cast<const u32*>(other+0x1d0);
-    *reinterpret_cast<Quad*>(self+0x1d4) = *reinterpret_cast<const Quad*>(other+0x1d4);
-    *reinterpret_cast<Quad*>(self+0x1e4) = *reinterpret_cast<const Quad*>(other+0x1e4);
-    _mm_storel_epi64(reinterpret_cast<__m128i*>(self+0x1f4), _mm_loadl_epi64(reinterpret_cast<const __m128i*>(other+0x1f4)));
-    return self;
+struct S16 { unsigned int x[4]; };
+struct S24 { unsigned int x[6]; };
+#pragma pack(push, 4)
+class UWindowsViewport : public UViewport {
+public:
+    unsigned int d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12, d13;
+    S16 s1c0;
+    unsigned int d1d0;
+    S16 s1d4;
+    S24 s1e4;
+    UWindowsViewport(const UWindowsViewport& o);
+};
+#pragma pack(pop)
+UWindowsViewport::UWindowsViewport(const UWindowsViewport& o) : UViewport(o) {
+    d0=o.d0; d1=o.d1; d2=o.d2; d3=o.d3; d4=o.d4; d5=o.d5; d6=o.d6;
+    d7=o.d7; d8=o.d8; d9=o.d9; d10=o.d10; d11=o.d11; d12=o.d12; d13=o.d13;
+    s1c0 = o.s1c0;
+    d1d0 = o.d1d0;
+    s1d4 = o.s1d4;
+    s1e4 = o.s1e4;
 }

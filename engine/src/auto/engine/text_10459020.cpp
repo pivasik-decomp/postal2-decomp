@@ -1,2 +1,6 @@
-/* 1 function from 0x10459020 to 0x10459035, found by Ghidra. */
-#include "common.h"
+struct FArray {
+    __declspec(dllimport) void InsertZeroed(int Index, int Count, int ElementSize);
+};
+extern "C" void __fastcall func_10459020(FArray* self, int edx, int Index, int Count) {
+    self->InsertZeroed(Index, Count, 1);
+}

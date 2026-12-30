@@ -1,2 +1,3 @@
-/* 1 function from 0x104B8B70 to 0x104B8B79, found by Ghidra. */
-#include "common.h"
+extern "C" void* _D_10641148[];
+struct S { void* vtbl; };
+extern "C" S* __fastcall func_104B8B70(S* self) { self->vtbl = _D_10641148; return self; }

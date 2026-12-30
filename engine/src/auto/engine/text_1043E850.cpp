@@ -1,2 +1,8 @@
-/* 1 function from 0x1043E850 to 0x1043E865, found by Ghidra. */
-#include "common.h"
+struct C_1043E850 {
+    unsigned char pad[0x1c];
+    int val;
+    bool operator!=(const C_1043E850& Other) const;
+};
+bool C_1043E850::operator!=(const C_1043E850& Other) const {
+    return val != Other.val;
+}

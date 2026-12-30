@@ -1,28 +1,38 @@
-/* Batch 215 - 100.0% zero-alias match */
-struct SecHdr {
-    char Name[8];
-    unsigned int VirtualSize;
-    unsigned int VirtualAddress;
-    char pad[0x18];
+/* 1 function from 0x105EE670 to 0x105EE6B3 */
+#include "common.h"
+
+struct ImgDosHdr {
+    u8 pad0[0x3C];
+    u32 e_lfanew;
 };
-struct NtHdr {
-    unsigned int Sig;
-    unsigned short Machine;
-    unsigned short NumberOfSections;
-    char pad[0xC];
-    unsigned short SizeOfOptionalHeader;
-    unsigned short Characteristics;
+
+struct ImgFileHdr {
+    u16 Machine;
+    u16 NumberOfSections;
+    u32 pad4[3];
+    u16 SizeOfOptionalHeader;
+    u16 Characteristics;
 };
-struct DosHdr {
-    char pad[0x3C];
-    int e_lfanew;
+
+struct ImgNtHdrs {
+    u32 Signature;
+    ImgFileHdr FileHeader;
 };
-extern "C" SecHdr* __cdecl func_105EE670(unsigned char* Base, unsigned int Rva) {
-    NtHdr* nt = (NtHdr*)(Base + ((DosHdr*)Base)->e_lfanew);
-    SecHdr* sec = (SecHdr*)((unsigned char*)nt + 0x18 + nt->SizeOfOptionalHeader);
-    for (unsigned int i = 0; i < nt->NumberOfSections; i++, sec++) {
-        if (Rva >= sec->VirtualAddress && Rva < sec->VirtualAddress + sec->VirtualSize)
+
+struct ImgSecHdr {
+    u8 Name[8];
+    u32 VirtualSize;
+    u32 VirtualAddress;
+    u8 pad10[0x28 - 0x10];
+};
+
+extern "C" ImgSecHdr* __cdecl func_105EE670(ImgDosHdr* base, u32 rva) {
+    ImgNtHdrs* nt = (ImgNtHdrs*)((u8*)base + base->e_lfanew);
+    ImgSecHdr* sec = (ImgSecHdr*)((u8*)&nt->FileHeader + sizeof(ImgFileHdr) + nt->FileHeader.SizeOfOptionalHeader);
+    for (u32 i = 0; i < nt->FileHeader.NumberOfSections; i++) {
+        if (rva >= sec->VirtualAddress && rva < sec->VirtualAddress + sec->VirtualSize)
             return sec;
+        sec++;
     }
     return 0;
 }

@@ -1,2 +1,6 @@
-/* 1 function from 0x10454520 to 0x10454532, found by Ghidra. */
-#include "common.h"
+struct FArray {
+    __declspec(dllimport) void Empty(int ElementSize, int Slack);
+};
+extern "C" void __fastcall func_10454520(FArray* self, int edx, int Slack) {
+    self->Empty(4, Slack);
+}

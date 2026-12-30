@@ -2,29 +2,49 @@
 #include "common.h"
 
 struct Node {
-    char pad0[0x7C];
-    unsigned int Flags;
-    char pad1[0x44];
-    Node* Sub[6];
+    u8 pad0[0x7C];
+    u32 Flags;
+    u8 pad80[0xC4 - 0x80];
+    Node* Child[6];
 };
 
-struct S105CDAE0 {
-    int pad0;
+struct ClearCtx {
+    u8 pad0[0x4];
     Node* Root;
-    int pad1[2];
-    int Count;
+    u8 pad8[0x10 - 0x8];
+    s32 Count;
+
+    s32 __fastcall func_105CDAE0();
 };
 
-extern "C" int __fastcall func_105CDAE0(S105CDAE0* self, int) {
-    if (self->Root->Flags & 0x80) {
-        self->Count++;
-        self->Root->Flags &= ~0x80;
+s32 __fastcall ClearCtx::func_105CDAE0() {
+    if (Root->Flags & 0x80) {
+        Count++;
+        Root->Flags &= ~0x80u;
     }
-    for (int i = 0; i < 6; i++) {
-        if (self->Root->Sub[i] && (self->Root->Sub[i]->Flags & 0x80)) {
-            self->Count++;
-            self->Root->Sub[i]->Flags &= ~0x80;
-        }
+    if (Root->Child[0] && (Root->Child[0]->Flags & 0x80)) {
+        Count++;
+        Root->Child[0]->Flags &= ~0x80u;
     }
-    return self->Count;
+    if (Root->Child[1] && (Root->Child[1]->Flags & 0x80)) {
+        Count++;
+        Root->Child[1]->Flags &= ~0x80u;
+    }
+    if (Root->Child[2] && (Root->Child[2]->Flags & 0x80)) {
+        Count++;
+        Root->Child[2]->Flags &= ~0x80u;
+    }
+    if (Root->Child[3] && (Root->Child[3]->Flags & 0x80)) {
+        Count++;
+        Root->Child[3]->Flags &= ~0x80u;
+    }
+    if (Root->Child[4] && (Root->Child[4]->Flags & 0x80)) {
+        Count++;
+        Root->Child[4]->Flags &= ~0x80u;
+    }
+    if (Root->Child[5] && (Root->Child[5]->Flags & 0x80)) {
+        Count++;
+        Root->Child[5]->Flags &= ~0x80u;
+    }
+    return Count;
 }

@@ -1,2 +1,73 @@
-/* 1 function from 0x10434110 to 0x104341EB, found by Ghidra. */
-#include "common.h"
+class __declspec(dllimport) UObject {
+public:
+    unsigned char pad[0x28];
+    UObject& operator=(const UObject&);
+};
+struct SubObj1 {
+    unsigned char pad[4];
+    SubObj1& operator=(const SubObj1&);
+};
+struct C_10434110 : public UObject {
+    unsigned int f_28;
+    SubObj1 f_2c;
+    unsigned char pad_0[0x8];
+    unsigned int f_38;
+    unsigned int f_3c;
+    unsigned int f_40;
+    unsigned int f_44;
+    unsigned int f_48;
+    unsigned int f_4c;
+    unsigned int f_50;
+    unsigned int f_54;
+    unsigned int f_58;
+    unsigned int f_5c;
+    unsigned int f_60;
+    unsigned int f_64;
+    unsigned int f_68;
+    unsigned char f_6c;
+    unsigned char f_6d;
+    unsigned char f_6e;
+    unsigned char f_6f;
+    unsigned char f_70;
+    unsigned char f_71;
+    unsigned char f_72;
+    unsigned char f_73;
+    unsigned int f_74;
+    unsigned int f_78;
+    unsigned int f_7c;
+    unsigned int f_80;
+    unsigned int f_84;
+    C_10434110& operator=(const C_10434110&);
+};
+C_10434110& C_10434110::operator=(const C_10434110& Other) {
+    UObject::operator=(Other);
+    f_28 = Other.f_28;
+    f_2c = Other.f_2c;
+    f_38 = Other.f_38;
+    f_3c = Other.f_3c;
+    f_40 = Other.f_40;
+    f_44 = Other.f_44;
+    f_48 = Other.f_48;
+    f_4c = Other.f_4c;
+    f_50 = Other.f_50;
+    f_54 = Other.f_54;
+    f_58 = Other.f_58;
+    f_5c = Other.f_5c;
+    f_60 = Other.f_60;
+    f_64 = Other.f_64;
+    f_68 = Other.f_68;
+    f_6c = Other.f_6c;
+    f_6d = Other.f_6d;
+    f_6e = Other.f_6e;
+    f_6f = Other.f_6f;
+    f_70 = Other.f_70;
+    f_71 = Other.f_71;
+    f_72 = Other.f_72;
+    f_73 = Other.f_73;
+    f_74 = Other.f_74;
+    f_78 = Other.f_78;
+    f_7c = Other.f_7c;
+    f_80 = Other.f_80;
+    f_84 = Other.f_84;
+    return *this;
+}

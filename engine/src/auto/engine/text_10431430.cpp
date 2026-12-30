@@ -1,2 +1,9 @@
-/* 1 function from 0x10431430 to 0x10431449, found by Ghidra. */
-#include "common.h"
+struct Inner_10431430 { int data[96]; };
+struct C_10431430 {
+    Inner_10431430 m;
+    C_10431430& operator=(const C_10431430& Other);
+};
+C_10431430& C_10431430::operator=(const C_10431430& Other) {
+    m = Other.m;
+    return *this;
+}

@@ -1,46 +1,31 @@
-/* 1 function from 0x111130E0 to 0x1111321A, found by Ghidra. */
-#include "common.h"
 
-extern "C" char D_11121974[];
-extern "C" char D_11121A30[];
-
-#pragma pack(push, 4)
-struct s3 { int a, b, c; };
-struct s2 { int a, b; };
-
-class UClient {
+class __declspec(dllimport) UClient {
 public:
-    void* vptr;
-    char pad[0x84];
-    __declspec(dllimport) UClient(const UClient&);
+    virtual void f0();
+    char pad0[0x88 - 4];
+    UClient(const UClient&);
 };
-
-class FNotifyHook {
+class __declspec(dllimport) FNotifyHook {
 public:
-    void* vptr;
-    __declspec(dllimport) FNotifyHook(const FNotifyHook&);
+    virtual void nh0();
+    FNotifyHook(const FNotifyHook&);
 };
-
-struct func_111130E0 : UClient, FNotifyHook {
-    int f8c, f90, f94, f98, f9c, fa0, fa4, fa8;
-    s3 vac;
-    s3 vb8;
-    int fc4, fc8, fcc;
-    unsigned short fd0, fd2, fd4, fd6;
-    func_111130E0(const func_111130E0& o);
+struct S12 { unsigned int a, b, c; };
+class UWindowsClient : public UClient, public FNotifyHook {
+public:
+    unsigned int d8c, d90, d94, d98, d9c, da0, da4, da8;
+    S12 sac;
+    S12 sb8;
+    unsigned int dc4, dc8, dcc;
+    unsigned short wd0, wd2, wd4, wd6;
+    UWindowsClient(const UWindowsClient& o);
 };
-#pragma pack(pop)
-
-func_111130E0::func_111130E0(const func_111130E0& o)
-    : UClient(o)
-    , FNotifyHook(o)
-{
-    static_cast<UClient*>(this)->vptr = D_11121974;
-    static_cast<FNotifyHook*>(this)->vptr = D_11121A30;
-    f8c = o.f8c; f90 = o.f90; f94 = o.f94; f98 = o.f98;
-    f9c = o.f9c; fa0 = o.fa0; fa4 = o.fa4; fa8 = o.fa8;
-    vac = o.vac;
-    vb8 = o.vb8;
-    fc4 = o.fc4; fc8 = o.fc8; fcc = o.fcc;
-    fd0 = o.fd0; fd2 = o.fd2; fd4 = o.fd4; fd6 = o.fd6;
+UWindowsClient::UWindowsClient(const UWindowsClient& o)
+    : UClient(o), FNotifyHook(o) {
+    d8c = o.d8c; d90 = o.d90; d94 = o.d94; d98 = o.d98;
+    d9c = o.d9c; da0 = o.da0; da4 = o.da4; da8 = o.da8;
+    sac = o.sac;
+    sb8 = o.sb8;
+    dc4 = o.dc4; dc8 = o.dc8; dcc = o.dcc;
+    wd0 = o.wd0; wd2 = o.wd2; wd4 = o.wd4; wd6 = o.wd6;
 }

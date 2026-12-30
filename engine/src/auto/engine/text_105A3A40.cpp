@@ -1,2 +1,9 @@
-/* 1 function from 0x105A3A40 to 0x105A3A4C, found by Ghidra. */
-#include "common.h"
+class FObj105A3A40 {
+public:
+    __int64 A;
+    __int64 B;
+    __int64 __thiscall Sum() const;
+};
+__int64 __thiscall FObj105A3A40::Sum() const {
+    return A + B;
+}

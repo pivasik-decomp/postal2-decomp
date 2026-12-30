@@ -1,2 +1,5 @@
-/* 1 function from 0x1045DA40 to 0x1045DA52, found by Ghidra. */
-#include "common.h"
+extern "C" void __fastcall func_104091A0(void* self);
+extern "C" void __cdecl func_1045DA40(void* p) {
+    if (p)
+        func_104091A0(p);
+}

@@ -1,2 +1,6 @@
-/* 1 function from 0x101571D0 to 0x101571D5, found by Ghidra. */
-#include "common.h"
+struct S {
+    int Fn(int a0, int a1, int a2);
+};
+int S::Fn(int a0, int a1, int a2) {
+    return 0;
+}

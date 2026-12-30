@@ -1,34 +1,31 @@
-#include "common.h"
-
-class UParticleEmitter {
-public:
-    virtual ~UParticleEmitter();
-    __declspec(dllimport) UParticleEmitter& operator=(const UParticleEmitter&);
-    char pad[0x380];
-};
-struct s3 { int a, b, c; };
 
 #pragma pack(push, 4)
-class Obj_100237F0 : public UParticleEmitter {
+struct F12 { float x, y, z; };
+class __declspec(dllimport) UParticleEmitter {
 public:
-    int f384, f388;
-    s3 f38C;
-    unsigned char f398, pad2[3];
-    s3 f39C;
-    s3 f3A8;
-    unsigned int b0:1;
-    Obj_100237F0& func_100237F0(const Obj_100237F0& o);
+    UParticleEmitter& operator=(const UParticleEmitter&);
+    unsigned char pad[0x384];
+};
+class UParticleSub : public UParticleEmitter {
+public:
+    unsigned int f384, f388;
+    F12 f38c;
+    unsigned char f398;
+    unsigned char pad399[3];
+    F12 f39c;
+    F12 f3a8;
+    unsigned int f3b4 : 1;
+    UParticleSub& operator=(const UParticleSub& o);
 };
 #pragma pack(pop)
-
-Obj_100237F0& Obj_100237F0::func_100237F0(const Obj_100237F0& o) {
+UParticleSub& UParticleSub::operator=(const UParticleSub& o) {
     UParticleEmitter::operator=(o);
     f384 = o.f384;
     f388 = o.f388;
-    f38C = o.f38C;
+    f38c = o.f38c;
     f398 = o.f398;
-    f39C = o.f39C;
-    f3A8 = o.f3A8;
-    b0 = o.b0;
+    f39c = o.f39c;
+    f3a8 = o.f3a8;
+    f3b4 = o.f3b4;
     return *this;
 }

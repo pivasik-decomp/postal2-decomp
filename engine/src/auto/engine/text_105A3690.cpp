@@ -1,2 +1,3 @@
-/* 1 function from 0x105A3690 to 0x105A3698, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_105A3690(int A, int B) {
+    return B;
+}

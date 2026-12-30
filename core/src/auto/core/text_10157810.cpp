@@ -1,2 +1,7 @@
-/* 1 function from 0x10157810 to 0x10157821, found by Ghidra. */
-#include "common.h"
+struct FItem {
+    unsigned char Pad[0x1C];
+    int A;
+    int B;
+    FItem();
+};
+FItem::FItem() : A(0), B(-1) {}

@@ -1,2 +1,4 @@
-/* 1 function from 0x104C2570 to 0x104C2585, found by Ghidra. */
-#include "common.h"
+struct S { char* data; };
+extern "C" char* __fastcall func_104C2570(S* self, int edx, int idx) {
+    return self->data + idx * 68;
+}

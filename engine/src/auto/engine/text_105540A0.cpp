@@ -1,2 +1,5 @@
-/* 1 function from 0x105540A0 to 0x105540BC, found by Ghidra. */
-#include "common.h"
+extern "C" void __cdecl func_10469380(void* dst, const void* src, int count);
+struct Buf { void* vt; void* data; int count; };
+extern "C" void __fastcall func_105540A0(Buf* self, int edx, void* dst) {
+    func_10469380(dst, self->data, self->count * 4);
+}

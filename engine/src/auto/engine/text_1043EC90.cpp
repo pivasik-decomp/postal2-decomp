@@ -1,2 +1,9 @@
-/* 1 function from 0x1043EC90 to 0x1043EC9F, found by Ghidra. */
-#include "common.h"
+struct Elem_1043EC90 { unsigned char pad[4]; };
+struct Arr_1043EC90 {
+    Elem_1043EC90* Data;
+    int Num, Max;
+    Elem_1043EC90& operator()(int i);
+};
+Elem_1043EC90& Arr_1043EC90::operator()(int i) {
+    return Data[i];
+}

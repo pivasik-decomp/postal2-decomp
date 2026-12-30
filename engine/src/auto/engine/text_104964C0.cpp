@@ -1,2 +1,1 @@
-/* 1 function from 0x104964C0 to 0x104964D4, found by Ghidra. */
-#include "common.h"
+extern "C" int __cdecl func_104964C0(const int* a, const int* b) { return *a != *b; }

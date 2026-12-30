@@ -1,2 +1,9 @@
-/* 1 function from 0x1056FA10 to 0x1056FA1D, found by Ghidra. */
-#include "common.h"
+struct __declspec(dllimport) FVector {
+    FVector();
+    float X, Y, Z;
+};
+struct S_1056FA10 {
+    FVector Vec;
+    S_1056FA10();
+};
+S_1056FA10::S_1056FA10() {}

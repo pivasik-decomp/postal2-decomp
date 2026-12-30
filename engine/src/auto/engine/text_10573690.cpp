@@ -1,2 +1,16 @@
-/* 1 function from 0x10573690 to 0x105736A2, found by Ghidra. */
-#include "common.h"
+class __declspec(dllimport) FArray {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    int Add(int Count, int ElementSize);
+};
+
+class FArr10573690 : public FArray {
+public:
+    int __thiscall AddItems(int Count);
+};
+
+int __thiscall FArr10573690::AddItems(int Count) {
+    return Add(Count, 40);
+}

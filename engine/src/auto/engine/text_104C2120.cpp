@@ -1,2 +1,5 @@
-/* 1 function from 0x104C2120 to 0x104C2135, found by Ghidra. */
-#include "common.h"
+extern "C" void __cdecl func_104C2120(int* a, int* b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}

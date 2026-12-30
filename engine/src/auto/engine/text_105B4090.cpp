@@ -1,17 +1,31 @@
-/* Batch 215 - 100.0% zero-alias match */
-struct S {
-    int a;
-    int b;
-    int* p;
-    unsigned int c;
-    float d;
+/* 1 function from 0x105B4090 to 0x105B40EE */
+#include "common.h"
+
+struct ObjKey {
+    u8 pad0[4];
+    s32 Id;
 };
-extern "C" int __cdecl func_105B4090(const S* x, const S* y) {
-    if (x->c > y->c) return 1;
-    if (x->c < y->c) return -1;
-    if (x->a != y->a) return x->a - y->a;
-    if (x->b != y->b) return y->b - x->b;
-    if (x->p[1] > y->p[1]) return 1;
-    if (x->p[1] < y->p[1]) return -1;
-    return (int)(x->d - y->d);
+
+struct SortItem {
+    s32 Key0;
+    s32 Key1;
+    ObjKey* Obj;
+    u32 Priority;
+    f32 Dist;
+};
+
+extern "C" s32 __cdecl func_105B4090(const SortItem* a, const SortItem* b) {
+    if (a->Priority > b->Priority)
+        return 1;
+    if (a->Priority < b->Priority)
+        return -1;
+    if (a->Key0 != b->Key0)
+        return a->Key0 - b->Key0;
+    if (a->Key1 != b->Key1)
+        return b->Key1 - a->Key1;
+    if (a->Obj->Id > b->Obj->Id)
+        return 1;
+    if (a->Obj->Id < b->Obj->Id)
+        return -1;
+    return (s32)(a->Dist - b->Dist);
 }

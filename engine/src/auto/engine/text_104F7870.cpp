@@ -1,2 +1,6 @@
-/* 1 function from 0x104F7870 to 0x104F7882, found by Ghidra. */
-#include "common.h"
+struct FArray {
+    __declspec(dllimport) int AddZeroed(int ElementSize, int Count);
+};
+extern "C" int __fastcall func_104F7870(FArray* self, int edx, int Count) {
+    return self->AddZeroed(16, Count);
+}

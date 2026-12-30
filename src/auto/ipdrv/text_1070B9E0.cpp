@@ -1,34 +1,23 @@
-#include "common.h"
 
-class UNetConnection {
+class IBase0 { public: virtual void f0(); char pad0[0x28 - 4]; };
+class IBase28 { public: virtual void f28(); };
+class IBase2C { public: virtual void f2c(); };
+class __declspec(dllimport) UNetConnection : public IBase0, public IBase28, public IBase2C {
 public:
-    virtual ~UNetConnection();
-    __declspec(dllimport) UNetConnection(const UNetConnection&);
-    char pad[0x3EEC];
+    char pad1[0x3ef0 - 0x30];
+    UNetConnection(const UNetConnection&);
 };
-extern "C" void* D_107228C0;
-extern "C" void* D_10722978;
-extern "C" void* D_10722984;
-
-struct vec4i { int a, b, c, d; };
-
 #pragma pack(push, 4)
-class func_1070B9E0 : public UNetConnection {
+class UTcpipConnection : public UNetConnection {
 public:
-    vec4i f3EF0;
-    int f3F00, f3F04, f3F08;
-    double f3F0C;
-    func_1070B9E0(const func_1070B9E0& other);
+    struct S16 { unsigned int x[4]; } s16;
+    unsigned int d1, d2, d3;
+    double dbl;
+    UTcpipConnection(const UTcpipConnection& o);
 };
 #pragma pack(pop)
-
-func_1070B9E0::func_1070B9E0(const func_1070B9E0& other) : UNetConnection(other) {
-    *(void**)this = &D_107228C0;
-    *(void**)((char*)this + 0x28) = &D_10722978;
-    *(void**)((char*)this + 0x2C) = &D_10722984;
-    f3EF0 = other.f3EF0;
-    f3F00 = other.f3F00;
-    f3F04 = other.f3F04;
-    f3F08 = other.f3F08;
-    f3F0C = other.f3F0C;
+UTcpipConnection::UTcpipConnection(const UTcpipConnection& o) : UNetConnection(o) {
+    s16 = o.s16;
+    d1=o.d1; d2=o.d2; d3=o.d3;
+    dbl=o.dbl;
 }

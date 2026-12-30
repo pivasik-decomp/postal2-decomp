@@ -1,2 +1,3 @@
-/* 1 function from 0x103DAF70 to 0x103DAF87, found by Ghidra. */
-#include "common.h"
+int ClampInt(int X, int Lo, int Hi) {
+    return X < Lo ? Lo : (X < Hi ? X : Hi);
+}

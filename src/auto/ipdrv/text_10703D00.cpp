@@ -1,11 +1,30 @@
-#include "common.h"
-struct Base { char pad[0x284]; Base& D_1070114F(const Base&); };
-template<class T> class TArray { public: char pad[0xC]; __declspec(dllimport) TArray<T>& operator=(const TArray<T>&); };
-class Obj_10703D00 : public Base {
+
+#pragma pack(push, 4)
+template<class T> class __declspec(dllimport) TArray {
 public:
-    unsigned char f284; int f288, f28C, f290; TArray<unsigned char> f294;
-    Obj_10703D00& func_10703D00(const Obj_10703D00& o);
+    TArray& operator=(const TArray&);
+    unsigned char pad[12];
 };
-Obj_10703D00& Obj_10703D00::func_10703D00(const Obj_10703D00& o) {
-    Base::D_1070114F(o); f284 = o.f284; f288 = o.f288; f28C = o.f28C; f290 = o.f290; f294 = o.f294; return *this;
+class ABaseD1070114F {
+public:
+    ABaseD1070114F& operator=(const ABaseD1070114F&);
+    unsigned char pad[0x284];
+};
+class AIpDrvDerived : public ABaseD1070114F {
+public:
+    unsigned char f284;
+    unsigned char pad285[3];
+    unsigned int f288, f28c, f290;
+    TArray<unsigned char> f294;
+    AIpDrvDerived& operator=(const AIpDrvDerived& o);
+};
+#pragma pack(pop)
+AIpDrvDerived& AIpDrvDerived::operator=(const AIpDrvDerived& o) {
+    ABaseD1070114F::operator=(o);
+    f284 = o.f284;
+    f288 = o.f288;
+    f28c = o.f28c;
+    f290 = o.f290;
+    f294 = o.f294;
+    return *this;
 }

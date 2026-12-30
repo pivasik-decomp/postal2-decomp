@@ -1,2 +1,1 @@
-/* 1 function from 0x1056EC20 to 0x1056EC23, found by Ghidra. */
-#include "common.h"
+extern "C" void __fastcall func_1056EC20(void* self, int edx, int a0) {}

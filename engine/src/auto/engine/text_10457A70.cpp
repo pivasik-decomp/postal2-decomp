@@ -1,2 +1,5 @@
-/* 1 function from 0x10457A70 to 0x10457A8C, found by Ghidra. */
-#include "common.h"
+extern "C" int __fastcall func_10457A70(void* self, int edx, int* out) {
+    out[0] = 4;
+    out[1] = 3;
+    return 1;
+}

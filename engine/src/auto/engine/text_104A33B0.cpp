@@ -1,2 +1,2 @@
-/* 1 function from 0x104A33B0 to 0x104A33BF, found by Ghidra. */
-#include "common.h"
+struct Arr { int* Data; };
+extern "C" int* __fastcall func_104A33B0(Arr* self, int edx, int i) { return &self->Data[i]; }

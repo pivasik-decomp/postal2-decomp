@@ -1,2 +1,9 @@
-/* 1 function from 0x10431A70 to 0x10431A86, found by Ghidra. */
-#include "common.h"
+struct C_10431A70 {
+    int a, b;
+    C_10431A70& operator=(const C_10431A70& Other);
+};
+C_10431A70& C_10431A70::operator=(const C_10431A70& Other) {
+    a = Other.a;
+    b = Other.b;
+    return *this;
+}

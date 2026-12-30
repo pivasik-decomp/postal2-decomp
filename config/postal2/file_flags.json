@@ -158,7 +158,8 @@
     "/GS"
   ],
   "src/auto/basefx/text_10022230.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/basefx/text_10022290.cpp": [
     "/nologo",
@@ -183,7 +184,8 @@
     "/Oy-"
   ],
   "src/auto/basefx/text_100223F0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/basefx/text_10022500.cpp": [
     "/Oy-",
@@ -269,7 +271,7 @@
   ],
   "src/auto/basefx/text_100237F0.cpp": [
     "/Oy-",
-    "/Itools/dot_crt"
+    "/GS-"
   ],
   "src/auto/basefx/text_100238A0.cpp": [
     "/Oy-",
@@ -356,8 +358,7 @@
   ],
   "src/auto/basefx/text_10025F50_native_w28_10025F50.cpp": [
     "/Oy-",
-    "/EHa",
-    "/Itools/dot_crt"
+    "/GS-"
   ],
   "src/auto/basefx/text_10026330.cpp": [
     "/Oy-",
@@ -427,7 +428,8 @@
     "/arch:IA32"
   ],
   "src/auto/basefx/text_1002B970.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/basefx/text_1002B9C0.cpp": [
     "/Oy-",
@@ -4448,7 +4450,8 @@
     "/Oy-"
   ],
   "src/auto/editor/text_10230D70.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/editor/text_10230DE0.cpp": [
     "/Oy-"
@@ -8019,17 +8022,20 @@
     "/Oy-"
   ],
   "src/auto/editor/text_1028D600.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/editor/text_1028D690.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/editor/text_1028D730.cpp": [
     "/Oy-",
-    "/Itools/dot_crt"
+    "/GS-"
   ],
   "src/auto/editor/text_1028D7D0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/editor/text_1028D870.cpp": [
     "/Oy-"
@@ -11953,7 +11959,9 @@
     "/Oy-"
   ],
   "src/auto/fpsgame/text_101725B0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-",
+    "/GR-"
   ],
   "src/auto/fpsgame/text_10172710.cpp": [
     "/Oy-",
@@ -11980,7 +11988,8 @@
     "/Oy-"
   ],
   "src/auto/fpsgame/text_10172A10.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/fpsgame/text_10172A60.cpp": [
     "/Oy-"
@@ -12142,7 +12151,8 @@
     "/Oy-"
   ],
   "src/auto/fpsgame/text_10173B00.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/fpsgame/text_10173C60.cpp": [
     "/Oy-",
@@ -12161,7 +12171,8 @@
     "/Oy-"
   ],
   "src/auto/fpsgame/text_10174570.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/fpsgame/text_101745C0.cpp": [
     "/Oy-"
@@ -12290,7 +12301,8 @@
     "/Oy-"
   ],
   "src/auto/fpsgame/text_10176FF0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/fpsgame/text_10177060.cpp": [
     "/Oy-"
@@ -12314,6 +12326,10 @@
   "src/auto/fpsgame/text_101772A0.cpp": [
     "/Oy-"
   ],
+  "src/auto/fpsgame/text_101772E0.cpp": [
+    "/Oy-",
+    "/GS-"
+  ],
   "src/auto/fpsgame/text_10177380.cpp": [
     "/Oy-"
   ],
@@ -12331,6 +12347,11 @@
   ],
   "src/auto/fpsgame/text_10177E40.cpp": [
     "/Oy-"
+  ],
+  "src/auto/fpsgame/text_101781F0.cpp": [
+    "/Oy-",
+    "/GS-",
+    "/GR-"
   ],
   "src/auto/fpsgame/text_10178250.cpp": [
     "/Oy-"
@@ -12369,7 +12390,8 @@
     "/Oy-"
   ],
   "src/auto/fpsgame/text_10178EE0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/fpsgame/text_10178F40.cpp": [
     "/Oy-"
@@ -12400,6 +12422,10 @@
   ],
   "src/auto/fpsgame/text_1017C1B0.cpp": [
     "/Oy-"
+  ],
+  "src/auto/fpsgame/text_1017C250.cpp": [
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/fpsgame/text_1017C2A0.cpp": [
     "/Oy-"
@@ -12455,7 +12481,8 @@
     "/arch:IA32"
   ],
   "src/auto/fpsgame/text_10181BE0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/fpsgame/text_10181C30.cpp": [
     "/Oy-",
@@ -12832,7 +12859,8 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_10703390.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_10703430.cpp": [
     "/Oy-"
@@ -12935,10 +12963,12 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_10703C70.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_10703D00.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_10703D80.cpp": [
     "/Oy-"
@@ -13198,16 +13228,19 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_10708FF0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_107090A0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_107091D0.cpp": [
     "/Oy-"
   ],
   "src/auto/ipdrv/text_107091F0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_10709250.cpp": [
     "/Oy-"
@@ -13273,13 +13306,15 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_1070B900.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_1070B990.cpp": [
     "/Oy-"
   ],
   "src/auto/ipdrv/text_1070B9E0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_1070BA70.cpp": [
     "/Oy-"
@@ -13303,10 +13338,12 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_1070BEA0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_1070BF20.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_1070BFA0.cpp": [
     "/Oy-"
@@ -13708,7 +13745,8 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_10713470.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_10713510.cpp": [
     "/Oy-"
@@ -13761,7 +13799,8 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_107157C0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_10715860.cpp": [
     "/Oy-"
@@ -13782,7 +13821,8 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_10716290.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_10716310.cpp": [
     "/Oy-"
@@ -13903,7 +13943,8 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_10719840.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/ipdrv/text_10719890.cpp": [
     "/Oy-",
@@ -14559,7 +14600,8 @@
     "/Oy-"
   ],
   "src/auto/shell/text_10371340.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/shell/text_10371390.cpp": [
     "/Oy-"
@@ -14607,10 +14649,12 @@
     "/Oy-"
   ],
   "src/auto/shell/text_10371720.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/shell/text_103717A0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/shell/text_103717F0.cpp": [
     "/Oy-"
@@ -14662,7 +14706,8 @@
     "/Oy-"
   ],
   "src/auto/shell/text_10371F00.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/shell/text_10371F70.cpp": [
     "/Oy-"
@@ -14732,7 +14777,8 @@
     "/Oy-"
   ],
   "src/auto/shell/text_10376810.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/shell/text_10376860.cpp": [
     "/Oy-",
@@ -16430,10 +16476,12 @@
     "/Oy-"
   ],
   "src/auto/uweb/text_107437A0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/uweb/text_10743820.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/uweb/text_107438A0.cpp": [
     "/Oy-",
@@ -16486,7 +16534,8 @@
     "/Oy-"
   ],
   "src/auto/uweb/text_10744000.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/uweb/text_10744080.cpp": [
     "/Oy-"
@@ -16567,7 +16616,8 @@
     "/Oy-"
   ],
   "src/auto/uweb/text_10745C80.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/uweb/text_10745D20.cpp": [
     "/Oy-"
@@ -16608,7 +16658,8 @@
     "/Oy-"
   ],
   "src/auto/uweb/text_10747B00.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/uweb/text_10747B50.cpp": [
     "/Oy-",
@@ -22943,7 +22994,8 @@
     "/GS"
   ],
   "src/auto/windrv/text_11111AC0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/windrv/text_11112A40.cpp": [
     "/Oy-"
@@ -22955,10 +23007,12 @@
     "/Oy-"
   ],
   "src/auto/windrv/text_111130E0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/windrv/text_11113270.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/windrv/text_111133E0.cpp": [
     "/Oy-"
@@ -22980,10 +23034,12 @@
     "/Oy-"
   ],
   "src/auto/windrv/text_111135A0.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/windrv/text_11113730.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/windrv/text_11113930.cpp": [
     "/Oy-",
@@ -23013,7 +23069,8 @@
     "/GS"
   ],
   "src/auto/windrv/text_11113D10.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/windrv/text_11113DC0.cpp": [
     "/Oy-"
@@ -23032,6 +23089,10 @@
   ],
   "src/auto/windrv/text_111152A0.cpp": [
     "/Oy-"
+  ],
+  "src/auto/windrv/text_11116E70.cpp": [
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/windrv/text_1111B91C.cpp": [
     "/Oy-"

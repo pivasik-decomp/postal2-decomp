@@ -1,2 +1,9 @@
-/* 1 function from 0x1043FB70 to 0x1043FB7F, found by Ghidra. */
-#include "common.h"
+struct Elem_1043FB70 { unsigned char pad[8]; };
+struct Arr_1043FB70 {
+    Elem_1043FB70* Data;
+    int Num, Max;
+    Elem_1043FB70& operator()(int i);
+};
+Elem_1043FB70& Arr_1043FB70::operator()(int i) {
+    return Data[i];
+}

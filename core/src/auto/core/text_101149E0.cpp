@@ -1,2 +1,6 @@
-/* 1 function from 0x101149E0 to 0x101149E3, found by Ghidra. */
-#include "common.h"
+struct S {
+    S* GetSelf();
+};
+S* S::GetSelf() {
+    return this;
+}

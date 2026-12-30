@@ -1,2 +1,9 @@
-/* 1 function from 0x1058AD70 to 0x1058AD7A, found by Ghidra. */
-#include "common.h"
+class FObj1058AD70 {
+public:
+    int pad0;
+    int Count;
+    int __thiscall GetSize() const;
+};
+int __thiscall FObj1058AD70::GetSize() const {
+    return Count * 12;
+}
