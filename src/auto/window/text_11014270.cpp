@@ -1,14 +1,10 @@
-/* 1 function from 0x11014270 to 0x11014296, found by Ghidra. */
-#include "common.h"
-
-class FArray {public:
-    void* Data; int ArrayNum,ArrayMax;
-    __declspec(dllimport) int Add(int Count,int ElementSize);
+inline void* operator new(unsigned int, void* p) { return p; }
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-struct Elem {u32 v0; u32 v1; };
-int __fastcall func_11014270(FArray* self,void*,const Elem* value) {
-    int idx=self->Add(1,sizeof(Elem));
-    Elem* dest=static_cast<Elem*>(self->Data)+idx;
-    *dest=*value;
-    return idx;
-}
+struct E { char d[8]; };
+struct TArrayE : public FArray { int AddItem(const E& x); };
+int TArrayE::AddItem(const E& x) { int i = Add(1, 8); ((E*)Data)[i] = x; return i; }

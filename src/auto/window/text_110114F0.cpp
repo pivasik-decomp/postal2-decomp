@@ -1,2 +1,1 @@
-struct Q { int a, b, c, d; Q(int, int, int, int); };
-Q::Q(int a0, int b0, int c0, int d0) : a(a0), b(b0), c(c0), d(d0) {}
+struct S { int a, b, c, d; S(int A, int B, int C, int D) : a(A), b(B), c(C), d(D) {} }; S make(int a,int b,int c,int d){return S(a,b,c,d);}

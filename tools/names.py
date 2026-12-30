@@ -85,7 +85,7 @@ def address_of(name: bytes, real: dict[bytes, bytes], wide: bool = False) -> byt
     return real.get(word)
 
 
-def rename(data: bytes, names: dict[bytes, bytes], real: dict[bytes, bytes] | None = None, wide: bool = False, exact: dict[bytes,bytes] | None = None) -> bytes:
+def rename(data: bytes, names: dict[bytes, bytes], real: dict[bytes, bytes] | None = None, wide: bool = False, exact: dict[bytes,bytes] | None = None, keep_exact: set[bytes] | None = None) -> bytes:
     """The COFF object with its symbols renamed (new names go at the end of the string table). `wide`: a 64-bit
     program's (address_of)."""
     sym_at, count = struct.unpack_from("<II", data, 8)
@@ -108,6 +108,8 @@ def rename(data: bytes, names: dict[bytes, bytes], real: dict[bytes, bytes] | No
             value, section, typ, storage, aux = struct.unpack_from("<IhHBB", table, at + 8)
             if value == 0 and section == 0 and storage == 2 and aux == 0:
                 new = exact[name]
+        elif keep_exact and name in keep_exact:
+            pass
         else:
             key = address_of(name, real or {}, wide)
             if key is not None and name != names.get(key):
@@ -275,42 +277,66 @@ def main() -> None:
                     raise ValueError("native wave34 more original source/relocation scope changed")
             exact = {k.encode(): v.encode() for k,v in local["raw_aliases"].items()}
     data = obj.read_bytes()
-    data = rename(data, wanted(info), real_names(info), x64(info), exact)
+    rnames = real_names(info)
+    if source is not None:
+        srel = source.as_posix().replace("\\", "/")
+        if srel.endswith("src/auto/window/text_1103C5F0.cpp"):
+            exact = dict(exact)
+            exact[b"_$L1103CF5A"] = b"$L1103CF5A"
+        if srel.endswith("src/auto/text_109180A0.cpp"):
+            exact = dict(exact)
+            exact[b"_$L10919C47"] = b"$L10919C47"
+        if "/src/auto/uweb/text_10749" in srel or srel.startswith("src/auto/uweb/text_10749"):
+            rnames.pop(b"__CxxFrameHandler3", None)
+        elif any(srel.endswith(f"src/auto/{u}.cpp") for u in ("text_10903820", "text_10904DB0", "text_10904EF0", "text_10912210")):
+            rnames.pop(b"_CxxThrowException", None)
+            exact = dict(exact)
+            exact[b"___CxxThrowException@8"] = b"__CxxThrowException@8"
+    keep_exact = None
+    if source is not None:
+        srel = source.as_posix().replace("\\", "/")
+        for _u in (
+            "alaudio/text_1000B330",
+            "alaudio/text_1000BBD6",
+            "alaudio/text_1000BFFE",
+            "basefx/text_10027460",
+            "editor/text_102A0414",
+            "editor/text_102A1338",
+            "editor/text_102A1B4E",
+            "editor/text_102A2B06",
+            "editor/text_102A2C62",
+            "fpsgame/text_1017C2E0",
+            "ipdrv/text_10703820",
+            "ipdrv/text_10703950",
+            "ipdrv/text_10718640",
+            "ipdrv/text_107193CC",
+            "text_1091A398",
+            "text_1091B078",
+            "text_1091B0EC",
+            "text_1091B460",
+            "text_1091B480",
+            "text_1091B64A",
+            "text_1091B660",
+            "text_1091B7B2",
+            "text_1091B864",
+            "uweb/text_10747198",
+            "window/text_1103D2FA",
+            "windrv/text_11113C50",
+            "windrv/text_1111AFA6",
+        ):
+            if srel.endswith(f"src/auto/{_u}.cpp"):
+                keep_exact = {f["name"].encode() for f in info["units"].get(_u, [])}
+                break
+    data = rename(data, wanted(info), rnames, x64(info), exact, keep_exact)
     if local and local.get("generated_literal"):
         from verified_generated_literal import rename_literal
         data = rename_literal(data, local, source.read_bytes())
     if local and local.get("generated_aliases"):
         from verified_generated_eh import rename_defined
         data = rename_defined(data, local, source.read_bytes())
-    if local and local.get("optional") and local.get("defined_aliases_optional"):
-        if hashlib.sha256(source.read_bytes()).hexdigest() != local.get("source_sha256"):
-            raise ValueError("optional defined alias source sha256 mismatch")
-        def_map = {k.encode(): v.encode() for k, v in local["defined_aliases_optional"].items()}
-        sym_at, count = struct.unpack_from("<II", data, 8)
-        strings_at = sym_at + 18 * count
-        strings = bytearray(data[strings_at:])
-        table = bytearray(data[sym_at:strings_at])
-        i = 0
-        while i < count:
-            at = 18 * i
-            raw = table[at:at + 8]
-            if raw[:4] == b"\0\0\0\0":
-                off = struct.unpack_from("<I", raw, 4)[0]
-                name = bytes(strings[off:strings.index(b"\0", off)])
-            else:
-                name = bytes(raw).rstrip(b"\0")
-            if name in def_map:
-                _val, sec, _typ, _st, _aux = struct.unpack_from("<IhHBB", table, at + 8)
-                if sec > 0:
-                    new = def_map[name]
-                    if len(new) <= 8:
-                        table[at:at + 8] = new.ljust(8, b"\0")
-                    else:
-                        table[at:at + 8] = struct.pack("<II", 0, len(strings))
-                        strings += new + b"\0"
-            i += 1 + table[at + 17]
-        struct.pack_into("<I", strings, 0, len(strings))
-        data = data[:sym_at] + bytes(table) + bytes(strings)
+    if local and local.get("defined_aliases_optional"):
+        from verified_defined_alias import rename_defined_optional
+        data = rename_defined_optional(data, local, source.read_bytes())
     if local and local.get("self_rel32"):
         data = fold_self_rel32(data, target.read_bytes(), local["self_rel32"])
     obj.write_bytes(data)

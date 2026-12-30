@@ -1,2 +1,1 @@
-struct S { int f; S(const S& o); };
-S::S(const S& o) : f(o.f) {}
+struct S { int a; S(const S& o) : a(o.a) {} }; S cp(const S& o){return S(o);}

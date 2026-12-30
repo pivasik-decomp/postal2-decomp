@@ -1,14 +1,10 @@
-/* 1 function from 0x10712040 to 0x1071205F, found by Ghidra. */
-#include "common.h"
-
-struct C {
-    int a, b, c, d;
-    C *func_10712040(int v);
+struct Range16 {
+    int A, B, C, D;
+    Range16(int V);
 };
-C *C::func_10712040(int v) {
-    a = v;
-    b = v;
-    c = 0;
-    d = 0;
-    return this;
+Range16::Range16(int V) {
+    A = V;
+    B = V;
+    C = 0;
+    D = 0;
 }

@@ -1,23 +1,45 @@
-struct FDelegate { int vtbl, a, b; };
-class WWindow { public: char pad[0x3c]; WWindow& operator=(const WWindow& o); };
-class WComboBox : public WWindow {
-public:
-    int f3c;
-    FDelegate d0, d1, d2, d3, d4, d5, d6, d7, d8, d9;
-    WComboBox& operator=(const WComboBox& o);
+struct FBase {
+    char pad[0x3c];
+    FBase(const FBase& Other);
 };
-WComboBox& WComboBox::operator=(const WComboBox& o) {
-    WWindow::operator=(o);
-    f3c = o.f3c;
-    d0.a = o.d0.a; d0.b = o.d0.b;
-    d1.a = o.d1.a; d1.b = o.d1.b;
-    d2.a = o.d2.a; d2.b = o.d2.b;
-    d3.a = o.d3.a; d3.b = o.d3.b;
-    d4.a = o.d4.a; d4.b = o.d4.b;
-    d5.a = o.d5.a; d5.b = o.d5.b;
-    d6.a = o.d6.a; d6.b = o.d6.b;
-    d7.a = o.d7.a; d7.b = o.d7.b;
-    d8.a = o.d8.a; d8.b = o.d8.b;
-    d9.a = o.d9.a; d9.b = o.d9.b;
-    return *this;
-}
+struct FSub {
+    int a, b;
+};
+struct FDerived : public FBase {
+    int f3c;
+    int pad40;
+    FSub s44;
+    int pad4c;
+    FSub s50;
+    int pad58;
+    FSub s5c;
+    int pad64;
+    FSub s68;
+    int pad70;
+    FSub s74;
+    int pad7c;
+    FSub s80;
+    int pad88;
+    FSub s8c;
+    int pad94;
+    FSub s98;
+    int pada0;
+    FSub sa4;
+    int padac;
+    FSub sb0;
+    FDerived(const FDerived& Other);
+};
+FDerived::FDerived(const FDerived& Other)
+    : FBase(Other)
+    , f3c(Other.f3c)
+    , s44(Other.s44)
+    , s50(Other.s50)
+    , s5c(Other.s5c)
+    , s68(Other.s68)
+    , s74(Other.s74)
+    , s80(Other.s80)
+    , s8c(Other.s8c)
+    , s98(Other.s98)
+    , sa4(Other.sa4)
+    , sb0(Other.sb0)
+{}

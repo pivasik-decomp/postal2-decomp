@@ -1,19 +1,17 @@
-#include "common.h"
-__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
-extern "C" int D_1037F308;
-class UMatSubAction { public: __declspec(dllimport) UMatSubAction(const UMatSubAction&); };
-struct Obj : public UMatSubAction {
-    void* vptr;
+
+class __declspec(dllimport) UMatSubAction {
+public:
     char pad[0x4c];
-    unsigned char f50;
-    char pad51[3];
-    unsigned int b54:1;
+    UMatSubAction(const UMatSubAction& Other);
+    virtual ~UMatSubAction();
 };
-extern "C" Obj* __fastcall func_103713B0(Obj* self, void*, const Obj* other) {
-    __assume(self != 0);
-    new (self) UMatSubAction(*other);
-    self->vptr = &D_1037F308;
-    self->f50 = other->f50;
-    self->b54 = other->b54;
-    return self;
+class SubMat : public UMatSubAction {
+public:
+    unsigned char Mode;
+    unsigned int Flag : 1;
+    SubMat(const SubMat& Other);
+};
+SubMat::SubMat(const SubMat& Other) : UMatSubAction(Other) {
+    Mode = Other.Mode;
+    Flag = Other.Flag;
 }

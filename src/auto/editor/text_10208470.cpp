@@ -1,37 +1,36 @@
+inline void* operator new(unsigned int, void* p) { return p; }
 enum ENativeConstructor { EC_NativeConstructor };
 class FGuid {
 public:
     unsigned long A, B, C, D;
-    __declspec(dllimport) FGuid(unsigned long, unsigned long, unsigned long, unsigned long);
+    __declspec(dllimport) FGuid(unsigned long a, unsigned long b, unsigned long c, unsigned long d);
 };
 class UClass;
 class UObject {
 public:
-    __declspec(dllimport) static UClass* __cdecl StaticClass();
-    __declspec(dllimport) static const wchar_t* __cdecl StaticConfigName();
-    void SCtorFn();
+    __declspec(dllimport) static const wchar_t* StaticConfigName();
+    __declspec(dllimport) static UClass* StaticClass();
 };
-class UExporter : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
+class UExporter : public UObject {
+public:
+    __declspec(dllimport) static UClass* StaticClass();
+};
 class UClass {
 public:
-    __declspec(dllimport) UClass(
-        ENativeConstructor, unsigned long, unsigned long, UClass*, UClass*,
-        FGuid, const wchar_t*, const wchar_t*, const wchar_t*, unsigned long,
-        void (*)(void*), void (UObject::*)());
+    __declspec(dllimport) UClass(ENativeConstructor, unsigned long Size, unsigned long Flags,
+        UClass* SuperClass, UClass* WithinClass, FGuid Guid, const wchar_t* NameStr,
+        const wchar_t* PackageName, const wchar_t* ConfigName, unsigned long Flags2,
+        void (*ClassConstructor)(void*), void* ClassStaticConstructor);
 };
-inline void* operator new(unsigned int, void* p) { return p; }
-extern "C" {
-    extern const wchar_t D_102DADFE[];
-    extern const wchar_t D_10309000[];
-    void CtorFn(void*);
-    extern UClass D_103441D0;
-    void __cdecl func_102B70B0();
-    int __cdecl atexit(void (__cdecl*)());
-    void __cdecl func_10208470() {
-        new (&D_103441D0) UClass(
-            EC_NativeConstructor, 0x40, 0x0, UExporter::StaticClass(), UObject::StaticClass(),
-            FGuid(0, 0, 0, 0), D_102DADFE, D_10309000, UObject::StaticConfigName(),
-            0x4084004, &CtorFn, &UObject::SCtorFn);
-        atexit(func_102B70B0);
-    }
+extern "C" char g_cls[1];
+extern "C" const wchar_t g_name[];
+extern "C" const wchar_t g_pkg[];
+extern "C" void __cdecl g_ctor(void*);
+extern "C" void __cdecl g_sctor();
+extern "C" int __cdecl my_atexit(void (__cdecl*)(void));
+extern "C" void __cdecl g_dtor();
+extern "C" void __cdecl text_10208470() {
+    new (g_cls) UClass(EC_NativeConstructor, 0x40, 0x0, UExporter::StaticClass(), UObject::StaticClass(),
+        FGuid(0, 0, 0, 0), g_name, g_pkg, UObject::StaticConfigName(), 0x4084004, g_ctor, (void*)g_sctor);
+    my_atexit(g_dtor);
 }

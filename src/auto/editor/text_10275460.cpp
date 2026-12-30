@@ -1,9 +1,13 @@
+
 class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int IsA(UClass*) const;
+    __declspec(dllimport) int IsA(UClass* SomeBaseClass) const;
 };
-class UProperty : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
-extern "C" UProperty* __cdecl func_10275460(UObject* obj) {
-    return (obj && obj->IsA(UProperty::StaticClass())) ? (UProperty*)obj : 0;
+class UProperty : public UObject {
+public:
+    __declspec(dllimport) static UClass* StaticClass();
+};
+extern "C" UProperty* __cdecl cast_fn(UObject* Src) {
+    return Src && Src->IsA(UProperty::StaticClass()) ? (UProperty*)Src : 0;
 }

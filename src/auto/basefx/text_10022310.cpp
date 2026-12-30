@@ -1,24 +1,16 @@
-/* 1 function from 0x10022310 to 0x1002236B, found by Ghidra. */
-#include "common.h"
 
-extern int D_100354A0;
-
-class UObject {
+class __declspec(dllimport) UObject {
 public:
-    virtual void Dummy(void) {}
-    __declspec(dllimport) int __thiscall ConditionalDestroy(void);
+    virtual ~UObject();
+    int ConditionalDestroy();
 };
-
-class AEmitter : public UObject {
+class __declspec(dllimport) AEmitter : public UObject {
 public:
-    __declspec(dllimport) virtual ~AEmitter(void);
+    virtual ~AEmitter();
 };
-
-class C_10022310 : public AEmitter {
+class Emit1 : public AEmitter {
 public:
-    ~C_10022310(void);
+    Emit1();
+    virtual ~Emit1() { ConditionalDestroy(); }
 };
-
-C_10022310::~C_10022310(void) {
-    ConditionalDestroy();
-}
+Emit1::Emit1() {}

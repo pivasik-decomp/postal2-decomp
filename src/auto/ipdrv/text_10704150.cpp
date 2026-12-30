@@ -1,17 +1,27 @@
-/* 1 function from 0x10704150 to 0x10704210, found by Ghidra. */
-#include "common.h"
-#include "native_destruction.h"
 
-void *Native_10720E24_10704150::func_10704150(unsigned flags) {
-    extern void D_1070118B();
-    extern void __stdcall func_10718E08(void *, int, int, void (*)());
-    if (flags & 2) {
-        int *allocation = (int *)this - 1;
-        func_10718E08(this, 644, *allocation, D_1070118B);
-        if (flags & 1) GMalloc->Free(allocation);
-        return allocation;
-    }
-    this->Native_10720E24_10704150::~Native_10720E24_10704150();
-    if (flags & 1) UObject::operator delete(this, 644);
-    return this;
-}
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned long Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned long Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+__declspec(dllimport) extern FMalloc* GMalloc;
+void operator delete[](void* Ptr) { GMalloc->Free(Ptr); }
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+    static void operator delete(void* p, unsigned int sz);
+};
+class __declspec(dllimport) AInternetInfo : public UObject {
+public:
+    char pad[0x280];
+    virtual ~AInternetInfo();
+};
+class Inet284 : public AInternetInfo {
+public:
+    Inet284();
+    virtual ~Inet284() { ConditionalDestroy(); }
+};
+Inet284::Inet284() {}
+void* __cdecl ForceVdd() { return new Inet284[2]; }

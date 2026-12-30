@@ -1,10 +1,11 @@
-/* 1 function from 0x10713C70 to 0x10713C88, found by Ghidra. */
-#include "common.h"
-#include "ghidra.h"
-
-int __fastcall func_10713C70(int *self)
-{
-  int in_ECX = (int)self;
-  
-  return **(int **)(in_ECX + 4) + *(int *)(in_ECX + 8) * 0x1c + 4;
+struct Entry28 { int Pad; int Val; char Pad2[0x14]; };
+struct Table { Entry28* Data; };
+struct Iter {
+    int Pad;
+    Table* Tbl;
+    int Index;
+    int* GetValPtr();
+};
+int* Iter::GetValPtr() {
+    return &Tbl->Data[Index].Val;
 }

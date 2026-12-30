@@ -1,12 +1,7 @@
-/* 1 function from 0x10743780 to 0x10743798, found by Ghidra. */
-#include "common.h"
 
-class C_10743780 {
-public:
-    int *Data;
-    int *func_10743780(int idx);
+struct Elem28 { char d[28]; };
+struct Arr28 {
+    Elem28* Data;
+    Elem28* At(int i);
 };
-
-int *C_10743780::func_10743780(int idx) {
-    return Data + idx * 7;
-}
+Elem28* Arr28::At(int i) { return &Data[i]; }

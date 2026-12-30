@@ -1,11 +1,10 @@
-struct Elem { char d[28]; };
-struct FArray {
+struct Elem { char buf[28]; };
+class FArray {
+public:
     void* Data;
-    int ArrayNum;
-    int ArrayMax;
     __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-extern "C" Elem* __cdecl func_1021F8F0(int, FArray* arr) {
-    int idx = arr->Add(1, sizeof(Elem));
-    return &((Elem*)arr->Data)[idx];
+extern "C" void* __cdecl text_1021F8F0(unsigned int /*Size*/, FArray& Array) {
+    int i = Array.Add(1, sizeof(Elem));
+    return (void*)((char*)Array.Data + i * sizeof(Elem));
 }

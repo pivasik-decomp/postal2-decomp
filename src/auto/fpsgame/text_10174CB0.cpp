@@ -1,4 +1,19 @@
-/* 1 function from 0x10174CB0 to 0x10174D0D, found by Ghidra. */
-#include "common.h"
 
-class FMalloc{public:virtual void* Malloc(unsigned,const wchar_t*)=0;virtual void* Realloc(void*,unsigned,const wchar_t*)=0;virtual void Free(void*)=0;};extern __declspec(dllimport) FMalloc* GMalloc;class UObject{public:__declspec(dllimport) static void operator delete(void*,unsigned int);};class C{public:void func_101734F0();void* func_10174CB0(unsigned flags);};extern void __stdcall func_1017CB6E(C*,unsigned,int,void(C::*)());void* C::func_10174CB0(unsigned flags){if(flags&2){int* base=(int*)this-1;func_1017CB6E(this,64,*base,&C::func_101734F0);if(flags&1)GMalloc->Free(base);return base;}func_101734F0();if(flags&1)UObject::operator delete(this,64);return this;}
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned long Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned long Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+__declspec(dllimport) extern FMalloc* GMalloc;
+class __declspec(dllimport) UObject {
+public:
+    static void operator delete(void* Object, unsigned int Size);
+};
+class Obj40 : public UObject {
+public:
+    char pad[0x40];
+    ~Obj40();
+};
+void operator delete[](void* Ptr) { GMalloc->Free(Ptr); }
+void __cdecl ForceVDel(Obj40* p) { delete[] p; }

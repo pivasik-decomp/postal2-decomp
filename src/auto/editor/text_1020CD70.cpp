@@ -1,17 +1,16 @@
+
 class UClass;
-class FName { public: int idx; };
+class FName { public: int Index; };
 class FOutputDevice;
 class FOutputDeviceError;
-__declspec(dllimport) extern FOutputDeviceError* GError;
+extern __declspec(dllimport) FOutputDeviceError* GError;
+extern UClass g_cls;
 class UObject {
 public:
-    __declspec(dllimport) static UObject* __cdecl StaticAllocateObject(
-        UClass*, UObject*, FName, unsigned long, UObject*, FOutputDevice*, UObject*, int);
+    __declspec(dllimport) static UObject* StaticAllocateObject(
+        UClass* Class, UObject* InOuter, FName Name, unsigned long SetFlags,
+        UObject* Template, FOutputDevice* Error, UObject* SubObjectRoot, int bUseStatic);
 };
-extern "C" {
-    extern UClass D_1030CA10;
-    UObject* __cdecl func_1020CD70(int, UObject* Outer, FName Name, unsigned long Flags) {
-        return UObject::StaticAllocateObject(
-            &D_1030CA10, Outer, Name, Flags, 0, (FOutputDevice*)GError, 0, 0);
-    }
+extern "C" UObject* __cdecl alloc_fn(UClass* /*unused*/, UObject* Outer, FName Name, unsigned long SetFlags) {
+    return UObject::StaticAllocateObject(&g_cls, Outer, Name, SetFlags, 0, (FOutputDevice*)GError, 0, 0);
 }

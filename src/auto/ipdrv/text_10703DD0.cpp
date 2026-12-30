@@ -1,5 +1,9 @@
-/* 1 function from 0x10703DD0 to 0x10703DEE, found by Ghidra. */
-#include "common.h"
-
-struct P{u32 a[6];};
-extern "C" P* __fastcall func_10703DD0(P* self,void*,const P* other){*self=*other;return self;}
+struct S24 {
+    int v[6];
+    S24& operator=(const S24& Other);
+};
+S24& S24::operator=(const S24& Other) {
+    struct Raw24 { char b[24]; };
+    *(Raw24*)this = *(const Raw24*)&Other;
+    return *this;
+}

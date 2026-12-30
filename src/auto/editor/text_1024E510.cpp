@@ -1,31 +1,26 @@
-#include "common.h"
+class UObject;
+class FArray;
 class FTransactionBase {
 public:
-    virtual void v0() {}
-    virtual void SaveArray(void* Owner, class FArray* Array, int Index, int Count, int Oper, int ElementSize, void (*Serializer)(void*, void*), void (*Destructor)(void*));
+    virtual void v0();
+    virtual void SaveArray(UObject* Object, FArray* Array, int Index, int Count, int Oper, int ElementSize, void* DefaultValue, void* Serializer);
 };
 extern __declspec(dllimport) FTransactionBase* GUndo;
-class __declspec(dllimport) FArray {
+extern "C" void __cdecl def_val();
+extern "C" void __cdecl ser_fn();
+class FArray {
 public:
-    void* Data; int ArrayNum; int ArrayMax;
-    int Add(int Count, int ElementSize);
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    UObject* Owner;
+    __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-struct Elem { char pad[12]; };
-void ser_elem(void*, void*);
-void dtor_elem(void*);
-template<class T> class TTransArr : public FArray {
-public:
-    void* Owner;
-    int Add(int n = 1) {
-        int Index = FArray::Add(n, sizeof(T));
-        if (GUndo)
-            GUndo->SaveArray(Owner, this, Index, n, 1, sizeof(T), ser_elem, dtor_elem);
-        return Index;
-    }
-    int AddItem(const T& Item) {
-        int i = Add(1);
-        ((T*)Data)[i] = Item;
-        return i;
-    }
-};
-void force_it(TTransArr<Elem>* self, const Elem& Item) { self->AddItem(Item); }
+struct Elem { int a, b, c; };
+extern "C" int __fastcall text_1024E510(FArray* self, int /*edx*/, const Elem& Item) {
+    int i = self->Add(1, 12);
+    if (GUndo)
+        GUndo->SaveArray(self->Owner, self, i, 1, 1, 12, (void*)def_val, (void*)ser_fn);
+    ((Elem*)self->Data)[i] = Item;
+    return i;
+}

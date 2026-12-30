@@ -1,7 +1,1 @@
-/* 1 function from 0x11024360 to 0x11024377, found by Ghidra. */
-#include "common.h"
-
-int func_11024360(int c) {
-    if ((unsigned short)(c - 0x61) <= 0x19) return (unsigned short)c - 0x20;
-    return (unsigned short)c;
-}
+extern "C" int __cdecl app_toupper(wchar_t c) { return (c < L'a' || c > L'z') ? c : (c - 32); }

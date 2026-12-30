@@ -1,9 +1,18 @@
-/* 1 function from 0x1070E610 to 0x1070E684, found by Ghidra. */
-#include "common.h"
-#include "native_destruction.h"
 
-void *Native_10723568_1070E610::func_1070E610(unsigned flags) {
-    this->Native_10723568_1070E610::~Native_10723568_1070E610();
-    if (flags & 1) UObject::operator delete(this, 476);
-    return this;
-}
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+    static void operator delete(void* p, unsigned int sz);
+};
+class __declspec(dllimport) UCommandlet : public UObject {
+public:
+    char pad[0x1d8];
+    virtual ~UCommandlet();
+};
+class MyCmd1 : public UCommandlet {
+public:
+    MyCmd1();
+    virtual ~MyCmd1() { ConditionalDestroy(); }
+};
+MyCmd1::MyCmd1() {}

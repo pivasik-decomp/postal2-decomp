@@ -1,19 +1,12 @@
-/* 1 function from 0x1020B940 to 0x1020B99B, found by Ghidra. */
-#include "common.h"
-extern int D_1030A120;
 
-class UObject {
+class __declspec(dllimport) UObject {
 public:
-    virtual void Dummy(void) {}
-    __declspec(dllimport) int __thiscall ConditionalDestroy(void);
-    __declspec(dllimport) virtual ~UObject(void);
+    virtual ~UObject();
+    int ConditionalDestroy();
 };
-
-class func_1020B940 : public UObject {
+class EdObj1 : public UObject {
 public:
-    ~func_1020B940(void);
+    EdObj1();
+    virtual ~EdObj1() { ConditionalDestroy(); }
 };
-
-func_1020B940::~func_1020B940(void) {
-    ConditionalDestroy();
-}
+EdObj1::EdObj1() {}

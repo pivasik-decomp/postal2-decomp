@@ -1,15 +1,8 @@
-/* 1 function from 0x10704C60 to 0x10704C6F, found by Ghidra. */
-#include "common.h"
-#include "ghidra.h"
-
-short * __fastcall func_10704C60(int *self)
-{
-  int in_ECX = (int)self;
-  short *psVar1;
-  
-  psVar1 = (short *)0x0;
-  if (*(short *)(in_ECX + 0x108) != 0) {
-    psVar1 = (short *)(in_ECX + 0x108);
-  }
-  return psVar1;
+struct WideField {
+    char Pad[0x108];
+    wchar_t Text[1];
+    const wchar_t* GetOrNull() const;
+};
+const wchar_t* WideField::GetOrNull() const {
+    return Text[0] ? Text : 0;
 }

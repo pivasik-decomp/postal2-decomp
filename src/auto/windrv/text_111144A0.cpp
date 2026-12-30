@@ -1,14 +1,9 @@
-#include "common.h"
-
-struct V { int x, y; };
-struct C {
-    int x, y;
-    C *func_111144A0(const V *b);
+struct FPoint {
+    int X, Y;
+    FPoint& operator+=(const FPoint& P);
 };
-#pragma optimize("y", off)
-C *C::func_111144A0(const V *b) {
-    x += b->x;
-    y += b->y;
-    return this;
+FPoint& FPoint::operator+=(const FPoint& P) {
+    X += P.X;
+    Y += P.Y;
+    return *this;
 }
-#pragma optimize("y", on)

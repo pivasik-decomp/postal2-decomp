@@ -1,1 +1,1 @@
-extern "C" void __cdecl func_102194E0(int* a, int* b) { int t = *a; *a = *b; *b = t; }
+extern "C" void __cdecl swap_int(int& a, int& b) { int t = a; a = b; b = t; }

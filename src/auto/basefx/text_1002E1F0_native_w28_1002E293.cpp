@@ -1,1 +1,19 @@
-extern int func_1002E357(const void*,const void*,int);extern void* D_100382B0[];extern int D_100382B4[];int func_1002E293(const void* p){int low=0,high=227;do{int mid=(high+low)/2;int c=func_1002E357(p,D_100382B0[mid*2],85);if(!c)return D_100382B4[mid*2];if(c<0)high=mid-1;else low=mid+1;}while(low<=high);return -1;}
+
+extern "C" const char* gTableKeys[];
+extern "C" int gTableVals[];
+extern "C" int __cdecl CmpFn(const char* a, const char* b, int n);
+extern "C" int __cdecl func_1002E293(const char* Key) {
+    int Lo = 0;
+    int Hi = 0xe3;
+    while (Lo <= Hi) {
+        int Mid = (Lo + Hi) / 2;
+        int c = CmpFn(Key, gTableKeys[Mid * 2], 0x55);
+        if (c == 0)
+            return gTableVals[Mid * 2];
+        if (c < 0)
+            Hi = Mid - 1;
+        else
+            Lo = Mid + 1;
+    }
+    return -1;
+}

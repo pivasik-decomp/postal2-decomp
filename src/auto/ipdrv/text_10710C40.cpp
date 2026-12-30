@@ -1,4 +1,27 @@
-/* 1 function from 0x10710C40 to 0x10710CA1, found by Ghidra. */
-#include "common.h"
 
-class FBitWriter{public:virtual void x();virtual void Serialize(void*,int);__declspec(dllimport) void WriteBit(unsigned char);};struct Node{char code;char p[7];Node** children;int count;void D_10701352(FBitWriter*);void func_10710C40(FBitWriter*);};void Node::func_10710C40(FBitWriter* w){w->WriteBit(count!=0);if(count){for(int i=0;i<count;++i)children[i]->D_10701352(w);}else{unsigned char c=code;w->Serialize(&c,1);}}
+class FArchive {
+public:
+    virtual void Dummy0();
+    virtual void Serialize(void* V, int Length);
+};
+class __declspec(dllimport) FBitWriter : public FArchive {
+public:
+    void WriteBit(unsigned char In);
+};
+struct FNode {
+    unsigned char ByteVal;
+    char pad[7];
+    FNode** Children;
+    int NumChildren;
+    void Serialize(FBitWriter& Ar);
+};
+void FNode::Serialize(FBitWriter& Ar) {
+    Ar.WriteBit(NumChildren != 0);
+    if (NumChildren) {
+        for (int i = 0; i < NumChildren; i++)
+            Children[i]->Serialize(Ar);
+    } else {
+        unsigned char b = ByteVal;
+        Ar.Serialize(&b, 1);
+    }
+}

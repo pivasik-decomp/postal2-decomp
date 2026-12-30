@@ -1,2 +1,2 @@
-struct Iter { void* a; int i; Iter(void* p); };
-Iter::Iter(void* p) : a(p), i(0) {}
+struct S { int x, y; S(int a); };
+S::S(int a) : x(a), y(0) {}

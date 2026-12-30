@@ -1,19 +1,17 @@
-#include "common.h"
 
-class __declspec(dllimport) UObject {
+class UObject {
 public:
-    virtual ~UObject();
-    int ConditionalDestroy();
+    __declspec(dllimport) int ConditionalDestroy();
+    virtual void v0();
 };
-
-class __declspec(dllimport) AAIController : public UObject {
+class AAIController : public UObject {
 public:
-    virtual ~AAIController();
+    __declspec(dllimport) virtual ~AAIController();
 };
-
-class Sub : public AAIController {
+class Derived : public AAIController {
 public:
-    virtual ~Sub() { ConditionalDestroy(); }
+    virtual ~Derived();
 };
-
-void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }
+Derived::~Derived() {
+    ConditionalDestroy();
+}

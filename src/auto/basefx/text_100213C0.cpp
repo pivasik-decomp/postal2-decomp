@@ -1,13 +1,12 @@
-/* 1 function from 0x100213C0 to 0x100213D6, found by Ghidra. */
-#include "common.h"
-
-struct UObject;
 struct FFrame;
-typedef void (UObject::*TNative)(FFrame &, void * const);
-__declspec(dllimport) u8 __cdecl GRegisterNative(int iNative, const TNative &Func);
-extern TNative D_10040048;
-extern u8 D_100423B5;
-
-void func_100213C0(void) {
+class UObject {
+public:
+    void execStub(FFrame&, void* const);
+};
+typedef void (UObject::*Native)(FFrame&, void* const);
+__declspec(dllimport) unsigned char GRegisterNative(int iNative, const Native& Func);
+extern "C" Native D_10040048;
+extern "C" unsigned char D_100423B5;
+extern "C" void func_100213C0() {
     D_100423B5 = GRegisterNative(-1, D_10040048);
 }

@@ -1,8 +1,1 @@
-struct Elem { char pad[0x3C]; };
-struct Obj {
-    Elem* data;
-    void* func_11012C00(int idx);
-};
-void* Obj::func_11012C00(int idx) {
-    return &data[idx];
-}
+struct E { int d[15]; }; struct A { E* Data; E& at(int i) { return Data[i]; } }; void* f(A* a, int i) { return &a->at(i); }

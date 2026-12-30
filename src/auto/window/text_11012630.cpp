@@ -1,6 +1,1 @@
-struct V {
-    virtual void v0(); virtual void v1(); virtual void v2();
-    virtual void v3(); virtual void v4(); virtual void v5();
-    virtual int v6(int);
-};
-extern "C" int __cdecl func_11012630(V* p, int x) { return p->v6(x); }
+struct V { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(int); }; extern "C" void __cdecl callv6(V* p, int a) { p->v6(a); }

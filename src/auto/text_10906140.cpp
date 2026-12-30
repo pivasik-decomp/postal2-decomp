@@ -1,18 +1,13 @@
 
-class FMalloc {
-public:
-    virtual void* Malloc(unsigned int, const wchar_t*) = 0;
-    virtual void* Realloc(void*, unsigned int, const wchar_t*) = 0;
-    virtual void Free(void*) = 0;
-};
+class FMalloc { public: virtual void v0(); virtual void v1(); virtual void Free(void* Original); };
 extern __declspec(dllimport) FMalloc* GMalloc;
-struct S6140 {
-    void Dtor();
-    void* ScalarDeletingDtor(unsigned int Flags);
+class Obj {
+public:
+    void dtor();
+    void* sdel(unsigned int flags) {
+        dtor();
+        if (flags & 1) GMalloc->Free(this);
+        return this;
+    }
 };
-void* S6140::ScalarDeletingDtor(unsigned int Flags) {
-    Dtor();
-    if (Flags & 1)
-        GMalloc->Free(this);
-    return this;
-}
+void* force_fn(Obj* p, unsigned int f) { return p->sdel(f); }

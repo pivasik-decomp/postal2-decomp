@@ -1,19 +1,17 @@
-struct Big_DDE0 { char Data[260]; };
-struct __declspec(dllimport) FA_DDE0 {
-    void* Data; int ArrayNum; int ArrayMax;
-    int Add(int Count, int ElementSize);
+struct Elem { unsigned int d[65]; };
+class FArray {
+public:
+    void* Data;
+    int ArrayNum;
+    __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-struct TA_DDE0 : FA_DDE0 {
-    TA_DDE0& CopyFrom(const TA_DDE0& Other);
-};
-inline void* operator new(unsigned, void* p) { return p; }
-TA_DDE0& TA_DDE0::CopyFrom(const TA_DDE0& Other) {
-    if (this != &Other) {
-        for (int i = 0; i < Other.ArrayNum; ++i) {
-            int idx = Add(1, 260);
-            Big_DDE0* p = (Big_DDE0*)Data + idx;
-            if (p) new(p) Big_DDE0(((Big_DDE0*)Other.Data)[i]);
+extern "C" FArray* __fastcall text_1024DDE0(FArray* self, int /*edx*/, const FArray& Other) {
+    if (self != &Other) {
+        for (int i = 0; i < Other.ArrayNum; i++) {
+            int idx = self->Add(1, sizeof(Elem));
+            Elem* p = &((Elem*)self->Data)[idx];
+            if (p) *p = ((Elem*)Other.Data)[i];
         }
     }
-    return *this;
+    return self;
 }

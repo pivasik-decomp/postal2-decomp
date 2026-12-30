@@ -1,10 +1,7 @@
-struct FArray {
-    void* Data;
-    int ArrayNum;
-    int ArrayMax;
+class FArray {
+public:
     __declspec(dllimport) int Add(int Count, int ElementSize);
-    int AddN(int Count);
 };
-int FArray::AddN(int Count) {
-    return Add(Count, 1);
+extern "C" int __fastcall text_110330E0(FArray* self, int /*edx*/, int Count) {
+    return self->Add(Count, 1);
 }

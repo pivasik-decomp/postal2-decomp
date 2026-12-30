@@ -1,9 +1,28 @@
-/* 1 function from 0x1070CB70 to 0x1070CB9A, found by Ghidra. */
-#include "common.h"
-
-inline void* operator new(unsigned int,void* p){return p;}
-class UNetConnection{public:__declspec(dllimport) UNetConnection();};
-extern int D_107228C0;
-extern int D_10722978;
-extern int D_10722984;
-void func_1070CB70(char* self){if(self){new(self) UNetConnection;*(int*)(self+0)=(int)&D_107228C0;*(int*)(self+40)=(int)&D_10722978;*(int*)(self+44)=(int)&D_10722984;}}
+inline void* operator new(unsigned int, void* p) { return p; }
+class UObject {
+public:
+    char Pad[0x24];
+    virtual void C_Anchor();
+};
+class FExec {
+public:
+    virtual void E_Anchor();
+};
+class FOutputDevice {
+public:
+    virtual void O_Anchor();
+};
+class UNetConnection : public UObject, public FExec, public FOutputDevice {
+public:
+    __declspec(dllimport) UNetConnection();
+};
+class UDerived : public UNetConnection {
+public:
+    __forceinline UDerived() {}
+    virtual void C_Anchor();
+    virtual void E_Anchor();
+    virtual void O_Anchor();
+};
+extern "C" void func_1070CB70(void* X) {
+    new (X) UDerived();
+}

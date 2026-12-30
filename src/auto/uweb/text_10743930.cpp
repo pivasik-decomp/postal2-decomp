@@ -1,11 +1,12 @@
-#include "transfer_property.h"
-#include "common.h"
 
-struct C { void D_10741190(); };
-void* __fastcall func_10743930(void* self, void* edx, unsigned int flags) {
-    ((C*)self)->D_10741190();
-    if (flags & 1) {
-        UObject::operator delete(self, 0x74);
-    }
-    return self;
-}
+class UObject {
+public:
+    __declspec(dllimport) static void operator delete(void* p, unsigned int sz);
+};
+class LocObj74 : public UObject {
+public:
+    char pad[0x70];
+    virtual ~LocObj74();
+    LocObj74();
+};
+LocObj74::LocObj74() {}

@@ -1,20 +1,15 @@
-/* 1 function from 0x10212120 to 0x10212179, found by Ghidra. */
-#include "common.h"
-
-enum EInternal { EC_InternalUseOnlyConstructor };
-inline void * __cdecl operator new(unsigned int, EInternal *Mem) { return Mem; }
-
+struct EInternal {};
+inline void* operator new(unsigned int, EInternal* p) { return (void*)p; }
 class UObject {
 public:
-    __declspec(dllimport) UObject(void);
-    __declspec(dllimport) virtual ~UObject(void);
+    __declspec(dllimport) UObject();
+    __declspec(dllimport) virtual ~UObject();
 };
-
-class C_10212120 : public UObject {
+class UDerived : public UObject {
 public:
-    C_10212120(void) {}
+    __forceinline UDerived() {}
+    virtual void Anchor();
 };
-
-void func_10212120(void *X) {
-    new((EInternal *)X) C_10212120();
+extern "C" void func_10212120(void* X) {
+    new ((EInternal*)X) UDerived();
 }

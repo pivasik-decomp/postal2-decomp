@@ -1,5 +1,6 @@
 class FName { public: int Index; };
 class UFunction;
+extern "C" FName D_1019D2F4;
 class UObject {
 public:
     virtual void v0();
@@ -9,12 +10,12 @@ public:
     virtual void ProcessEvent(UFunction* Function, void* Parms, void* Result = 0);
     __declspec(dllimport) UFunction* FindFunctionChecked(FName InName, int Global = 0);
 };
-extern "C" {
-    extern FName g_Name;
-}
-
-extern "C" void __fastcall func_10177060(UObject* self, int _edx, int a) {
+class AActor : public UObject {
+public:
+    void eventProc(int a);
+};
+void AActor::eventProc(int a) {
     struct { int a; } Parms;
     Parms.a = a;
-    self->ProcessEvent(self->FindFunctionChecked(g_Name, 0), &Parms);
+    ProcessEvent(FindFunctionChecked(D_1019D2F4, 0), &Parms, 0);
 }

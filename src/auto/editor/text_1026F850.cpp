@@ -1,12 +1,10 @@
-#include "common.h"
-class __declspec(dllimport) FArray {
-public:
-    void* Data; int ArrayNum; int ArrayMax;
-    int Add(int Count, int ElementSize);
+inline void* operator new(unsigned int, void* p) { return p; }
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-struct E_1026F850 { int a; int b; };
-extern "C" int __fastcall func_1026F850(FArray* self, int, const E_1026F850* Item) {
-    int idx = self->Add(1, 8);
-    ((E_1026F850*)self->Data)[idx] = *Item;
-    return idx;
-}
+struct E { char d[8]; };
+struct TArrayE : public FArray { int AddItem(const E& x); };
+int TArrayE::AddItem(const E& x) { int i = Add(1, 8); ((E*)Data)[i] = x; return i; }

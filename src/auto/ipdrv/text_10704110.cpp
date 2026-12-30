@@ -1,4 +1,8 @@
-/* 1 function from 0x10704110 to 0x10704125, found by Ghidra. */
-#include "common.h"
-
-extern "C" char* __fastcall func_10704110(char** self,void*,int idx){return *self+idx*68;}
+struct Elem68 { char b[68]; };
+struct Arr68 {
+    Elem68* Data;
+    Elem68& At(int i);
+};
+Elem68& Arr68::At(int i) {
+    return Data[i];
+}

@@ -1,14 +1,13 @@
-#include "common.h"
-
-class FArchive;
-class FArray {
-public:
-    __declspec(dllimport) void __thiscall CountBytes(FArchive &Ar, int Count);
+class FArchive {};
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) void CountBytes(FArchive& Ar, int ElementSize);
 };
-class C_107047E0 : public FArray {
-public:
-    void func_107047E0(FArchive &Ar);
+struct TArr12 : public FArray {
+    void CountBytes(FArchive& Ar);
 };
-void C_107047E0::func_107047E0(FArchive &Ar) {
-    CountBytes(Ar, 12);
+void TArr12::CountBytes(FArchive& Ar) {
+    FArray::CountBytes(Ar, 12);
 }

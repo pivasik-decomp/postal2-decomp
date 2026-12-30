@@ -1,11 +1,16 @@
-#include "common.h"
-class UObject { public: virtual ~UObject(); __declspec(dllimport) UObject& operator=(const UObject&); char pad[0x24]; };
-struct FStringNoInit { char pad[0xC]; __declspec(dllimport) FStringNoInit& operator=(const FStringNoInit&); };
-class Obj_101745E0 : public UObject {
+
+class __declspec(dllimport) UObject {
 public:
-    FStringNoInit f28; unsigned int b0:1, b1:1;
-    Obj_101745E0& func_101745E0(const Obj_101745E0& o);
+    char pad[0x28];
+    UObject& operator=(const UObject& Other);
 };
-Obj_101745E0& Obj_101745E0::func_101745E0(const Obj_101745E0& o) {
-    UObject::operator=(o); f28 = o.f28; b0 = o.b0; b1 = o.b1; return *this;
-}
+struct __declspec(dllimport) FStringNoInit {
+    char pad[0x0c];
+    FStringNoInit& operator=(const FStringNoInit& Other);
+};
+struct Sub : public UObject {
+    FStringNoInit Name;
+    unsigned int b0 : 1;
+    unsigned int b1 : 1;
+};
+Sub& __cdecl CopySub(Sub& a, const Sub& b) { return a = b; }

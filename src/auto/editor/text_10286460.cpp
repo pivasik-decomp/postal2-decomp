@@ -1,20 +1,26 @@
 
 struct FToken {
-    int Type;        // 0x00
-    int pad04[4];    // 0x04..0x13
-    int TokenType;   // 0x14
-    int pad18[0x23]; // 0x18..0xa3
-    union { unsigned char Byte; int Int; float Float; };
-    int GetConstantFloat(float& Result);
+    int ConstType;
+    int pad[4];
+    int TokenType;
+    char pad2[0xa4 - 0x18];
+    union {
+        unsigned char Byte;
+        int Int;
+        float Float;
+    };
+    int GetFloat(float& Result);
 };
-int FToken::GetConstantFloat(float& Result) {
-    if (TokenType == 3 && Type == 4) {
+int FToken::GetFloat(float& Result) {
+    if (TokenType == 3 && ConstType == 4) {
         Result = Float;
         return 1;
-    } else if (TokenType == 3 && Type == 2) {
+    }
+    if (TokenType == 3 && ConstType == 2) {
         Result = (float)Int;
         return 1;
-    } else if (TokenType == 3 && Type == 1) {
+    }
+    if (TokenType == 3 && ConstType == 1) {
         Result = (float)Byte;
         return 1;
     }

@@ -1,25 +1,34 @@
-/* 1 function from 0x10372660 to 0x10372698, found by Ghidra. */
-#include "common.h"
-
 class UClass;
-class APlayerController {
+class UObject {
+public:
+    char Pad[0x24];
+    UClass* Class;
+};
+class UStruct : public UObject {
+public:
+    UClass* SuperField;
+};
+class UClass : public UStruct {};
+class APlayerController : public UObject {
+private:
     __declspec(dllimport) static UClass PrivateStaticClass;
 public:
-    static UClass* StaticClass() { return &PrivateStaticClass; }
+    friend APlayerController* CastAPlayerController(UObject* Src);
 };
-
-extern "C" void* func_10372660(void* object)
-{
-    struct ClassTest
-    {
-        static __forceinline int IsA(UClass* cls, UClass* target)
-        {
-            for (; cls; cls = *reinterpret_cast<UClass**>(reinterpret_cast<char*>(cls) + 0x28))
-                if (cls == target) return 1;
-            return target == 0;
+APlayerController* CastAPlayerController(UObject* Src) {
+    if (Src) {
+        UClass* SomeBase = &APlayerController::PrivateStaticClass;
+        int isA;
+        for (UClass* Temp = Src->Class; Temp; Temp = Temp->SuperField) {
+            if (Temp == SomeBase) {
+                isA = 1;
+                goto done;
+            }
         }
-    };
-    if (object && ClassTest::IsA(*reinterpret_cast<UClass**>(static_cast<char*>(object) + 0x24), APlayerController::StaticClass()))
-        return object;
+        isA = (SomeBase == 0);
+    done:
+        if (isA)
+            return (APlayerController*)Src;
+    }
     return 0;
 }

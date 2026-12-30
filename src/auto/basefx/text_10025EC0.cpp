@@ -1,23 +1,16 @@
-/* 1 function from 0x10025EC0 to 0x10025F1B, found by Ghidra. */
-#include "common.h"
-extern int D_10040054;
 
-class UObject {
+class __declspec(dllimport) UObject {
 public:
-    virtual void Dummy(void) {}
-    __declspec(dllimport) int __thiscall ConditionalDestroy(void);
+    virtual ~UObject();
+    int ConditionalDestroy();
 };
-
-class USpriteEmitter : public UObject {
+class __declspec(dllimport) USpriteEmitter : public UObject {
 public:
-    __declspec(dllimport) virtual ~USpriteEmitter(void);
+    virtual ~USpriteEmitter();
 };
-
-class func_10025EC0 : public USpriteEmitter {
+class Emit3 : public USpriteEmitter {
 public:
-    ~func_10025EC0(void);
+    Emit3();
+    virtual ~Emit3() { ConditionalDestroy(); }
 };
-
-func_10025EC0::~func_10025EC0(void) {
-    ConditionalDestroy();
-}
+Emit3::Emit3() {}

@@ -1,3 +1,18 @@
-struct LocaleContext{unsigned char* info,*mbinfo,*thread;unsigned char changed;LocaleContext* func_10029C5D(void*);__forceinline void Close(){if(changed)*reinterpret_cast<unsigned*>(thread+0x70)&=~2u;}};extern int func_1002F0C4(LocaleContext*,int,int,int,int,int,int,int,int);__declspec(safebuffers) int func_1002F2C8(void* locale,int a0,int a1,int a2,int a3,int a4,int a5,int a6,int a7){LocaleContext ctx;ctx.func_10029C5D(locale);int result=func_1002F0C4(&ctx,a0,a1,a2,a3,a4,a5,a6,a7);ctx.Close();return result;}
 
-
+struct pthreadlocinfo { char pad[0x70]; unsigned int flags; };
+struct _locale_tstruct { void* locinfo; void* mbcinfo; };
+struct _LocaleUpdate {
+    _locale_tstruct locale;
+    pthreadlocinfo* ptd;
+    unsigned char updated;
+    _LocaleUpdate(_locale_tstruct* plocinfo);
+    ~_LocaleUpdate() {
+        if (updated)
+            ptd->flags &= ~2;
+    }
+};
+extern "C" int __cdecl InnerF2C8(_locale_tstruct* loc, int a, int b, int c, int d, int e, int f, int g, int h);
+extern "C" int __cdecl func_1002F2C8(_locale_tstruct* loc, int a, int b, int c, int d, int e, int f, int g, int h) {
+    _LocaleUpdate _loc_update(loc);
+    return InnerF2C8(&_loc_update.locale, a, b, c, d, e, f, g, h);
+}

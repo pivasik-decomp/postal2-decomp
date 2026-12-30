@@ -1,9 +1,13 @@
+
 class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int IsA(UClass*) const;
+    __declspec(dllimport) int IsA(UClass* SomeBaseClass) const;
 };
-class ATeleporter : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
-extern "C" ATeleporter* __cdecl func_1024C030(UObject* obj) {
-    return (obj && obj->IsA(ATeleporter::StaticClass())) ? (ATeleporter*)obj : 0;
+class ATeleporter : public UObject {
+public:
+    __declspec(dllimport) static UClass* StaticClass();
+};
+extern "C" ATeleporter* __cdecl cast_fn(UObject* Src) {
+    return Src && Src->IsA(ATeleporter::StaticClass()) ? (ATeleporter*)Src : 0;
 }

@@ -1,28 +1,26 @@
-#include "common.h"
-void* operator new(unsigned int, void* p) { return p; }
-struct Elem { int a, b; };
-class __declspec(dllimport) FArray {
+inline void* operator new(unsigned int, void* p) { return p; }
+struct FArray {
 protected:
-    void Realloc(int ElementSize);
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) void Realloc(int ElementSize);
 public:
-    void* Data; int ArrayNum; int ArrayMax;
-    int Add(int Count, int ElementSize);
-    void Empty(int ElementSize, int Slack = 0) {
+    __declspec(dllimport) int Add(int Count, int ElementSize);
+};
+typedef struct { char d[8]; } Elem;
+struct TArrayElem : public FArray {
+    TArrayElem& operator=(const TArrayElem& Other);
+};
+TArrayElem& TArrayElem::operator=(const TArrayElem& Other) {
+    if (this != &Other) {
+        int n = Other.ArrayNum;
         ArrayNum = 0;
-        ArrayMax = Slack;
-        Realloc(ElementSize);
-    }
-};
-template<class T> class TArr : public FArray {
-public:
-    TArr& operator=(const TArr& Other) {
-        if (this != &Other) {
-            Empty(sizeof(T), Other.ArrayNum);
-            for (int i = 0; i < Other.ArrayNum; i++) {
-                new (&((T*)Data)[Add(1, sizeof(T))]) T(((const T*)Other.Data)[i]);
-            }
+        ArrayMax = n;
+        Realloc(sizeof(Elem));
+        for (int i = 0; i < Other.ArrayNum; i++) {
+            new((Elem*)Data + Add(1, sizeof(Elem))) Elem(((Elem*)Other.Data)[i]);
         }
-        return *this;
     }
-};
-void force_it(TArr<Elem>* a, const TArr<Elem>* b) { *a = *b; }
+    return *this;
+}

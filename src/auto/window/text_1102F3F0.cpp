@@ -1,2 +1,19 @@
-#include "common.h"
-struct B{char pad[0x3c]; B& operator=(const B&);};struct Rec{char x[24];};struct C:B{int tag;int f0;int f1;int f2;int f3;int f4;int f5;int f6;int f7;int f8;int f9;int f10;Rec r0,r1,r2,r3;C& func_1102F3F0(const C&);};C& C::func_1102F3F0(const C& s){B::operator=(s);f0=s.f0;f1=s.f1;f2=s.f2;f3=s.f3;f4=s.f4;f5=s.f5;f6=s.f6;f7=s.f7;f8=s.f8;f9=s.f9;f10=s.f10;r0=s.r0;r1=s.r1;r2=s.r2;r3=s.r3;return *this;}
+struct FBase {
+    char pad[0x40];
+    FBase(const FBase& Other);
+};
+struct F24 {
+    char d[24];
+};
+struct FDerived : public FBase {
+    int f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10;
+    F24 a, b, c, d;
+    FDerived(const FDerived& Other);
+};
+FDerived::FDerived(const FDerived& Other)
+    : FBase(Other)
+    , f0(Other.f0), f1(Other.f1), f2(Other.f2), f3(Other.f3)
+    , f4(Other.f4), f5(Other.f5), f6(Other.f6), f7(Other.f7)
+    , f8(Other.f8), f9(Other.f9), f10(Other.f10)
+    , a(Other.a), b(Other.b), c(Other.c), d(Other.d)
+{}

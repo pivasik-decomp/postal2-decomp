@@ -1,4 +1,8 @@
-/* 1 function from 0x107040E0 to 0x10704103, found by Ghidra. */
-#include "common.h"
-
-extern "C" int __fastcall func_107040E0(u32* self,void*,const u32* other){return self[0]==other[0]&&self[1]==other[1];}
+struct Pair8 {
+    int A;
+    int B;
+    int Equals(const Pair8& Other) const;
+};
+int Pair8::Equals(const Pair8& Other) const {
+    return A == Other.A && B == Other.B;
+}

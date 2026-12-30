@@ -1,19 +1,15 @@
-/* 1 function from 0x103716D0 to 0x103716F9, found by Ghidra. */
-#include "common.h"
-
-class UClass;
-class FName { public: u32 Index; };
+class FName { public: int Index; };
 class FOutputDevice {};
 class FOutputDeviceError : public FOutputDevice {};
+class UClass;
+__declspec(dllimport) extern FOutputDeviceError* GError;
 class UObject {
 public:
-    __declspec(dllimport) static UObject * __cdecl StaticAllocateObject(
-        UClass *Class, UObject *InOuter, FName Name, unsigned long Flags,
-        UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot, int);
+    __declspec(dllimport) static UObject* StaticAllocateObject(
+        UClass* Class, UObject* InOuter, FName Name, unsigned long SetFlags,
+        UObject* Template, FOutputDevice* Error, UObject* SubobjectRoot, int bReset);
 };
-__declspec(dllimport) extern FOutputDeviceError *GError;
 extern "C" UClass D_10389180;
-
-extern "C" UObject *func_103716D0(u32 Size, UObject *InOuter, FName Name, unsigned long Flags) {
-    return UObject::StaticAllocateObject(&D_10389180, InOuter, Name, Flags, NULL, GError, NULL, 0);
+extern "C" UObject* func_103716D0(unsigned int Size, UObject* InOuter, FName Name, unsigned long SetFlags) {
+    return UObject::StaticAllocateObject(&D_10389180, InOuter, Name, SetFlags, 0, GError, 0, 0);
 }

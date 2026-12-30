@@ -1,12 +1,10 @@
-/* 1 function from 0x10703300 to 0x10703318, found by Ghidra. */
-#include "common.h"
-
-class FArray {
-public:
-    int Data;
-    __declspec(dllimport) int __thiscall Add(int Count, int ElementSize);
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-
-extern "C" int func_10703300(int unused, FArray *arr) {
-    return arr->Data + arr->Add(1, 0x1);
+char* AddElem1(int, FArray* Arr) {
+    int i = Arr->Add(1, 1);
+    return (char*)Arr->Data + i;
 }

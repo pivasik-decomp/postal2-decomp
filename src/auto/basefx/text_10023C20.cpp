@@ -1,20 +1,15 @@
-/* 1 function from 0x10023C20 to 0x10023C79, found by Ghidra. */
-#include "common.h"
-
-enum EInternal { EC_InternalUseOnlyConstructor };
-inline void * __cdecl operator new(unsigned int, EInternal *Mem) { return Mem; }
-
+struct EInternal {};
+inline void* operator new(unsigned int, EInternal* p) { return (void*)p; }
 class UParticleEmitter {
 public:
-    __declspec(dllimport) UParticleEmitter(void);
-    __declspec(dllimport) virtual ~UParticleEmitter(void);
+    __declspec(dllimport) UParticleEmitter();
+    __declspec(dllimport) virtual ~UParticleEmitter();
 };
-
-class C_10023C20 : public UParticleEmitter {
+class UDerived : public UParticleEmitter {
 public:
-    C_10023C20(void) {}
+    __forceinline UDerived() {}
+    virtual void Anchor();
 };
-
-void func_10023C20(void *X) {
-    new((EInternal *)X) C_10023C20();
+extern "C" void func_10023C20(void* X) {
+    new ((EInternal*)X) UDerived();
 }

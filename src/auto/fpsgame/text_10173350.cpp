@@ -1,25 +1,24 @@
-#include "common.h"
 
-class __declspec(dllimport) UObject {
+class UObject {
 public:
-    virtual ~UObject();
-    int ConditionalDestroy();
+    __declspec(dllimport) int ConditionalDestroy();
+    virtual void v0();
 };
-
-class __declspec(dllimport) AAIScript : public UObject {
+class AAIScript : public UObject {
 public:
-    virtual ~AAIScript();
-    unsigned char pad[0x274 - 4];
+    __declspec(dllimport) virtual ~AAIScript();
 };
-
-struct Member {
-    ~Member();
-};
-
-class Sub : public AAIScript {
+class Mem {
 public:
-    Member m;
-    virtual ~Sub() { ConditionalDestroy(); }
+    int x;
+    ~Mem();
 };
-
-void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }
+class Derived : public AAIScript {
+public:
+    char pad[0x270];
+    Mem m;
+    virtual ~Derived();
+};
+Derived::~Derived() {
+    ConditionalDestroy();
+}

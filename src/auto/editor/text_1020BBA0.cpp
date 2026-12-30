@@ -1,15 +1,16 @@
-#include "common.h"
-class __declspec(dllimport) UObject {
+class UObject {
 public:
-    virtual ~UObject();
-    int ConditionalDestroy();
+    __declspec(dllimport) int ConditionalDestroy();
+    virtual void v0();
 };
-class __declspec(dllimport) UFactory : public UObject {
+class UFactory : public UObject {
 public:
-    virtual ~UFactory();
+    __declspec(dllimport) virtual ~UFactory();
 };
-class Sub : public UFactory {
+class Derived : public UFactory {
 public:
-    virtual ~Sub() { ConditionalDestroy(); }
+    virtual ~Derived();
 };
-void force_it() { Sub s; }
+Derived::~Derived() {
+    ConditionalDestroy();
+}

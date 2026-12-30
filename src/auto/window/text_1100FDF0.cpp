@@ -1,1 +1,1 @@
-extern "C" void __cdecl func_1100FDF0(int* a, int* b) { int t = *a; *a = *b; *b = t; }
+extern "C" void __cdecl swap_int(int& a, int& b) { int t = a; a = b; b = t; }

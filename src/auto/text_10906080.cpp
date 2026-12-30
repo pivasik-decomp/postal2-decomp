@@ -1,6 +1,1 @@
-struct E { char Pad[12]; };
-struct A {
-    E* Data;
-    E& At(int i);
-};
-E& A::At(int i) { return Data[i]; }
+struct E { char d[0xc]; }; struct A { E* Data; E& at(int i) { return Data[i]; } }; void* f(A* a, int i) { return &a->at(i); }

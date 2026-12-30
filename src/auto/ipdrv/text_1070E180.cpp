@@ -1,8 +1,7 @@
-#include "common.h"
-
-#pragma comment(linker, "/alternatename:__imp_??_7func_1070E180@@6B@=__imp_??_7FCodec@@6B@")
-class __declspec(dllimport) func_1070E180 {
+class __declspec(dllimport) FCodec {
 public:
-    virtual ~func_1070E180();
+    virtual int Encode(int&, int&) = 0;
+    virtual int Decode(int&, int&) = 0;
+    ~FCodec();
 };
-func_1070E180::~func_1070E180() {}
+FCodec::~FCodec() {}

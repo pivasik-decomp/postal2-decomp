@@ -1,7 +1,1 @@
-/* 1 function from 0x10216F70 to 0x10216F87, found by Ghidra. */
-#include "common.h"
-
-int func_10216F70(int c) {
-    if ((unsigned short)(c - 0x41) <= 0x19) return (unsigned short)c + 0x20;
-    return (unsigned short)c;
-}
+extern "C" int __cdecl app_tolower(wchar_t c) { return (c < L'A' || c > L'Z') ? c : (c + 32); }

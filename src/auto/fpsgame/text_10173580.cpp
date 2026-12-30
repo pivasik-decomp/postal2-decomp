@@ -1,19 +1,17 @@
-#include "common.h"
 
-class __declspec(dllimport) UObject {
+class UObject {
 public:
-    virtual ~UObject();
-    int ConditionalDestroy();
+    __declspec(dllimport) int ConditionalDestroy();
+    virtual void v0();
 };
-
-class __declspec(dllimport) UCommandlet : public UObject {
+class UCommandlet : public UObject {
 public:
-    virtual ~UCommandlet();
+    __declspec(dllimport) virtual ~UCommandlet();
 };
-
-class Sub : public UCommandlet {
+class Derived : public UCommandlet {
 public:
-    virtual ~Sub() { ConditionalDestroy(); }
+    virtual ~Derived();
 };
-
-void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }
+Derived::~Derived() {
+    ConditionalDestroy();
+}

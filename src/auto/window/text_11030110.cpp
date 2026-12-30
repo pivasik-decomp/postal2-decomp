@@ -1,15 +1,11 @@
-#include "common.h"
-class __declspec(dllimport) FMalloc {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void*);
-};
+
+class FMalloc { public: virtual void v0(); virtual void v1(); virtual void Free(void* Original); };
 extern __declspec(dllimport) FMalloc* GMalloc;
-struct Sub {
-    char pad[136];
-    virtual ~Sub();
-    void operator delete(void* p) { GMalloc->Free(p); }
-    void operator delete[](void* p) { GMalloc->Free(p); }
+class S {
+public:
+    ~S();
+    char pad[0x8c];
+    static void operator delete(void* p) { GMalloc->Free(p); }
+    static void operator delete[](void* p) { GMalloc->Free(p); }
 };
-Sub* force_it() { return new Sub[2]; }
+void force_fn(S* p) { delete[] p; }

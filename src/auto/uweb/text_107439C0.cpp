@@ -1,16 +1,10 @@
-/* 1 function from 0x107439C0 to 0x107439D6, found by Ghidra. */
-#include "common.h"
-
 class FMalloc {
 public:
-    virtual void *Malloc(u32 Count, const u16 *Tag) = 0;
-    virtual void *Realloc(void *Original, u32 Count, const u16 *Tag) = 0;
-    virtual void Free(void *Original) = 0;
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
 };
-__declspec(dllimport) extern FMalloc *GMalloc;
-
-#pragma optimize("s", on)
-void func_107439C0(unsigned int count, const u16 *tag) {
-    GMalloc->Malloc(count, tag);
+extern __declspec(dllimport) FMalloc* GMalloc;
+void* AppMalloc(unsigned int Count, const wchar_t* Tag) {
+    return GMalloc->Malloc(Count, Tag);
 }
-#pragma optimize("", on)

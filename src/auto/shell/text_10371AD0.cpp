@@ -1,17 +1,27 @@
-/* 1 function from 0x10371AD0 to 0x10371B8A, found by Ghidra. */
-#include "common.h"
-#include "native_destruction.h"
 
-void *Native_1037F290_10371AD0::func_10371AD0(unsigned flags) {
-    extern void func_103715D0();
-    extern void __stdcall func_10372A50(void *, int, int, void (*)());
-    if (flags & 2) {
-        int *allocation = (int *)this - 1;
-        func_10372A50(this, 100, *allocation, func_103715D0);
-        if (flags & 1) GMalloc->Free(allocation);
-        return allocation;
-    }
-    this->Native_1037F290_10371AD0::~Native_1037F290_10371AD0();
-    if (flags & 1) UObject::operator delete(this, 100);
-    return this;
-}
+class FMalloc {
+public:
+    virtual void* Malloc(unsigned long Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned long Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+__declspec(dllimport) extern FMalloc* GMalloc;
+void operator delete[](void* Ptr) { GMalloc->Free(Ptr); }
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+    static void operator delete(void* p, unsigned int sz);
+};
+class __declspec(dllimport) UMatSubAction : public UObject {
+public:
+    char pad[0x60];
+    virtual ~UMatSubAction();
+};
+class Mat64 : public UMatSubAction {
+public:
+    Mat64();
+    virtual ~Mat64() { ConditionalDestroy(); }
+};
+Mat64::Mat64() {}
+void* __cdecl ForceVdd() { return new Mat64[2]; }

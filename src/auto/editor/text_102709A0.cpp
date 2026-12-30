@@ -1,6 +1,10 @@
-struct FArray {
-    void* Data; int ArrayNum; int ArrayMax;
+
+class FArray {
+public:
     __declspec(dllimport) void Empty(int ElementSize, int Slack);
-    void DoEmpty(int Slack);
 };
-void FArray::DoEmpty(int Slack) { Empty(32, Slack); }
+class TArr : public FArray {
+public:
+    void Empty(int Slack) { FArray::Empty(32, Slack); }
+};
+void force_fn(TArr* p, int s) { p->Empty(s); }

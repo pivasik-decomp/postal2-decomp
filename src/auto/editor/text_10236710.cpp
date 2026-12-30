@@ -1,9 +1,13 @@
+
 class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int IsA(UClass*) const;
+    __declspec(dllimport) int IsA(UClass* SomeBaseClass) const;
 };
-class ACamera : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
-extern "C" ACamera* __cdecl func_10236710(UObject* obj) {
-    return (obj && obj->IsA(ACamera::StaticClass())) ? (ACamera*)obj : 0;
+class ACamera : public UObject {
+public:
+    __declspec(dllimport) static UClass* StaticClass();
+};
+extern "C" ACamera* __cdecl cast_fn(UObject* Src) {
+    return Src && Src->IsA(ACamera::StaticClass()) ? (ACamera*)Src : 0;
 }

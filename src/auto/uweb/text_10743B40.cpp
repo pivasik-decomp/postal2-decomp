@@ -1,33 +1,28 @@
-/* 1 function from 0x10743B40 to 0x10743BF2, found by Ghidra. */
-#include "common.h"
 
-typedef unsigned int size_t;
+class __declspec(dllimport) FString { public: const wchar_t* operator*() const; int d[3]; };
 class FMalloc {
 public:
-    virtual void *Malloc(unsigned int Count,const unsigned short* Tag)=0;
-    virtual void *Realloc(void* Original,unsigned int Count,const unsigned short* Tag)=0;
-    virtual void Free(void* Original)=0;
+    virtual void* Malloc(unsigned long Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned long Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
 };
-extern __declspec(dllimport) FMalloc* GMalloc;
-class FString { unsigned int words[3]; public:
-    __declspec(dllimport) const wchar_t* operator*() const;
-};
-struct Pair28 { int HashNext; FString Key; FString Value; };
-struct StringMap { Pair28* Data; int ArrayNum,ArrayMax; int* Hash; int HashCount; };
-extern const unsigned short D_1074D8E8[];
-extern "C" unsigned long D_1074114A(const unsigned short*);
-__forceinline void* operator new[](size_t size,const unsigned short* tag) { return GMalloc->Malloc((unsigned int)size,tag); }
-void __fastcall func_10743B40(StringMap* self) {
-    int* table=new(D_1074D8E8) int[self->HashCount];
-    for(int i=0;i<self->HashCount;++i) table[i]=-1;
-    for(int i=0;i<self->ArrayNum;++i) {
-        Pair28* pair=&self->Data[i];
-        unsigned int hash=D_1074114A(reinterpret_cast<const unsigned short*>(*pair->Key));
-        unsigned int mask=self->HashCount-1;
-        unsigned int bucket=hash&mask;
-        pair->HashNext=table[bucket];
-        table[bucket]=i;
+__declspec(dllimport) extern FMalloc* GMalloc;
+extern "C" unsigned int __cdecl GetTypeHashStr(const wchar_t* S);
+struct TPair { int HashNext; FString Key; FString Value; };
+struct FArray { void* Data; int ArrayNum; int ArrayMax; };
+struct TMapStr { FArray Pairs; int* Hash; int HashCount; void Rehash(); };
+void* operator new[](unsigned int Size, const wchar_t* Tag) { return GMalloc->Malloc(Size, Tag); }
+
+inline int MyHash(const FString& S) { return GetTypeHashStr(*S); }
+void TMapStr::Rehash() {
+    int* NewHash = new(L"Hash") int[HashCount];
+    for (int i = 0; i < HashCount; i++) NewHash[i] = -1;
+    for (int i = 0; i < Pairs.ArrayNum; i++) {
+        TPair* Pair = &((TPair*)Pairs.Data)[i];
+        int iHash = (MyHash(Pair->Key) & (HashCount - 1));
+        Pair->HashNext = NewHash[iHash];
+        NewHash[iHash] = i;
     }
-    GMalloc->Free(self->Hash);
-    self->Hash=table;
+    GMalloc->Free(Hash);
+    Hash = NewHash;
 }

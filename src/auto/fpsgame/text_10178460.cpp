@@ -1,25 +1,34 @@
-/* 1 function from 0x10178460 to 0x10178498, found by Ghidra. */
-#include "common.h"
-
 class UClass;
-class APathNode {
+class UObject {
+public:
+    char Pad[0x24];
+    UClass* Class;
+};
+class UStruct : public UObject {
+public:
+    UClass* SuperField;
+};
+class UClass : public UStruct {};
+class APathNode : public UObject {
+private:
     __declspec(dllimport) static UClass PrivateStaticClass;
 public:
-    static UClass* StaticClass() { return &PrivateStaticClass; }
+    friend APathNode* CastAPathNode(UObject* Src);
 };
-
-extern "C" void* func_10178460(void* object)
-{
-    struct ClassTest
-    {
-        static __forceinline int IsA(UClass* cls, UClass* target)
-        {
-            for (; cls; cls = *reinterpret_cast<UClass**>(reinterpret_cast<char*>(cls) + 0x28))
-                if (cls == target) return 1;
-            return target == 0;
+APathNode* CastAPathNode(UObject* Src) {
+    if (Src) {
+        UClass* SomeBase = &APathNode::PrivateStaticClass;
+        int isA;
+        for (UClass* Temp = Src->Class; Temp; Temp = Temp->SuperField) {
+            if (Temp == SomeBase) {
+                isA = 1;
+                goto done;
+            }
         }
-    };
-    if (object && ClassTest::IsA(*reinterpret_cast<UClass**>(static_cast<char*>(object) + 0x24), APathNode::StaticClass()))
-        return object;
+        isA = (SomeBase == 0);
+    done:
+        if (isA)
+            return (APathNode*)Src;
+    }
     return 0;
 }

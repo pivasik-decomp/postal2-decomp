@@ -1,16 +1,23 @@
-#include "common.h"
-__forceinline void* operator new(unsigned int, void* p) { __assume(p != 0); return p; }
-extern "C" int D_10722990, D_10722A48;
-class UNetDriver { public: __declspec(dllimport) UNetDriver(); };
-struct Obj : public UNetDriver {
-    void* vptr;
-    char pad[0x24];
-    void* vptr28;
+class UObject {
+public:
+    char Pad[0x24];
+    virtual void D_Anchor();
 };
-extern "C" Obj* __fastcall func_1070B990(Obj* self) {
-    __assume(self != 0);
-    new (self) UNetDriver();
-    self->vptr = &D_10722990;
-    self->vptr28 = &D_10722A48;
-    return self;
+class FExec {
+public:
+    virtual void E_Anchor();
+};
+class UNetDriver : public UObject, public FExec {
+public:
+    __declspec(dllimport) UNetDriver();
+};
+class UDerived : public UNetDriver {
+public:
+    __forceinline UDerived() {}
+    virtual void D_Anchor();
+    virtual void E_Anchor();
+};
+extern "C" UDerived* __fastcall func_1070B990(UDerived* p) {
+    p->UDerived::UDerived();
+    return p;
 }

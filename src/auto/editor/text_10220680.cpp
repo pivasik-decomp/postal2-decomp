@@ -1,12 +1,14 @@
-#include "common.h"
-class __declspec(dllimport) FArray {
+extern "C" void __stdcall destroy_elem(int i, int n);
+class FArray {
 public:
-    void* Data; int ArrayNum; int ArrayMax;
-    ~FArray();
+    void* Data;
+    int ArrayNum;
+    __declspec(dllimport) ~FArray();
 };
 class TArr : public FArray {
 public:
-    void Remove(int Index, int Count);
-    ~TArr() { Remove(0, ArrayNum); }
+    ~TArr();
 };
-void force_it() { TArr a; }
+TArr::~TArr() {
+    destroy_elem(0, ArrayNum);
+}

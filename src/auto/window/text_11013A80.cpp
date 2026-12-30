@@ -1,14 +1,16 @@
 class FMalloc {
 public:
-    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
-    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
-    virtual void Free(void* Original) = 0;
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* Original);
 };
 extern __declspec(dllimport) FMalloc* GMalloc;
-struct __declspec(dllimport) TBase { ~TBase(); };
-struct TSub : TBase { __declspec(noinline) TSub* dtor_scalar(unsigned int flags); };
-TSub* TSub::dtor_scalar(unsigned int flags) {
-    this->TBase::~TBase();
-    if (flags & 1) GMalloc->Free(this);
-    return this;
+class FString {
+public:
+    __declspec(dllimport) ~FString();
+};
+extern "C" void* __fastcall text_11013A80(FString* self, int /*edx*/, unsigned int flags) {
+    self->~FString();
+    if (flags & 1) GMalloc->Free(self);
+    return self;
 }

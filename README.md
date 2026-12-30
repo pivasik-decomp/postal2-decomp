@@ -11,13 +11,13 @@ This repository contains **source code, headers, and build metadata only**. It c
 
 ## Progress
 
-Counted strictly from **pure non-stub C/C++ files** (`0` occurrences of `__asm`, `_asm`, `naked`, `_emit`, and `0` empty Ghidra stubs) included in this repository (`v9`):
+Counted strictly from **pure non-stub C/C++ files** (`0` occurrences of `__asm`, `_asm`, `naked`, `_emit`, and `0` empty Ghidra stubs) included in this repository (`v10`):
 
 - **14 main modules (`postal2.exe` + 13 DLLs):** **19.29%** (`320,864 / 1,663,371 B`, `3,999 / 7,427` files)
 - **`Core.dll`:** **20.25%** (`106,982 / 528,403 B`, `1,656 / 3,063` files)
 - **`D3DDrv.dll`:** **5.38%** (`9,810 / 182,340 B`, `76 / 245` files)
-- **`Engine.dll`:** **7.03%** (`204,786 / 2,912,401 B`, `3,582 / 9,874` valid units)
-- **All 17 modules combined:** **12.15%** (`642,442 / 5,286,515 B`, `9,313` pure C/C++ files)
+- **`Engine.dll`:** **7.04%** (`204,944 / 2,912,401 B`, `3,583 / 9,874` valid units)
+- **All 17 modules combined:** **12.16%** (`642,600 / 5,286,515 B`, `9,314` pure C/C++ files)
 
 ## Modules & Base Addresses
 
@@ -39,14 +39,14 @@ Counted strictly from **pure non-stub C/C++ files** (`0` occurrences of `__asm`,
 | `WinDrv.dll` | `src/auto/windrv/` | `0x11100000` | `54.92%` |
 | `Core.dll` | `core/src/auto/core/` | `0x10100000` | `20.25%` |
 | `D3DDrv.dll` | `d3ddrv/src/auto/d3ddrv/` | `0x10000000` | `5.38%` |
-| `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `7.03%` |
+| `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `7.04%` |
 
 ## Contents
 
 - `src/auto/`, `include/`, `config/postal2/`, `tools/` — main 14 game/editor/driver modules and `decompdecomp` build scripts (`configure.py`, `compile.py`, `delink.py`, `names.py`, etc.).
 - `core/` — `Core.dll` (`1,656` pure C/C++ units + starter stubs, `include/`, `config/core/`, `tools/`).
 - `d3ddrv/` — `D3DDrv.dll` (`76` pure C/C++ units + starter stubs, `include/`, `config/d3ddrv/`, `tools/`).
-- `engine/` — `Engine.dll` (`3,582` pure C/C++ units + starter stubs, `include/`, `config/engine/`, `tools/`).
+- `engine/` — `Engine.dll` (`3,583` pure C/C++ units + starter stubs, `include/`, `config/engine/`, `tools/`).
 
 ## Building (WIP)
 

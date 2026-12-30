@@ -1,21 +1,17 @@
-#include "common.h"
 
-class FMalloc {
+class FMalloc { public: virtual void v0(); virtual void v1(); virtual void Free(void* Original); };
+extern __declspec(dllimport) FMalloc* GMalloc;
+template<class T> class __declspec(dllimport) TArray {
 public:
-    virtual void* Malloc(unsigned int, const wchar_t*) = 0;
-    virtual void* Realloc(void*, unsigned int, const wchar_t*) = 0;
-    virtual void Free(void*) = 0;
+    ~TArray();
+    void* Data; int Num; int Max;
 };
-extern "C" __declspec(dllimport) FMalloc* GMalloc;
-
-#pragma pack(push, 4)
-
-template<class T> class __declspec(dllimport) TArray { public: ~TArray(); char data[0x0c]; };
-struct Sub { TArray<unsigned char> arr; };
-
-void* __fastcall dtor_sub(Sub* p, void*, char flags) {
-    p->~Sub();
-    if (flags & 1) GMalloc->Free(p);
-    return p;
-}
-#pragma pack(pop)
+class S : public TArray<unsigned char> {
+public:
+    void* sdel(unsigned int flags) {
+        this->~S();
+        if (flags & 1) GMalloc->Free(this);
+        return this;
+    }
+};
+void* force_fn(S* p, unsigned int f) { return p->sdel(f); }

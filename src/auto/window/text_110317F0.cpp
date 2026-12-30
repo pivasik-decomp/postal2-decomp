@@ -1,22 +1,23 @@
-#include "common.h"
 
-class FMalloc {
+class FMalloc { public: virtual void v0(); virtual void v1(); virtual void Free(void* Original); };
+extern __declspec(dllimport) FMalloc* GMalloc;
+class FString {
 public:
-    virtual void* Malloc(unsigned int, const wchar_t*) = 0;
-    virtual void* Realloc(void*, unsigned int, const wchar_t*) = 0;
-    virtual void Free(void*) = 0;
+    void* Data; int Num; int Max;
+    __declspec(dllimport) ~FString();
 };
-extern "C" __declspec(dllimport) FMalloc* GMalloc;
-
-#pragma pack(push, 4)
-
-struct Base { char pad[0x3c]; ~Base(); };
-class __declspec(dllimport) FString { public: ~FString(); char data[0x0c]; };
-struct Sub : Base { FString s; };
-
-void* __fastcall dtor_sub(Sub* p, void*, char flags) {
-    p->~Sub();
-    if (flags & 1) GMalloc->Free(p);
-    return p;
-}
-#pragma pack(pop)
+class Base {
+public:
+    ~Base();
+    char pad[0x3c];
+};
+class S : public Base {
+public:
+    FString str;
+    void* sdel(unsigned int flags) {
+        this->~S();
+        if (flags & 1) GMalloc->Free(this);
+        return this;
+    }
+};
+void* force_fn(S* p, unsigned int f) { return p->sdel(f); }

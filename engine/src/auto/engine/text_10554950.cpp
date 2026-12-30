@@ -1,33 +1,33 @@
-/* Engine Shard B - 100.0% match */
 struct FMemStack {
-    __declspec(dllimport) unsigned char* PushBytes(int AllocSize, int Align);
+    __declspec(dllimport) unsigned char* PushBytes(int AllocSize, int Alignment);
 };
 extern "C" FMemStack D_1091F5E0;
-struct SubInfo {
+struct Sub54950 {
     char pad[0x1c];
-    int count;
+    int Count;
     char pad2[0x2c - 0x20];
 };
-struct Owner {
+struct Owner54950 {
     char pad[0xd8];
-    SubInfo* infos;
+    Sub54950* Items;
 };
-struct Obj {
-    Owner* owner;
-    int index;
-    int a;
-    int b;
-    unsigned char* buf;
-    int extra;
-    int extra2;
+struct S10554950 {
+    Owner54950* Owner;
+    int Idx;
+    int f08;
+    int f0c;
+    unsigned char* f10;
+    int f14;
+    int f18;
+    S10554950* func_10554950(Owner54950* InOwner, int InIdx);
 };
-extern "C" Obj* __fastcall func_10554950(Obj* self, int edx, Owner* owner, int index) {
-    self->owner = owner;
-    self->index = index;
-    self->a = 0;
-    self->b = 0;
-    self->buf = D_1091F5E0.PushBytes(owner->infos[index].count * 4, 8);
-    self->extra = 0;
-    self->extra2 = 0;
-    return self;
+S10554950* S10554950::func_10554950(Owner54950* InOwner, int InIdx) {
+    Owner = InOwner;
+    Idx = InIdx;
+    f08 = 0;
+    f0c = 0;
+    f10 = D_1091F5E0.PushBytes(InOwner->Items[InIdx].Count * 4, 8);
+    f14 = 0;
+    f18 = 0;
+    return this;
 }

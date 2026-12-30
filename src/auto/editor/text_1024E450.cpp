@@ -1,11 +1,10 @@
+inline void* operator new(unsigned int, void* p) { return p; }
 struct FArray {
     void* Data;
     int ArrayNum;
     int ArrayMax;
     __declspec(dllimport) int Add(int Count, int ElementSize);
-    void AddItem(const int& Item);
 };
-void FArray::AddItem(const int& Item) {
-    int idx = Add(1, 4);
-    ((int*)Data)[idx] = Item;
-}
+struct E { char d[4]; };
+struct TArrayE : public FArray { int AddItem(const E& x); };
+int TArrayE::AddItem(const E& x) { int i = Add(1, 4); ((E*)Data)[i] = x; return i; }

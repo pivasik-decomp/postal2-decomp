@@ -1,23 +1,16 @@
-/* 1 function from 0x10023750 to 0x100237AB, found by Ghidra. */
-#include "common.h"
-extern int D_10040054;
 
-class UObject {
+class __declspec(dllimport) UObject {
 public:
-    virtual void Dummy(void) {}
-    __declspec(dllimport) int __thiscall ConditionalDestroy(void);
+    virtual ~UObject();
+    int ConditionalDestroy();
 };
-
-class UParticleEmitter : public UObject {
+class __declspec(dllimport) UParticleEmitter : public UObject {
 public:
-    __declspec(dllimport) virtual ~UParticleEmitter(void);
+    virtual ~UParticleEmitter();
 };
-
-class func_10023750 : public UParticleEmitter {
+class Emit2 : public UParticleEmitter {
 public:
-    ~func_10023750(void);
+    Emit2();
+    virtual ~Emit2() { ConditionalDestroy(); }
 };
-
-func_10023750::~func_10023750(void) {
-    ConditionalDestroy();
-}
+Emit2::Emit2() {}

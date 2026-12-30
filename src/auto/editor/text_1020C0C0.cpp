@@ -1,22 +1,20 @@
-#include "common.h"
 
-class __declspec(dllimport) UObject {
+class UObject {
 public:
-    virtual ~UObject();
-    int ConditionalDestroy();
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) virtual ~UObject();
 };
-
-class __declspec(dllimport) FStringNoInit {
+class FStringNoInit {
 public:
-    unsigned char data[0xC];
-    ~FStringNoInit();
+    void* Data; int Num; int Max;
+    __declspec(dllimport) ~FStringNoInit();
 };
-
-class Sub : public UObject {
+class Derived : public UObject {
 public:
-    unsigned char p0[0x24];
-    FStringNoInit m0;
-    virtual ~Sub() { ConditionalDestroy(); }
+    char pad[0x24];
+    FStringNoInit s;
+    virtual ~Derived();
 };
-
-void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }
+Derived::~Derived() {
+    ConditionalDestroy();
+}

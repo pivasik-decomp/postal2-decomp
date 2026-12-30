@@ -1,25 +1,24 @@
-#include "common.h"
 
-class __declspec(dllimport) UObject {
+class UObject {
 public:
-    virtual ~UObject();
-    int ConditionalDestroy();
+    __declspec(dllimport) int ConditionalDestroy();
+    virtual void v0();
 };
-
-class __declspec(dllimport) AInfo : public UObject {
+class AInfo : public UObject {
 public:
-    virtual ~AInfo();
-    unsigned char pad[0x268 - 4];
+    __declspec(dllimport) virtual ~AInfo();
 };
-
-struct Member {
-    ~Member();
-};
-
-class Sub : public AInfo {
+class Mem {
 public:
-    Member m;
-    virtual ~Sub() { ConditionalDestroy(); }
+    int x;
+    ~Mem();
 };
-
-void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }
+class Derived : public AInfo {
+public:
+    char pad[0x264];
+    Mem m;
+    virtual ~Derived();
+};
+Derived::~Derived() {
+    ConditionalDestroy();
+}

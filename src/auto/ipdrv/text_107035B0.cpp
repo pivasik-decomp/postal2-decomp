@@ -1,4 +1,12 @@
-/* 1 function from 0x107035B0 to 0x107035DF, found by Ghidra. */
-#include "common.h"
-
-extern "C" int __stdcall WSOCK32_12(int,unsigned long,unsigned long*);extern "C" int __stdcall WSOCK32_21(int,int,int,const char*,int);extern "C" unsigned long __stdcall WSOCK32_14(unsigned long);extern "C" unsigned short __stdcall WSOCK32_15(unsigned short);extern "C" unsigned long __stdcall WSOCK32_8(unsigned long);extern "C" unsigned short __stdcall WSOCK32_9(unsigned short);extern "C" unsigned long __stdcall WSOCK32_10(const char*);extern "C" int __stdcall WSOCK32_6(int,void*,int*);__declspec(dllimport) const char* appToAnsi(const wchar_t*,char*);struct A{unsigned long ip;int port;};A* __fastcall func_107035B0(A* self,void*,const wchar_t* name,int port){self->ip=WSOCK32_14(WSOCK32_10(appToAnsi(name,0)));self->port=port;return self;}
+__declspec(dllimport) const char* appToAnsi(const wchar_t* Str, char* ACh);
+extern "C" unsigned long __stdcall WSOCK32_10(const char* cp);
+extern "C" unsigned long __stdcall WSOCK32_14(unsigned long netlong);
+struct FIpAddr {
+    unsigned long Addr;
+    int Port;
+};
+extern "C" FIpAddr* __fastcall func_107035B0(FIpAddr* self, int, const wchar_t* Str, int Port) {
+    self->Addr = WSOCK32_14(WSOCK32_10(appToAnsi(Str, 0)));
+    self->Port = Port;
+    return self;
+}

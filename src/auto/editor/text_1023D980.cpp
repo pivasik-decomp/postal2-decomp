@@ -1,15 +1,19 @@
-typedef unsigned int size_t;
-struct __declspec(dllimport) TBase {
-    TBase();
-    ~TBase();
-    static void operator delete(void* p, size_t sz);
+
+class __declspec(dllimport) UObject {
+public:
+    static void operator delete(void* p, unsigned int sz);
 };
-struct TSub : TBase {
-    char pad[116];
-    __declspec(noinline) TSub* dtor_scalar(unsigned int flags);
+class __declspec(dllimport) UClassProperty : public UObject {
+public:
+    virtual ~UClassProperty();
+    char pad[0x74 - 4];
 };
-TSub* TSub::dtor_scalar(unsigned int flags) {
-    this->TBase::~TBase();
-    if (flags & 1) TBase::operator delete(this, 116);
-    return this;
-}
+class Derived : public UClassProperty {
+public:
+    void* sdel(unsigned int flags) {
+        this->UClassProperty::~UClassProperty();
+        if (flags & 1) UObject::operator delete(this, 0x74);
+        return this;
+    }
+};
+void* force_fn(Derived* p, unsigned int f) { return p->sdel(f); }

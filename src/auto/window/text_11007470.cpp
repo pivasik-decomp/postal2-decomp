@@ -1,9 +1,12 @@
-__declspec(dllimport) extern int GUnicodeOS;
-extern "C" {
-    __declspec(dllimport) int __stdcall SendMessageW(void* hWnd, unsigned int Msg, unsigned int wParam, int lParam);
-    __declspec(dllimport) int __stdcall SendMessageA(void* hWnd, unsigned int Msg, unsigned int wParam, int lParam);
-}
-struct WControl { char pad[4]; void* hWnd; };
-extern "C" int __fastcall func_11007470(WControl* self) {
-    return GUnicodeOS ? SendMessageW(self->hWnd, 0x190, 0x0, 0x0) : SendMessageA(self->hWnd, 0x190, 0x0, 0x0);
-}
+
+extern __declspec(dllimport) int GUnicodeOS;
+extern "C" __declspec(dllimport) int __stdcall SendMessageW(void* hWnd, unsigned int Msg, unsigned int wParam, int lParam);
+extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hWnd, unsigned int Msg, unsigned int wParam, int lParam);
+struct W {
+    void* pad; void* hWnd;
+    int send_fn() {
+        if (GUnicodeOS) return SendMessageW(hWnd, 0x190, 0, 0);
+        return SendMessageA(hWnd, 0x190, 0, 0);
+    }
+};
+int force_fn(W* p) { return p->send_fn(); }

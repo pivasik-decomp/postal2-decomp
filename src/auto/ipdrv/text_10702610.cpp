@@ -1,15 +1,60 @@
-/* 1 function from 0x10702610 to 0x10702694, found by Ghidra. */
-#include "common.h"
-
-void func_10702610();
-class FGuid{public:unsigned long a,b,c,d;};
+enum ENativeConstructor { EC_NativeConstructor };
+class FGuid {
+public:
+    unsigned long A, B, C, D;
+};
 class UClass;
-class UObject{public:__declspec(dllimport) static const wchar_t* StaticConfigName();__declspec(dllimport) void StaticConstructor();__declspec(dllimport) static void InternalConstructor(void*);private:__declspec(dllimport) static UClass PrivateStaticClass;friend void func_10702610();public:};
-enum ENativeConstructor{NativeConstructor=0};
-class UClass{public:__declspec(dllimport) UClass(ENativeConstructor,unsigned long,unsigned long,UClass*,UClass*,FGuid,const wchar_t*,const wchar_t*,const wchar_t*,unsigned long,void (*)(void*),void (UObject::*)());};
-extern UClass D_1072FD98,D_10732218;
-extern const wchar_t D_1072F064[],D_10723C6A[];
-extern "C" void D_1070123A(void*);
-extern "C" void func_1071EF20(); extern "C" int func_10718FD3(void(*)());
-inline void* operator new(unsigned int,void* p){return p;}
-void func_10702610(){UClass* within=&UObject::PrivateStaticClass;UClass* parent=&D_1072FD98;FGuid guid={0,0,0,0};new(&D_10732218) UClass(NativeConstructor,648,8,parent,within,guid,D_10723C6A,D_1072F064,UObject::StaticConfigName(),0x4084004,&D_1070123A,&UObject::StaticConstructor);func_10718FD3(&func_1071EF20);}
+class UObject {
+private:
+    __declspec(dllimport) static UClass PrivateStaticClass;
+public:
+    __declspec(dllimport) void StaticConstructor();
+    __declspec(dllimport) static const wchar_t* StaticConfigName();
+    friend void InitClass();
+};
+class UClass {
+public:
+    __declspec(dllimport) UClass(
+        ENativeConstructor,
+        unsigned long InSize,
+        unsigned long InClassFlags,
+        UClass* InSuperClass,
+        UClass* InWithinClass,
+        FGuid InGuid,
+        const wchar_t* InNameStr,
+        const wchar_t* InPackageName,
+        const wchar_t* InClassConfigName,
+        unsigned long InFlags,
+        void (*InClassConstructor)(void*),
+        void (UObject::*InClassStaticConstructor)()
+    );
+};
+extern "C" {
+    extern void D_1070123A(void*);
+    extern wchar_t D_1072F064[];
+    extern wchar_t D_10723C6A[];
+    extern UClass D_10732218;
+    extern UClass D_1072FD98;
+    extern void func_1071EF20();
+    extern int func_10718FD3(void (*)());
+}
+void InitClass() {
+    UClass* Within = &UObject::PrivateStaticClass;
+    UClass* Super = &D_1072FD98;
+    FGuid G = { 0, 0, 0, 0 };
+    D_10732218.UClass::UClass(
+        EC_NativeConstructor,
+        0x288,
+        0x8,
+        Super,
+        Within,
+        G,
+        D_10723C6A,
+        D_1072F064,
+        UObject::StaticConfigName(),
+        0x4084004,
+        D_1070123A,
+        &UObject::StaticConstructor
+    );
+    func_10718FD3(func_1071EF20);
+}

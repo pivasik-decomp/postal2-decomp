@@ -1,19 +1,17 @@
-#include "common.h"
 
-class __declspec(dllimport) UObject {
+class UObject {
 public:
-    virtual ~UObject();
-    int ConditionalDestroy();
+    __declspec(dllimport) int ConditionalDestroy();
+    virtual void v0();
 };
-
-class __declspec(dllimport) AInternetInfo : public UObject {
+class AInternetInfo : public UObject {
 public:
-    virtual ~AInternetInfo();
+    __declspec(dllimport) virtual ~AInternetInfo();
 };
-
-class Sub : public AInternetInfo {
+class Derived : public AInternetInfo {
 public:
-    virtual ~Sub() { ConditionalDestroy(); }
+    virtual ~Derived();
 };
-
-void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }
+Derived::~Derived() {
+    ConditionalDestroy();
+}

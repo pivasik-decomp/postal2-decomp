@@ -1,18 +1,16 @@
 
-class __declspec(dllimport) FMalloc {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void*);
-};
+class FMalloc { public: virtual void v0(); virtual void v1(); virtual void Free(void* Original); };
 extern __declspec(dllimport) FMalloc* GMalloc;
-
-class WConfigProperties {
+class __declspec(dllimport) WConfigProperties {
 public:
-    __declspec(dllimport) virtual ~WConfigProperties();
+    virtual ~WConfigProperties();
 };
-class Sub : public WConfigProperties {
+class Derived : public WConfigProperties {
 public:
-    void operator delete(void* p) { GMalloc->Free(p); }
+    void* sdel(unsigned int flags) {
+        this->WConfigProperties::~WConfigProperties();
+        if (flags & 1) GMalloc->Free(this);
+        return this;
+    }
 };
-void force_it() { Sub s; }
+void* force_fn(Derived* p, unsigned int f) { return p->sdel(f); }

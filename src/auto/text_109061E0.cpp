@@ -1,19 +1,10 @@
 
-extern "C" void* D_10921948;
-class FMalloc {
-public:
-    virtual void* Malloc(unsigned int, const wchar_t*) = 0;
-    virtual void* Realloc(void*, unsigned int, const wchar_t*) = 0;
-    virtual void Free(void*) = 0;
-};
+class FMalloc { public: virtual void v0(); virtual void v1(); virtual void Free(void* Original); };
 extern __declspec(dllimport) FMalloc* GMalloc;
-struct S61E0 {
-    void* Vtbl;
-    void* ScalarDeletingDtor(unsigned int Flags);
+class Base {
+public:
+    virtual ~Base() {}
+    static void operator delete(void* p) { GMalloc->Free(p); }
 };
-void* S61E0::ScalarDeletingDtor(unsigned int Flags) {
-    Vtbl = &D_10921948;
-    if (Flags & 1)
-        GMalloc->Free(this);
-    return this;
-}
+Base* make_fn() { return new Base(); }
+void del_fn(Base* p) { delete p; }

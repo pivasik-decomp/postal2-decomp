@@ -1,9 +1,13 @@
+
 class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int IsA(UClass*) const;
+    __declspec(dllimport) int IsA(UClass* SomeBaseClass) const;
 };
-class ABrush : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
-extern "C" ABrush* __cdecl func_1021EFD0(UObject* obj) {
-    return (obj && obj->IsA(ABrush::StaticClass())) ? (ABrush*)obj : 0;
+class ABrush : public UObject {
+public:
+    __declspec(dllimport) static UClass* StaticClass();
+};
+extern "C" ABrush* __cdecl cast_fn(UObject* Src) {
+    return Src && Src->IsA(ABrush::StaticClass()) ? (ABrush*)Src : 0;
 }

@@ -1,23 +1,26 @@
-
-class __declspec(dllimport) FMalloc {
+class FMalloc {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void Free(void*);
+    virtual void Free(void* Original);
 };
 extern __declspec(dllimport) FMalloc* GMalloc;
 class UObject {
 public:
-    __declspec(dllimport) virtual ~UObject();
     __declspec(dllimport) int ConditionalDestroy();
-    __declspec(dllimport) static void __cdecl operator delete(void*, unsigned int);
+    __declspec(dllimport) static void operator delete(void* p, unsigned int size);
+    static void operator delete[](void* p) { GMalloc->Free(p); }
+    __declspec(dllimport) virtual ~UObject();
 };
-
-class Sub : public UObject {
+class Derived : public UObject {
 public:
-    char pad[0x24];
-    virtual ~Sub() { ConditionalDestroy(); }
-    void operator delete[](void* p) { GMalloc->Free(p); }
+    char pad[0x28 - sizeof(UObject)];
+    virtual ~Derived();
 };
-
-void* force_it() { return new Sub[2]; }
+Derived::~Derived() {
+    ConditionalDestroy();
+}
+void force_vec_dtor() {
+    Derived* p = new Derived[2];
+    delete[] p;
+}

@@ -1,15 +1,7 @@
-/* 1 function from 0x10704130 to 0x10704142, found by Ghidra. */
-#include "common.h"
 
-struct Elem_10704130 {
-    u32 a, b, c;
+struct Elem12 { char d[12]; };
+struct Arr12 {
+    Elem12* Data;
+    Elem12* At(int i);
 };
-
-struct C_10704130 {
-    Elem_10704130 *data;
-    Elem_10704130 *func_10704130(int i);
-};
-
-Elem_10704130 *C_10704130::func_10704130(int i) {
-    return i + data;
-}
+Elem12* Arr12::At(int i) { return &Data[i]; }

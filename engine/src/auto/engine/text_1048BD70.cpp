@@ -1,21 +1,24 @@
-/* Engine Shard B - 100.0% match */
-struct FArray {
-    void* data;
-    int num;
-    int max;
-    __declspec(dllimport) void Empty(int ElementSize, int Slack);
-    __declspec(dllimport) int Add(int Count, int ElementSize);
+inline void* operator new(unsigned int, void* p) { return p; }
+class __declspec(dllimport) FArray {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    void Empty(int ElementSize, int Slack = 0);
+    int Add(int Count, int ElementSize);
 };
-extern "C" FArray* __fastcall func_1048BD70(FArray* self, int edx, const FArray* other) {
-    if (self != other) {
-        self->Empty(sizeof(void*), other->num);
-        for (int i = 0; i < other->num; ++i) {
-            int idx = self->Add(1, sizeof(void*));
-            void** slot = (void**)self->data + idx;
-            if (slot) {
-                *slot = ((void**)other->data)[i];
-            }
+struct TArr1048BD70 : public FArray {
+    TArr1048BD70& func_1048BD70(const TArr1048BD70& Other);
+};
+TArr1048BD70& TArr1048BD70::func_1048BD70(const TArr1048BD70& Other) {
+    if (this != &Other) {
+        Empty(4, Other.ArrayNum);
+        for (int i = 0; i < Other.ArrayNum; i++) {
+            int Idx = Add(1, 4);
+            void* p = (void*)((char*)Data + Idx * 4);
+            if (p)
+                new(p) void*(((void**)Other.Data)[i]);
         }
     }
-    return self;
+    return *this;
 }

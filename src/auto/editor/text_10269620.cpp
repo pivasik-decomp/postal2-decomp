@@ -1,17 +1,19 @@
-#include "common.h"
-class __declspec(dllimport) FMalloc {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void*);
-};
+
+class FMalloc { public: virtual void v0(); virtual void v1(); virtual void Free(void* Original); };
 extern __declspec(dllimport) FMalloc* GMalloc;
-
-void operator delete(void* p) { GMalloc->Free(p); }
-
-struct M1 { int p[3]; ~M1(); };
-struct M2 { int p[3]; ~M2(); };
-struct M3 { int p[3]; ~M3(); };
-struct __declspec(novtable) Base { virtual ~Base() {} };
-struct Sub : Base { M1 a; M2 b; M3 c; virtual void foo() {} };
-Sub* force_it(Sub* p) { delete p; return new Sub(); }
+class M1 { public: int a, b, c; ~M1(); };
+class M2 { public: int a, b, c; ~M2(); };
+class M3 { public: int a, b, c; ~M3(); };
+class S {
+public:
+    void* vft;
+    M1 m1;
+    M2 m2;
+    M3 m3;
+    void* sdel(unsigned int flags) {
+        this->~S();
+        if (flags & 1) GMalloc->Free(this);
+        return this;
+    }
+};
+void* force_fn(S* p, unsigned int f) { return p->sdel(f); }

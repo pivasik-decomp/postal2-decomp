@@ -1,3 +1,1 @@
-struct Elem { char d[28]; };
-struct FArray { Elem* Data; int ArrayNum; int ArrayMax; Elem& At(int i); };
-Elem& FArray::At(int i) { return Data[i]; }
+struct E { int d[7]; }; struct A { E* Data; E& at(int i) { return Data[i]; } }; void* f(A* a, int i) { return &a->at(i); }

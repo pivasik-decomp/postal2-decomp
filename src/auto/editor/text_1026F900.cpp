@@ -1,24 +1,15 @@
-#include "common.h"
-class __declspec(dllimport) FArray {
+struct Elem { int a0, a1, a2, a3, a4, a5, a6, a7; };
+class FArray {
 public:
     void* Data;
-    int ArrayNum;
-    int ArrayMax;
-    int Add(int Count, int ElementSize);
+    __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-struct Elem_1026F900 {
-    int d[8];
-};
-extern "C" int __fastcall func_1026F900(FArray* self, int, const Elem_1026F900* Item) {
-    int idx = self->Add(1, 32);
-    Elem_1026F900* dst = (Elem_1026F900*)self->Data + idx;
-    dst->d[0] = Item->d[0];
-    dst->d[1] = Item->d[1];
-    dst->d[2] = Item->d[2];
-    dst->d[3] = Item->d[3];
-    dst->d[4] = Item->d[4];
-    dst->d[5] = Item->d[5];
-    dst->d[6] = Item->d[6];
-    dst->d[7] = Item->d[7];
-    return idx;
+extern "C" int __fastcall text_1026F900(FArray* self, int /*edx*/, const Elem& Item) {
+    int i = self->Add(1, sizeof(Elem));
+    Elem& dst = ((Elem*)self->Data)[i];
+    dst.a0 = Item.a0; dst.a1 = Item.a1;
+    dst.a2 = Item.a2; dst.a3 = Item.a3;
+    dst.a4 = Item.a4; dst.a5 = Item.a5;
+    dst.a6 = Item.a6; dst.a7 = Item.a7;
+    return i;
 }

@@ -1,27 +1,21 @@
-#include "common.h"
-
-void* operator new(unsigned int, void* p) { return p; }
-
-class __declspec(dllimport) FArray {
-public:
+inline void* operator new(unsigned int, void* p) { return p; }
+struct FArray {
     void* Data;
     int ArrayNum;
     int ArrayMax;
-    void Empty(int ElementSize, int Slack = 0);
-    int Add(int Count, int ElementSize);
+    __declspec(dllimport) void Empty(int ElementSize, int Slack = 0);
+    __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-
-template<class T> class TArr : public FArray {
-public:
-    TArr& operator=(const TArr& Other) {
-        if (this != &Other) {
-            Empty(sizeof(T), Other.ArrayNum);
-            for (int i = 0; i < Other.ArrayNum; i++) {
-                new (&((T*)Data)[Add(1, sizeof(T))]) T(((const T*)Other.Data)[i]);
-            }
+typedef int Elem;
+struct TArrayElem : public FArray {
+    TArrayElem& operator=(const TArrayElem& Other);
+};
+TArrayElem& TArrayElem::operator=(const TArrayElem& Other) {
+    if (this != &Other) {
+        Empty(sizeof(Elem), Other.ArrayNum);
+        for (int i = 0; i < Other.ArrayNum; i++) {
+            new((Elem*)Data + Add(1, sizeof(Elem))) Elem(((Elem*)Other.Data)[i]);
         }
-        return *this;
     }
-};
-
-void force_it(TArr<int>* a, const TArr<int>* b) { *a = *b; }
+    return *this;
+}

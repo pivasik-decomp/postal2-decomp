@@ -1,12 +1,8 @@
-#include "common.h"
 
-struct C {
-    int a, b, c;
-    C *func_10711F00();
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    FArray();
 };
-C *C::func_10711F00() {
-    a = 0;
-    b = 0;
-    c = 0;
-    return this;
-}
+FArray::FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}

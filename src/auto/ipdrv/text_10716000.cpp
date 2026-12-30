@@ -1,7 +1,11 @@
-/* 1 function from 0x10716000 to 0x10716018, found by Ghidra. */
-#include "common.h"
-
-int __fastcall func_10716000(int* self) {
-  int* base = (int*)(*(int*)self[1]);
-  return (int)(base + self[2] * 7 + 4);
+struct Entry28 { char Pad[0x10]; int Val; char Pad2[8]; };
+struct Table { Entry28* Data; };
+struct Iter {
+    int Pad;
+    Table* Tbl;
+    int Index;
+    int* GetValPtr();
+};
+int* Iter::GetValPtr() {
+    return &Tbl->Data[Index].Val;
 }

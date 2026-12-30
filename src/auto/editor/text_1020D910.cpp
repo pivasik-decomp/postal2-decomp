@@ -1,23 +1,23 @@
-struct FBP_D910 {
-    char Pad[24];
-    FBP_D910(const FBP_D910& o);
+inline void* operator new(unsigned int, void* p) { return p; }
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) int Add(int Count, int ElementSize);
 };
-struct __declspec(dllimport) FA_D910 {
-    void* Data; int ArrayNum; int ArrayMax;
-    int Add(int Count, int ElementSize);
+struct Elem {
+    char d[0x18];
+    Elem(const Elem& Other);
 };
-struct TA_D910 : FA_D910 {
-    void Empty(int Slack);
-    TA_D910& CopyFrom(const TA_D910& Other);
+struct TArrayElem : public FArray {
+    void Empty(int Slack = 0);
+    TArrayElem& operator=(const TArrayElem& Other);
 };
-inline void* operator new(unsigned, void* p) { return p; }
-TA_D910& TA_D910::CopyFrom(const TA_D910& Other) {
+TArrayElem& TArrayElem::operator=(const TArrayElem& Other) {
     if (this != &Other) {
         Empty(Other.ArrayNum);
-        for (int i = 0; i < Other.ArrayNum; ++i) {
-            FBP_D910* p = &((FBP_D910*)Data)[Add(1, 24)];
-            if (p) new(p) FBP_D910(((FBP_D910*)Other.Data)[i]);
-        }
+        for (int i = 0; i < Other.ArrayNum; i++)
+            new((Elem*)Data + Add(1, sizeof(Elem))) Elem(((Elem*)Other.Data)[i]);
     }
     return *this;
 }

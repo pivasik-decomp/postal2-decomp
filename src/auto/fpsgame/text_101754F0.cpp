@@ -1,13 +1,15 @@
-#include "common.h"
 inline void* operator new(unsigned int, void* p) { return p; }
 class AAIScript {
 public:
     __declspec(dllimport) AAIScript();
+public:
+    virtual ~AAIScript();
 };
-extern char D_1018A7C0;
-void func_101754F0(void* p) {
-    if (p) {
-        new (p) AAIScript();
-        *(void**)p = &D_1018A7C0;
-    }
+class UDerived : public AAIScript {
+public:
+    __forceinline UDerived() {}
+    virtual void Anchor();
+};
+extern "C" void func_101754F0(void* X) {
+    new (X) UDerived();
 }

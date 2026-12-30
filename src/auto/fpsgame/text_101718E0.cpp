@@ -1,15 +1,14 @@
-#include "common.h"
-
 class UClass;
 class UObject {
 public:
-    __declspec(dllimport) static UObject * __cdecl StaticFindObject(UClass *ObjectClass, UObject *InOuter, const wchar_t *Name, int ExactClass);
+    __declspec(dllimport) static UObject* StaticFindObject(UClass* Class, UObject* InOuter, const wchar_t* Name, int ExactClass);
 };
-class UPackage {
+class UPackage : public UObject {
 private:
     __declspec(dllimport) static UClass PrivateStaticClass;
-    friend UObject *__cdecl func_101718E0(UObject *Outer, const wchar_t *Name, int ExactClass);
+public:
+    friend UPackage* FindUPackage(UObject* Outer, const wchar_t* Name, int ExactClass);
 };
-UObject *__cdecl func_101718E0(UObject *Outer, const wchar_t *Name, int ExactClass) {
-    return UObject::StaticFindObject(&UPackage::PrivateStaticClass, Outer, Name, ExactClass);
+UPackage* FindUPackage(UObject* Outer, const wchar_t* Name, int ExactClass) {
+    return (UPackage*)UObject::StaticFindObject(&UPackage::PrivateStaticClass, Outer, Name, ExactClass);
 }

@@ -1,4 +1,6 @@
-/* 1 function from 0x10708FA0 to 0x10708FDE, found by Ghidra. */
-#include "common.h"
 
-extern "C" void func_10708FA0(const unsigned char* a,unsigned char* b){b[0]=(unsigned char)((a[0]<<2)+(a[1]>>4));b[1]=(unsigned char)((a[1]<<4)+(a[2]>>2));b[2]=(unsigned char)((a[2]<<6)+a[3]);}
+void __cdecl DecodeBlock(const unsigned char* In, unsigned char* Out) {
+    Out[0] = (unsigned char)((In[0] << 2) + (In[1] >> 4));
+    Out[1] = (unsigned char)((In[1] << 4) + (In[2] >> 2));
+    Out[2] = (unsigned char)((In[2] << 6) + In[3]);
+}

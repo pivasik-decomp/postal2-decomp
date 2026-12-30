@@ -1,9 +1,13 @@
+
 class UClass;
 class UObject {
 public:
-    __declspec(dllimport) int IsA(UClass*) const;
+    __declspec(dllimport) int IsA(UClass* SomeBaseClass) const;
 };
-class UStaticMesh : public UObject { public: __declspec(dllimport) static UClass* __cdecl StaticClass(); };
-extern "C" UStaticMesh* __cdecl func_1024C0F0(UObject* obj) {
-    return (obj && obj->IsA(UStaticMesh::StaticClass())) ? (UStaticMesh*)obj : 0;
+class UStaticMesh : public UObject {
+public:
+    __declspec(dllimport) static UClass* StaticClass();
+};
+extern "C" UStaticMesh* __cdecl cast_fn(UObject* Src) {
+    return Src && Src->IsA(UStaticMesh::StaticClass()) ? (UStaticMesh*)Src : 0;
 }

@@ -1,19 +1,17 @@
-#include "common.h"
 
-class __declspec(dllimport) UObject {
+class UObject {
 public:
-    virtual ~UObject();
-    int ConditionalDestroy();
+    __declspec(dllimport) int ConditionalDestroy();
+    virtual void v0();
 };
-
-class __declspec(dllimport) APathNode : public UObject {
+class APathNode : public UObject {
 public:
-    virtual ~APathNode();
+    __declspec(dllimport) virtual ~APathNode();
 };
-
-class Sub : public APathNode {
+class Derived : public APathNode {
 public:
-    virtual ~Sub() { ConditionalDestroy(); }
+    virtual ~Derived();
 };
-
-void force_emit_dtor(Sub* s) { s->Sub::~Sub(); }
+Derived::~Derived() {
+    ConditionalDestroy();
+}

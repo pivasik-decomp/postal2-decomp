@@ -1,5 +1,19 @@
-extern "C" __declspec(dllimport) void* __cdecl static_cls();
-extern "C" __declspec(dllimport) void* __cdecl target_fn(int a, void* c, int b, int d, int e, int f, int g, int h, int i, int j);
-extern "C" void* __cdecl my_fn(int a, int b, int d, int e, int f, int g, int h, int i, int j) {
-    return target_fn(a, static_cls(), b, d, e, f, g, h, i, j);
+class FName { int i; };
+class ULevel; class UObject; class UFactory; class FFeedbackContext; class UClass;
+class ULevel {
+public:
+    __declspec(dllimport) static UClass* StaticClass();
+};
+class UFactory {
+public:
+    __declspec(dllimport) static UObject* StaticImportObject(
+        ULevel* Level, UClass* Cls, UObject* InOuter, FName Name, unsigned long Flags,
+        const wchar_t* Filename, const wchar_t* Parms, UFactory* Factory,
+        const wchar_t* Parms2, FFeedbackContext* Warn);
+};
+extern "C" UObject* __cdecl text_1024C420(
+    ULevel* a1, UObject* a2, FName a3, unsigned long a4,
+    const wchar_t* a5, const wchar_t* a6, UFactory* a7,
+    const wchar_t* a8, FFeedbackContext* a9) {
+    return UFactory::StaticImportObject(a1, ULevel::StaticClass(), a2, a3, a4, a5, a6, a7, a8, a9);
 }

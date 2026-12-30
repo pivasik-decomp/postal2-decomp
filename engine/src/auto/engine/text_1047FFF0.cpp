@@ -1,61 +1,57 @@
-struct Body {
-    unsigned char pad_0[0x10];
-    unsigned int a[4];   // 0x10..0x1f
-    unsigned int b[4];   // 0x20..0x2f
-    unsigned char pad_30[0x90];
-    unsigned int c[4];   // 0xc0..0xcf
-    unsigned int d[4];   // 0xd0..0xdf
+extern "C" const char D_10655A18[];
+extern "C" void __cdecl func_10383410(int a, const char* msg);
+struct Item47FFF0 {
+    char pad0[0x10];
+    float A[3];
+    char pad1[0x20 - 0x1c];
+    float B[3];
+    char pad2[0xc0 - 0x2c];
+    float C[3];
+    char pad3[0xd0 - 0xcc];
+    float D[3];
 };
-
-struct Joint {
-    unsigned int a[4];   // 0x00..0x0f
-    unsigned int b[4];   // 0x10..0x1f
-    unsigned int c[4];   // 0x20..0x2f
-    unsigned int d[4];   // 0x30..0x3f
+struct Mat4 {
+    float M[4][4];
 };
-
-struct JointList {
-    unsigned char pad_0[0x24];
-    int count;           // 0x24
-    unsigned char pad_28[0x1c];
-    Joint* items;        // 0x44
+struct Obj47FFF0 {
+    char pad0[0x24];
+    int Count;
+    char pad1[0x44 - 0x28];
+    Mat4* Mats;
 };
-
-struct Space {
-    unsigned char pad_0[0x228];
-    void (__stdcall *cb)(JointList*, Body**, int, void*);  // 0x228
-    int pad_22c;
-    void* user;          // 0x230
+struct Ctx47FFF0 {
+    char pad0[0x228];
+    void (__stdcall *Callback)(Obj47FFF0*, Item47FFF0**, int, void*);
+    int pad1;
+    void* UserData;
 };
-
-extern const char GMsg[];
-extern "C" void __cdecl log_err(int level, const char* msg);
-
-extern "C" void __cdecl check_nan_1047FFF0(Space* sp, Body** bodies, int num_bodies, JointList* jl) {
+static __forceinline int IsBad(const float& f) {
+    return ((*(unsigned int*)&f) & 0x7f800000) == 0x7f800000;
+}
+extern "C" void __cdecl func_1047FFF0(Ctx47FFF0* Ctx, Item47FFF0** Items, int Count, Obj47FFF0* Obj) {
     int bad = 0;
-    for (int i = 0; i < num_bodies && !bad; i++) {
-        Body* bd = bodies[i];
+    for (int i = 0; i < Count && !bad; i++) {
+        Item47FFF0* it = Items[i];
         for (int j = 0; j < 3; j++) {
-            if ((bd->c[j] & 0x7f800000u) == 0x7f800000u) bad = 1;
-            if ((bd->d[j] & 0x7f800000u) == 0x7f800000u) bad = 1;
-            if ((bd->a[j] & 0x7f800000u) == 0x7f800000u) bad = 1;
-            if ((bd->b[j] & 0x7f800000u) == 0x7f800000u) bad = 1;
+            if (IsBad(it->C[j])) bad = 1;
+            if (IsBad(it->D[j])) bad = 1;
+            if (IsBad(it->A[j])) bad = 1;
+            if (IsBad(it->B[j])) bad = 1;
         }
     }
-    for (int i = 0; i < jl->count && !bad; i++) {
-        Joint* jt = &jl->items[i];
+    for (int i = 0; i < Obj->Count && !bad; i++) {
+        Mat4* m = &Obj->Mats[i];
         for (int j = 0; j < 3; j++) {
-            if ((jt->a[j] & 0x7f800000u) == 0x7f800000u) bad = 1;
-            if ((jt->b[j] & 0x7f800000u) == 0x7f800000u) bad = 1;
-            if ((jt->c[j] & 0x7f800000u) == 0x7f800000u) bad = 1;
-            if ((jt->d[j] & 0x7f800000u) == 0x7f800000u) bad = 1;
+            if (IsBad(m->M[0][j])) bad = 1;
+            if (IsBad(m->M[1][j])) bad = 1;
+            if (IsBad(m->M[2][j])) bad = 1;
+            if (IsBad(m->M[3][j])) bad = 1;
         }
     }
     if (bad) {
-        if (sp->cb) {
-            sp->cb(jl, bodies, num_bodies, sp->user);
-        } else {
-            log_err(0, GMsg);
-        }
+        if (Ctx->Callback)
+            Ctx->Callback(Obj, Items, Count, Ctx->UserData);
+        else
+            func_10383410(0, D_10655A18);
     }
 }

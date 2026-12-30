@@ -4,13 +4,14 @@ __declspec(dllimport) int __cdecl _wcsnicmp(const wchar_t* s1, const wchar_t* s2
 unsigned int __cdecl wcslen(const wchar_t* s);
 #pragma intrinsic(wcslen)
 }
-extern "C" int __cdecl func_104D6C40(const wchar_t* a, const wchar_t* b) {
-    while (iswspace(*a)) a++;
-    while (iswspace(*b)) b++;
-    int la = (int)wcslen(a) - 1;
-    while (la >= 0 && iswspace(a[la])) la--;
-    int lb = (int)wcslen(b) - 1;
-    while (lb >= 0 && iswspace(b[lb])) lb--;
-    if (la != lb) return la < lb ? -1 : 1;
-    return _wcsnicmp(a, b, la + 1);
+extern "C" int __cdecl func_104D6C40(const wchar_t* A, const wchar_t* B) {
+    while (iswspace(*A)) A++;
+    while (iswspace(*B)) B++;
+    int lenA = (int)wcslen(A) - 1;
+    while (lenA >= 0 && iswspace(A[lenA])) lenA--;
+    int lenB = (int)wcslen(B) - 1;
+    while (lenB >= 0 && iswspace(B[lenB])) lenB--;
+    if (lenA != lenB)
+        return lenA >= lenB ? 1 : -1;
+    return _wcsnicmp(A, B, lenA + 1);
 }
