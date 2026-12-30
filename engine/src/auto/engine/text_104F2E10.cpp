@@ -1,25 +1,24 @@
-/* Engine Shard B - 100.0% match */
-class FArchive {
+class __declspec(dllimport) FArchive {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5();
-    virtual FArchive& operator<<(unsigned int& V);
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14();
+    virtual FArchive& operator<<(void*& P);
     virtual FArchive& operator<<(int& V);
-    __declspec(dllimport) int Ver();
-    __declspec(dllimport) FArchive& ByteOrderSerialize(void* V, int Length);
+    int Ver();
+    FArchive& ByteOrderSerialize(void* V, int Length);
 };
-struct S {
-    int a;
-    unsigned int b;
-    int c;
+struct S4F2E10 {
+    int f00;
+    void* f04;
+    int f08;
 };
-extern "C" void __cdecl func_104F2E10(FArchive& Ar, S& s) {
+extern "C" void __cdecl func_104F2E10(FArchive& Ar, S4F2E10& S) {
     if (Ar.Ver() < 0x70) {
-        s.c = 0;
-        Ar.ByteOrderSerialize(&s.a, 4);
-        Ar << s.b;
+        S.f08 = 0;
+        Ar.ByteOrderSerialize(&S.f00, 4);
+        Ar << S.f04;
     } else {
-        Ar.ByteOrderSerialize(&s.a, 4);
-        Ar << s.b << s.c;
+        Ar.ByteOrderSerialize(&S.f00, 4);
+        Ar << S.f04 << S.f08;
     }
 }

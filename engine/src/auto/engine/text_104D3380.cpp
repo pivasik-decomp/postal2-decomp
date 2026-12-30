@@ -1,43 +1,53 @@
 class FString {
 public:
-    char pad[12];
     __declspec(dllimport) const wchar_t* operator*() const;
+    char pad[12];
 };
+
 class FMalloc {
 public:
-    virtual void* Malloc(unsigned long Count, const wchar_t* Tag);
-    virtual void* Realloc(void* Original, unsigned long Count, const wchar_t* Tag);
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag);
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag);
     virtual void Free(void* Original);
 };
+
 __declspec(dllimport) extern FMalloc* GMalloc;
-extern "C" const wchar_t D_10651178[];
-extern "C" unsigned long __cdecl func_10469630(const wchar_t* s);
-inline void* operator new[](unsigned int Size, const wchar_t* Tag) {
-    return GMalloc->Malloc(Size, Tag);
-}
-struct TPair {
+extern const wchar_t D_10651178[];
+extern "C" unsigned int __cdecl func_10469630(const wchar_t* S);
+
+struct MapPair {
     int HashNext;
     FString Key;
-    char Val[20];
+    char Value[0x14];
 };
+
 struct TMapBase {
-    TPair* Pairs_Data;
-    int Pairs_Num;
-    int Pairs_Max;
+    MapPair* Pairs;
+    int PairNum;
+    int PairMax;
     int* Hash;
     int HashCount;
+
+    void __thiscall func_104D3380();
 };
-extern "C" void __fastcall func_104D3380(TMapBase* self) {
-    int* NewHash = new(D_10651178) int[self->HashCount];
-    for (int i = 0; i < self->HashCount; i++)
+
+void* operator new[](unsigned int Size, const wchar_t* Tag) {
+    return GMalloc->Malloc(Size, Tag);
+}
+
+void __thiscall TMapBase::func_104D3380() {
+    int* NewHash = new (D_10651178) int[HashCount];
+    for (int i = 0; i < HashCount; ++i) {
         NewHash[i] = -1;
-    for (int i = 0; i < self->Pairs_Num; i++) {
-        TPair& Pair = self->Pairs_Data[i];
-        int h = (int)func_10469630(*Pair.Key);
-        int iHash = (self->HashCount - 1) & h;
-        Pair.HashNext = NewHash[iHash];
-        NewHash[iHash] = i;
     }
-    GMalloc->Free(self->Hash);
-    self->Hash = NewHash;
+    for (int i = 0; i < PairNum; ++i) {
+        MapPair& Pair = Pairs[i];
+        unsigned int h = func_10469630(*Pair.Key);
+        int iHash = h & (HashCount - 1);
+        int& Bucket = NewHash[iHash];
+        Pair.HashNext = Bucket;
+        Bucket = i;
+    }
+    GMalloc->Free(Hash);
+    Hash = NewHash;
 }

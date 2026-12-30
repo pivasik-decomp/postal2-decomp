@@ -1,40 +1,51 @@
-struct YUVCtx {
-    unsigned char pad_0[0x182c];
-    int stride;          // 0x182c
-    unsigned char pad_1830[0xc];
-    unsigned char* Y;    // 0x183c
-    unsigned char* PrevY;// 0x1840
-    unsigned char* U;    // 0x1844
-    unsigned char* PrevU;// 0x1848
-    unsigned char* V;    // 0x184c
-    unsigned char* PrevV;// 0x1850
+struct VideoFrame {
+    char pad0[0x182c];
+    int Width;
+    char pad1830[0xc];
+    unsigned char* Y;
+    unsigned char* PrevY;
+    unsigned char* U;
+    unsigned char* PrevU;
+    unsigned char* V;
+    unsigned char* PrevV;
 };
 
-extern "C" void __cdecl mc_copy8_10483D30(YUVCtx* ctx, int x, int y, unsigned char mv, signed char dx, signed char dy) {
-    int mx = (mv >> 4) + dx - 8;
-    int my = (mv & 0xf) + dy - 8;
-    int src_x = x - mx;
-    int src_y = y - my;
-    unsigned char* pY = ctx->Y + ctx->stride * y + x;
-    unsigned char* pPrevY = ctx->PrevY + ctx->stride * src_y + src_x;
-    for (int i = 0; i < 8; i++) {
-        pY[0] = pPrevY[0]; pY[1] = pPrevY[1]; pY[2] = pPrevY[2]; pY[3] = pPrevY[3];
-        pY[4] = pPrevY[4]; pY[5] = pPrevY[5]; pY[6] = pPrevY[6]; pY[7] = pPrevY[7];
-        pY += ctx->stride;
-        pPrevY += ctx->stride;
-    }
-    unsigned char* pU = ctx->U + (y / 2) * (ctx->stride / 2) + (x / 2);
-    unsigned char* pPrevU = ctx->PrevU + (src_y / 2) * (ctx->stride / 2) + ((src_x + 1) / 2);
-    for (int i = 0; i < 4; i++) {
-        pU[0] = pPrevU[0]; pU[1] = pPrevU[1]; pU[2] = pPrevU[2]; pU[3] = pPrevU[3];
-        pU += ctx->stride / 2;
-        pPrevU += ctx->stride / 2;
-    }
-    unsigned char* pV = ctx->V + (y / 2) * (ctx->stride / 2) + (x / 2);
-    unsigned char* pPrevV = ctx->PrevV + (src_y / 2) * (ctx->stride / 2) + ((src_x + 1) / 2);
-    for (int i = 0; i < 4; i++) {
-        pV[0] = pPrevV[0]; pV[1] = pPrevV[1]; pV[2] = pPrevV[2]; pV[3] = pPrevV[3];
-        pV += ctx->stride / 2;
-        pPrevV += ctx->stride / 2;
-    }
+static inline void CopyRow8(unsigned char* d, unsigned char* s) {
+    d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3];
+    d[4] = s[4]; d[5] = s[5]; d[6] = s[6]; d[7] = s[7];
+}
+static inline void CopyRow4(unsigned char* d, unsigned char* s) {
+    d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3];
+}
+
+extern "C" void __cdecl func_10483D30(VideoFrame* f, int x, int y, unsigned char mv, signed char dx, signed char dy) {
+    int sx = x - (mv >> 4) - dx + 8;
+    int sy = y - (mv & 0xf) - dy + 8;
+
+    unsigned char* dst = f->Y + f->Width * y + x;
+    unsigned char* src = f->PrevY + f->Width * sy + sx;
+    CopyRow8(dst, src); dst += f->Width; src += f->Width;
+    CopyRow8(dst, src); dst += f->Width; src += f->Width;
+    CopyRow8(dst, src); dst += f->Width; src += f->Width;
+    CopyRow8(dst, src); dst += f->Width; src += f->Width;
+    CopyRow8(dst, src); dst += f->Width; src += f->Width;
+    CopyRow8(dst, src); dst += f->Width; src += f->Width;
+    CopyRow8(dst, src); dst += f->Width; src += f->Width;
+    CopyRow8(dst, src);
+
+    int hw = f->Width / 2;
+    dst = f->U + hw * (y / 2) + x / 2;
+    src = f->PrevU + hw * (sy / 2) + (sx + 1) / 2;
+    CopyRow4(dst, src); dst += f->Width / 2; src += f->Width / 2;
+    CopyRow4(dst, src); dst += f->Width / 2; src += f->Width / 2;
+    CopyRow4(dst, src); dst += f->Width / 2; src += f->Width / 2;
+    CopyRow4(dst, src);
+
+    hw = f->Width / 2;
+    dst = f->V + hw * (y / 2) + x / 2;
+    src = f->PrevV + hw * (sy / 2) + (sx + 1) / 2;
+    CopyRow4(dst, src); dst += f->Width / 2; src += f->Width / 2;
+    CopyRow4(dst, src); dst += f->Width / 2; src += f->Width / 2;
+    CopyRow4(dst, src); dst += f->Width / 2; src += f->Width / 2;
+    CopyRow4(dst, src);
 }
