@@ -1,2 +1,2 @@
-/* 1 function from 0x10460350 to 0x10460353, found by Ghidra. */
-#include "common.h"
+struct T_10460350 { void __thiscall func_10460350(int a0, int a1); };
+void __thiscall T_10460350::func_10460350(int a0, int a1) {}

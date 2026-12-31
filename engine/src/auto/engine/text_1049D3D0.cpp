@@ -1,2 +1,3 @@
-/* 1 function from 0x1049D3D0 to 0x1049D3D6, found by Ghidra. */
-#include "common.h"
+int __cdecl func_1049D3D0() {
+    return 0x18;
+}

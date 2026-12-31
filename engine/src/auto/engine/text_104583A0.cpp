@@ -1,2 +1,2 @@
-/* 1 function from 0x104583A0 to 0x104583A3, found by Ghidra. */
-#include "common.h"
+struct T_104583A0 { T_104583A0* __thiscall func_104583A0(); };
+T_104583A0* __thiscall T_104583A0::func_104583A0() { return this; }

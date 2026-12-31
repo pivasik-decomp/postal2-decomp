@@ -1,2 +1,6 @@
-/* 1 function from 0x103D1910 to 0x103D1926, found by Ghidra. */
-#include "common.h"
+struct S_103D1910 {
+    int Pad;
+    S_103D1910();
+    ~S_103D1910();
+};
+S_103D1910 GObj_103D1910;

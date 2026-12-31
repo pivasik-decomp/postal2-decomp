@@ -1,2 +1,4 @@
-/* 1 function from 0x104683D0 to 0x104683D6, found by Ghidra. */
-#include "common.h"
+extern "C" char D_107CFF30[];
+void* __cdecl func_104683D0() {
+    return D_107CFF30;
+}

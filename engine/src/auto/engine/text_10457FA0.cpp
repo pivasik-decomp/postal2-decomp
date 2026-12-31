@@ -1,2 +1,2 @@
-/* 1 function from 0x10457FA0 to 0x10457FA4, found by Ghidra. */
-#include "common.h"
+struct T_10457FA0 { char p[60]; int V; int __thiscall func_10457FA0(); };
+int __thiscall T_10457FA0::func_10457FA0() { return V; }

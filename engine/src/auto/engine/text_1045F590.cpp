@@ -1,2 +1,3 @@
-/* 1 function from 0x1045F590 to 0x1045F596, found by Ghidra. */
-#include "common.h"
+int __cdecl func_1045F590() {
+    return 0x1;
+}

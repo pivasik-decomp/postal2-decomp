@@ -1,2 +1,2 @@
-/* 1 function from 0x1045F150 to 0x1045F154, found by Ghidra. */
-#include "common.h"
+struct T_1045F150 { char p[68]; int V; int __thiscall func_1045F150(); };
+int __thiscall T_1045F150::func_1045F150() { return V; }

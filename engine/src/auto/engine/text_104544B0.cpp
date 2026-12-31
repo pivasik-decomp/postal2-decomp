@@ -1,2 +1,2 @@
-/* 1 function from 0x104544B0 to 0x104544B3, found by Ghidra. */
-#include "common.h"
+struct T_104544B0 { void __thiscall func_104544B0(int a0, int a1, int a2); };
+void __thiscall T_104544B0::func_104544B0(int a0, int a1, int a2) {}

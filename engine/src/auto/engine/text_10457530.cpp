@@ -1,2 +1,2 @@
-/* 1 function from 0x10457530 to 0x10457535, found by Ghidra. */
-#include "common.h"
+struct T_10457530 { float __thiscall func_10457530(int a0); };
+float __thiscall T_10457530::func_10457530(int a0) { return 0.0f; }

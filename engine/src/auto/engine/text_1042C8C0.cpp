@@ -1,2 +1,87 @@
-/* 1 function from 0x1042C8C0 to 0x1042CB0E, found by Ghidra. */
-#include "common.h"
+#pragma pack(push, 4)
+struct FBase_1042C8C0 {
+    char pad[0x268];
+    FBase_1042C8C0& operator=(const FBase_1042C8C0& O);
+};
+struct FSub_1042C8C0 {
+    char pad[12];
+    FSub_1042C8C0& operator=(const FSub_1042C8C0& O);
+};
+struct FV2 { int a, b; };
+struct FV3 { int a, b, c; };
+struct FObj_1042C8C0 : public FBase_1042C8C0 {
+    FSub_1042C8C0 s_268;
+    int f_274;
+    int f_278;
+    int f_27c;
+    int f_280;
+    int f_284;
+    int f_288;
+    int f_28c;
+    int f_290;
+    int f_294;
+    int f_298;
+    int f_29c;
+    int f_2a0;
+    int f_2a4;
+    int f_2a8;
+    int f_2ac;
+    int f_2b0;
+    unsigned int bf_2b4_0 : 1;
+    unsigned int bf_2b4_1 : 1;
+    unsigned int bf_2b4_2 : 1;
+    unsigned int bf_2b4_3 : 1;
+    unsigned int bf_2b4_4 : 1;
+    unsigned int bf_2b4_5 : 1;
+    unsigned int bf_2b4_6 : 1;
+    unsigned int bf_2b4_7 : 1;
+    unsigned int bf_2b4_8 : 1;
+    unsigned int bf_2b4_9 : 1;
+    unsigned int bf_2b4_10 : 1;
+    unsigned int bf_2b4_11 : 1;
+    unsigned int bf_2b4_12 : 1;
+    unsigned int bf_2b4_13 : 1;
+    unsigned int bf_2b4_14 : 1;
+    unsigned int bf_2b4_15 : 1;
+    unsigned int bf_2b4_16 : 1;
+    FObj_1042C8C0& operator=(const FObj_1042C8C0& O);
+};
+#pragma pack(pop)
+FObj_1042C8C0& FObj_1042C8C0::operator=(const FObj_1042C8C0& O) {
+    FBase_1042C8C0::operator=(O);
+    s_268 = O.s_268;
+    f_274 = O.f_274;
+    f_278 = O.f_278;
+    f_27c = O.f_27c;
+    f_280 = O.f_280;
+    f_284 = O.f_284;
+    f_288 = O.f_288;
+    f_28c = O.f_28c;
+    f_290 = O.f_290;
+    f_294 = O.f_294;
+    f_298 = O.f_298;
+    f_29c = O.f_29c;
+    f_2a0 = O.f_2a0;
+    f_2a4 = O.f_2a4;
+    f_2a8 = O.f_2a8;
+    f_2ac = O.f_2ac;
+    f_2b0 = O.f_2b0;
+    bf_2b4_0 = O.bf_2b4_0;
+    bf_2b4_1 = O.bf_2b4_1;
+    bf_2b4_2 = O.bf_2b4_2;
+    bf_2b4_3 = O.bf_2b4_3;
+    bf_2b4_4 = O.bf_2b4_4;
+    bf_2b4_5 = O.bf_2b4_5;
+    bf_2b4_6 = O.bf_2b4_6;
+    bf_2b4_7 = O.bf_2b4_7;
+    bf_2b4_8 = O.bf_2b4_8;
+    bf_2b4_9 = O.bf_2b4_9;
+    bf_2b4_10 = O.bf_2b4_10;
+    bf_2b4_11 = O.bf_2b4_11;
+    bf_2b4_12 = O.bf_2b4_12;
+    bf_2b4_13 = O.bf_2b4_13;
+    bf_2b4_14 = O.bf_2b4_14;
+    bf_2b4_15 = O.bf_2b4_15;
+    bf_2b4_16 = O.bf_2b4_16;
+    return *this;
+}

@@ -1,2 +1,6 @@
-/* 1 function from 0x103C7130 to 0x103C7146, found by Ghidra. */
-#include "common.h"
+struct S_103C7130 {
+    int Pad;
+    S_103C7130();
+    ~S_103C7130();
+};
+S_103C7130 GObj_103C7130;

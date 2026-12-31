@@ -1,2 +1,4 @@
-/* 1 function from 0x10467360 to 0x10467365, found by Ghidra. */
-#include "common.h"
+extern "C" void __cdecl func_1043E650();
+void __cdecl func_10467360() {
+    func_1043E650();
+}

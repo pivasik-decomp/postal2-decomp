@@ -1,2 +1,3 @@
-/* 1 function from 0x103DAED0 to 0x103DAEEC, found by Ghidra. */
-#include "common.h"
+extern "C" float func_103DAED0(float x) {
+    return x < 0.0f ? -x : x;
+}

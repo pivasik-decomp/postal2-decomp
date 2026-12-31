@@ -1,2 +1,2 @@
-/* 1 function from 0x1048F000 to 0x1048F004, found by Ghidra. */
-#include "common.h"
+struct T_1048F000 { char p[104]; int V; int __thiscall func_1048F000(); };
+int __thiscall T_1048F000::func_1048F000() { return V; }

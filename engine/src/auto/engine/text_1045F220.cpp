@@ -1,2 +1,4 @@
-/* 1 function from 0x1045F220 to 0x1045F226, found by Ghidra. */
-#include "common.h"
+extern "C" char D_107DCAB8[];
+void* __cdecl func_1045F220() {
+    return D_107DCAB8;
+}

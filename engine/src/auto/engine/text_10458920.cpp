@@ -1,2 +1,2 @@
-/* 1 function from 0x10458920 to 0x10458924, found by Ghidra. */
-#include "common.h"
+struct T_10458920 { char p[36]; int V; int __thiscall func_10458920(); };
+int __thiscall T_10458920::func_10458920() { return V; }

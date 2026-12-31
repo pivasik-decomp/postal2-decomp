@@ -1,2 +1,4 @@
-/* 1 function from 0x10457FF0 to 0x10457FF7, found by Ghidra. */
-#include "common.h"
+#pragma pack(push, 1)
+struct T_10457FF0 { char p[188]; double V; double __thiscall func_10457FF0(); };
+#pragma pack(pop)
+double __thiscall T_10457FF0::func_10457FF0() { return V; }

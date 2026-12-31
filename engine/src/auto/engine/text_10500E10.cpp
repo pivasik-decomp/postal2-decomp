@@ -1,2 +1,2 @@
-/* 1 function from 0x10500E10 to 0x10500E13, found by Ghidra. */
-#include "common.h"
+struct T_10500E10 { void __thiscall func_10500E10(int a0); };
+void __thiscall T_10500E10::func_10500E10(int a0) {}

@@ -1,2 +1,3 @@
-/* 1 function from 0x1049D380 to 0x1049D386, found by Ghidra. */
-#include "common.h"
+int __cdecl func_1049D380() {
+    return 0x1;
+}

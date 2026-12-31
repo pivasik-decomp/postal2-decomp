@@ -1,2 +1,2 @@
-/* 1 function from 0x1048F020 to 0x1048F023, found by Ghidra. */
-#include "common.h"
+struct T_1048F020 { T_1048F020* __thiscall func_1048F020(); };
+T_1048F020* __thiscall T_1048F020::func_1048F020() { return this; }

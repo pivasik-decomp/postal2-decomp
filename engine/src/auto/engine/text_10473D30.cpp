@@ -1,2 +1,3 @@
-/* 1 function from 0x10473D30 to 0x10473D33, found by Ghidra. */
-#include "common.h"
+extern "C" unsigned __int64 __rdtsc();
+#pragma intrinsic(__rdtsc)
+unsigned __int64 __cdecl func_10473D30() { return __rdtsc(); }

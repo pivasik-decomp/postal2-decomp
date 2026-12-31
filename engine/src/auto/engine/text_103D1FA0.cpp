@@ -1,2 +1,5 @@
-/* 1 function from 0x103D1FA0 to 0x103D1FB7, found by Ghidra. */
-#include "common.h"
+struct __declspec(dllimport) FString {
+    FString();
+    ~FString();
+};
+FString GStr_103D1FA0;

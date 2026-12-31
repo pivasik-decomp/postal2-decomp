@@ -1,2 +1,4 @@
-/* 1 function from 0x1049A2C0 to 0x1049A2C6, found by Ghidra. */
-#include "common.h"
+extern "C" char D_1093FB68[];
+void* __cdecl func_1049A2C0() {
+    return D_1093FB68;
+}

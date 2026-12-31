@@ -1,2 +1,2 @@
-/* 1 function from 0x10457C30 to 0x10457C34, found by Ghidra. */
-#include "common.h"
+struct T_10457C30 { char p[56]; int V; int __thiscall func_10457C30(); };
+int __thiscall T_10457C30::func_10457C30() { return V; }

@@ -1,2 +1,3 @@
-/* 1 function from 0x10458BE0 to 0x10458BE3, found by Ghidra. */
-#include "common.h"
+int __cdecl func_10458BE0() {
+    return 0;
+}

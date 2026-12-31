@@ -1,2 +1,3 @@
-/* 1 function from 0x10553FA0 to 0x10553FA6, found by Ghidra. */
-#include "common.h"
+int __cdecl func_10553FA0() {
+    return 0x1;
+}

@@ -1,2 +1,4 @@
-/* 1 function from 0x104672E0 to 0x104672E5, found by Ghidra. */
-#include "common.h"
+extern "C" void __cdecl func_104F6740();
+void __cdecl func_104672E0() {
+    func_104F6740();
+}

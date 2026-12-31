@@ -1,2 +1,4 @@
-/* 1 function from 0x10468190 to 0x10468196, found by Ghidra. */
-#include "common.h"
+extern "C" char D_107DCFC0[];
+void* __cdecl func_10468190() {
+    return D_107DCFC0;
+}

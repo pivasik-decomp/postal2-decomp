@@ -1,2 +1,7 @@
-/* 1 function from 0x103FBD30 to 0x103FBD45, found by Ghidra. */
-#include "common.h"
+
+struct FObjC {
+    int a, b, c;
+    virtual void v();
+    FObjC(int X);
+};
+FObjC::FObjC(int X) : c(X) {}

@@ -1,2 +1,2 @@
-/* 1 function from 0x10553F80 to 0x10553F84, found by Ghidra. */
-#include "common.h"
+struct T_10553F80 { char p[12]; int V; int __thiscall func_10553F80(); };
+int __thiscall T_10553F80::func_10553F80() { return V; }

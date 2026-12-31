@@ -1,2 +1,3 @@
-/* 1 function from 0x10458B90 to 0x10458B96, found by Ghidra. */
-#include "common.h"
+int __cdecl func_10458B90() {
+    return 0x20;
+}

@@ -1,2 +1,14 @@
-/* 1 function from 0x103FC200 to 0x103FC230, found by Ghidra. */
-#include "common.h"
+struct Base {
+    int f_04;
+    int f_08;
+    virtual void v();
+    Base(const Base& O) : f_04(O.f_04) { f_04 = O.f_04; f_08 = O.f_08; }
+};
+struct Der : public Base {
+    int f_0c;
+    virtual void v();
+    Der(const Der& O);
+};
+Der::Der(const Der& O) : Base(O) {
+    f_0c = O.f_0c;
+}

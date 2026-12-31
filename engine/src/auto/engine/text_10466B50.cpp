@@ -1,2 +1,3 @@
-/* 1 function from 0x10466B50 to 0x10466B53, found by Ghidra. */
-#include "common.h"
+int __cdecl func_10466B50() {
+    return 0;
+}

@@ -1,2 +1,2 @@
-/* 1 function from 0x10553D00 to 0x10553D07, found by Ghidra. */
-#include "common.h"
+struct T_10553D00 { char p[16]; long long V; long long __thiscall func_10553D00(); };
+long long __thiscall T_10553D00::func_10553D00() { return V; }

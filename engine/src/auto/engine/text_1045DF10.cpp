@@ -1,2 +1,2 @@
-/* 1 function from 0x1045DF10 to 0x1045DF15, found by Ghidra. */
-#include "common.h"
+struct T_1045DF10 { int __thiscall func_1045DF10(int a0); };
+int __thiscall T_1045DF10::func_1045DF10(int a0) { return 0; }

@@ -1,2 +1,8 @@
-/* 1 function from 0x103FBF80 to 0x103FBFA4, found by Ghidra. */
-#include "common.h"
+
+struct Base {
+    int f_04;
+    int f_08;
+    virtual void v();
+    Base(const Base& O);
+};
+Base::Base(const Base& O) : f_04(O.f_04) { f_04 = O.f_04; f_08 = O.f_08; }

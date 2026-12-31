@@ -1,2 +1,3 @@
-/* 1 function from 0x1045FA20 to 0x1045FA26, found by Ghidra. */
-#include "common.h"
+int __cdecl func_1045FA20() {
+    return 0x1;
+}

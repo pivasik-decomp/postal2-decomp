@@ -1,2 +1,2 @@
-/* 1 function from 0x10553F70 to 0x10553F73, found by Ghidra. */
-#include "common.h"
+struct T_10553F70 { T_10553F70* __thiscall func_10553F70(); };
+T_10553F70* __thiscall T_10553F70::func_10553F70() { return this; }

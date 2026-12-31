@@ -1,2 +1,2 @@
-/* 1 function from 0x10458D80 to 0x10458D84, found by Ghidra. */
-#include "common.h"
+struct T_10458D80 { char p[56]; int V; int __thiscall func_10458D80(); };
+int __thiscall T_10458D80::func_10458D80() { return V; }

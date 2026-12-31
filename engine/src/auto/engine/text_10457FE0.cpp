@@ -1,2 +1,2 @@
-/* 1 function from 0x10457FE0 to 0x10457FE7, found by Ghidra. */
-#include "common.h"
+struct T_10457FE0 { char p[3756]; float V; float __thiscall func_10457FE0(); };
+float __thiscall T_10457FE0::func_10457FE0() { return V; }

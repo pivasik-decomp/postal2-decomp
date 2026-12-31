@@ -1,2 +1,61 @@
-/* 1 function from 0x10430AB0 to 0x10430C1A, found by Ghidra. */
-#include "common.h"
+#pragma pack(push, 4)
+struct FBase268 { char pad[0x268]; FBase268& operator=(const FBase268& O); };
+struct __declspec(dllimport) FStringNoInit { char pad[12]; FStringNoInit& operator=(const FStringNoInit& O); };
+struct FV2 { int a, b; };
+struct FV3 { int a, b, c; };
+struct FData16 { int d[4]; };
+struct FSub_10430AB0_1 { char pad[12]; FSub_10430AB0_1& operator=(const FSub_10430AB0_1& O); };
+struct FSub_10430AB0_2 { char pad[12]; FSub_10430AB0_2& operator=(const FSub_10430AB0_2& O); };
+struct FObj_10430AB0 : public FBase268 {
+    int f_268;
+    int f_26c;
+    FStringNoInit f_270;
+    int f_27c;
+    unsigned int bf_280_0 : 1;
+    unsigned int bf_280_1 : 1;
+    unsigned int bf_280_2 : 1;
+    unsigned int bf_280_3 : 1;
+    unsigned int bf_280_4 : 1;
+    FSub_10430AB0_1 f_284;
+    unsigned char f_290;
+    unsigned char f_291;
+    unsigned char f_292;
+    unsigned char pad_293[1];
+    int f_294;
+    int f_298;
+    int f_29c;
+    int f_2a0;
+    int f_2a4;
+    int f_2a8;
+    int f_2ac;
+    FSub_10430AB0_2 f_2b0;
+    unsigned int bf_2bc_0 : 1;
+    FObj_10430AB0& operator=(const FObj_10430AB0& O);
+};
+#pragma pack(pop)
+FObj_10430AB0& FObj_10430AB0::operator=(const FObj_10430AB0& O) {
+    FBase268::operator=(O);
+    f_268 = O.f_268;
+    f_26c = O.f_26c;
+    f_270 = O.f_270;
+    f_27c = O.f_27c;
+    bf_280_0 = O.bf_280_0;
+    bf_280_1 = O.bf_280_1;
+    bf_280_2 = O.bf_280_2;
+    bf_280_3 = O.bf_280_3;
+    bf_280_4 = O.bf_280_4;
+    f_284 = O.f_284;
+    f_290 = O.f_290;
+    f_291 = O.f_291;
+    f_292 = O.f_292;
+    f_294 = O.f_294;
+    f_298 = O.f_298;
+    f_29c = O.f_29c;
+    f_2a0 = O.f_2a0;
+    f_2a4 = O.f_2a4;
+    f_2a8 = O.f_2a8;
+    f_2ac = O.f_2ac;
+    f_2b0 = O.f_2b0;
+    bf_2bc_0 = O.bf_2bc_0;
+    return *this;
+}

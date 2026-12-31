@@ -1,2 +1,2 @@
-/* 1 function from 0x1055B350 to 0x1055B353, found by Ghidra. */
-#include "common.h"
+struct T_1055B350 { T_1055B350* __thiscall func_1055B350(); };
+T_1055B350* __thiscall T_1055B350::func_1055B350() { return this; }

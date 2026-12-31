@@ -1,2 +1,3 @@
-/* 1 function from 0x104F1ED0 to 0x104F1ED7, found by Ghidra. */
-#include "common.h"
+extern "C" char D_10650608[];
+struct T_104F1ED0 { void* V; void __thiscall func_104F1ED0(); };
+void __thiscall T_104F1ED0::func_104F1ED0() { V = D_10650608; }

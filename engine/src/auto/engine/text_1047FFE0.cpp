@@ -1,2 +1,2 @@
-/* 1 function from 0x1047FFE0 to 0x1047FFE3, found by Ghidra. */
-#include "common.h"
+struct T_1047FFE0 { T_1047FFE0* __thiscall func_1047FFE0(); };
+T_1047FFE0* __thiscall T_1047FFE0::func_1047FFE0() { return this; }

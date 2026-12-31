@@ -1,2 +1,5 @@
-/* 1 function from 0x1043E830 to 0x1043E843, found by Ghidra. */
-#include "common.h"
+struct S_1043E830 {
+    int x;
+    bool operator!=(const S_1043E830& O) const { return x != O.x; }
+};
+bool (S_1043E830::*keep_1043E830)(const S_1043E830&) const = &S_1043E830::operator!=;

@@ -1,2 +1,5 @@
-/* 1 function from 0x103D2060 to 0x103D2077, found by Ghidra. */
-#include "common.h"
+struct __declspec(dllimport) FString {
+    FString();
+    ~FString();
+};
+FString GStr_103D2060;

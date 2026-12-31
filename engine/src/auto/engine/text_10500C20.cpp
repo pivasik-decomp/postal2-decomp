@@ -1,2 +1,3 @@
-/* 1 function from 0x10500C20 to 0x10500C26, found by Ghidra. */
-#include "common.h"
+int __cdecl func_10500C20() {
+    return 0x1;
+}
