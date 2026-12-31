@@ -1,0 +1,40 @@
+MIT License (Repository Tooling, Metadata & Documentation Only)
+
+Copyright (c) 2026 pivasik-decomp
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this project's original tooling, build configuration metadata, and
+documentation (specifically: README.md, .gitignore, project JSON configuration
+metadata, tools/verified_defined_alias.py, tools/verified_generated_eh.py,
+tools/verified_generated_literal.py, and tools/dot_crt/), to deal in those
+files without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+those files, and to permit persons to whom those files are furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of those files.
+
+THE FILES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+EXCLUSIONS:
+1. This license does NOT apply to reconstructed/decompiled game or engine
+   source code and headers (src/, include/, core/src/, core/include/,
+   d3ddrv/src/, d3ddrv/include/, engine/src/, engine/include/). All rights to
+   Postal 2 and Unreal Engine 2 belong to their respective owners (Running With
+   Scissors, Epic Games, and third-party middleware authors).
+2. tools/ninja_syntax.py (and copies in core/tools/, d3ddrv/tools/,
+   engine/tools/) is Copyright 2011 Google Inc. and licensed under the
+   Apache License, Version 2.0.
+3. Other build scripts in tools/ (and core/tools/, d3ddrv/tools/,
+   engine/tools/) originate from decompdecomp
+   (https://github.com/n-delic/decompdecomp) and remain under their respective
+   upstream license.

@@ -66,5 +66,12 @@ ninja
 
 Notes:
 - File and function names (`text_<addr>.cpp`, `func_<addr>`) are auto-generated address-based names used during matching; full refactoring into named files/classes comes later.
-- Alongside the `6,806` verified pure non-stub C/C++ files listed above, `src/auto/` still contains older in-progress files (`__asm` / `naked` / `_emit`) and starter stubs pending conversion.
+- Alongside the `4,005` verified pure non-stub units in `src/auto/` listed above, `src/auto/` still contains older in-progress files (`__asm` / `naked` / `_emit`) and starter stubs pending conversion.
 - `core/`, `d3ddrv/`, and `engine/` are standalone `decompdecomp` subprojects; their `tools/names.py` do not yet include the `source_aliases.json` support present in the root `tools/names.py`.
+
+## License
+
+- Original repository tooling, metadata, and documentation (`README.md`, `.gitignore`, config metadata, `tools/verified_*.py`, `tools/dot_crt/`): **MIT License** — see [`LICENSE`](LICENSE).
+- `tools/ninja_syntax.py`: **Apache License 2.0** (Google Inc.).
+- Other `tools/*.py` scripts originate from [decompdecomp](https://github.com/n-delic/decompdecomp) and remain under their upstream license.
+- The **MIT License does not apply** to reconstructed/decompiled game or engine code (`src/`, `include/`, `core/src/`, `d3ddrv/src/`, `engine/src/`); all rights to Postal 2 and Unreal Engine 2 remain with their respective owners.
