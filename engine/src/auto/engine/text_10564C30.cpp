@@ -50,3 +50,64 @@ void __thiscall FActor64FF0::execFunc(FFrame& Stack, void* const Result) {
         *(FVector*)Result = Sub->GetVec();
     }
 }
+
+// --- repacked from Worker 4 tcc Wave 76 (0x10564C30) ---
+namespace w76_10564C30 {
+typedef wchar_t TCHAR;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct UObject;
+struct UClass;
+struct FFrame;
+typedef void (__thiscall *Native)(UObject*, FFrame&, void*);
+extern __declspec(dllimport) Native GNatives[];
+struct FFrame {
+    char pad[8];
+    UObject* Object;
+    unsigned char* Code;
+};
+struct FString {
+    int Data, Num, Max;
+    __declspec(dllimport) ~FString();
+    __declspec(dllimport) FString& operator=(const FString& Other);
+    __declspec(dllimport) FString& operator=(const TCHAR* Other);
+};
+struct UObject {
+    __declspec(dllimport) int IsA(UClass* SomeBase) const;
+};
+struct Sub {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26();
+    virtual FString GetStr(); // 0x6c
+};
+extern UClass GMyClass;
+Sub* __cdecl CastSub(UObject* O);
+struct Obj : public UObject {
+    char pad[0x3ac];
+    UObject* Target;
+    void __thiscall execFunc(FFrame& Stack, void* Result);
+};
+void Obj::execFunc(FFrame& Stack, void* Result) {
+    try {
+        Stack.Code++;
+        if (*Stack.Code == 0x42) {
+            Stack.Code++;
+            GNatives[0x42](Stack.Object, Stack, 0);
+        }
+        if (Target && Target->IsA(&GMyClass)) {
+            *(FString*)Result = CastSub(Target)->GetStr();
+        } else {
+            *(FString*)Result = L"";
+        }
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"execFunc");
+        throw;
+    }
+}
+}

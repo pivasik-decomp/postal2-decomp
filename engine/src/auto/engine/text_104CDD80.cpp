@@ -48,3 +48,27 @@ void Obj::func_104CE0D0(int InStage) {
 
 #pragma pack(pop)
 }
+
+// --- repacked from Worker 4 tcc Wave 63 (0x104CDD80) ---
+namespace w63_104CDD80 {
+typedef wchar_t TCHAR;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+__declspec(dllimport) void __cdecl appFailAssert(const char* Expr, const char* File, int Line);
+#define GUARD try {
+#define UNGUARD } catch (TCHAR* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"x"); throw; }
+struct __declspec(dllimport) FStringNoInit {
+    FStringNoInit& operator=(const TCHAR* Other);
+};
+void* __cdecl f_4C1F30(void* p);
+void __fastcall f_R13(int, int, void* p, const TCHAR* s, int a3, int a4) {
+    GUARD
+    if (!p) appFailAssert("p", "f", 0xa02);
+    char* obj = (char*)f_4C1F30(p);
+    *(FStringNoInit*)(obj + 0x11c) = s;
+    *(int*)(obj + 0x118) = a4;
+    *(int*)(obj + 0x128) = a3;
+    UNGUARD
+}
+#undef GUARD
+#undef UNGUARD
+}

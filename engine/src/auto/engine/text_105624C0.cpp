@@ -39,3 +39,45 @@ void UHolder2770::execFn(FFrame2770& Stack, int* Result) {
     }
     *Result = CallF0(A, C);
 }
+// --- repacked from Worker 4 tcc Wave 67 (0x10562640) ---
+namespace w67_10562640 {
+typedef wchar_t TCHAR;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+__declspec(dllimport) void __cdecl appClipboardCopy(const TCHAR* Str);
+struct FString {
+    int a, b, c;
+    __declspec(dllimport) FString();
+    __declspec(dllimport) ~FString();
+    __declspec(dllimport) const TCHAR* operator*() const;
+};
+struct UObject;
+struct FFrame;
+typedef void (__thiscall *Native)(UObject*, FFrame&, void*);
+extern __declspec(dllimport) Native GNatives[];
+struct FFrame {
+    char pad[8];
+    UObject* Object;
+    unsigned char* Code;
+};
+struct UObject {
+    void __thiscall execFunc(FFrame& Stack, void* Result);
+};
+void UObject::execFunc(FFrame& Stack, void* Result) {
+    try {
+        FString S;
+        int B = *Stack.Code++;
+        GNatives[B](Stack.Object, Stack, &S);
+        Stack.Code++;
+        if (*Stack.Code == 0x42) {
+            Stack.Code++;
+            GNatives[0x42](Stack.Object, Stack, 0);
+        }
+        appClipboardCopy(*S);
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"execFunc");
+        throw;
+    }
+}
+} // namespace w67_10562640

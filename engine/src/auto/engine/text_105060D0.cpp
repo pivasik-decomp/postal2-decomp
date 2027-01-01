@@ -173,3 +173,68 @@ int __fastcall f(char* s, int, char* target) {
     }
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 65 (0x10506A30) ---
+namespace w65_10506A30 {
+typedef wchar_t TCHAR;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct FVector {
+    float X, Y, Z;
+    FVector() {}
+    FVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
+    FVector operator-(const FVector& V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
+};
+struct FFeedbackContext {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10();
+    virtual void MapCheck_Add(int Type, void* InActor, const TCHAR* InMessage);
+};
+extern "C" __declspec(dllimport) FFeedbackContext* GWarn;
+struct Node {
+    char pad0[0x39c];
+    void* Next;
+    int __thiscall TestPt(FVector V);
+};
+extern "C" Node* __cdecl CastNode(void* p);
+struct Level {
+    char pad0[0x2c];
+    void** Actors;
+    int Num;
+};
+struct Actor {
+    char pad0[0x84];
+    Level* XLevel;
+    char pad1[0xe0 - 0x88];
+    FVector Location;
+    char pad2[0x1c0 - 0xec];
+    float CollisionHeight;
+    char pad3[0x2b8 - 0x1c4];
+    Node* Region;
+    void* NextInZone;
+    void __thiscall Func();
+};
+void Actor::Func() {
+    try {
+        Region = 0;
+        for (int i = 0; i < XLevel->Num; i++) {
+            Node* n = CastNode(XLevel->Actors[i]);
+            if (n && (n->TestPt(Location) || n->TestPt(Location - FVector(0.0f, 0.0f, CollisionHeight)))) {
+                Region = n;
+                break;
+            }
+        }
+        if (!Region) {
+            GWarn->MapCheck_Add(1, this, L"msg");
+            return;
+        }
+        NextInZone = Region->Next;
+        Region->Next = this;
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"Func");
+        throw;
+    }
+}
+} // namespace w65_10506A30

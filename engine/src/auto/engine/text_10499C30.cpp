@@ -83,3 +83,49 @@ int S::f(S* other, unsigned long TraceFlags) {
     }
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 79 (0x10499D00) ---
+namespace w79_10499D00 {
+typedef wchar_t TCHAR;
+extern "C" __declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+extern "C" __declspec(dllimport) void __cdecl appFailAssert(const char* Expr, const char* File, int Line);
+struct FOutputDevice {
+    __declspec(dllimport) void Logf(int Name, const TCHAR* Fmt, ...);
+};
+extern __declspec(dllimport) FOutputDevice* GLog;
+struct UObject {
+    virtual void v0();
+    __declspec(dllimport) const TCHAR* GetFullName(TCHAR* Str) const;
+};
+struct AObj;
+struct OtherObj {
+    char pad[0x30];
+    AObj* Owner;
+};
+extern "C" int __cdecl func_10488D10(OtherObj*);
+struct AObj : public UObject {
+    char pad[0x3ac - 4];
+    OtherObj* Child;
+    void func_1046AD70();
+    void func_10499D00(OtherObj* Other);
+};
+
+void AObj::func_10499D00(OtherObj* Other) {
+    try {
+        if (!Other)
+            appFailAssert("Other", "File.cpp", 0x452);
+        if (Other->Owner)
+            Other->Owner->Child = 0;
+        Child = Other;
+        Other->Owner = this;
+        if (func_10488D10(Other))
+            func_1046AD70();
+        GLog->Logf(0x2f8, L"%s", GetFullName(0));
+    } catch(TCHAR* Err) {
+        throw Err;
+    } catch(...) {
+        appUnwindf(L"%s", L"AObj::func_10499D00");
+        throw;
+    }
+}
+} // namespace w79_10499D00

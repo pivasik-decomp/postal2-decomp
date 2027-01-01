@@ -255,3 +255,70 @@ FArchive& __cdecl SerArr(FArchive& Ar, TArr& A) {
     }
 }
 }
+
+#ifndef _W82_PLACEMENT_NEW
+#define _W82_PLACEMENT_NEW
+inline void* operator new(unsigned int, void* p) { return p; }
+#endif
+// --- repacked from Worker 4 tcc Wave 82 (0x1058E370) ---
+namespace w82_1058E370 {
+typedef wchar_t TCHAR;
+typedef int INT;
+extern "C" __declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct FCompactIndex { int Value; };
+struct FArchive {
+    __declspec(dllimport) INT IsLoading();
+};
+__declspec(dllimport) FArchive& __cdecl operator<<(FArchive& Ar, FCompactIndex& I);
+struct FArray {
+    void* Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    __declspec(dllimport) void CountBytes(FArchive& Ar, INT ElementSize);
+    __declspec(dllimport) void Empty(INT ElementSize, INT Slack = 0);
+};
+extern "C" void* __cdecl AllocNew(INT ElementSize, FArray& A);
+struct Sub {
+    char p[28];
+    __declspec(dllimport) Sub();
+};
+struct Elem {
+    char p0[16];
+    Sub s;
+    char p1[0];
+    ~Elem() {}
+};
+extern "C" FArchive& __cdecl SerElem(FArchive& Ar, Elem& E);
+struct Arr : public FArray {
+    void CountBytes(FArchive& Ar) { FArray::CountBytes(Ar, sizeof(Elem)); }
+    void Empty(INT Slack = 0) {
+        for (INT i = 0; i < ArrayNum; i++) ((Elem*)Data)[i].~Elem();
+        FArray::Empty(sizeof(Elem), Slack);
+    }
+    Elem& operator()(INT i) { return ((Elem*)Data)[i]; }
+};
+FArchive& operator<<(FArchive& Ar, Arr& A) {
+    try {
+        A.CountBytes(Ar);
+        if (Ar.IsLoading()) {
+            INT NewNum = 0;
+            Ar << *(FCompactIndex*)&NewNum;
+            A.Empty(NewNum);
+            for (INT i = 0; i < NewNum; i++) {
+                void* p = AllocNew(sizeof(Elem), A);
+                SerElem(Ar, *(p ? new(p) Elem() : 0));
+            }
+        } else {
+            Ar << *(FCompactIndex*)&A.ArrayNum;
+            for (INT i = 0; i < A.ArrayNum; i++)
+                SerElem(Ar, A(i));
+        }
+        return Ar;
+    } catch(TCHAR* Err) {
+        throw Err;
+    } catch(...) {
+        appUnwindf(L"%s", L"operator<<");
+        throw;
+    }
+}
+} // namespace w82_1058E370

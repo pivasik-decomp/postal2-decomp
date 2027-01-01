@@ -120,3 +120,125 @@ void S::exec(FFrame& Stack, void* const Result) {
     }
 }
 }
+// --- repacked from Worker 4 tcc Wave 71 (0x1056AA50) ---
+namespace w71_1056AA50 {
+typedef wchar_t TCHAR;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct FString {
+    int a, b, c;
+    __declspec(dllimport) FString();
+    __declspec(dllimport) FString(const FString& Other);
+    __declspec(dllimport) ~FString();
+};
+struct UObject;
+struct FFrame;
+typedef void (__thiscall *Native)(UObject*, FFrame&, void*);
+extern __declspec(dllimport) Native GNatives[];
+struct FFrame {
+    char pad[8];
+    UObject* Object;
+    unsigned char* Code;
+};
+struct Client {
+    bool __thiscall Do(FString s, float* out);
+};
+struct UEngine {
+    char pad[0x3c];
+    Client* Cli;
+};
+struct ULevel {
+    char pad[0x40];
+    UEngine* Engine;
+};
+struct UObject {
+    char pad[0x84];
+    ULevel* XLevel;
+    void __thiscall execFunc(FFrame& Stack, void* Result);
+};
+void UObject::execFunc(FFrame& Stack, void* Result) {
+    try {
+        FString S;
+        int B1 = *Stack.Code++;
+        GNatives[B1](Stack.Object, Stack, &S);
+        Stack.Code++;
+        if (*Stack.Code == 0x42) {
+            Stack.Code++;
+            GNatives[0x42](Stack.Object, Stack, 0);
+        }
+        if (!XLevel->Engine->Cli) {
+            *(float*)Result = -1.0f;
+            return;
+        }
+        float F = 0.0f;
+        if (XLevel->Engine->Cli->Do(S, &F)) {
+            *(float*)Result = F;
+        }
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"execFunc");
+        throw;
+    }
+}
+} // namespace w71_1056AA50
+
+// --- repacked from Worker 4 tcc Wave 83 (0x1056B0D0) ---
+namespace w83_1056B0D0 {
+typedef wchar_t TCHAR;
+struct FString {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) FString();
+    __declspec(dllimport) FString(const FString&);
+    __declspec(dllimport) ~FString();
+    __declspec(dllimport) const TCHAR* operator*() const;
+};
+struct FOutputDevice {
+    __declspec(dllimport) void Logf(int Type, const TCHAR* Fmt, ...);
+};
+extern "C" __declspec(dllimport) FOutputDevice* GLog;
+extern "C" __declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct UObject { virtual void Dummy(); };
+struct FFrame {
+    void* Vtbl;
+    void* Node;
+    UObject* Object;
+    unsigned char* Code;
+    unsigned char* Locals;
+    __forceinline void Step(UObject* Context, void* Result);
+};
+typedef void (__thiscall UObject::*Native)(FFrame& Stack, void* Result);
+extern "C" __declspec(dllimport) Native GNatives[];
+__forceinline void FFrame::Step(UObject* Context, void* Result) {
+    int B = *Code++;
+    (Context->*GNatives[B])(*this, Result);
+}
+struct Sub { void Call(FString S, int Flag); };
+struct Outer { char pad[0x3c]; Sub* sub; };
+struct Wrap { char pad[0x40]; Outer* outer; };
+struct AActor {
+    char pad[0x84];
+    Wrap* Level;
+    void exec1056B0D0(FFrame& Stack, void* const Result);
+};
+void AActor::exec1056B0D0(FFrame& Stack, void* const Result) {
+    try {
+        FString S;
+        Stack.Step(Stack.Object, &S);
+        Stack.Code++;
+        if (*Stack.Code == 0x42) {
+            Stack.Code++;
+            (Stack.Object->*GNatives[0x42])(Stack, 0);
+        }
+        GLog->Logf(0x349, L"msg %s", *S);
+        if (Level->outer->sub)
+            Level->outer->sub->Call(S, 0);
+    } catch(TCHAR* Err) {
+        throw Err;
+    } catch(...) {
+        appUnwindf(L"%s", L"exec1056B0D0");
+        throw;
+    }
+}
+} // namespace w83_1056B0D0

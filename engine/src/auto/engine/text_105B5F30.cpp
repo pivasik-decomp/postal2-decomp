@@ -405,3 +405,180 @@ FArchive& __cdecl SerArr(FArchive& Ar, TArr& A) {
     }
 }
 }
+// --- repacked from Worker 4 tcc Wave 67 (0x105B6080) ---
+namespace w67_105B6080 {
+typedef wchar_t TCHAR;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct FArchive {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v3(); virtual void v4(); virtual void v5();
+    virtual FArchive& Serialize(void* V);
+    __declspec(dllimport) int IsLoading();
+};
+struct FCompactIndex {
+    int Value;
+    FCompactIndex(int InValue = 0) : Value(InValue) {}
+};
+__declspec(dllimport) FArchive& __cdecl operator<<(FArchive& Ar, FCompactIndex& I);
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) void CountBytes(FArchive& Ar, int ElementSize);
+    __declspec(dllimport) void Empty(int ElementSize, int Slack = 0);
+};
+struct Elem {
+    int v;
+    ~Elem() {}
+};
+extern "C" Elem* __cdecl AddElem(int sz, FArray* arr);
+inline FArchive& operator<<(FArchive& Ar, Elem& E) {
+    return Ar.Serialize(&E);
+}
+FArchive& __cdecl Ser(FArchive& Ar, FArray& A) {
+    try {
+        A.CountBytes(Ar, 4);
+        if (Ar.IsLoading()) {
+            FCompactIndex NewNum(0);
+            Ar << NewNum;
+            for (int i = 0; i < A.ArrayNum; i++) {
+                ((Elem*)A.Data)[i].~Elem();
+            }
+            A.Empty(4, NewNum.Value);
+            for (int i = 0; i < NewNum.Value; i++) {
+                Elem* e = AddElem(4, &A);
+                Ar << *e;
+            }
+        } else {
+            Ar << *(FCompactIndex*)&A.ArrayNum;
+            for (int i = 0; i < A.ArrayNum; i++) {
+                Ar << ((Elem*)A.Data)[i];
+            }
+        }
+        return Ar;
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"Ser");
+        throw;
+    }
+}
+} // namespace w67_105B6080
+
+// --- repacked from Worker 4 tcc Wave 76 (0x105B5F30) ---
+namespace w76_105B5F30 {
+typedef wchar_t TCHAR;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct FCompactIndex {
+    int Value;
+};
+struct FArchive {
+    __declspec(dllimport) int IsLoading();
+};
+__declspec(dllimport) FArchive& __cdecl operator<<(FArchive& Ar, FCompactIndex& I);
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    __declspec(dllimport) void CountBytes(FArchive& Ar, int ElementSize);
+    __declspec(dllimport) void Empty(int ElementSize, int Slack = 0);
+};
+struct Elem {
+    int x;
+};
+void __cdecl SerElem(FArchive& Ar, Elem E);
+Elem* __cdecl AllocNew(int sz, FArray& A);
+struct TArray : public FArray {
+    Elem& operator()(int i) { return ((Elem*)Data)[i]; }
+    void Empty(int Slack = 0) {
+        for (int i = 0; i < ArrayNum; i++) {}
+        FArray::Empty(sizeof(Elem), Slack);
+    }
+};
+FArchive& __cdecl SerArr(FArchive& Ar, TArray& A) {
+    try {
+        A.CountBytes(Ar, sizeof(Elem));
+        if (Ar.IsLoading()) {
+            int NewNum = 0;
+            Ar << *(FCompactIndex*)&NewNum;
+            A.Empty(NewNum);
+            for (int i = 0; i < NewNum; i++) {
+                SerElem(Ar, *AllocNew(sizeof(Elem), A));
+            }
+        } else {
+            Ar << *(FCompactIndex*)&A.ArrayNum;
+            for (int i = 0; i < A.ArrayNum; i++) {
+                SerElem(Ar, A(i));
+            }
+        }
+        return Ar;
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"SerArr");
+        throw;
+    }
+}
+}
+
+#ifndef _W82_PLACEMENT_NEW
+#define _W82_PLACEMENT_NEW
+inline void* operator new(unsigned int, void* p) { return p; }
+#endif
+// --- repacked from Worker 4 tcc Wave 82 (0x105B61D0) ---
+namespace w82_105B61D0 {
+typedef wchar_t TCHAR;
+typedef int INT;
+extern "C" __declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct FCompactIndex { int Value; };
+struct FArchive {
+    __declspec(dllimport) INT IsLoading();
+};
+__declspec(dllimport) FArchive& __cdecl operator<<(FArchive& Ar, FCompactIndex& I);
+struct FArray {
+    void* Data;
+    INT ArrayNum;
+    INT ArrayMax;
+    __declspec(dllimport) void CountBytes(FArchive& Ar, INT ElementSize);
+    __declspec(dllimport) void Empty(INT ElementSize, INT Slack = 0);
+};
+extern "C" void* __cdecl AllocNew(INT ElementSize, FArray& A);
+struct Elem {
+    char pad[56];
+    Elem();
+    ~Elem() {}
+};
+extern "C" FArchive& __cdecl SerElem(FArchive& Ar, Elem& E);
+struct Arr : public FArray {
+    void CountBytes(FArchive& Ar) { FArray::CountBytes(Ar, sizeof(Elem)); }
+    void Empty(INT Slack = 0) {
+        for (INT i = 0; i < ArrayNum; i++) ((Elem*)Data)[i].~Elem();
+        FArray::Empty(sizeof(Elem), Slack);
+    }
+    Elem& operator()(INT i) { return ((Elem*)Data)[i]; }
+};
+FArchive& operator<<(FArchive& Ar, Arr& A) {
+    try {
+        A.CountBytes(Ar);
+        if (Ar.IsLoading()) {
+            INT NewNum = 0;
+            Ar << *(FCompactIndex*)&NewNum;
+            A.Empty(NewNum);
+            for (INT i = 0; i < NewNum; i++) {
+                void* p = AllocNew(sizeof(Elem), A);
+                SerElem(Ar, *(p ? new(p) Elem() : 0));
+            }
+        } else {
+            Ar << *(FCompactIndex*)&A.ArrayNum;
+            for (INT i = 0; i < A.ArrayNum; i++)
+                SerElem(Ar, A(i));
+        }
+        return Ar;
+    } catch(TCHAR* Err) {
+        throw Err;
+    } catch(...) {
+        appUnwindf(L"%s", L"operator<<");
+        throw;
+    }
+}
+} // namespace w82_105B61D0

@@ -46,3 +46,51 @@ struct Target { char pad[0x268]; int* arr; int num; };
 struct S { char pad[0x28]; Target* t; char pad2[0x18]; int a; int b; void __thiscall h(int); Target* f(CB* cb, int, Target* nt); };
 Target* S::f(CB* cb, int, Target* nt) { try { t = nt; if (nt && nt->num) h(nt->arr[0]); else { a = 0; b = 0; } cb->v51(0x37, 1, 0x400); return t; } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"w45_104F2B00"); throw; } }
 }
+// --- repacked from Worker 4 tcc Wave 67 (0x104F2BF0) ---
+namespace w67_104F2BF0 {
+typedef wchar_t TCHAR;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct FName {
+    int Index;
+    __declspec(dllimport) const TCHAR* operator*() const;
+};
+struct FString {
+    int a, b, c;
+    __declspec(dllimport) ~FString();
+    __declspec(dllimport) int operator==(const TCHAR* Other) const;
+};
+struct Item {
+    char pad[0x48];
+    FName Name;
+};
+extern "C" Item* __cdecl CastItem(void* p);
+struct Level {
+    char pad[0x2c];
+    void** Actors;
+    int Num;
+};
+struct Obj {
+    char pad[0x28];
+    Item* Cur;
+    int __thiscall Sub(void* a, Level* b, Item* c);
+    int __thiscall Func(void* a, Level* b, FString s);
+};
+int Obj::Func(void* a, Level* b, FString s) {
+    try {
+        Cur = 0;
+        for (int i = 0; i < b->Num; i++) {
+            Item* it = CastItem(b->Actors[i]);
+            if (it && s == *it->Name) {
+                Cur = it;
+                return Sub(a, b, it);
+            }
+        }
+        return 0;
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"Func");
+        throw;
+    }
+}
+} // namespace w67_104F2BF0

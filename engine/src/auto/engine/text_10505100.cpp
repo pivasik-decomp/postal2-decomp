@@ -65,3 +65,133 @@ void S::f() {
     } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"tag"); throw; }
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 61 (0x10505A90) ---
+namespace w61_10505A90 {
+typedef unsigned char BYTE;
+typedef wchar_t TCHAR;
+extern "C" __declspec(dllimport) int GIsEditor;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct Node {
+    char pad0[0x2c];
+    int p2c;
+    void* p30;
+    char pad1[0x10];
+    BYTE b44;
+};
+struct Level {
+    char pad[0x2c];
+    void** Data;
+    int Num;
+};
+struct Base {
+    char pad[0x36c];
+    int flags;
+};
+struct Obj {
+    char pad0[0x80];
+    Base* base;
+    Level* level;
+    char pad1[0x1e0];
+    Node** Nodes;
+    int NumNodes;
+    void __thiscall sub1();
+    void __thiscall sub2();
+};
+Obj* __cdecl CastObj(void*);
+void __fastcall func_10505A90(Obj* self, int) {
+    try {
+        self->sub1();
+        if (GIsEditor) {
+            self->base->flags &= ~0x100;
+            for (int i = 0; i < self->NumNodes; i++) {
+                if (self->Nodes[i])
+                    self->Nodes[i]->p2c = 0;
+            }
+            for (int i = 0; i < self->level->Num; i++) {
+                Obj* o = CastObj(self->level->Data[i]);
+                if (o) {
+                    for (int j = 0; j < o->NumNodes; j++) {
+                        if (o->Nodes[j] && o->Nodes[j]->p30 == self) {
+                            o->Nodes[j]->b44 = 1;
+                            o->Nodes[j]->p30 = 0;
+                        }
+                    }
+                    o->sub2();
+                }
+            }
+        }
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"x");
+        throw;
+    }
+}
+}
+
+// --- repacked from Worker 4 tcc Wave 86 (0x10505390) ---
+namespace w86_10505390 {
+typedef wchar_t TCHAR;
+extern "C" __declspec(dllimport) void __cdecl appUnwindf(const TCHAR*, ...);
+struct FString {
+    __declspec(dllimport) ~FString();
+    __declspec(dllimport) const TCHAR* operator*() const;
+    __declspec(dllimport) static FString __cdecl Printf(const TCHAR*, ...);
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+};
+struct UObject {
+    virtual void Dummy();
+    __declspec(dllimport) const TCHAR* GetName() const;
+};
+struct FFeedbackContext {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10();
+    virtual void MapCheck_Add(int, void*, const TCHAR*);
+};
+extern "C" __declspec(dllimport) FFeedbackContext* GWarn;
+struct FVector {
+    float X, Y, Z;
+    __declspec(dllimport) float Size() const;
+    FVector operator-(const FVector& V) const {
+        return FVector(X - V.X, Y - V.Y, Z - V.Z);
+    }
+    FVector() {}
+    FVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
+};
+struct NavNode { char pad[0x294]; int Visited; int Pad; NavNode* Next; };
+struct Level { char pad[0x414]; NavNode* NavList; };
+struct ReachSpec { char pad[0x30]; void* End; };
+struct Nav : public UObject {
+    char pad[0x80 - sizeof(UObject)];
+    Level* XLevel;
+    char pad2[0xe0 - 0x84];
+    FVector Location;
+    char pad3[0x268 - 0xec];
+    ReachSpec** PathList;
+    int PathNum;
+    int __thiscall AddPath(Nav*, float);
+    void __thiscall TestPath(Nav* Other);
+};
+void Nav::TestPath(Nav* Other) {
+    try {
+        for (int i = 0; i < PathNum; i++)
+            if (PathList[i]->End == Other)
+                return;
+        float Dist = (Location - Other->Location).Size();
+        for (NavNode* N = XLevel->NavList; N; N = N->Next)
+            N->Visited = 0;
+        if (AddPath(Other, Dist * 0.5f * 1.1f))
+            return;
+        GWarn->MapCheck_Add(0, Other, *FString::Printf(L"Msg %s", GetName()));
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"Nav::TestPath");
+        throw;
+    }
+}
+} // namespace w86_10505390

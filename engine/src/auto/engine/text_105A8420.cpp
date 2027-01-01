@@ -24,3 +24,38 @@ void S::f(int a) {
     }
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 73 (0x105A8870) ---
+namespace w73_105A8870 {
+typedef wchar_t TCHAR;
+enum EName { NAME_None = 0 };
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct FOutputDevice {
+    __declspec(dllimport) void __cdecl Logf(EName Event, const TCHAR* Fmt, ...);
+};
+extern __declspec(dllimport) FOutputDevice* GLog;
+struct Sub {
+    void __thiscall Notify();
+};
+struct Obj {
+    char pad[0x1a4];
+    Sub* Ptr1A4;
+    int Pad1A8;
+    unsigned int Val1AC;
+    void __thiscall Handler(const unsigned __int64* pVal);
+};
+void Obj::Handler(const unsigned __int64* pVal) {
+    try {
+        GLog->Logf((EName)0x349, L"A");
+        if ((unsigned __int64)Val1AC == *pVal) {
+            GLog->Logf((EName)0x349, L"B");
+            if (Ptr1A4) Ptr1A4->Notify();
+        }
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"Handler");
+        throw;
+    }
+}
+}

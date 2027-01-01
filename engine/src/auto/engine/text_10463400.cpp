@@ -59,3 +59,38 @@ void TArr::RemoveIt(int i, int c) {
     FArray::Remove(i, c, sizeof(Elem));
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 63 (0x10463950) ---
+namespace w63_10463950 {
+__declspec(dllimport) void __cdecl appFailAssert(const char* Expr, const char* File, int Line);
+struct __declspec(dllimport) FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    void Remove(int i, int n, int ElementSize);
+};
+struct Inner31 { ~Inner31(); };
+struct Mid31 {
+    int x;
+    Inner31 in;
+    ~Mid31() {}
+};
+struct Elem31 {
+    int y;
+    Mid31 m;
+    char pad[0x2c - 4 - sizeof(Mid31)];
+    ~Elem31() {}
+};
+struct Arr31 : FArray {
+    void f_R31(int Index, int Count);
+};
+void Arr31::f_R31(int Index, int Count) {
+    if (Index < 0) appFailAssert("a", "f", 0x210);
+    if (Index > ArrayNum) appFailAssert("b", "f", 0x211);
+    if (Index + Count > ArrayNum) appFailAssert("c", "f", 0x212);
+    for (int i = Index; i < Index + Count; i++) {
+        ((Elem31*)Data)[i].~Elem31();
+    }
+    Remove(Index, Count, sizeof(Elem31));
+}
+}

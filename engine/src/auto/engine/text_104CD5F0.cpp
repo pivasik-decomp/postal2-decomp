@@ -106,3 +106,42 @@ void S::f() {
     }
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 73 (0x104CDB90) ---
+namespace w73_104CDB90 {
+typedef wchar_t TCHAR;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct FArchive {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual FArchive& operator<<(void*& V);
+};
+struct UObject {
+    __declspec(dllimport) const TCHAR* GetFullName(TCHAR* Str = 0) const;
+    void __thiscall Serialize(FArchive& Ar);
+};
+struct Obj : public UObject {
+    char pad[0x110];
+    void* F110;
+    void* F114;
+    void* F118;
+    void __thiscall Serialize(FArchive& Ar);
+};
+void Obj::Serialize(FArchive& Ar) {
+    try {
+        UObject::Serialize(Ar);
+        Ar << F110 << F114 << F118;
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        try {
+            appUnwindf(L"%s", GetFullName(0));
+        } catch (TCHAR* Err) {
+            throw Err;
+        } catch (...) {
+            appUnwindf(L"%s", L"Serialize");
+            throw;
+        }
+    }
+}
+}

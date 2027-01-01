@@ -20,3 +20,65 @@ struct S {
 };
 void call_it(S* s) { s->fn(); }
 }
+
+// --- repacked from Worker 4 tcc Wave 72 (0x10502D20) ---
+namespace w72_10502D20 {
+typedef wchar_t TCHAR;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+struct UObject;
+struct FFrame;
+typedef void (__thiscall *Native)(UObject*, FFrame&, void*);
+extern __declspec(dllimport) Native GNatives[];
+struct UObject {
+    __declspec(dllimport) const TCHAR* GetFullName(TCHAR* Str = 0) const;
+};
+struct UStruct : public UObject {
+    char pad[0x48];
+    unsigned char* Script;
+};
+struct FFrame {
+    char pad[4];
+    UStruct* Node;
+    UObject* Object;
+    unsigned char* Code;
+};
+struct Sub {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual int GetVal();
+};
+struct Obj : public UObject {
+    char pad[0x28];
+    Sub* Ptr;
+    void __thiscall exec_10502D20(FFrame& Stack, void* Result);
+};
+void Obj::exec_10502D20(FFrame& Stack, void* Result) {
+    try {
+        Stack.Code++;
+        if (*Stack.Code == 0x42) {
+            Stack.Code++;
+            GNatives[0x42](Stack.Object, Stack, 0);
+        }
+        if (Ptr) {
+            *(int*)Result = Ptr->GetVal();
+        }
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        try {
+            appUnwindf(L"%s %s %d", Stack.Object->GetFullName(), Stack.Node->GetFullName(), Stack.Code - Stack.Node->Script);
+        } catch (TCHAR* Err) {
+            throw Err;
+        } catch (...) {
+            appUnwindf(L"%s", L"execFunc");
+            throw;
+        }
+    }
+}
+}
