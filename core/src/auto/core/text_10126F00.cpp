@@ -1,2 +1,18 @@
-/* 2 functions from 0x10126F00 to 0x10127070, found by Ghidra. */
-#include "common.h"
+// --- repacked from src/auto/core/w252_func_10127010.cpp (0x10127010) ---
+struct FMalloc {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p);
+};
+extern "C" FMalloc* D_101F000C;
+extern "C" void __cdecl appFreeSized(void* p, unsigned int sz);
+struct W252_VecDel_1DC {
+    char data[476];
+    ~W252_VecDel_1DC();
+    static void operator delete(void* p, unsigned int sz) { appFreeSized(p, sz); }
+    static void operator delete[](void* p) { D_101F000C->Free(p); }
+};
+void force_emit_10127010(W252_VecDel_1DC* p, W252_VecDel_1DC* a) {
+    delete p;
+    delete[] a;
+}

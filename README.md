@@ -11,13 +11,13 @@ This repository contains **source code, headers, and build metadata only**. It c
 
 ## Progress
 
-Counted strictly from **pure non-stub C/C++ code** (`0` occurrences of `__asm`, `_asm`, `naked`, `_emit`, and `0` empty Ghidra stubs; multi-function repacked units counted by actual repacked function bytes, not whole-unit size) included in this repository (`v14`):
+Counted strictly from **pure non-stub C/C++ code** (`0` occurrences of `__asm`, `_asm`, `naked`, `_emit`, and `0` empty Ghidra stubs; multi-function repacked units counted by actual repacked function bytes, not whole-unit size) included in this repository (`v16`, incl. `trailing_cc_optional` noreturn alignment matches):
 
-- **14 main modules (`postal2.exe` + 13 DLLs):** **19.34%** (`321,717 / 1,663,371 B`, `4,005 / 7,427` units)
-- **`Core.dll`:** **20.25%** (`106,982 / 528,403 B`, `1,656 / 3,063` units)
-- **`D3DDrv.dll`:** **5.63%** (`10,260 / 182,340 B`, `80 / 245` units)
-- **`Engine.dll`:** **10.64%** (`309,794 / 2,912,401 B`, `4,499` full + `209` partial repacked units)
-- **All 17 modules combined:** **14.16%** (`748,753 / 5,286,515 B`)
+- **14 main modules (`postal2.exe` + 13 DLLs):** **19.49%** (`324,117 / 1,663,371 B`, `4,014 / 7,427` units)
+- **`Core.dll`:** **26.91%** (`142,169 / 528,403 B`, `1,656` full + `134` partial repacked units)
+- **`D3DDrv.dll`:** **6.19%** (`11,280 / 182,340 B`, `81 / 245` units)
+- **`Engine.dll`:** **10.69%** (`311,323 / 2,912,401 B`, `4,499` full + `212` partial repacked units)
+- **All 17 modules combined:** **14.92%** (`788,889 / 5,286,515 B`)
 
 ## Modules & Base Addresses
 
@@ -35,18 +35,18 @@ Counted strictly from **pure non-stub C/C++ code** (`0` occurrences of `__asm`, 
 | `Fire.dll` | `src/auto/fire/` | `0x10500000` | `6.05%` |
 | `IpDrv.dll` | `src/auto/ipdrv/` | `0x10700000` | `23.67%` |
 | `UWeb.dll` | `src/auto/uweb/` | `0x10740000` | `33.93%` |
-| `Window.dll` | `src/auto/window/` | `0x11000000` | `30.48%` |
+| `Window.dll` | `src/auto/window/` | `0x11000000` | `31.65%` |
 | `WinDrv.dll` | `src/auto/windrv/` | `0x11100000` | `54.92%` |
-| `Core.dll` | `core/src/auto/core/` | `0x10100000` | `20.25%` |
-| `D3DDrv.dll` | `d3ddrv/src/auto/d3ddrv/` | `0x10000000` | `5.63%` |
-| `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `10.64%` |
+| `Core.dll` | `core/src/auto/core/` | `0x10100000` | `26.91%` |
+| `D3DDrv.dll` | `d3ddrv/src/auto/d3ddrv/` | `0x10000000` | `6.19%` |
+| `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `10.69%` |
 
 ## Contents
 
 - `src/auto/`, `include/`, `config/postal2/`, `tools/` — main 14 game/editor/driver modules and `decompdecomp` build scripts (`configure.py`, `compile.py`, `delink.py`, `names.py`, etc.).
-- `core/` — `Core.dll` (`1,656` pure C/C++ units + starter stubs, `include/`, `config/core/`, `tools/`).
-- `d3ddrv/` — `D3DDrv.dll` (`80` pure C/C++ units + starter stubs, `include/`, `config/d3ddrv/`, `tools/`).
-- `engine/` — `Engine.dll` (`4,499` pure C/C++ units + `209` partial repacked units + starter stubs, `include/`, `config/engine/`, `tools/`).
+- `core/` — `Core.dll` (`1,656` pure C/C++ units + `134` partial repacked units + starter stubs, `include/`, `config/core/`, `tools/`).
+- `d3ddrv/` — `D3DDrv.dll` (`81` pure C/C++ units + starter stubs, `include/`, `config/d3ddrv/`, `tools/`).
+- `engine/` — `Engine.dll` (`4,499` pure C/C++ units + `212` partial repacked units + starter stubs, `include/`, `config/engine/`, `tools/`).
 
 ## Building (WIP)
 
@@ -66,7 +66,7 @@ ninja
 
 Notes:
 - File and function names (`text_<addr>.cpp`, `func_<addr>`) are auto-generated address-based names used during matching; full refactoring into named files/classes comes later.
-- Alongside the `4,005` verified pure non-stub units in `src/auto/` listed above, `src/auto/` still contains older in-progress files (`__asm` / `naked` / `_emit`) and starter stubs pending conversion.
+- Alongside the `4,014` verified pure non-stub units in `src/auto/` listed above, `src/auto/` still contains older in-progress files (`__asm` / `naked` / `_emit`) and starter stubs pending conversion.
 - `core/`, `d3ddrv/`, and `engine/` are standalone `decompdecomp` subprojects; their `tools/names.py` do not yet include the `source_aliases.json` support present in the root `tools/names.py`.
 
 ## License

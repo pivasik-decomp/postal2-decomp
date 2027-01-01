@@ -1,2 +1,190 @@
-/* 1 function from 0x100130A0 to 0x1001349C, found by Ghidra. */
-#include "common.h"
+
+struct __declspec(dllimport) URenderDevice {
+    unsigned char pad[0xC4];
+    URenderDevice& operator=(const URenderDevice&);
+};
+
+struct Elem4 {
+    unsigned int v;
+    Elem4& operator=(const Elem4& o) { v = o.v; return *this; }
+};
+
+struct Sub35 { unsigned int d[0x35]; };
+struct Sub10B { unsigned int d[0x10B]; };
+struct Sub37 { unsigned int d[0x37]; };
+struct Sub12 { unsigned int d[12]; };
+struct Sub124C { unsigned char d[0x124C]; };
+
+struct TArr10 {
+    unsigned int d[3];
+    TArr10& __thiscall operator=(const TArr10& o);
+};
+struct TArr42C {
+    unsigned int d[3];
+    TArr42C& __thiscall operator=(const TArr42C& o);
+};
+struct BigMember {
+    unsigned char d[0x2AF98];
+    BigMember& __thiscall operator=(const BigMember& o);
+};
+
+template<typename T>
+struct __declspec(dllimport) TArray {
+    T* Data;
+    int ArrayNum;
+    int ArrayMax;
+    TArray& operator=(const TArray&);
+};
+
+struct UD3DRenderDevice : public URenderDevice {
+    float f_c4;
+    Elem4 arr1000[0x1000];
+    unsigned int f_40c8;
+    unsigned int f_40cc;
+    unsigned int f_40d0;
+    unsigned int f_40d4;
+    unsigned int f_40d8;
+    unsigned int f_40dc;
+    unsigned int f_40e0;
+    unsigned int f_40e4;
+    unsigned int f_40e8;
+    unsigned int f_40ec;
+    unsigned int f_40f0;
+    unsigned int f_40f4;
+    unsigned int f_40f8;
+    unsigned int f_40fc;
+    unsigned int f_4100;
+    unsigned int f_4104;
+    unsigned int f_4108;
+    unsigned int f_410c;
+    unsigned int f_4110;
+    unsigned int f_4114;
+    unsigned int f_4118;
+    unsigned int f_411c;
+    unsigned int f_4120;
+    unsigned int f_4124;
+    unsigned int f_4128;
+    unsigned int f_412c;
+    unsigned int f_4130;
+    unsigned int f_4134;
+    unsigned int f_4138;
+    unsigned int f_413c;
+    unsigned int f_4140;
+    unsigned int f_4144;
+    unsigned int f_4148;
+    unsigned int f_414c;
+    unsigned int f_4150;
+    unsigned int f_4154;
+    unsigned int f_4158;
+    Sub35 s_415c;
+    Sub10B s_4230;
+    unsigned short w_465c;
+    unsigned short w_465e;
+    unsigned short w_4660;
+    unsigned short w_4662;
+    TArr10 a_4664;
+    unsigned int f_4670;
+    unsigned int f_4674;
+    unsigned int f_4678;
+    unsigned int f_467c;
+    unsigned int f_4680;
+    unsigned int f_4684;
+    unsigned int f_4688;
+    TArr42C a_468c;
+    unsigned int f_4698;
+    unsigned int f_469c;
+    unsigned int f_46a0;
+    unsigned int f_46a4;
+    unsigned int f_46a8;
+    unsigned int f_46ac;
+    unsigned int f_46b0;
+    unsigned int f_46b4;
+    unsigned int f_46b8;
+    unsigned int f_46bc;
+    unsigned int f_46c0;
+    unsigned int f_46c4;
+    Sub12 s_46c8;
+    unsigned int f_46f8;
+    BigMember b_46fc;
+    TArray<unsigned char> a_2f694;
+    Sub124C s_2f6a0;
+    Sub37 s_308ec;
+    UD3DRenderDevice& __thiscall operator=(const UD3DRenderDevice& o);
+};
+
+UD3DRenderDevice& __thiscall UD3DRenderDevice::operator=(const UD3DRenderDevice& o) {
+    URenderDevice::operator=(o);
+    f_c4 = o.f_c4;
+    for (int i = 0; i < 0x1000; i++) arr1000[i] = o.arr1000[i];
+    f_40c8 = o.f_40c8;
+    f_40cc = o.f_40cc;
+    f_40d0 = o.f_40d0;
+    f_40d4 = o.f_40d4;
+    f_40d8 = o.f_40d8;
+    f_40dc = o.f_40dc;
+    f_40e0 = o.f_40e0;
+    f_40e4 = o.f_40e4;
+    f_40e8 = o.f_40e8;
+    f_40ec = o.f_40ec;
+    f_40f0 = o.f_40f0;
+    f_40f4 = o.f_40f4;
+    f_40f8 = o.f_40f8;
+    f_40fc = o.f_40fc;
+    f_4100 = o.f_4100;
+    f_4104 = o.f_4104;
+    f_4108 = o.f_4108;
+    f_410c = o.f_410c;
+    f_4110 = o.f_4110;
+    f_4114 = o.f_4114;
+    f_4118 = o.f_4118;
+    f_411c = o.f_411c;
+    f_4120 = o.f_4120;
+    f_4124 = o.f_4124;
+    f_4128 = o.f_4128;
+    f_412c = o.f_412c;
+    f_4130 = o.f_4130;
+    f_4134 = o.f_4134;
+    f_4138 = o.f_4138;
+    f_413c = o.f_413c;
+    f_4140 = o.f_4140;
+    f_4144 = o.f_4144;
+    f_4148 = o.f_4148;
+    f_414c = o.f_414c;
+    f_4150 = o.f_4150;
+    f_4154 = o.f_4154;
+    f_4158 = o.f_4158;
+    s_415c = o.s_415c;
+    s_4230 = o.s_4230;
+    w_465c = o.w_465c;
+    w_465e = o.w_465e;
+    w_4660 = o.w_4660;
+    w_4662 = o.w_4662;
+    a_4664 = o.a_4664;
+    f_4670 = o.f_4670;
+    f_4674 = o.f_4674;
+    f_4678 = o.f_4678;
+    f_467c = o.f_467c;
+    f_4680 = o.f_4680;
+    f_4684 = o.f_4684;
+    f_4688 = o.f_4688;
+    a_468c = o.a_468c;
+    f_4698 = o.f_4698;
+    f_469c = o.f_469c;
+    f_46a0 = o.f_46a0;
+    f_46a4 = o.f_46a4;
+    f_46a8 = o.f_46a8;
+    f_46ac = o.f_46ac;
+    f_46b0 = o.f_46b0;
+    f_46b4 = o.f_46b4;
+    f_46b8 = o.f_46b8;
+    f_46bc = o.f_46bc;
+    f_46c0 = o.f_46c0;
+    f_46c4 = o.f_46c4;
+    s_46c8 = o.s_46c8;
+    f_46f8 = o.f_46f8;
+    b_46fc = o.b_46fc;
+    a_2f694 = o.a_2f694;
+    s_2f6a0 = o.s_2f6a0;
+    s_308ec = o.s_308ec;
+    return *this;
+}

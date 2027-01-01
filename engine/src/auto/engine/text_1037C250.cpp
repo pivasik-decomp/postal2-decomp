@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 // --- repacked from src/auto/engine/func_1037C7B0.c (0x1037C7B0) ---
 extern int D_1094A5AC;
 extern int func_10370800(void *);
@@ -96,4 +98,38 @@ void func_1037CDE0(int fp, int format, void *facets, int printall, int numfacets
     func_10364A60(fp, D_1074806C, func_1037CEA0(0, 0, (void *)format, dim, 0));
     func_1037CEA0(fp, printfunc, (void *)format, dim, 1);
     func_103609E0((void **)&format);
+}
+
+// --- repacked from src/auto/engine/func_1037D0D0.c (0x1037D0D0) ---
+typedef struct Item1037D0D0 {
+    int f00;
+    int f04;
+    int f08;
+    int f0c;
+    int f10;
+    unsigned int flags;
+} Item1037D0D0;
+
+typedef struct Arr1037D0D0 {
+    int f00;
+    Item1037D0D0 *items[1];
+} Arr1037D0D0;
+
+extern int func_10370800(int);
+extern void func_10364A60(FILE *, const char *, ...);
+extern const char D_107555B8[];
+extern const char D_10748140[];
+
+void __cdecl func_1037D0D0(FILE *f, const char *s, Arr1037D0D0 *arr) {
+    fputs(s, f);
+    if (arr) {
+        Item1037D0D0 **p = arr->items;
+        Item1037D0D0 *it = *p;
+        while (it) {
+            p++;
+            func_10364A60(f, D_107555B8, func_10370800(it->f08), it->flags & 0xffffff);
+            it = *p;
+        }
+    }
+    func_10364A60(f, D_10748140);
 }

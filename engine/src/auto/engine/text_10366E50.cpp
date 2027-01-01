@@ -69,6 +69,40 @@ fail:
     }
 }
 
+// --- repacked from src/auto/engine/func_103675C0.c (0x103675C0) ---
+typedef struct Owner103675C0 {
+    char pad[0x24];
+    int f24;
+} Owner103675C0;
+
+typedef struct Node103675C0 {
+    struct Node103675C0 *next;
+    Owner103675C0 *a;
+    Owner103675C0 *b;
+} Node103675C0;
+
+typedef struct Global103675C0 {
+    char pad[0x40];
+    int bucket;
+} Global103675C0;
+
+extern void func_10360030(int, Node103675C0 *);
+extern void func_103603F0(Node103675C0 *);
+extern int D_10944BD4;
+extern Global103675C0 *D_10944BA8;
+extern Node103675C0 **D_10944BA0;
+
+void __cdecl func_103675C0(Node103675C0 *n) {
+    Node103675C0 **head;
+    func_10360030(n->a->f24, n);
+    func_10360030(n->b->f24, n);
+    func_103603F0(n);
+    D_10944BD4++;
+    head = &D_10944BA0[D_10944BA8->bucket];
+    n->next = *head;
+    *head = n;
+}
+
 // --- repacked from src/auto/engine/func_10367610.c (0x10367610) ---
 typedef struct Node { int pad[3]; void *list; int pad2[2]; } Node;
 extern Node *D_1094AB50;

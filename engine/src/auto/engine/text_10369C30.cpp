@@ -59,3 +59,68 @@ void func_1036A290(struct Face *facet1, struct Face *facet2, int type, void **ri
         func_1035FDC0(&D_1094ABEC, merge);
     }
 }
+
+// --- repacked from src/auto/engine/func_1036A380.c (0x1036A380) ---
+typedef struct S_Item {
+    int pad[4];
+    int stamp;
+    unsigned int flags;
+} S_Item;
+
+typedef struct S_List {
+    int pad;
+    S_Item *items[1];
+} S_List;
+
+typedef struct S_Node {
+    int pad[4];
+    struct S_Node *next;
+    int pad2[3];
+    S_List *list;
+    int pad3[6];
+    unsigned int flags;
+} S_Node;
+
+extern int D_1094AB28;
+extern int D_1094ABDC;
+extern int D_1094A418;
+extern int D_1094AB18;
+extern char D_1074E09C[];
+
+extern S_List *func_10360990(int a);
+extern void func_1035FDC0(S_List **l, S_Item *it);
+extern int func_10360930(S_List *l);
+extern void func_10364A60(int a, const char *fmt, ...);
+
+S_List *func_1036A380(S_Node *head) {
+    S_List *res;
+    S_Node *n;
+    S_Item **p;
+    S_Item *it;
+
+    res = func_10360990(D_1094AB28);
+    it = head->list->items[0];
+    it->stamp = ++D_1094ABDC;
+    for (n = head->next; n != 0; n = n->next) {
+        if (!(n->flags & 0x200000)) {
+            if (n->list) {
+                p = n->list->items;
+                while ((it = *p) != 0) {
+                    p++;
+                    if (it->stamp != D_1094ABDC) {
+                        func_1035FDC0(&res, it);
+                        it->stamp = D_1094ABDC;
+                        it->flags &= ~0x01000000;
+                    }
+                }
+            }
+        }
+        if (n == head) {
+            break;
+        }
+    }
+    if (D_1094A418 >= 4) {
+        func_10364A60(D_1094AB18, D_1074E09C, func_10360930(res));
+    }
+    return res;
+}
