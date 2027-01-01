@@ -223,3 +223,28 @@ struct Writer {
 };
 }
 extern "C" void trig_rp_w7_10469190(rp_w7_10469190::Writer* w) { w->Finish(); }
+
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+
+// --- repacked from Worker 4 tcc Wave 43 (0x10468B20) ---
+namespace w43_10468B20 {
+class FArray { public: __declspec(dllimport) void Empty(int ElementSize, int Slack); };
+struct S { char pad[8]; int n; FArray a; void f(); };
+void S::f() { try { if (n < 0) { FArray* pa = &a; pa->Empty(1, 0); n = -n; } } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"w43_10468B20"); throw; } }
+}
+
+// --- repacked from Worker 4 tcc Wave 43 (0x10468BE0) ---
+namespace w43_10468BE0 {
+class FArray { public: __declspec(dllimport) void Empty(int ElementSize, int Slack); };
+struct S { char pad[8]; int n; FArray a; void f(); };
+void S::f() { try { if (n < 0) { FArray* pa = &a; pa->Empty(2, 0); n = -n; } } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"w43_10468BE0"); throw; } }
+}
+
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+
+// --- repacked from Worker 4 tcc Wave 44 (0x10468F10) ---
+namespace w44_10468F10 {
+class FArray { public: void* Data; int Num; __declspec(dllimport) void Empty(int ElementSize, int Slack); };
+struct S { char pad[8]; int n; FArray a; void f(); };
+void S::f() { try { if (n < 0) { FArray* pa = &a; for (int i = 0; i < pa->Num; i++) {} pa->Empty(0x104, 0); n = -n; } } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"w44_10468F10"); throw; } }
+}

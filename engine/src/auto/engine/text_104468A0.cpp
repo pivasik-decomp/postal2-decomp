@@ -33,3 +33,38 @@ struct Mid : public UObject { virtual ~Mid() { ConditionalDestroy(); } static vo
 struct D_104468A0 : public Base { char pad[0xe0 - sizeof(Base)]; D_104468A0() {} virtual ~D_104468A0() { ConditionalDestroy(); } };
 } // namespace W48T3V_104468A0
 extern "C" void __cdecl w4t3v_trig_104468A0() { W48T3V_104468A0::D_104468A0* v_104468A0 = new W48T3V_104468A0::D_104468A0[2]; delete[] v_104468A0; }
+
+// --- repacked from Worker 4 tcc Wave 52 (0x10446990) ---
+namespace w52_10446990 {
+class __declspec(dllimport) FMalloc {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void*);
+};
+extern __declspec(dllimport) FMalloc* GMalloc;
+class __declspec(dllimport) UObject {
+public:
+    unsigned char pad_u[0x24];
+    virtual ~UObject();
+    int ConditionalDestroy();
+    static void operator delete(void* P, unsigned int S);
+};
+class FExec {
+public:
+    virtual int Exec() { return 0; }
+};
+class __declspec(dllimport) USubsystem : public UObject, public FExec {
+public:
+    virtual ~USubsystem();
+};
+class S : public USubsystem {
+public:
+    unsigned char pad_s[0x110 - 0x2c];
+    S();
+    virtual ~S() { ConditionalDestroy(); }
+    static void operator delete[](void* P) { GMalloc->Free(P); }
+};
+S::S() {}
+S* mk(int n) { return new S[n]; }
+}

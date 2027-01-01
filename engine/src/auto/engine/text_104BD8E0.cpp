@@ -290,3 +290,19 @@ TMapBase_104BDB50::TMapBase_104BDB50() : Pairs() {
     Relax();
 }
 }
+
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+
+// --- repacked from Worker 4 tcc Wave 42 (0x104BE090) ---
+namespace w42_104BE090 {
+struct V { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void* v18(void*); };
+int __cdecl helper(void*, void*);
+int __cdecl f(V* a, char* b) {
+    try {
+        void* r = a->v18(b);
+        return helper(r, b + 4);
+    }
+    catch (const wchar_t* Err) { throw Err; }
+    catch (...) { appUnwindf(L"%s", L"f"); throw; }
+}
+}

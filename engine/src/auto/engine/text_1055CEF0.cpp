@@ -118,3 +118,56 @@ void UObj::fn() {
     }
 }
 }
+
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+
+// --- repacked from Worker 4 tcc Wave 43 (0x1055D340) ---
+namespace w43_1055D340 {
+class UObject { public: __declspec(dllimport) virtual void PostLoad(); };
+struct Obj { char pad[0x28]; unsigned int flags; };
+struct S : UObject { char pad[0x24]; Obj* p; void f(); };
+void S::f() { try { UObject::PostLoad(); if (p && (p->flags & 0x10)) p = 0; } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"w43_1055D340"); throw; } }
+}
+
+// --- repacked from Worker 4 tcc Wave 43 (0x1055D400) ---
+namespace w43_1055D400 {
+class UObject { public: __declspec(dllimport) virtual void PostLoad(); };
+struct Obj { char pad[0x28]; unsigned int flags; };
+struct S : UObject { char pad[0x50]; Obj* p; void f(); };
+void S::f() { try { UObject::PostLoad(); if (p && (p->flags & 0x10)) p = 0; } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"w43_1055D400"); throw; } }
+}
+
+// --- repacked from Worker 4 tcc Wave 49 (0x1055D290) ---
+namespace w49_1055D290 {
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+struct G { __declspec(noinline) void go(); };
+void G::go() { static volatile int v; v = 1; }
+extern G* GPtr;
+struct S {
+    void f();
+};
+void S::f() {
+    try { if (GPtr) GPtr->go(); } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"tag"); throw; }
+}
+}
+
+// --- repacked from Worker 4 tcc Wave 54 (0x1055CFA0) ---
+namespace w54_1055CFA0 {
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+struct Obj {
+    void h2();
+};
+extern Obj* GObj;
+void h1();
+void f() {
+    try {
+        h1();
+        if (GObj) GObj->h2();
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"u");
+        throw;
+    }
+}
+}

@@ -16,3 +16,18 @@ void __fastcall fn_104BC6E0(int a, int b) {
     }
 }
 }
+
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+
+// --- repacked from Worker 4 tcc Wave 42 (0x104BC630) ---
+namespace w42_104BC630 {
+struct S {
+    void inner(void*);
+    void f(void* p) {
+        try { inner(p); }
+        catch (const wchar_t* Err) { throw Err; }
+        catch (...) { appUnwindf(L"%s", L"f"); throw; }
+    }
+};
+void force(S* s, void* p) { s->f(p); }
+}

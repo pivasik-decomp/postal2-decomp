@@ -53,3 +53,22 @@ void force_vdd() {
     delete[] a;
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 48 (0x10446DA0) ---
+namespace w48c_10446DA0 {
+struct FMalloc { virtual void d0(); virtual void d1(); virtual void Free(void*); };
+__declspec(dllimport) extern FMalloc* GMalloc;
+struct UObject {
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) virtual ~UObject();
+    __declspec(dllimport) static void operator delete(void*, unsigned int);
+    static void operator delete[](void* p) { GMalloc->Free(p); }
+    char pad[0x24];
+};
+struct D : public UObject {
+    char pad[0x74];
+    virtual ~D();
+};
+D::~D() { ConditionalDestroy(); }
+D* mk(int n) { return new D[n]; }
+}

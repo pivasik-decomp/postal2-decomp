@@ -45,3 +45,45 @@ D::~D() {
     ConditionalDestroy();
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 48 (0x104513B0) ---
+namespace w48_104513B0 {
+struct UObject {
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) virtual ~UObject();
+    __declspec(dllimport) static void operator delete(void*, unsigned int);
+    char pad[0x24];
+};
+struct B : public UObject {
+    char pad[0x10];
+    virtual ~B() { ConditionalDestroy(); }
+};
+struct FStringNoInit { __declspec(dllimport) ~FStringNoInit(); char pad[0xc]; };
+struct D : public B {
+    FStringNoInit s;
+    char pad[0xc];
+    virtual ~D();
+};
+D::~D() { ConditionalDestroy(); }
+}
+
+// --- repacked from Worker 4 tcc Wave 48 (0x10451C20) ---
+namespace w48b_10451C20 {
+struct UObject {
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) virtual ~UObject();
+    __declspec(dllimport) static void operator delete(void*, unsigned int);
+    char pad[0x24];
+};
+struct FOutputDevice { virtual void d(); };
+struct FExec { virtual void e(); };
+struct MBase { __declspec(noinline) ~MBase(); char pad[0xc]; };
+MBase::~MBase() { static volatile int v; v = 1; }
+struct M : public MBase { ~M() {} };
+struct D : public UObject, public FOutputDevice, public FExec {
+    char pad[0x28];
+    M m;
+    virtual ~D();
+};
+D::~D() { ConditionalDestroy(); }
+}

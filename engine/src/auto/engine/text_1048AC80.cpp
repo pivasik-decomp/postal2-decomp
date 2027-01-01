@@ -68,3 +68,104 @@ struct Mid : UObject { ~Mid() { ConditionalDestroy(); } };
 struct D : Mid, FOutputDevice { virtual ~D(); };
 D::~D() { ConditionalDestroy(); }
 }
+
+// --- repacked from Worker 4 tcc Wave 41 (0x1048B2B0) ---
+class __declspec(dllimport) FString { public: ~FString(); char pad[0xc]; };
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+    char pad[0x28 - 4];
+};
+namespace w41_1048B2B0 {
+struct Mid : UObject {
+    char p2c[0x34 - 0x28];
+    FString s;
+    ~Mid() { ConditionalDestroy(); }
+};
+struct Sub : Mid {
+    virtual ~Sub();
+};
+Sub::~Sub() { ConditionalDestroy(); }
+}
+
+// --- repacked from Worker 4 tcc Wave 48 (0x1048B490) ---
+namespace w48_1048B490 {
+struct UObject { __declspec(dllimport) int ConditionalDestroy(); virtual ~UObject(); char pad[0x24]; };
+struct USubsystem : public UObject { virtual void d(); };
+struct FOutputDevice { virtual void e(); };
+struct FString { __declspec(dllimport) ~FString(); char pad[0xc]; };
+struct FStringNoInit { __declspec(dllimport) ~FStringNoInit(); char pad[0xc]; };
+struct M { __declspec(noinline) ~M(); char pad[4]; };
+M::~M() { static volatile int v; v = 1; }
+struct B : public USubsystem, public FOutputDevice {
+    char pad[0x64];
+    __declspec(noinline) virtual ~B();
+};
+B::~B() { static volatile int v; v = 2; }
+struct D : public B {
+    char pad0[0xc];
+    FString s1;
+    FStringNoInit s2;
+    char pad1[0x1c];
+    M m;
+    virtual ~D();
+};
+D::~D() { ConditionalDestroy(); }
+}
+
+// --- repacked from Worker 4 tcc Wave 48 (0x1048B8B0) ---
+namespace w48c_1048B8B0 {
+struct UObject {
+    __declspec(dllimport) int ConditionalDestroy();
+    virtual ~UObject();
+    char pad[0x24];
+};
+struct USubsystem : public UObject {
+    __declspec(dllimport) virtual ~USubsystem();
+};
+struct FOutputDevice { virtual void e(); };
+struct FArray {
+    void* Data; int ArrayNum; int ArrayMax;
+    __declspec(dllimport) ~FArray();
+};
+template<class T> struct TArray : public FArray {
+    __declspec(noinline) void Remove(int i, int c);
+    ~TArray() { Remove(0, ArrayNum); }
+};
+template<class T> void TArray<T>::Remove(int i, int c) { static volatile int v; v = i + c; }
+struct M { __declspec(noinline) ~M(); char pad[0x64]; };
+M::~M() { static volatile int v; v = 2; }
+struct D : public USubsystem, public FOutputDevice {
+    M m;
+    TArray<int> a;
+    virtual ~D();
+};
+D::~D() { ConditionalDestroy(); }
+}
+
+// --- repacked from Worker 4 tcc Wave 58 (0x1048B150) ---
+namespace w58_1048B150 {
+struct __declspec(dllimport) UObject {
+    virtual ~UObject();
+    int ConditionalDestroy();
+};
+struct Base : public UObject {
+    virtual ~Base() { ConditionalDestroy(); }
+};
+struct M1 { unsigned char p[12]; ~M1(); };
+struct M2 { unsigned char p[12]; ~M2(); };
+struct M3 { unsigned char p[12]; ~M3(); };
+struct M4 { unsigned char p[12]; ~M4(); };
+struct S : public Base {
+    unsigned char pad[0x90 - sizeof(Base)];
+    M4 m4;
+    M3 m3;
+    M2 m2;
+    M1 m1;
+    virtual ~S();
+};
+S::~S() {
+    ConditionalDestroy();
+}
+}

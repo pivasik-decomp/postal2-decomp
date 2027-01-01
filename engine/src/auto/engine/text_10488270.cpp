@@ -12,3 +12,30 @@ extern "C" void __stdcall func_10488690(f32 x, f32 y, f32 z, s32* ox, s32* oy, s
     *oy = Clamp_10488690(appRound((f32)((y + D_10656B98) * D_10656B88)), 0, 0x3fff);
     *oz = Clamp_10488690(appRound((f32)((z + D_10656B98) * D_10656B88)), 0, 0x3fff);
 }
+
+// --- repacked from Worker 4 tcc Wave 54 (0x10488490) ---
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+namespace w54_10488490 {
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+class __declspec(dllimport) FMalloc {
+public:
+    virtual void* Malloc(unsigned int, const wchar_t*);
+    virtual void* Realloc(void*, unsigned int, const wchar_t*);
+    virtual void Free(void*);
+};
+extern __declspec(dllimport) FMalloc* GMalloc;
+struct S {
+    S();
+};
+S* f() {
+    try {
+        void* p = GMalloc->Malloc(0x10014, L"s");
+        return p ? new(p) S() : 0;
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"u");
+        throw;
+    }
+}
+}

@@ -1,22 +1,36 @@
-/* 2 functions from 0x10289CC0 to 0x10289D8F, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102D9008[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
-
-extern "C" __declspec(naked) void func_10289D73(void) {
-    __asm {
-        push offset D_102D9008
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
-    }
+// --- repacked from Worker 6 w92 Batch 57 (0x10289CC0) ---
+extern "C" { extern const wchar_t D_102BAF48[]; extern const wchar_t D_102D9008[]; }
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+struct UObject {
+    char pad[0x2c];
+    UObject* Next;
+    char pad2[0x40];
+    unsigned int Flags;
+    unsigned short s74;
+    unsigned short s76;
+};
+extern "C" UObject* __cdecl D_10201EF1(void*);
+extern "C" void __cdecl D_10201F3C(void*, UObject*);
+struct FIter {
+    void* Base;
+    UObject* Cur;
+    FIter* __thiscall D_10202982(void* InClass);
+    void __thiscall D_102011B3();
+};
+extern "C" void __cdecl func_10289CC0(void* Arg, void* Class) {
+    try {
+        UObject* Root = D_10201EF1(Class);
+        if (Root) {
+            Root->Flags &= 0xffffff3f;
+            Root->s76 = 0xffffu;
+        }
+        FIter It;
+        for (It.D_10202982(Class); It.Cur && It.Base == Class; ) {
+            UObject* O = It.Cur;
+            D_10201F3C(Arg, O);
+            It.Cur = O->Next;
+            It.D_102011B3();
+        }
+    } catch (wchar_t* Err) { throw Err; }
+    catch (...) { appUnwindf(D_102BAF48, D_102D9008); throw; }
 }

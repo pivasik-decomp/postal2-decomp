@@ -47,3 +47,20 @@ struct S {
 };
 int __declspec(noinline) force(S* s, int* a, int* b, int c, int d) { return s->f(a, b, c, d); }
 }
+
+// --- repacked from Worker 4 tcc Wave 41 (0x104FDB90) ---
+struct _w41_FMalloc_fd { virtual void v0(); virtual void v1(); virtual void Free(void*); };
+__declspec(dllimport) extern _w41_FMalloc_fd* GMalloc;
+namespace w41_104FDB90 {
+struct Base {
+    virtual ~Base();
+    char pad[0x1d4 - 4];
+};
+struct Sub : Base {
+    static void operator delete(void* p) { GMalloc->Free(p); }
+    static void operator delete[](void* p) { GMalloc->Free(p); }
+    virtual ~Sub();
+};
+Sub::~Sub() {}
+void force(int n) { Sub* p = new Sub[n]; delete[] p; }
+}

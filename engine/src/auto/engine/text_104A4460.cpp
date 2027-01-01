@@ -76,3 +76,21 @@ struct S {
 };
 void call_it(S* s) { s->fn(); }
 }
+
+// --- repacked from Worker 4 tcc Wave 49 (0x104A4D30) ---
+namespace w49_104A4D30 {
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+struct FArchive {};
+__declspec(noinline) void ser(FArchive& ar, void* p) { static volatile void* v; v = p; }
+struct UObject {
+    __declspec(dllimport) virtual void Serialize(FArchive& ar);
+    char pad[0x28];
+};
+struct D : public UObject {
+    int m;
+    void Serialize(FArchive& ar);
+};
+void D::Serialize(FArchive& ar) {
+    try { UObject::Serialize(ar); ser(ar, &m); } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"tag"); throw; }
+}
+}

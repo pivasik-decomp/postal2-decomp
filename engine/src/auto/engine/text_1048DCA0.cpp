@@ -48,3 +48,43 @@ D::~D() {
     ConditionalDestroy();
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 48 (0x1048E270) ---
+namespace w48_1048E270 {
+struct UObject {
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) virtual ~UObject();
+    __declspec(dllimport) static void operator delete(void*, unsigned int);
+    char pad[0x24];
+};
+struct B : public UObject {
+    char pad[0x3c];
+    virtual ~B() { ConditionalDestroy(); }
+};
+struct V { virtual void v(); };
+struct D : public B, public V {
+    virtual ~D();
+};
+D::~D() { ConditionalDestroy(); }
+}
+
+// --- repacked from Worker 4 tcc Wave 48 (0x1048E1A0) ---
+namespace w48_1048E1A0 {
+struct UObject {
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) virtual ~UObject();
+    __declspec(dllimport) static void operator delete(void*, unsigned int);
+    char pad[0x24];
+};
+struct FString { __declspec(dllimport) ~FString(); char pad[0xc]; };
+struct B : public UObject {
+    char pad0[0xc];
+    FString s;
+    char pad1[0x418];
+    virtual ~B() { ConditionalDestroy(); }
+};
+struct D : public B {
+    virtual ~D();
+};
+D::~D() { ConditionalDestroy(); }
+}

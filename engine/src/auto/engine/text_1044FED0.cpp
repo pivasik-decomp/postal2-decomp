@@ -88,3 +88,25 @@ D::~D() {
     ConditionalDestroy();
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 48 (0x10450BE0) ---
+namespace w48b_10450BE0 {
+struct UObject {
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) virtual ~UObject();
+    __declspec(dllimport) static void operator delete(void*, unsigned int);
+    char pad[0x24];
+};
+struct B : public UObject {
+    char pad[0xc];
+    virtual ~B() { ConditionalDestroy(); }
+};
+struct MBase { __declspec(noinline) ~MBase(); char pad[0xc]; };
+MBase::~MBase() { static volatile int v; v = 1; }
+struct M : public MBase { ~M() {} };
+struct D : public B {
+    M m;
+    virtual ~D();
+};
+D::~D() { ConditionalDestroy(); }
+}

@@ -43,3 +43,29 @@ struct S {
 };
 S* call_it(S* s) { return s->fn(); }
 }
+
+// --- repacked from Worker 4 tcc Wave 51 (0x104ACCD0) ---
+namespace w51_104ACCD0 {
+class __declspec(dllimport) UObject {
+public:
+    int IsA(class UClass*) const;
+};
+struct S {
+    unsigned char pad[0x3ac];
+    UObject* Obj;
+    int __fastcall fn(int);
+};
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+extern class UClass GCls;
+int __fastcall S::fn(int) {
+    try {
+        if (Obj && Obj->IsA(&GCls)) return 1;
+        return 0;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"w51_104ACCD0");
+        throw;
+    }
+}
+}

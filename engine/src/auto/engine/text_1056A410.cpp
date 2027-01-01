@@ -82,3 +82,41 @@ struct Obj432 {
 void (Obj432::*pf_1056A8A0)(FFrame&, void*) = &Obj432::exec_1056A8A0;
 void (Obj432::*pf_1056AC10)(FFrame&, void*) = &Obj432::exec_1056AC10;
 }
+
+// --- repacked from Worker 4 tcc Wave 57 (0x1056B260) ---
+namespace w57_1056B260 {
+extern __declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+struct UObject {};
+struct FFrame { unsigned char pad0[8]; UObject* Object; unsigned char* Code; };
+typedef void (UObject::*Native)(FFrame& Stack, void* const Result);
+extern __declspec(dllimport) Native GNatives[];
+struct C { int h(int); };
+struct X { unsigned char p[0x3c]; C* p3c; };
+struct M { unsigned char p[0x40]; X* p40; };
+struct S {
+    unsigned char p[0x84];
+    M* p84;
+    M* GetM() { return p84; }
+    void exec(FFrame& Stack, void* const Result);
+};
+void S::exec(FFrame& Stack, void* const Result) {
+    try {
+        int P = 0;
+        int B = *Stack.Code++;
+        (Stack.Object->*GNatives[B])(Stack, &P);
+        Stack.Code++;
+        if (*Stack.Code == 0x42) {
+            Stack.Code++;
+            (Stack.Object->*GNatives[0x42])(Stack, 0);
+        }
+        int r = 0;
+        if (GetM()->p40->p3c) r = GetM()->p40->p3c->h(P);
+        *(int*)Result = r;
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"u");
+        throw;
+    }
+}
+}

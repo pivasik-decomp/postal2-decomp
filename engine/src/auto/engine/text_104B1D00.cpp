@@ -67,3 +67,31 @@ namespace w4_tcc11_0x104B24E0 {
     };
     D* make() { return new D(); }
 }
+
+// --- repacked from Worker 4 tcc Wave 54 (0x104B2420) ---
+namespace w54_104B2420 {
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+extern int GVal;
+class __declspec(dllimport) USubsystem {
+protected:
+    USubsystem();
+public:
+    unsigned char pad_u[0x24];
+    virtual ~USubsystem();
+};
+class S : public USubsystem {
+public:
+    void* P;
+    S();
+    virtual ~S();
+};
+S::S() : P(&GVal) {
+    try {
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"u");
+        throw;
+    }
+}
+}

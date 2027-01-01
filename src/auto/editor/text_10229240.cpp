@@ -1,22 +1,28 @@
-/* 2 functions from 0x10229240 to 0x10229313, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C0350[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
-
-extern "C" __declspec(naked) void func_102292F7(void) {
-    __asm {
-        push offset D_102C0350
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
-    }
+// --- repacked from Worker 6 w92 Batch 57 (0x10229240) ---
+extern "C" { extern const wchar_t D_102BAF48[]; extern const wchar_t D_102C0350[]; }
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+struct FPoly {
+    int words[0x52];
+    __declspec(dllimport) int __thiscall Fix();
+    __declspec(dllimport) void __thiscall Reverse();
+};
+struct Model { char pad[0x28]; int Polys[1]; };
+struct Level { char pad[0x54]; Model* pModel; };
+extern "C" {
+    extern Level* D_103106A4;
+    FPoly* __cdecl D_102020B3(int Size, void* Arr);
+}
+extern "C" void __cdecl func_10229240(void* a, void* b, FPoly* Poly, int Type) {
+    try {
+        switch (Type) { case 1: case 3: case 4:
+            if (Poly->Fix() >= 3) {
+                Poly->Reverse();
+                FPoly* P = D_102020B3(0x148, D_103106A4->pModel->Polys);
+                if (P) *P = *Poly;
+                Poly->Reverse();
+            }
+            break;
+        }
+    } catch (wchar_t* Err) { throw Err; }
+    catch (...) { appUnwindf(D_102BAF48, D_102C0350); throw; }
 }

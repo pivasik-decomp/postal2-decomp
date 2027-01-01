@@ -37,3 +37,14 @@ template<class T> int TArr<T>::func_104A2880(const T& Item) {
 }
 template int TArr<int>::func_104A2880(const int&);
 }
+
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+
+// --- repacked from Worker 4 tcc Wave 44 (0x104A20C0) ---
+namespace w44_104A20C0 {
+class FArray { public: void* Data; __declspec(dllimport) int Add(int Count, int ElementSize); };
+struct Sub { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(void*, int); };
+struct Elem { int pad; int val; };
+struct S { char pad[0x13c]; Sub* sub; char pad2[0x24]; FArray arr; void f(Elem* e, int a); };
+void S::f(Elem* e, int a) { try { e->val = a; int i = arr.Add(1, 4); ((int*)arr.Data)[i] = a; sub->v5(e, a); } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"w44_104A20C0"); throw; } }
+}

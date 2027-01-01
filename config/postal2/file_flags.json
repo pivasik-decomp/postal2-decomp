@@ -5058,7 +5058,11 @@
     "/GS"
   ],
   "src/auto/editor/text_10229240.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10229350.cpp": [
     "/O2",
@@ -6705,7 +6709,11 @@
     "/Oy-"
   ],
   "src/auto/editor/text_10247C40.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10247D40.cpp": [
     "/Oy-"
@@ -9733,7 +9741,11 @@
     "/Oy-"
   ],
   "src/auto/editor/text_10289CC0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10289DD0.cpp": [
     "/Oy-"
@@ -9853,7 +9865,11 @@
     "/Oy-"
   ],
   "src/auto/editor/text_1028D210.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_1028D310.cpp": [
     "/Oy-"

@@ -101,3 +101,20 @@ void force_vdd() {
     delete[] a;
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 52 (0x10445E30) ---
+namespace w52b_10445E30 {
+class __declspec(dllimport) FMalloc { public: virtual void v0(); virtual void v1(); virtual void Free(void*); };
+extern __declspec(dllimport) FMalloc* GMalloc;
+class __declspec(dllimport) UObject { public: unsigned char pad_u[0x24]; virtual ~UObject(); int ConditionalDestroy(); static void operator delete(void* P, unsigned int S); };
+class FExec { public: virtual int Exec() { return 0; } };
+class __declspec(dllimport) USubsystem : public UObject, public FExec { public: virtual ~USubsystem(); };
+class S : public USubsystem {
+public:
+    S();
+    virtual ~S() { ConditionalDestroy(); }
+    static void operator delete[](void* P) { GMalloc->Free(P); }
+};
+S::S() {}
+S* mk(int n) { return new S[n]; }
+}

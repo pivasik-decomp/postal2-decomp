@@ -105,3 +105,33 @@ extern "C" f32 func_105D1FB0(UModel* Model, const FVector& Location, FVector& Ou
     }
     return BestDist;
 }
+
+// --- repacked from Worker 4 tcc Wave 51 (0x105D1E90) ---
+namespace w51_105D1E90 {
+struct Vec { float X, Y, Z; };
+extern int GVal;
+unsigned char __cdecl helper(int, Vec, Vec, int);
+struct S {
+    unsigned char p0[0x58];
+    int Val;
+    int Count;
+    unsigned char p1[0x108 - 0x60];
+    unsigned char Flag;
+    int fn(Vec, Vec);
+};
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+int S::fn(Vec A, Vec B) {
+    try {
+        GVal = Val;
+        if (Count) {
+            return helper(0, A, B, Flag);
+        }
+        return *(int*)&Flag;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"w51_105D1E90");
+        throw;
+    }
+}
+}

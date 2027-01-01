@@ -110,3 +110,56 @@ struct S {
 };
 int call_it(S* s, S* o) { return s->fn(o); }
 }
+
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+
+// --- repacked from Worker 4 tcc Wave 46 (0x10536740) ---
+extern "C" int __cdecl _h_104F35E0(int);
+namespace w46_10536740 {
+struct Mat { int a[16]; };
+struct Out { char pad[0x68]; int id; Mat m; int flag; int b; };
+struct S { char pad[0x269]; unsigned char b; char pad2[2]; int id; int flag; char pad3[0x134]; Mat m; void f(char* base, int idx); };
+void S::f(char* base, int idx) { try { Out* o = (Out*)(base + idx * 0x4c); o->id = _h_104F35E0(id); o->m = m; o->flag = (flag != 0); o->b = b; } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"w46_10536740"); throw; } }
+}
+
+// --- repacked from Worker 4 tcc Wave 60 (0x105370B0) ---
+namespace w60_105370B0 {
+extern __declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+struct FName {
+    int idx;
+    __declspec(dllimport) FName(int e);
+    FName(const FName& o) : idx(o.idx) {}
+};
+struct UObject { __declspec(dllimport) UObject* GetOuter() const; };
+struct UClass { int x; };
+extern UClass GCls;
+struct S;
+S* __cdecl create(UClass* cls, UObject* outer, FName name, int flags);
+struct S : public UObject {
+    unsigned char pad[0x28];
+    int m28;
+    int p2c;
+    int p30;
+    int m34;
+    int m38;
+    int m3c;
+    int m40;
+    S* f(S* other);
+};
+S* S::f(S* other) {
+    try {
+        S* r = create(&GCls, GetOuter(), FName(0), 4);
+        r->m34 = (m34 <= other->m34) ? m34 : other->m34;
+        r->m38 = (m38 <= other->m38) ? m38 : other->m38;
+        r->m3c = other->m3c | m3c;
+        r->m28 = other->m28 + m28;
+        r->m40 = (m40 >= other->m40) ? m40 : other->m40;
+        return r;
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"u");
+        throw;
+    }
+}
+}

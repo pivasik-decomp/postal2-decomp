@@ -24,3 +24,14 @@ float __thiscall FObj76C50::func_10576C50(int Idx) {
         throw;
     }
 }
+
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+
+// --- repacked from Worker 4 tcc Wave 45 (0x10576E10) ---
+namespace w45_10576E10 {
+enum EName { NAME_None = 0 };
+class FName { public: int i; __declspec(dllimport) FName(EName); };
+struct Elem { char pad[8]; FName n; char pad2[0x64]; };
+struct S { char pad[0xf4]; Elem* arr; int num; FName f(int i); };
+FName S::f(int i) { try { if (num > i && i >= 0) return arr[i].n; return FName(NAME_None); } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"w45_10576E10"); throw; } }
+}

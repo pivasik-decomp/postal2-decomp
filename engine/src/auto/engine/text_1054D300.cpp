@@ -29,3 +29,40 @@ extern "C" void __cdecl func_1054DE70(Mesh* M, int Idx, void* IB, RI* R) {
     int i = D_1093A6C4; D_1093A504[i]++; int j = D_1093A6C0; D_1093A504[j] += S->w0e;
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 49 (0x1054D4A0) ---
+namespace w49_1054D4A0 {
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+struct FArchive {};
+__declspec(noinline) void ser(FArchive& ar, void* p) { static volatile void* v; v = p; }
+struct B {
+    char pad[0x2c];
+    __declspec(noinline) void Serialize(FArchive& ar);
+};
+void B::Serialize(FArchive& ar) { static volatile void* v; v = &ar; }
+struct D : public B {
+    int m;
+    void Serialize(FArchive& ar);
+};
+void D::Serialize(FArchive& ar) {
+    try { B::Serialize(ar); ser(ar, &m); } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"tag"); throw; }
+}
+}
+
+// --- repacked from Worker 4 tcc Wave 49 (0x1054D560) ---
+namespace w49_1054D560 {
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+struct FArchive {};
+__declspec(noinline) void ser(FArchive& ar, void* p) { static volatile void* v; v = p; }
+struct UObject {
+    __declspec(dllimport) virtual void Serialize(FArchive& ar);
+    char pad[0x24];
+};
+struct D : public UObject {
+    int m;
+    void Serialize(FArchive& ar);
+};
+void D::Serialize(FArchive& ar) {
+    try { UObject::Serialize(ar); ser(ar, &m); } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"tag"); throw; }
+}
+}

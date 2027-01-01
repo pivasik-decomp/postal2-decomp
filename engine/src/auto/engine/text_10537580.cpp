@@ -60,3 +60,34 @@ struct W_538350 {
 };
 W_538350::~W_538350() { a.Empty(); }
 }
+
+// --- repacked from Worker 4 tcc Wave 59 (0x10538420) ---
+namespace w59_10538420 {
+extern __declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+struct FString {
+    unsigned char pad[0xc];
+    __declspec(dllimport) FString(const FString& O);
+    __declspec(dllimport) ~FString();
+};
+struct Arr {
+    void Remove(int idx, int count);
+};
+struct S {
+    unsigned char pad[4];
+    Arr arr;
+    int find(FString s);
+    void f(FString s);
+};
+void S::f(FString s) {
+    try {
+        int i = find(s);
+        if (i != -1)
+            arr.Remove(i, 1);
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"u");
+        throw;
+    }
+}
+}

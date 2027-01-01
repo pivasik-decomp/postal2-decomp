@@ -19,3 +19,12 @@ void G1::wrap1() {
     }
 }
 }
+
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+
+// --- repacked from Worker 4 tcc Wave 43 (0x104B8780) ---
+namespace w43_104B8780 {
+class FName { public: int i; __declspec(dllimport) int operator==(const FName&) const; };
+struct S { char pad[0x48]; FName n; int f(FName other); };
+int S::f(FName other) { try { if (n == other) return 1; return 0; } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"w43_104B8780"); throw; } }
+}
