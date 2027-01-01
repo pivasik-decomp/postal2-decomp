@@ -1,25 +1,55 @@
-# Postal 2 Decompilation (WIP)
+<div align="center">
 
-Unofficial matching decompilation research project for **Postal 2**.
+# Postal 2 Decompilation
 
-This repository contains **source code, headers, and build metadata only**. It contains **no** game binaries (`.exe`/`.dll`), assets, textures, audio, maps, or proprietary compilers, and is not affiliated with or endorsed by Running With Scissors.
+Unofficial matching C/C++ decompilation of **Postal 2** and its **Unreal Engine 2** binaries.<br>
+Reconstructing clean, byte-verified source code for all 17 executable and DLL modules.
 
-## Credits
+<p>
+  <a href="#about">About</a> ·
+  <a href="#progress">Progress</a> ·
+  <a href="#modules">Modules</a> ·
+  <a href="#repository-layout">Layout</a> ·
+  <a href="#building">Building</a> ·
+  <a href="#notes">Notes</a> ·
+  <a href="#license">License</a>
+</p>
 
-- Built with [decompdecomp](https://github.com/n-delic/decompdecomp) and [objdiff](https://github.com/encounter/objdiff).
-- Decompilation assistance: Gemini.
+</div>
+
+## About
+
+**Postal 2 Decompilation** is an unofficial matching decompilation research project targeting `Postal2.exe`, its core Unreal Engine 2 libraries (`Core.dll`, `Engine.dll`, `D3DDrv.dll`), and 13 supporting game, editor, audio, and driver DLLs.
+
+Each reconstructed `.c` / `.cpp` unit is compiled into an isolated COFF `.obj` with the original MSVC toolchains and verified byte-for-byte (code + relocations) against the delinked target object using `objdiff`.
+
+> [!NOTE]
+> **Work in progress.** This repository does **not** yet link into a standalone playable `Postal2.exe` or `.dll`. Matching is performed unit by unit; naming cleanup, header consolidation, and full linking come later.
+
+> [!IMPORTANT]
+> This repository contains **source code, headers, and build metadata only**. It contains **no** game binaries (`.exe`/`.dll`), assets, textures, audio, maps, or proprietary compilers, and is not affiliated with or endorsed by Running With Scissors. Supply your own legally owned copy of Postal 2.
+
+## Highlights
+
+- **Strict pure C/C++ progress accounting.** Only verified non-stub C/C++ code is counted: `0` occurrences of `__asm`, `_asm`, `naked`, or `_emit`, and `0` empty Ghidra stubs.
+- **Function-level byte tracking.** Multi-function repacked units are counted strictly by verified repacked function bytes from `functions.json`, never by inflated whole-unit sizes.
+- **Exact COFF verification.** Merged units are verified against delinked target objects with byte + relocation checks (including MSVC `/EHa` `__catch$` chunks and strictly all-`0xCC` SEH/noreturn alignment pools tracked under `trailing_cc_optional`).
+- **Full 17-module scope.** Covers `Postal2.exe`, `Core.dll`, `Engine.dll`, `D3DDrv.dll`, and all 13 remaining game, UI, network, editor, and driver DLLs in one structured repository.
+- **Reproducible metadata.** Ships `config/` metadata (`functions.json`, `file_flags.json`, `file_compilers.json`, `source_aliases.json`) and `decompdecomp` build scripts in `tools/`.
 
 ## Progress
 
-Counted strictly from **pure non-stub C/C++ code** (`0` occurrences of `__asm`, `_asm`, `naked`, `_emit`, and `0` empty Ghidra stubs; multi-function repacked units counted by actual verified repacked function bytes, not whole-unit size) included in this repository (`v16` + verified wave-file merge, incl. `trailing_cc_optional` SEH/noreturn alignment pools):
+Current verified pure non-stub C/C++ snapshot (`v16` + verified wave-file merge, incl. `trailing_cc_optional` SEH/noreturn alignment pools):
 
-- **14 main modules (`postal2.exe` + 13 DLLs):** **21.73%** (`361,490 / 1,663,371 B`, `4,014` full + `190` newly merged verified functions)
-- **`Core.dll`:** **33.52%** (`177,140 / 528,403 B`, `1,702` full + `117` partial repacked units)
-- **`D3DDrv.dll`:** **14.77%** (`26,936 / 182,340 B`, `85` full + `14` partial repacked units)
-- **`Engine.dll`:** **11.19%** (`325,835 / 2,912,401 B`, `4,501` full + `232` partial repacked units)
-- **All 17 modules combined:** **16.86%** (`891,401 / 5,286,515 B`)
+| Scope | Pure C/C++ Bytes | Total Bytes | Progress | Units |
+| --- | ---: | ---: | ---: | --- |
+| **14 main modules** (`postal2.exe` + 13 DLLs) | `361,490 B` | `1,663,371 B` | **`21.73%`** | `4,014` full + `190` newly merged verified funcs |
+| **`Core.dll`** | `177,140 B` | `528,403 B` | **`33.52%`** | `1,702` full + `117` partial repacked |
+| **`D3DDrv.dll`** | `26,936 B` | `182,340 B` | **`14.77%`** | `85` full + `14` partial repacked |
+| **`Engine.dll`** | `325,835 B` | `2,912,401 B` | **`11.19%`** | `4,501` full + `232` partial repacked |
+| **All 17 modules combined** | **`891,401 B`** | **`5,286,515 B`** | **`16.86%`** | — |
 
-## Modules & Base Addresses
+## Modules
 
 | Module | Directory | Base Address | Pure C/C++ % |
 | --- | --- | --- | ---: |
@@ -41,20 +71,29 @@ Counted strictly from **pure non-stub C/C++ code** (`0` occurrences of `__asm`, 
 | `D3DDrv.dll` | `d3ddrv/src/auto/d3ddrv/` | `0x10000000` | `14.77%` |
 | `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `11.19%` |
 
-## Contents
+## Repository Layout
 
-- `src/auto/`, `include/`, `config/postal2/`, `tools/` — main 14 game/editor/driver modules and `decompdecomp` build scripts (`configure.py`, `compile.py`, `delink.py`, `names.py`, etc.).
-- `core/` — `Core.dll` (`1,702` pure C/C++ units + `117` partial repacked units + starter stubs, `include/`, `config/core/`, `tools/`).
-- `d3ddrv/` — `D3DDrv.dll` (`85` pure C/C++ units + `14` partial repacked units + starter stubs, `include/`, `config/d3ddrv/`, `tools/`).
-- `engine/` — `Engine.dll` (`4,501` pure C/C++ units + `232` partial repacked units + starter stubs, `include/`, `config/engine/`, `tools/`).
+| Path | Description |
+| --- | --- |
+| `src/auto/`, `include/`, `config/postal2/`, `tools/` | Main 14 game, editor, and driver modules plus `decompdecomp` build scripts (`configure.py`, `compile.py`, `delink.py`, `names.py`, etc.) |
+| `core/` | Standalone `Core.dll` subproject (`1,702` full + `117` partial repacked units + starter stubs, `include/`, `config/core/`, `tools/`) |
+| `d3ddrv/` | Standalone `D3DDrv.dll` subproject (`85` full + `14` partial repacked units + starter stubs, `include/`, `config/d3ddrv/`, `tools/`) |
+| `engine/` | Standalone `Engine.dll` subproject (`4,501` full + `232` partial repacked units + starter stubs, `include/`, `config/engine/`, `tools/`) |
 
-## Building (WIP)
+## Building
 
-This is a **matching decompilation** repository: each `.cpp` unit compiles into an isolated COFF `.obj` for byte-level comparison against the original binary with `objdiff`. It does **not** yet link into a standalone playable `Postal2.exe` / `.dll`.
+### Requirements
 
 You must supply your own:
-- Original game binaries in `orig/` (not included in this repo).
-- Original MSVC compilers (`VS2013 Express RTM` / `own-18.0.21005` as default and `VC6 12.00.8168` for `6.0` entries in `config/postal2/file_compilers.json`; a handful of files also reference `7.1`, `9.0SP1`, or `14.16`), plus `wibo` / `wine`, `ninja`, and `objdiff-cli`.
+
+- Original game binaries placed in `orig/` (not included in this repository).
+- Original MSVC compilers:
+  - `VS2013 Express RTM` (`own-18.0.21005`) — default compiler.
+  - `VC6 12.00.8168` (`6.0`) — used for entries marked `6.0` in `file_compilers.json`.
+  - A handful of units also reference `7.1`, `9.0SP1`, or `14.16`.
+- `wibo` / `wine` (on Linux/macOS), `ninja`, and `objdiff-cli`.
+
+### Configure & Build
 
 ```bash
 python3 tools/configure.py postal2 \
@@ -64,10 +103,16 @@ python3 tools/configure.py postal2 \
 ninja
 ```
 
-Notes:
-- File and function names (`text_<addr>.cpp`, `func_<addr>`) are auto-generated address-based names used during matching; full refactoring into named files/classes comes later.
-- Alongside the `4,014` full pure non-stub units in `src/auto/` (plus `190` newly merged verified functions in multi-function units), `src/auto/` still contains older in-progress files (`__asm` / `naked` / `_emit`) and starter stubs pending conversion.
-- `core/`, `d3ddrv/`, and `engine/` are standalone `decompdecomp` subprojects; their `tools/names.py` do not yet include the `source_aliases.json` support present in the root `tools/names.py`.
+## Notes
+
+- **Address-based names.** Files and functions (`text_<addr>.cpp`, `func_<addr>`) use auto-generated address names during matching; refactoring into named classes and files comes later.
+- **Unfinished units.** Alongside the `4,014` full pure non-stub units in `src/auto/` (plus `190` newly merged verified functions in multi-function units), `src/auto/` still contains older in-progress files (`__asm` / `naked` / `_emit`) and starter stubs pending conversion.
+- **Subproject tooling.** `core/`, `d3ddrv/`, and `engine/` are standalone `decompdecomp` subprojects; their `tools/names.py` do not yet include the `source_aliases.json` support present in the root `tools/names.py`.
+
+## Credits
+
+- Built with [decompdecomp](https://github.com/n-delic/decompdecomp) and [objdiff](https://github.com/encounter/objdiff).
+- Decompilation assistance: Gemini.
 
 ## License
 
