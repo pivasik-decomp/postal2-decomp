@@ -1,22 +1,65 @@
-/* 2 functions from 0x1026EED0 to 0x1026F006, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102D0808[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+struct FVert {
+    void AddEdge(void* E);
+    void RemoveEdge(void* E);
+};
 
-extern "C" __declspec(naked) void func_1026EFEA(void) {
-    __asm {
-        push offset D_102D0808
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+struct FArr {
+    void* Data; int Num; int Max;
+    int Find(void* const& Item);
+    void Remove(int Index, int Count);
+};
+
+struct FEdge {
+    unsigned char Pad0[0x1C];
+    FArr a1c;
+    FArr a28;
+};
+
+struct FGlobalArr {
+    void RemoveItem(void* const& Item);
+};
+
+extern "C" {
+    extern FGlobalArr D_10343050;
+    extern unsigned int D_10343060;
+    extern unsigned short* D_1034308C;
+}
+
+__forceinline void ClearFlag(unsigned short* Base, int Idx)
+{
+    unsigned int v = D_10343060;
+    Base[Idx] = (unsigned short)v;
+}
+
+struct FPoly {
+    int Idx;
+    FVert* Verts[3];
+
+    void func_1026EED0();
+};
+
+void FPoly::func_1026EED0()
+{
+    try {
+        D_10343050.RemoveItem(this);
+        unsigned int Tmp = D_10343060;
+        D_1034308C[Idx] = (unsigned short)Tmp;
+        for (int i = 0; i < 3; i++) {
+            FEdge* E = (FEdge*)Verts[i];
+            if (E) {
+                int j = E->a1c.Find(this);
+                E->a1c.Remove(j, 1);
+                ((FEdge*)Verts[i])->a28.Remove(j, 1);
+            }
+        }
+        for (int i = 0; i < 3; i++) {
+            int next = (i + 1) % 3;
+            if (Verts[i] && Verts[next]) {
+                Verts[i]->AddEdge(Verts[next]);
+                Verts[next]->RemoveEdge(Verts[i]);
+            }
+        }
+    } catch (const wchar_t* Error) {
+        throw Error;
     }
 }

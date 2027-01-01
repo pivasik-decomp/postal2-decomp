@@ -1,2 +1,22 @@
 /* 20 functions from 0x10450E90 to 0x10451E20, found by Ghidra. */
 #include "common.h"
+
+// --- repacked from Worker 4 tcc Wave 3 (0x10450E90) ---
+namespace W48T3_10450E90_M {
+class FMalloc { public: virtual void* Malloc(unsigned int, const wchar_t*)=0; virtual void* Realloc(void*, unsigned int, const wchar_t*)=0; virtual void Free(void*)=0; };
+}
+extern __declspec(dllimport) W48T3_10450E90_M::FMalloc* GMalloc;
+inline void operator delete[](void* Object) { GMalloc->Free(Object); }
+class __declspec(dllimport) UObject {
+public:
+    virtual ~UObject();
+    int ConditionalDestroy();
+    static void operator delete(void* Object, unsigned int Size);
+};
+namespace W48T3_10450E90 {
+struct Base : public UObject { virtual ~Base(); };
+struct Mid : public UObject { virtual ~Mid() { ConditionalDestroy(); } };
+// --- repacked from Worker 4 tcc Wave 3 (0x10451610) ---
+struct D_10451610 : public Base { char pad[0x398 - sizeof(Base)]; D_10451610() {} virtual ~D_10451610() { ConditionalDestroy(); } };
+} // namespace W48T3_10450E90
+extern "C" void __cdecl w4t3_trig_10450E90(void* p) { W48T3_10450E90::D_10451610 x_10451610; delete (W48T3_10450E90::D_10451610*)p; }

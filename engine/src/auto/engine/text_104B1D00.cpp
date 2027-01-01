@@ -1,2 +1,56 @@
 /* 13 functions from 0x104B1D00 to 0x104B25E0, found by Ghidra. */
 #include "common.h"
+
+// --- repacked from cc23_steam_cb.cpp (0x104B1D00) ---
+extern "C" {
+    __declspec(dllimport) void __cdecl SteamAPI_RegisterCallback(void* pCallback, int iCallback);
+    __declspec(dllimport) void __cdecl SteamAPI_UnregisterCallback(void* pCallback);
+}
+
+struct CCallbackBaseFields {
+    unsigned char m_nCallbackFlags;
+    int m_iCallback;
+    CCallbackBaseFields() : m_nCallbackFlags(0), m_iCallback(0) {}
+};
+
+class CCallbackBase : public CCallbackBaseFields {
+public:
+    virtual void Run(void* pvParam) = 0;
+    virtual void Run(void* pvParam, bool bIOFailure, unsigned long long hSteamAPICall) = 0;
+    virtual int GetCallbackSizeBytes() = 0;
+    virtual ~CCallbackBase() {
+        if (m_nCallbackFlags & 0x01) {
+            SteamAPI_UnregisterCallback(this);
+        }
+    }
+};
+
+template <int CBID>
+class CCallback : public CCallbackBase {
+public:
+    typedef void (__thiscall *func_t)(void*, void*);
+    void* m_pObj;
+    func_t m_Func;
+
+    __declspec(noinline) CCallback(void* pObj, func_t func) : m_pObj(0), m_Func(0) {
+        if (pObj && func) {
+            if (m_nCallbackFlags & 0x01) {
+                SteamAPI_UnregisterCallback(this);
+            }
+            m_pObj = pObj;
+            m_Func = func;
+            SteamAPI_RegisterCallback(this, CBID);
+        }
+    }
+
+    virtual void Run(void* pvParam) {}
+    virtual void Run(void* pvParam, bool bIOFailure, unsigned long long hSteamAPICall) {}
+    virtual int GetCallbackSizeBytes() { return 0; }
+};
+
+void __stdcall dummy_cb_use() {
+    CCallback<0x0d4e> a(0, 0);
+    CCallback<0x0529> b(0, 0);
+    CCallback<0x052a> c(0, 0);
+    CCallback<0x044d> d(0, 0);
+}

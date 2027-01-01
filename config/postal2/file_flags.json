@@ -74,6 +74,57 @@
   "src/auto/alaudio/text_1000BFFE.cpp": [
     "/Oy-"
   ],
+  "src/auto/alaudio/w47_10001670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/alaudio/w47_10001770.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/alaudio/w47_100029F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/alaudio/w54_10006530.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/alaudio/w69_10001000.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/alaudio/w70_10001770.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/alaudio/w70_100029F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/alaudio/w76_10001670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
   "src/auto/basefx/text_10021000.cpp": [
     "/O2",
     "/Oy-",
@@ -792,6 +843,388 @@
     "/O2",
     "/Oy-",
     "/GS-"
+  ],
+  "src/auto/basefx/w100_1003342D.cpp": [
+    "/O1",
+    "/Oy-",
+    "/GS-",
+    "/arch:IA32"
+  ],
+  "src/auto/basefx/w117_10022AD0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/basefx/w118_10022B90.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/basefx/w118_10022CF0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/basefx/w118_10022DF0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/basefx/w118_100256D0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/basefx/w118_100257C0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/basefx/w118_10025C20.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/basefx/w47_10023660.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/basefx/w48b_10022170.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/basefx/w48b_100221D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/basefx/w48b_100235B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/basefx/w48b_10025E60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/basefx/w50_1002B9C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/basefx/w56_10031BCB.cpp": [
+    "/O1",
+    "/Oy-",
+    "/arch:IA32"
+  ],
+  "src/auto/basefx/w61_10022600.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w61_100238A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w61_10025F50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w62_10022520.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w68_10021000.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/basefx/w68_10021090.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/basefx/w68_100211A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/basefx/w68_100212B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/basefx/w70_10022170.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_100221D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_10022310.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_10022370.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_100223A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_10022730.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_100235B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_10023660.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_10023750.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_100237B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_10023C20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_10025E60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_10025EC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_10025F20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w70_10026330.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w71_10022230.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10021120.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10021140.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10021160.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10021180.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10021230.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10021250.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10021270.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10021290.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10021340.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10021360.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10021380.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_100213A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_100213C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/basefx/w73_10023700.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w78_10022290.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/basefx/w96_1002A7AA.cpp": [
+    "/O1",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/basefx/w97_1002E2E1.cpp": [
+    "/O1",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/basefx/w99_1002A741.cpp": [
+    "/O1",
+    "/Oy-",
+    "/GS-",
+    "/arch:IA32"
+  ],
+  "src/auto/basefx/w99_1002C3E2.cpp": [
+    "/O1",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/basefx/w99_1002E63E.cpp": [
+    "/O1",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/basefx/w99_1002E776.cpp": [
+    "/O1",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/basefx/w99_1002E78F.cpp": [
+    "/O1",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/basefx/w99_10031F76.cpp": [
+    "/O1",
+    "/Oy-",
+    "/GS-",
+    "/arch:IA32"
   ],
   "src/auto/defopenal32/text_10051000_native_w30_10051260.cpp": [
     "/O2",
@@ -5050,13 +5483,21 @@
     "/Oy-"
   ],
   "src/auto/editor/text_10232140.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10232350.cpp": [
     "/Oy-"
   ],
   "src/auto/editor/text_10232460.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10232610.cpp": [
     "/Oy-"
@@ -5110,7 +5551,11 @@
     "/Oy-"
   ],
   "src/auto/editor/text_10233C70.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10233DF0.cpp": [
     "/Oy-"
@@ -5686,13 +6131,21 @@
     "/Oy-"
   ],
   "src/auto/editor/text_1023E050.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_1023E270.cpp": [
     "/Oy-"
   ],
   "src/auto/editor/text_1023E620.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_1023E800.cpp": [
     "/Oy-"
@@ -6000,13 +6453,21 @@
     "/Oy-"
   ],
   "src/auto/editor/text_10249740.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_102498C0.cpp": [
     "/Oy-"
   ],
   "src/auto/editor/text_102499A0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10249B30.cpp": [
     "/Oy-"
@@ -6685,7 +7146,11 @@
     "/Oy-"
   ],
   "src/auto/editor/text_102561A0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10256330.cpp": [
     "/Oy-"
@@ -6876,7 +7341,11 @@
     "/EHa"
   ],
   "src/auto/editor/text_10264BE0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10264D30.cpp": [
     "/Oy-",
@@ -7693,14 +8162,22 @@
     "/EHa"
   ],
   "src/auto/editor/text_1026EED0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_1026F060.cpp": [
     "/Oy-",
     "/EHa"
   ],
   "src/auto/editor/text_1026F120.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_1026F290.cpp": [
     "/O2",
@@ -8082,7 +8559,11 @@
     "/Oy-"
   ],
   "src/auto/editor/text_10274D10.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10274E90.cpp": [
     "/Oy-"
@@ -8592,7 +9073,11 @@
     "/Oy-"
   ],
   "src/auto/editor/text_102871E0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_102873B0.cpp": [
     "/O2",
@@ -9015,7 +9500,11 @@
     "/Oy-"
   ],
   "src/auto/editor/text_10294870.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_102949E0.cpp": [
     "/O2",
@@ -9175,10 +9664,18 @@
     "/Oy-"
   ],
   "src/auto/editor/text_10296C00.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10296DD0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10296F70.cpp": [
     "/Oy-"
@@ -9187,7 +9684,11 @@
     "/Oy-"
   ],
   "src/auto/editor/text_102979B0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/editor/text_10297C80.cpp": [
     "/Oy-"
@@ -12506,6 +13007,4348 @@
   "src/auto/editor/text_102B7120.cpp": [
     "/Oy-"
   ],
+  "src/auto/editor/w105_10218B90.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w105_10219380.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w105_1021BB60.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w105_1021C960.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w105_1021D5D0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w105_1021DC70.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w105_1021EEE0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w105_1021F7D0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w105_1029DD70.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w105_1029E360.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w110_1023C370.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/editor/w111_102141E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/editor/w111_1023C2D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/editor/w113_10299F20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/editor/w117_1021A090.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w117_1021A2E0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w117_1021AB00.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w118_1021ABD0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w118_1021ACF0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w119_102198E0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w119_1021A170.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w119_1021AE90.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w119_10247A00.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w120_1021A950.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w121_10219780.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w121_1021A3C0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w121_1021A660.cpp": [
+    "/O2",
+    "/W3",
+    "/EHa",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w45_10211EA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_102143F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_10214590.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_10219520.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_102203C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_10226F00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_102301F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_1024D200.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_1024D220.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_1024D240.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_1024D260.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_1025ECB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_1025ECF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_10269FE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_1026E140.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_1026E170.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_102709C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_10270A00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_10276470.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_1028DA40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_102A2B20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w45_102A2C30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10212CC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10212D60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10213000.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10216400.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1022B810.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1022BD40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1022BDF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10231930.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_102319D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10231A70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10231B10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10245F40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_102461A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1025F080.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1025F120.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1025F1C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1025F300.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1025F3A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1026A300.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1026A4E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1026A580.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1026A620.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1026A800.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1026A8A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1026A940.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1026A9E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1026AA80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1026AB20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10270D70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10270E10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10270EB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10270F50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10270FF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10271090.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10271130.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_102711D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1028CDB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1028CE50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_1028CEF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w46_10293D90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1020B4E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1020B5A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1020B740.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10214700.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_102276A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10230210.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_102302D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10230390.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1023CD40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1023CF40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1024D280.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1024D340.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1024D400.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1024D590.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1024D650.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10268A70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10268BA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10268C60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10268D90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10268E50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10268F10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10268FD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10269090.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10269150.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1026E8D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1026E990.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1026EA50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1026EB10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1026EBD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1026EC90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1026ED50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1026EE10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_102765D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10276690.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_10276750.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w47_1028E500.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10208AF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10209340.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10209680.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_102096F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10209760.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10209860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10209E70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10209EE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10209F50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10209FC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A030.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A0A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A110.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A3D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A440.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A4B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A520.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A590.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A600.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A6E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A8D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A940.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020A9B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020AA20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020AA90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020AB00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020AB70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020AC70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020ACE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020AD50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020ADC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020AE30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020AEA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020AF10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020AF80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020AFF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020B060.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020B0D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020B1E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1020B250.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10214410.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10217020.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_102172C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10218CB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1021B0B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1021BC80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1021CAD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1021D6C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1021DE20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1021F010.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1021F920.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1021F980.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1021FC10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10220470.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10220610.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10227570.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1022FFB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10230010.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10230070.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_102300D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10236B40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1023BED0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1023BF30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1023BF90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1023C130.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10247F50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1024C770.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1024C7D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1024C900.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1024CA50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1024CB40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1024CBA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10264B80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10264D30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10264FF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10268640.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_102686A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10268700.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10268760.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_102687C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10268820.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10268880.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_102688E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10268940.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1026E1D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1026E230.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1026E290.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1026E2F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1026E350.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1026E3B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1026E410.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1026E470.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_102759D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10275A30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_10275B60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1028E2F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1028E350.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1029BB90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w48b_1029DE60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w50_102A2B70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w52_10271380.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w52_10271460.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w53_10214470.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w53_10214500.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w53_1021F9E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w53_1021FA70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w53_1023C190.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w53_1023C220.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w54_10212F20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/editor/w55_10247B40.cpp": [
+    "/O2",
+    "/Oy-"
+  ],
+  "src/auto/editor/w55_10247BC0.cpp": [
+    "/O2",
+    "/Oy-"
+  ],
+  "src/auto/editor/w55_1024C270.cpp": [
+    "/O2",
+    "/Oy-"
+  ],
+  "src/auto/editor/w55_1024C2F0.cpp": [
+    "/O2",
+    "/Oy-"
+  ],
+  "src/auto/editor/w55_1024C370.cpp": [
+    "/O2",
+    "/Oy-"
+  ],
+  "src/auto/editor/w61_1020F670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w61_1020FC20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w62_1020F090.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w62_1020F560.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w62_10276DA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w62_102952E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w62_102953E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w65_102068F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w65_10207850.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w65_10207F30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w65_102081D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w65_10208330.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w65_102083D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w65_102085B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w66_10206710.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w66_10207670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w66_10208270.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w66_10208650.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w67_1020EAE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020EC50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020ED40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020EE30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020EF20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020F1A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020F290.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020F380.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020F470.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020F770.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020F860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020F950.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020FA40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020FB30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020FD20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020FE10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020FF00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_1020FFF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_102100E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_102101D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_102102C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_102103B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_102104A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_10210590.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_10210680.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_10210770.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_10210860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w67_10210950.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w68_102067B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10206850.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10206990.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10206A30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10206AD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10206B70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10206C10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10206CB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10206D50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10206DF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10206E90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10206F90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207030.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_102070D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207170.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207210.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_102072B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207350.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_102073F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207490.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207530.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_102075D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207710.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_102077B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_102078F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207990.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207A30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207AD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207B70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207C10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207CB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207D50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207DF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207E90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10207FD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10208470.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10208510.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_102086F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10208790.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_10208830.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w68_102088D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/editor/w70_10208AF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10209340.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10209680.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102096F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10209760.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10209860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10209E70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10209EE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10209F50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10209FC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A030.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A0A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A110.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A3D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A440.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A4B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A520.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A590.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A600.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A6E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A8D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A940.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020A9B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020AA20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020AA90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020AB00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020AB70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020AC70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020ACE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020AD50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020ADC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020AE30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020AEA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020AF10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020AF80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020AFF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020B060.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020B0D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020B1E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020B250.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020B4E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020B5A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020B740.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020BAA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020BB20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020BBA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020BC20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020BE20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020BEA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020BF20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020BFA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C2D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C350.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C3D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C4E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C560.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C5E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C660.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C6E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C760.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C7E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C8E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C960.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020C9E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CA60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CAE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CD20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CD70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CDC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CE10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CE60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CEB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CF00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CF50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CFA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020CFF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D040.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D090.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D0E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D130.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D180.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D1D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D220.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D270.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D2C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D310.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D360.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D3B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D400.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D450.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D4A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D4F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D540.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D590.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D5E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D630.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D680.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D6D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D720.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D770.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1020D7C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10212120.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102121B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10212220.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10212310.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10212380.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102123F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10212520.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102125B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10212620.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10212740.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102127D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10212860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102128F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10212960.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102129D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10212A40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10212AB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10214320.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10214380.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10214410.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10214700.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10217020.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102172C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102175E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102177F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10218CB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10218D20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10218E50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021B0B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021B120.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021B270.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021BC80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021BCF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021BE20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021CAD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021CB40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021CCB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021D6C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021D730.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021D860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021DE20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021DE90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021DFC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021F010.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021F080.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021F1B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021F920.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1021F980.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10220470.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10220610.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10220C60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10220E10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10223100.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10223190.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10227570.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102276A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1022FFB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10230010.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10230070.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102300D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10230210.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102302D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10230390.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10236B40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1023BED0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1023BF30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1023BF90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1023C130.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1023CD40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1023CF40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10247F50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1024C770.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1024C7D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1024C900.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1024CA50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1024CB40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1024CBA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1024D280.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1024D340.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1024D400.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1024D590.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1024D650.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10264B80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10264D30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102658F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268640.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102686A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268700.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268760.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102687C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268820.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268880.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102688E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268940.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268A70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268BA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268C60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268D90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268E50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268F10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10268FD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10269090.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10269150.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026E1D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026E230.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026E290.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026E2F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026E350.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026E3B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026E410.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026E470.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026E8D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026E990.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026EA50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026EB10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026EBD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026EC90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026ED50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1026EE10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102759D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10275A30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10275B60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102765D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10276690.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10276750.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_10276990.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1028E2F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1028E350.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1028E500.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102950A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_102950F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1029BB90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1029BC00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1029BDF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1029DE60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1029DED0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w70_1029E000.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1020B940.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1020CB60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10210BA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10210C60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10210CF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10210D80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10210E10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10210F80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211010.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_102110A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211130.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211280.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211320.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_102113B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211440.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_102114D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211560.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211690.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211720.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_102117B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211840.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_102118D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211960.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_102119F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211A80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211B10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211BA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211C30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211CC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10211DE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10217750.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10218DB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1021B1D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1021BD80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1021CC10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1021D7C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1021DF20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1021F110.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10221590.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10221660.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_10230450.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1023CE00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1024CC80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1024D4C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1029BD50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w71_1029DF60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w72_1020C0C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w72_1020C450.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w72_102115F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10206550.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10206570.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10206590.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102065B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102065D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102065F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10206610.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10206630.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10206650.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10206670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10206690.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102066B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102066D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102066F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1020DD50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1020DE00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1020DE50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1020E620.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1020E720.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102143F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102149B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102149E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10214A10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10214A40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10214A70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10214AA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10220900.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10230820.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10230860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1023D940.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1023D980.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1023D9B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1023D9F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1023DA20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1023DA50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1023DA80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1023DAB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10248480.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102484B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1024D840.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1024E2A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10269780.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102697B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102697F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10276F30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10276F60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10276F90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10277070.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102770A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_102770E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10277120.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_10277150.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1028E710.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1028E740.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w73_1028E780.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w74_10227510.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/editor/w76_1020C1D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w76_1020C250.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w76_10211D50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w78_1020BD80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
+  "src/auto/editor/w78_10210ED0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS"
+  ],
   "src/auto/encvag/text_10142770.cpp": [
     "/Oy-"
   ],
@@ -12601,6 +17444,70 @@
   "src/auto/fire/text_1050B380_catch_legacy.cpp": [],
   "src/auto/fire/text_1050C90A.cpp": [
     "/Oy-"
+  ],
+  "src/auto/fire/w110_10507310.cpp": [
+    "/O2",
+    "/Oy",
+    "/GS-"
+  ],
+  "src/auto/fire/w110_10507390.cpp": [
+    "/O2",
+    "/Oy",
+    "/GS-"
+  ],
+  "src/auto/fire/w66_10501000.cpp": [
+    "/O2",
+    "/Oy",
+    "/EHsc",
+    "/GS-",
+    "/arch:SSE2"
+  ],
+  "src/auto/fire/w66_10501090.cpp": [
+    "/O2",
+    "/Oy",
+    "/EHsc",
+    "/GS-",
+    "/arch:SSE2"
+  ],
+  "src/auto/fire/w66_10501120.cpp": [
+    "/O2",
+    "/Oy",
+    "/EHsc",
+    "/GS-",
+    "/arch:SSE2"
+  ],
+  "src/auto/fire/w66_105011B0.cpp": [
+    "/O2",
+    "/Oy",
+    "/EHsc",
+    "/GS-",
+    "/arch:SSE2"
+  ],
+  "src/auto/fire/w66_10501240.cpp": [
+    "/O2",
+    "/Oy",
+    "/EHsc",
+    "/GS-",
+    "/arch:SSE2"
+  ],
+  "src/auto/fire/w66_105012D0.cpp": [
+    "/O2",
+    "/Oy",
+    "/EHsc",
+    "/GS-",
+    "/arch:SSE2"
+  ],
+  "src/auto/fire/w66_10501360.cpp": [
+    "/O2",
+    "/Oy",
+    "/EHsc",
+    "/GS-",
+    "/arch:SSE2"
+  ],
+  "src/auto/fire/w97_10509990.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
   ],
   "src/auto/fpsgame/text_10171000.cpp": [
     "/O2",
@@ -13680,6 +18587,359 @@
   "src/auto/fpsgame/text_10189580.cpp": [
     "/Oy-"
   ],
+  "src/auto/fpsgame/w115_10171840.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/fpsgame/w116_10178510.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/fpsgame/w46_10172D70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w46_10172E10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w46_10172EB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w50_10181C30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w56_10186C55.cpp": [
+    "/O1",
+    "/Oy-",
+    "/arch:IA32"
+  ],
+  "src/auto/fpsgame/w58_101748C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w58_10174D10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w58_10174EB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w62_10174620.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w62_10174B10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w68_10171000.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_10171090.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_10171160.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_101711F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_10171280.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_10171310.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_101714E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_10171570.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_10171600.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_10171690.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_10171720.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_101717B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/fpsgame/w68_10174770.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_101736D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_10173700.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_10173730.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_10173760.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_10173790.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_101737C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_101737F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_10173820.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_10173850.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_10173890.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_101738C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_101738F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w70_10173920.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w71_10172D70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w71_10172E10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w71_10172EB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w71_10173290.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w71_101732F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w71_10173580.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w71_10178EE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w73_10171120.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w73_10171140.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w73_10171420.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w73_10171440.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w73_10171460.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w73_10171480.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w73_101714A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w73_101714C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w77_10172FE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w88_1017A6F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/fpsgame/w94_10171B30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/fpsgame/w94_10173AC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
   "src/auto/ipdrv/text_10701E60.cpp": [
     "/O2",
     "/Oy-",
@@ -14040,10 +19300,8 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_10703F70.cpp": [
-    "/O2",
     "/Oy-",
-    "/EHsc",
-    "/GS"
+    "/EHs"
   ],
   "src/auto/ipdrv/text_107040E0.cpp": [
     "/O2",
@@ -14142,7 +19400,11 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_10704920.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/ipdrv/text_10704AA0.cpp": [
     "/Oy-"
@@ -14395,7 +19657,8 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_10709390.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHs"
   ],
   "src/auto/ipdrv/text_10709500.cpp": [
     "/Oy-"
@@ -14407,7 +19670,11 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_10709DA0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/ipdrv/text_1070A1E0.cpp": [
     "/Oy-"
@@ -14771,7 +20038,11 @@
     "/Oy-"
   ],
   "src/auto/ipdrv/text_1070ED40.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/ipdrv/text_1070EEB0.cpp": [
     "/O2",
@@ -14790,12 +20061,17 @@
   ],
   "src/auto/ipdrv/text_1070F960.cpp": [
     "/O2",
-    "/Oy-",
+    "/W3",
     "/EHs",
+    "/Oy-",
     "/GS"
   ],
   "src/auto/ipdrv/text_1070FB40.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/ipdrv/text_1070FD00.cpp": [
     "/O2",
@@ -15722,6 +20998,535 @@
   "src/auto/ipdrv/text_1071EF40.cpp": [
     "/Oy-"
   ],
+  "src/auto/ipdrv/w123_107110A0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w123_10711A70.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w46_1070DE80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w46_1070DF40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w46_10710AE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w46_10710B80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w50_10719890.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w55_10711F20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w55_10711FB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w62_10704240.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w62_1070BFC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w67_10704150.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w67_10704360.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w67_1070C0C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w68_10701E60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w68_10701F10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w68_107022A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w68_10702350.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w68_10702400.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w68_107024B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w68_10702560.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w68_10702610.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w68_107026C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w68_10702770.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/ipdrv/w70_10703B30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w70_10703B80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w70_10703BD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w70_1070BE00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w70_1070BE50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w71_10703830.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w71_10704470.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w71_1070DE80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w71_1070DF40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w71_1070E2B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w71_1070E330.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w71_1070E570.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w71_1070E610.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w72_1070C1D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w72_1070C270.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10701FC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10701FE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702000.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702020.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702040.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702060.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702080.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_107020A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_107020C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_107020E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702100.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702120.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702140.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702160.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702180.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_107021A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_107021C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_107021E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702200.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702220.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702240.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702260.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10702280.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_107046B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10704710.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w73_10704740.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w78_10703970.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w78_107045D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w81_10705310.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w81_1070C800.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w83_1070F010.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w84_10704800.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w84_10707200.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w86_10703F70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w86_107070B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w86_1070C9E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w86_1070EEB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w86_10718110.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w87_1070F960.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w87_10717910.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/ipdrv/w94_10706240.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/ipdrv/w94_1070C380.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/ipdrv/w94_10710D20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/ipdrv/w94_10716360.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/ipdrv/w94_107163F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS-"
+  ],
+  "src/auto/ipdrv/w96_10709D70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/ipdrv/w96_10715650.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
   "src/auto/opengldrv/text_101B1000.cpp": [
     "/O2",
     "/Oy-",
@@ -15874,6 +21679,41 @@
   ],
   "src/auto/opengldrv/text_101CCD99.cpp": [
     "/Oy-"
+  ],
+  "src/auto/opengldrv/w69_101B1000.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/opengldrv/w85_101CA520.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/opengldrv/w98_101BA370_parents.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/opengldrv/w98_101C6E50_parents.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/postal2/w54_10914A90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/postal2/w64_10904480.cpp": [
+    "/Od",
+    "/Ob1",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
   ],
   "src/auto/shell/text_10371000.cpp": [
     "/O2",
@@ -16241,6 +22081,124 @@
     "/O2",
     "/Oy-",
     "/GS-"
+  ],
+  "src/auto/shell/w50_10376860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/shell/w56_1037C95B.cpp": [
+    "/O1",
+    "/Oy-",
+    "/arch:IA32"
+  ],
+  "src/auto/shell/w62_10371860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w62_10371940.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w67_10371A10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w67_10371AD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w68_10371000.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/shell/w68_10371090.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/shell/w68_10371120.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/shell/w68_103711B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/shell/w70_10371630.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w70_10371660.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w70_103716A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w70_103716D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w71_10371570.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w71_103715D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w73_10371820.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w84_103724E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/shell/w85_103726A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
   ],
   "src/auto/text_10901C80.cpp": [
     "/Oy-"
@@ -18267,6 +24225,276 @@
     "/Oy-",
     "/GS-"
   ],
+  "src/auto/uweb/w122_10744920.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/uweb/w50_10747B50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/uweb/w51_10742E50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/uweb/w51_107459D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/uweb/w55_10742750.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/uweb/w55_10742860.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/uweb/w55_10742970.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/uweb/w63_107426D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w63_107427E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w63_107428F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w70_10743380.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w70_107433D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w73_107414E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w73_10741500.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w73_10741520.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w73_10741540.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w73_10741560.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w73_10741580.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w73_107415A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w73_107415C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w73_107415E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w73_10741600.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/uweb/w73_10741620.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/w45_109029A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w45_10902B20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w45_10905FA0.cpp": [
+    "/Od",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w45_10905FC0.cpp": [
+    "/Od",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w45_10905FE0.cpp": [
+    "/Od",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w45_10906600.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w45_109175A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w45_1091B670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w45_1091B780.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w48_10902D90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w48_10902FE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w50_1091B6C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w51_10904930.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w51_109049A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w52_10903270.cpp": [
+    "/Od",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w52_10903390.cpp": [
+    "/Od",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w52_10903530.cpp": [
+    "/Od",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w52_10903650.cpp": [
+    "/Od",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/w52_10903C80.cpp": [
+    "/Od",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
   "src/auto/window/text_11004450.cpp": [
     "/Oy-"
   ],
@@ -18463,7 +24691,8 @@
     "/Oy-"
   ],
   "src/auto/window/text_11005420.cpp": [
-    "/Oy-"
+    "/Oy-",
+    "/EHs"
   ],
   "src/auto/window/text_110055A0.cpp": [
     "/Oy-"
@@ -18475,7 +24704,11 @@
     "/Oy-"
   ],
   "src/auto/window/text_11005900.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/window/text_11005A90.cpp": [
     "/Oy-"
@@ -19803,7 +26036,11 @@
     "/Oy-"
   ],
   "src/auto/window/text_11017980.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/window/text_11017B00.cpp": [
     "/Oy-"
@@ -20435,10 +26672,7 @@
     "/Oy-"
   ],
   "src/auto/window/text_11021280.cpp": [
-    "/O2",
-    "/Oy-",
-    "/EHsc",
-    "/GS"
+    "/Oy-"
   ],
   "src/auto/window/text_11021400.cpp": [
     "/O2",
@@ -22954,10 +29188,18 @@
     "/Oy-"
   ],
   "src/auto/window/text_11037550.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/window/text_110376E0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
   ],
   "src/auto/window/text_11037850.cpp": [
     "/Oy-"
@@ -24994,6 +31236,2944 @@
   "src/auto/window/text_110498C0.cpp": [
     "/Oy-"
   ],
+  "src/auto/window/w112_11026E90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/window/w112_1102E5C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/window/w112_1102EB50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/window/w112_1102ECD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/window/w112_1102F660.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/window/w113_11028490.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/window/w113_1102AA60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/window/w113_1102B320.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/window/w113_1102E370.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/window/w113_1102EE30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/window/w113_1102EF00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/window/w125_11014AA0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w125_110194A0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w125_1101A0E0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w125_1101AA80.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w125_1101B1F0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w125_1101CB10.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w125_1101D650.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w125_11022430.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w125_11022A60.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w125_110357C0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w125_1103B2E0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_110060E0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_11008790.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_11008FF0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_110091E0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_1100EF70.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_1100F1F0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_11014C20.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_11019B60.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_11019DE0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_1101B130.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_1101D030.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_1101F5C0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_110217B0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_11022990.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_11022D30.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_11036350.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_11038750.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w126_1103C2D0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_11009360.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_1100F120.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_110145B0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_11014660.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_11019C50.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_11019D20.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_1101A430.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_1101A4F0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_1101CA40.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_1101CDD0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_1101F910.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_1101F9D0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_11021640.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_11021700.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w127_11021870.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11005E20.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11006BF0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_1100ABF0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_1100D0A0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_1100F010.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11014B40.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11014D30.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11019630.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11019A20.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11019EA0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_1101A880.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_1101CBB0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11021400.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_110214C0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11033700.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11035FF0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_110360D0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11036280.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11038080.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11038800.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11039540.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_11039620.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_110396F0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w128_1103AEA0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w129_11006430.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w129_11008950.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w129_1100CE90.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w129_1100DD70.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w129_11014300.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w129_1101B4E0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w129_1101D2F0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w129_1101FFC0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w129_11021980.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w129_11023D80.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w129_11034BC0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w130_11018C90.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w130_11022B50.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w131_11007E90.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w131_1100B810.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w131_1100D2A0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w131_11039FC0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w132_11020280.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w133_11036A70.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w133_11036C30.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w134_11008850.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w134_1100A660.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w135_11008430.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w135_110397D0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w135_1103BE80.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w136_110090A0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w136_1100E3D0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w136_1100E7E0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w136_1101AF40.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w136_1101CC70.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w136_1101D710.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w136_11034A50.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w136_11038940.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_11009D80.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_1100DC20.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_1100F290.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_11012670.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_11014870.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_1101D1E0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_1101FEC0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_110203D0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_11021280.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_110337D0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_11035BF0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w137_110393A0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w138_1100F670.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w138_1101A5B0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w139_1103B9F0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w140_1101D520.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w141_110298B0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w141_1102A460.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w141_1102B3D0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w141_11038CF0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w141_1103BBB0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w142_11027260.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w142_110289B0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w142_11028DB0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w143_11004690.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w143_110250C0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w143_11029250.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w143_1102A5B0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w143_1102AB80.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w144_1102DD00.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w144_1102E790.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w144_1102F3F0.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w144_1102F700.cpp": [
+    "/O2",
+    "/W3",
+    "/EHs",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w45_11006520.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w45_11011610.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w45_11023FF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w45_110243A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w45_11024B00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w45_11024B20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w45_11024B40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w45_11024B70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w45_110330B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w45_11033AA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w45_1103E670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_11004A30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_110053E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_110074A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_11007BB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1100C9F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1100D440.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1100D480.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1100F850.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_11011AB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_11011B70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_11011C30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_11011CF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_11020A40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_11020AE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_11020B80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_11020C20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_11020CC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1102B920.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1102B9E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1102BAA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1102BB60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1102BC20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1102BCE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1102BDA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1102BED0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1103A740.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1103A7E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1103A880.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1103A920.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1103A9C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w46_1103AA60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w47_110287A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110045E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11007AF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11007B10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11007B30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_1100E760.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11010750.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11010760.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11010770.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11010780.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11010790.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110107A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110107B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_1101AB80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_1101ABA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_1101ABC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_1101ABE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_1101AC00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_1101AC20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11024C70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11024F10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11024F20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11024FE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11024FF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110250B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110251C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11025320.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034390.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110343B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110343D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110343F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034410.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034430.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034450.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034470.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034490.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110344B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110344D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110344F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034510.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034530.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034550.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034570.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034590.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110345B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110345D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110345F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034610.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034630.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034650.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034690.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110346B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110346D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_110346F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034710.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034730.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034750.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034770.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w48_11034790.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11004AF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11004B70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11004BE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11005170.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11005240.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1100E170.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1100E2F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11012350.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_110123C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_110124C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11012530.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_110125A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11013AE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11013C20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11013CB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102C130.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102C1F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102C2B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102C460.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102C7D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102C890.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102C9F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102D2B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102D320.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102D390.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102D4A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102D510.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102D580.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_1102D690.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11031DD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_110320C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032180.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032270.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032330.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_110324F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032800.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_110328C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032980.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032A10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032AA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032B30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032CB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032D40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032DD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032E60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w49_11032F20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_11024BC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_11024D00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_11024DB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_11024E60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_11024F30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_11025000.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_1102C950.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_1102CAB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_1102CB50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_1102CE50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_1102D170.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_1102D210.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_1102D5F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w50_1103E5B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w51_11011DB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w51_11011E20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w51_11011E90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w51_1102BE60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w52_11021000.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w52_1103AB00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w52_1103ABE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w54_11020F20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS"
+  ],
+  "src/auto/window/w57_11004E20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_11004F10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_11005000.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_1100E200.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_11013750.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_11013840.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_11013930.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_11030C40.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_11030D30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_11030E20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_11031030.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_11031120.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w57_11031420.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w58_11013460.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w58_11013550.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w58_11031210.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w59_11012D60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w59_110132F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w59_1102FA00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w60_1102FFF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w60_110302B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w60_110305D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w60_11030A00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w60_11030B20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w60_11031300.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w61_11012FF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w61_110130F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w61_110131F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w61_11013640.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w61_11030190.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w61_110304D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w62_11030810.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w62_11031510.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w63_11012ED0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w65_11004470.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/window/w67_110306F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w67_11030F10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w70_1102D9A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_11004A30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_11011AB0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_11011B70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_11011C30.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_11011CF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_1102B920.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_1102B9E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_1102BAA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_1102BB60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_1102BC20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_1102BCE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_1102BDA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w71_1102BED0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w72_11031D00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w73_11024B00.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w73_11024B20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w80_110348B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_110060E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11007BF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11007DE0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11008790.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11008FF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_110091E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1100EF70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1100F1F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_110145B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11014660.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11014710.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_110147C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11014AA0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_110194A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11019C50.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11019D20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1101A0E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1101A430.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1101A4F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1101AA80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1101B1F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1101CB10.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1101D030.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1101D650.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11021580.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11021700.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11022430.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11022A60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_110357C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_110361D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11036350.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_11038750.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1103B2E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w83_1103C2D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_11006BF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_11009360.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_1100A5B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_1100EE90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w84_11014C20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_11019570.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_11019630.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_11019960.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_11019A20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_11019F80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w84_1101F910.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_11021400.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w84_110214C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w84_11021640.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_11021870.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_11021C60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w84_11022990.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w84_1103D210.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w85_1100A390.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w85_1100DC20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w85_1100F290.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w85_11012670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w85_1101D1E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w85_1101FEC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w85_110203D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w86_11009D80.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w86_11021280.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w86_110337D0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w86_110393A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w87_1100F670.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w87_1101C270.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w87_11039080.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w87_1103B9F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/window/w88_11009960.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w88_110366F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w88_11037DD0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/window/w89_1103A400.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
   "src/auto/windrv/text_11101F30.cpp": [
     "/O1"
   ],
@@ -25327,6 +34507,155 @@
     "/GS-"
   ],
   "src/auto/windrv/text_1111F360.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/windrv/w48_11113C70.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/windrv/w50_1111C1A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/windrv/w62_11111600.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w62_11111700.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w62_11113930.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w68_11110210.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/windrv/w69_111102B0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS",
+    "/arch:SSE2"
+  ],
+  "src/auto/windrv/w70_111115A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w70_11113530.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w72_11111870.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w72_11113A20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w73_11111810.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w73_11111840.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w73_111138E0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w81_111126F0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w82_11112BC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w83_11111B20.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/windrv/w83_111128C0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHsc",
+    "/GS"
+  ],
+  "src/auto/windrv/w84_111174A0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/windrv/w87_11116610.cpp": [
+    "/O2",
+    "/Oy-",
+    "/EHs",
+    "/GS"
+  ],
+  "src/auto/windrv/w96_11111E60.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/windrv/w96_11113C90.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/windrv/w96_11113CC0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/windrv/w96_11116EF0.cpp": [
+    "/O2",
+    "/Oy-",
+    "/GS-"
+  ],
+  "src/auto/windrv/w96_11116F20.cpp": [
     "/O2",
     "/Oy-",
     "/GS-"

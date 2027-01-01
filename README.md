@@ -39,15 +39,15 @@ Each reconstructed `.c` / `.cpp` unit is compiled into an isolated COFF `.obj` w
 
 ## Progress
 
-Current verified pure non-stub C/C++ snapshot (`v16` + verified wave-file merge, incl. `trailing_cc_optional` SEH/noreturn alignment pools):
+Current verified pure non-stub C/C++ snapshot (`v17` additive import, incl. `trailing_cc_optional` SEH/noreturn alignment pools):
 
 | Scope | Pure C/C++ Bytes | Total Bytes | Progress | Units |
 | --- | ---: | ---: | ---: | --- |
-| **14 main modules** (`postal2.exe` + 13 DLLs) | `361,490 B` | `1,663,371 B` | **`21.73%`** | `4,014` full + `190` newly merged verified funcs |
-| **`Core.dll`** | `177,140 B` | `528,403 B` | **`33.52%`** | `1,702` full + `117` partial repacked |
-| **`D3DDrv.dll`** | `26,936 B` | `182,340 B` | **`14.77%`** | `85` full + `14` partial repacked |
-| **`Engine.dll`** | `325,835 B` | `2,912,401 B` | **`11.19%`** | `4,501` full + `232` partial repacked |
-| **All 17 modules combined** | **`891,401 B`** | **`5,286,515 B`** | **`16.86%`** | — |
+| **14 main modules** (`postal2.exe` + 13 DLLs) | `370,573 B` | `1,663,371 B` | **`22.28%`** | `4,014` full + `27` new / `190+` merged funcs |
+| **`Core.dll`** | `178,378 B` | `528,403 B` | **`33.76%`** | `1,704` full + `117` partial repacked |
+| **`D3DDrv.dll`** | `29,179 B` | `182,340 B` | **`16.00%`** | `86` full + `17` partial repacked |
+| **`Engine.dll`** | `522,402 B` | `2,912,401 B` | **`17.94%`** | `4,534` full + `471` partial repacked |
+| **All 17 modules combined** | **`1,100,532 B`** | **`5,286,515 B`** | **`20.82%`** | — |
 
 ## Modules
 
@@ -60,25 +60,25 @@ Current verified pure non-stub C/C++ snapshot (`v16` + verified wave-file merge,
 | `encvag.dll` | `src/auto/encvag/` | `0x10140000` | `0.36%` |
 | `FPSGame.dll` | `src/auto/fpsgame/` | `0x10170000` | `26.01%` |
 | `OpenGLDrv.dll` | `src/auto/opengldrv/` | `0x101B0000` | `3.43%` |
-| `Editor.dll` | `src/auto/editor/` | `0x10200000` | `21.18%` |
+| `Editor.dll` | `src/auto/editor/` | `0x10200000` | `22.26%` |
 | `Shell.dll` | `src/auto/shell/` | `0x10370000` | `10.38%` |
 | `Fire.dll` | `src/auto/fire/` | `0x10500000` | `6.05%` |
-| `IpDrv.dll` | `src/auto/ipdrv/` | `0x10700000` | `28.66%` |
+| `IpDrv.dll` | `src/auto/ipdrv/` | `0x10700000` | `30.58%` |
 | `UWeb.dll` | `src/auto/uweb/` | `0x10740000` | `34.65%` |
-| `Window.dll` | `src/auto/window/` | `0x11000000` | `43.82%` |
+| `Window.dll` | `src/auto/window/` | `0x11000000` | `44.61%` |
 | `WinDrv.dll` | `src/auto/windrv/` | `0x11100000` | `56.53%` |
-| `Core.dll` | `core/src/auto/core/` | `0x10100000` | `33.52%` |
-| `D3DDrv.dll` | `d3ddrv/src/auto/d3ddrv/` | `0x10000000` | `14.77%` |
-| `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `11.19%` |
+| `Core.dll` | `core/src/auto/core/` | `0x10100000` | `33.76%` |
+| `D3DDrv.dll` | `d3ddrv/src/auto/d3ddrv/` | `0x10000000` | `16.00%` |
+| `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `17.94%` |
 
 ## Repository Layout
 
 | Path | Description |
 | --- | --- |
 | `src/auto/`, `include/`, `config/postal2/`, `tools/` | Main 14 game, editor, and driver modules plus `decompdecomp` build scripts (`configure.py`, `compile.py`, `delink.py`, `names.py`, etc.) |
-| `core/` | Standalone `Core.dll` subproject (`1,702` full + `117` partial repacked units + starter stubs, `include/`, `config/core/`, `tools/`) |
-| `d3ddrv/` | Standalone `D3DDrv.dll` subproject (`85` full + `14` partial repacked units + starter stubs, `include/`, `config/d3ddrv/`, `tools/`) |
-| `engine/` | Standalone `Engine.dll` subproject (`4,501` full + `232` partial repacked units + starter stubs, `include/`, `config/engine/`, `tools/`) |
+| `core/` | Standalone `Core.dll` subproject (`1,704` full + `117` partial repacked units + starter stubs, `include/`, `config/core/`, `tools/`) |
+| `d3ddrv/` | Standalone `D3DDrv.dll` subproject (`86` full + `17` partial repacked units + starter stubs, `include/`, `config/d3ddrv/`, `tools/`) |
+| `engine/` | Standalone `Engine.dll` subproject (`4,534` full + `471` partial repacked units + starter stubs, `include/`, `config/engine/`, `tools/`) |
 
 ## Building
 
@@ -106,8 +106,8 @@ ninja
 ## Notes
 
 - **Address-based names.** Files and functions (`text_<addr>.cpp`, `func_<addr>`) use auto-generated address names during matching; refactoring into named classes and files comes later.
-- **Unfinished units.** Alongside the `4,014` full pure non-stub units in `src/auto/` (plus `190` newly merged verified functions in multi-function units), `src/auto/` still contains older in-progress files (`__asm` / `naked` / `_emit`) and starter stubs pending conversion.
-- **Subproject tooling.** `core/`, `d3ddrv/`, and `engine/` are standalone `decompdecomp` subprojects; their `tools/names.py` do not yet include the `source_aliases.json` support present in the root `tools/names.py`.
+- **Unfinished units.** Alongside the verified pure non-stub units in `src/auto/` listed above, `src/auto/` still contains older in-progress files (`__asm` / `naked` / `_emit`) and starter stubs pending conversion.
+- **Subproject tooling.** `core/`, `d3ddrv/`, and `engine/` are standalone `decompdecomp` subprojects; their `tools/names.py` do not yet include the full verified-alias proof hooks present in the root `tools/names.py`.
 
 ## Credits
 

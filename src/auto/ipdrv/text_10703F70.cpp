@@ -1,47 +1,60 @@
-// --- repacked from src/auto/ipdrv/w86_10703F70.cpp (0x10703F70) ---
-class __declspec(dllimport) FString {
-public:
-    void* Data; int Num; int Max;
-    FString();
-};
-class FCompactIndex {
-public:
-    int Value;
-};
-class FArchive {
-public:
+#include "common.h"
+
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+extern const wchar_t D_10720808[];
+extern const wchar_t D_10721924[];
+
+struct FArchive {
     char pad[0x10];
     int ArIsLoading;
 };
-class __declspec(dllimport) FArray {
+struct FCompactIndex {
+    int Value;
+};
+class __declspec(dllimport) FString {
 public:
-    void* Data; int Num; int Max;
-    void CountBytes(FArchive& Ar, int ElementSize);
-    int Add(int Count, int ElementSize);
+    int a, b, c;
+    FString();
 };
 __declspec(dllimport) FArchive& __cdecl operator<<(FArchive& Ar, FCompactIndex& I);
 __declspec(dllimport) FArchive& __cdecl operator<<(FArchive& Ar, FString& S);
-struct TArr : public FArray {
-    void Empty(int Slack);
+inline void* operator new(unsigned int, void* P) { return P; }
+
+class __declspec(dllimport) FArray {
+public:
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    void CountBytes(FArchive& Ar, int ElementSize);
+    int Add(int Count, int ElementSize);
 };
-void* operator new(unsigned int, void* p) { return p; }
-FArchive& __cdecl SerArr(FArchive& Ar, TArr& A) {
+struct StrArr : public FArray {
+    void D_10701320(int NewNum);
+};
+
+FArchive& __cdecl func_10703F70(FArchive& Ar, StrArr& A) {
     try {
         A.CountBytes(Ar, sizeof(FString));
         if (Ar.ArIsLoading) {
-            int NewNum = 0;
-            Ar << *(FCompactIndex*)&NewNum;
-            A.Empty(NewNum);
-            for (int i = 0; i < NewNum; i++) {
-                FString* s = new ((FString*)A.Data + A.Add(1, sizeof(FString))) FString();
-                Ar << *s;
+            FCompactIndex Num = {0};
+            Ar << Num;
+            A.D_10701320(Num.Value);
+            for (int i = 0; i < Num.Value; i++) {
+                int idx = A.Add(1, sizeof(FString));
+                FString* S = new((FString*)A.Data + idx) FString();
+                Ar << *S;
             }
         } else {
-            Ar << *(FCompactIndex*)&A.Num;
-            for (int i = 0; i < A.Num; i++) {
+            Ar << *(FCompactIndex*)&A.ArrayNum;
+            for (int i = 0; i < A.ArrayNum; i++) {
                 Ar << ((FString*)A.Data)[i];
             }
         }
         return Ar;
-    } catch (wchar_t* Err) { throw Err; }
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(D_10720808, D_10721924);
+        throw;
+    }
 }

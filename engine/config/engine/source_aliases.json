@@ -224,6 +224,18 @@
     "optional": true,
     "source_sha256": "8fec5931bfde52ee43d5e8ac4c6e6e6bf09f7fd8d6d0be3092dbd8c28a4cd152"
   },
+  "src/auto/engine/text_103208F0.c": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_103208F0@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "e744421ff4565cead1b98993bc768f3659a7696ada30a505dd54acacbe35f240",
+    "target_path": "build/engine/target/engine/text_103208F0.obj",
+    "target_sha256": "65f35f64c30c591a5c07a711d9a762f97c1063acc5d85b3b8b42dda291482cd1",
+    "unit": "engine/text_103208F0"
+  },
   "src/auto/engine/text_103208F0.cpp": {
     "aliases": {
       "_func_10320910@4": "?func_10320910@@YGPAUW26Node77@@PAX@Z",
@@ -472,6 +484,18 @@
     "optional": true,
     "source_sha256": "d14b126d27540e4dbae7ca58b86414c1857fb17ff8576dc76335f033119cfdd6"
   },
+  "src/auto/engine/text_103435A0.c": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_103435A0@4"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "52343d96ac03150b54c46fc6fcd68971d61bafc944eccc131cf8dd4a97a8d647",
+    "target_path": "build/engine/target/engine/text_103435A0.obj",
+    "target_sha256": "4ff2f4526af10e2cff0a370f7a8b2b56877ce08635e13ff51db7c900533428dc",
+    "unit": "engine/text_103435A0"
+  },
   "src/auto/engine/text_103446E0.cpp": {
     "aliases": {
       "_func_10344E10@4": "?func_10344E10@@YGXH@Z",
@@ -536,6 +560,18 @@
     },
     "optional": true,
     "source_sha256": "f91a0dfed4823cd43dc2e4790ed9cde59651238b93c67a1471d161c90150e2e1"
+  },
+  "src/auto/engine/text_103541D0.c": {
+    "defined_aliases_optional": [],
+    "functions": [
+      "_func_103541D0@8"
+    ],
+    "optional": true,
+    "raw_aliases": {},
+    "source_sha256": "b65c9e08fbd6e9666dff225df66866e7f12a971675c22daba3022ef17b80c72c",
+    "target_path": "build/engine/target/engine/text_103541D0.obj",
+    "target_sha256": "cf6b51c2feb67b6ced491da8e420be6a09470c2ac325750148ad176613e68956",
+    "unit": "engine/text_103541D0"
   },
   "src/auto/engine/text_103541D0.cpp": {
     "aliases": {

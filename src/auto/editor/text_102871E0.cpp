@@ -1,22 +1,48 @@
-/* 2 functions from 0x102871E0 to 0x1028734D, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102D2C58[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+__declspec(dllimport) void __cdecl appThrowf(const wchar_t* Fmt, ...);
+extern "C" {
+    extern const wchar_t D_102D2CA0[];
+}
 
-extern "C" __declspec(naked) void func_10287331(void) {
-    __asm {
-        push offset D_102D2C58
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+struct FOut {
+    void Copy(const wchar_t* Str, int MaxLen);
+};
+
+struct FCompiler {
+    unsigned char Pad[0x68];
+    int PrevLine;
+    int PrevPos;
+    int InputLine;
+    int InputPos;
+
+    wchar_t GetLeadingChar();
+    wchar_t GetChar(int bLiteral);
+    int IsEOL(wchar_t c);
+    wchar_t PeekChar();
+    int func_102871E0(FOut* Out);
+};
+
+int FCompiler::func_102871E0(FOut* Out)
+{
+    try {
+        wchar_t Buf[256];
+        int Len = 0;
+        wchar_t c = GetLeadingChar();
+        while (!IsEOL(c)) {
+            if (c == L'/' && (PeekChar() == c || PeekChar() == L'*'))
+                break;
+            Buf[Len++] = c;
+            if (Len >= 256)
+                appThrowf(D_102D2CA0, 0x40);
+            c = GetChar(1);
+        }
+        PrevLine = InputLine;
+        PrevPos = InputPos;
+        while (Len > 0 && (Buf[Len - 1] == L' ' || Buf[Len - 1] == L'\t'))
+            Len--;
+        Buf[Len] = 0;
+        Out->Copy(Buf, 256);
+        return Len > 0;
+    } catch (const wchar_t* Error) {
+        throw Error;
     }
 }

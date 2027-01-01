@@ -1,45 +1,85 @@
-// --- repacked from src/auto/window/w137_11021280.cpp (0x11021280) ---
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
-#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
-#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
-struct __declspec(dllimport) FString { int a, b, c; ~FString(); const wchar_t* operator*() const; };
-struct WEdit {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
-    virtual FString GetText();
-    int IsFocused();
+#include "common.h"
+
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+extern const wchar_t D_1104B774[];
+extern const wchar_t D_1105046C[];
+
+class __declspec(dllimport) FString {
+public:
+    int a, b, c;
+    ~FString();
+    const wchar_t* operator*() const;
 };
-struct WCombo {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58();
-    virtual FString GetItem(int i);
-    virtual void v60(); virtual void v61(); virtual void v62();
-    virtual int GetCurrent();
+
+struct ChildObj {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24();
+    virtual FString GetCaption();
+    int D_11002301();
 };
-struct W_11021280 {
+
+struct OtherObj {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c();
+    virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
+    virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc();
+    virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc();
+    virtual void vd0(); virtual void vd4(); virtual void vd8(); virtual void vdc();
+    virtual void ve0(); virtual void ve4(); virtual void ve8();
+    virtual FString GetText(int Index);
+    virtual void vf0(); virtual void vf4(); virtual void vf8();
+    virtual int GetIndex();
+};
+
+struct WThing {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
+    virtual void OnOpen();
+    virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
+    virtual void v80(); virtual void v84(); virtual void v88();
+    virtual void SetText(const wchar_t* S);
     char pad[0x44];
-    WEdit* Edit;
+    ChildObj* Child;
     int pad4c;
-    WCombo* Combo;
+    OtherObj* Other;
     int pad54;
-    int bChanged;
-    int bAutoRefresh;
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void Refresh();
-    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
-    virtual void SetValue(const wchar_t* Val);
+    int bExpanded;
+    int bFlag;
     void Update();
 };
-void W_11021280::Update() {
-    guard(W_11021280::Update);
-    if (Edit) {
-        if (Edit->IsFocused()) {
-            SetValue(*Edit->GetText());
-            if (bAutoRefresh) Refresh();
+
+void WThing::Update() {
+    try {
+        if (Child) {
+            if (Child->D_11002301()) {
+                SetText(*Child->GetCaption());
+                if (bFlag)
+                    OnOpen();
+            }
+        } else if (Other) {
+            if (bExpanded) {
+                SetText(*Other->GetText(Other->GetIndex()));
+            }
+            bExpanded = 0;
         }
-    } else if (Combo) {
-        if (bChanged) {
-            SetValue(*Combo->GetItem(Combo->GetCurrent()));
-        }
-        bChanged = 0;
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(D_1104B774, D_1105046C);
+        throw;
     }
-    unguard;
 }

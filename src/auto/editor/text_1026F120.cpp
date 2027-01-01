@@ -1,22 +1,70 @@
-/* 2 functions from 0x1026F120 to 0x1026F23E, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102D0A70[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+__declspec(dllimport) void __cdecl appFailAssert(const char* Expr, const char* File, int Line);
 
-extern "C" __declspec(naked) void func_1026F222(void) {
-    __asm {
-        push offset D_102D0A70
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+extern "C" {
+    extern const char D_102D0920[];
+    extern const char D_102D0A9C[];
+}
+
+struct FArray {
+    void* Data;
+    int Num;
+    int Max;
+    __declspec(dllimport) void Empty(int ElementSize, int Slack = 0);
+};
+
+struct FItem;
+struct FArrItem : FArray {
+    ~FArrItem();
+    void RemoveItem(FItem* const& Item);
+};
+
+struct FArrSub : FArray {
+    ~FArrSub();
+    void RemoveItem(void* const& Item);
+};
+
+struct FItem {
+    unsigned char Pad[0x10];
+    FArrSub Sub;
+};
+
+struct FGlobalArr {
+    void RemoveItem(void* const& Item);
+};
+
+extern "C" {
+    extern FGlobalArr D_1034305C;
+}
+
+struct FArrInt : FArray {
+    ~FArrInt();
+    __forceinline void Empty() {
+        for (int i = 0; i < Num; i++) {
+        }
+        FArray::Empty(4, 0);
+    }
+};
+
+struct FObj3 {
+    unsigned char Pad[0x10];
+    FArrItem a10;
+    FArrSub a1c;
+    FArrInt a28;
+    ~FObj3();
+};
+
+FObj3::~FObj3()
+{
+    try {
+        if (a1c.Num)
+            appFailAssert(D_102D0A9C, D_102D0920, 0x1AE);
+        while (a10.Num) {
+            ((FItem**)a10.Data)[0]->Sub.RemoveItem(this);
+            a10.RemoveItem(((FItem**)a10.Data)[0]);
+        }
+        a28.Empty();
+        D_1034305C.RemoveItem(this);
+    } catch (const wchar_t* Error) {
+        throw Error;
     }
 }
