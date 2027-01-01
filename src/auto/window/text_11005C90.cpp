@@ -1,27 +1,31 @@
-/* 2 functions from 0x11005C90 to 0x11005D36, found by Ghidra. */
-#include "common.h"
+// --- repacked from Worker 6 w92 Batch 45 (0x11005C90) ---
+extern "C" char D_1104B7AC[];
+extern "C" char D_1104C11C[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" const wchar_t D_1104C11C[];
-extern "C" const wchar_t D_1104B774[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-extern "C" __declspec(naked) void func_11005D08() {
-    __asm {
-        push offset D_1104C11C
-        push offset D_1104B774
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_1103DB1C
-        mov ecx, dword ptr [ebp-0Ch]
-        mov dword ptr fs:[0], ecx
-        pop ecx
-        pop edi
-        pop esi
-        pop ebx
-        mov esp, ebp
-        pop ebp
-        ret
+extern "C" __declspec(dllimport) int __stdcall DestroyWindow(void* hWnd);
+struct WItem11005C90 {
+    void* hWnd;
+    virtual void v0();
+    virtual ~WItem11005C90();
+};
+struct W11005C90 {
+    char Pad[0x48];
+    WItem11005C90** Data;
+    int Num;
+    void Clear();
+};
+void W11005C90::Clear() {
+    try {
+        for (int i = 0; i < Num; i++) {
+            DestroyWindow(Data[i]->hWnd);
+            if (Data[i])
+                delete Data[i];
+        }
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_1104B7AC, (const wchar_t*)D_1104C11C);
+        throw;
     }
 }

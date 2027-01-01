@@ -1,22 +1,32 @@
-/* 2 functions from 0x10267150 to 0x102671F4, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102CED2C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 42 (0x10267150) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102CED2C[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_102671D8(void) {
-    __asm {
-        push offset D_102CED2C
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+extern "C" char D_102CED60[];
+enum EName { NAME_Init = 0x2fb };
+class __declspec(dllimport) FOutputDevice {
+public:
+    void Logf(EName Event, const wchar_t* Fmt, ...);
+};
+__declspec(dllimport) FOutputDevice* GLog;
+class __declspec(dllimport) UObject {
+public:
+    virtual void Destroy();
+};
+struct UTransactor : public UObject {
+    void Check();
+    virtual void Destroy();
+};
+void UTransactor::Destroy() {
+    try {
+        Check();
+        GLog->Logf(NAME_Init, (const wchar_t*)D_102CED60);
+        UObject::Destroy();
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102CED2C);
+        throw;
     }
 }

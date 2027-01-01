@@ -1,22 +1,35 @@
-/* 2 functions from 0x10286DF0 to 0x10286EA7, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102D2D0C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 36 (0x10286DF0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102D2D0C[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+struct FToken {
+    char Pad0[0x14];
+    int TokenType;
+    int Pad1;
+    int A;
+    int B;
+};
+struct FScriptCompiler {
+    char Pad[0x68];
+    int SavedA;
+    int SavedB;
+    int GetToken(FToken& Token, int A, int B);
+    int GetIdentifier(FToken& Token, int B);
+};
 
-extern "C" __declspec(naked) void func_10286E8B(void) {
-    __asm {
-        push offset D_102D2D0C
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+int FScriptCompiler::GetIdentifier(FToken& Token, int B) {
+    try {
+        if (GetToken(Token, 0, B)) {
+            if (Token.TokenType == 1)
+                return 1;
+            SavedA = Token.A;
+            SavedB = Token.B;
+        }
+        return 0;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102D2D0C);
+        throw;
     }
 }

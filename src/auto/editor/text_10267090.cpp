@@ -1,22 +1,19 @@
-/* 2 functions from 0x10267090 to 0x10267126, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102CEB2C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
-
-extern "C" __declspec(naked) void func_1026710A(void) {
-    __asm {
-        push offset D_102CEB2C
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
-    }
+// --- repacked from Worker 6 w92 Batch 56 (0x10267090) ---
+extern "C" { extern const wchar_t D_102BAF48[]; extern const wchar_t D_102CEB2C[]; }
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+struct Item { int a; int Count; char pad[0x28]; };
+struct S {
+    void* vtbl; Item* Data; int Num;
+    int __thiscall GetTotal();
+};
+int __thiscall S::GetTotal() {
+    try {
+        int Total = 0;
+        for (int i = 0; i < Num; i++) {
+            Item* p = &Data[i];
+            Total += p->Count;
+        }
+        return Total;
+    } catch (wchar_t* Err) { throw Err; }
+    catch (...) { appUnwindf(D_102BAF48, D_102CEB2C); throw; }
 }

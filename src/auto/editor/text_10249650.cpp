@@ -1,22 +1,38 @@
-/* 2 functions from 0x10249650 to 0x10249708, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C8854[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 37 (0x10249650) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C8854[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+class __declspec(dllimport) FString {
+public:
+    int Len() const;
+    const wchar_t* operator*() const;
+};
+class __declspec(dllimport) FOutputDevice {
+public:
+    void Log(const wchar_t* Str);
+};
+struct UTextBuffer {
+    char Pad[0x34];
+    FString Text;
+};
+struct UClassObj {
+    char Pad[0x34];
+    UTextBuffer* ScriptText;
+};
+UClassObj* __cdecl FindClass(int A, const wchar_t* Name, int B);
 
-extern "C" __declspec(naked) void func_102496EC(void) {
-    __asm {
-        push offset D_102C8854
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+extern "C" void __stdcall DumpScriptText(int Unused, const wchar_t* Name, FOutputDevice* Ar) {
+    try {
+        UClassObj* Cls = FindClass(-1, Name, 0);
+        if (Cls && Cls->ScriptText) {
+            FString& S = Cls->ScriptText->Text;
+            if (S.Len())
+                Ar->Log(*S);
+        }
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C8854);
+        throw;
     }
 }

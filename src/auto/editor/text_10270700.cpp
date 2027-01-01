@@ -1,22 +1,34 @@
-/* 2 functions from 0x10270700 to 0x1027085A, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102D08B8[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+__declspec(dllimport) double __cdecl appSqrt(double Value);
 
-extern "C" __declspec(naked) void func_1027083E(void) {
-    __asm {
-        push offset D_102D08B8
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+struct __declspec(dllimport) FVector {
+    float X, Y, Z;
+    FVector() {}
+    FVector(float InX, float InY, float InZ) : X(InX), Y(InY), Z(InZ) {}
+    FVector operator-(const FVector& V) const {
+        return FVector(X - V.X, Y - V.Y, Z - V.Z);
+    }
+    FVector operator^(const FVector& V) const;
+    float SizeSquared() const;
+    FVector operator/=(float Scale);
+};
+
+struct FTri {
+    int _pad0;
+    FVector* Vertices[3];
+    unsigned char _pad10[0x20 - 0x10];
+    FVector Normal;
+    void CalcNormal();
+};
+
+void FTri::CalcNormal()
+{
+    try {
+        FVector V0 = *Vertices[0];
+        FVector V1 = *Vertices[1];
+        FVector V2 = *Vertices[2];
+        Normal = (V1 - V0) ^ (V2 - V1);
+        Normal /= (float)appSqrt(Normal.SizeSquared());
+    } catch (const wchar_t* Error) {
+        throw Error;
     }
 }

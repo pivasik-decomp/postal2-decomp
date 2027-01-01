@@ -1,22 +1,31 @@
-/* 2 functions from 0x102219C0 to 0x10221AC6, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102BE454[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 42 (0x102219C0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102BAF48[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_10221AAA(void) {
-    __asm {
-        push offset D_102BE454
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+extern "C" char D_102BE2EC[];
+extern "C" char D_102BAF44[];
+class __declspec(dllimport) FString {
+public:
+    FString(const wchar_t* In);
+    ~FString();
+    int Len() const;
+    FString Mid(int Start, int Count = 0x7fffffff) const;
+    FString Left(int Count) const;
+    int operator==(const wchar_t* Other) const;
+    int A, B, C;
+};
+extern "C" FString __cdecl GetParent(const FString& In) {
+    try {
+        for (int i = In.Len() - 1; i >= 0; i--) {
+            if (In.Mid(i, 1) == (const wchar_t*)D_102BE2EC)
+                return In.Left(i);
+        }
+        return FString((const wchar_t*)D_102BAF44);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102BAF48);
+        throw;
     }
 }

@@ -1,22 +1,24 @@
-/* 2 functions from 0x10717350 to 0x107173E3, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_10720808[];
-extern "C" const wchar_t D_10725BC4[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_10718FF8(int, int);
-
-extern "C" __declspec(naked) void func_107173C7(void) {
-    __asm {
-        push offset D_10725BC4
-        push offset D_10720808
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_10718FF8
+// --- repacked from Worker 6 w92 Batch 45 (0x10717350) ---
+extern "C" char D_10726098[];
+extern "C" char D_10725BC4[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+class __declspec(dllimport) FString {
+public:
+    ~FString();
+    int A, B, C;
+};
+struct Arg10717350 { int Pad; int Val; };
+FString __cdecl Make10717350(int Val, int Flag);
+struct S10717350 {
+    FString Get(Arg10717350* Arg);
+};
+FString S10717350::Get(Arg10717350* Arg) {
+    try {
+        return Make10717350(Arg->Val, 0);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_10726098, (const wchar_t*)D_10725BC4);
+        throw;
     }
 }

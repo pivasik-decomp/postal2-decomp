@@ -1,22 +1,21 @@
-/* 2 functions from 0x10274FB0 to 0x10275068, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102D10A8[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 36 (0x10274FB0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102D10A8[];
+extern "C" char D_102D10C4[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+__declspec(dllimport) int __cdecl appSprintf(wchar_t* Dest, const wchar_t* Fmt, ...);
+struct FVector {
+    float X, Y, Z;
+};
 
-extern "C" __declspec(naked) void func_1027504C(void) {
-    __asm {
-        push offset D_102D10A8
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+extern "C" wchar_t* __cdecl FormatVector(wchar_t* Dest, const FVector* V) {
+    try {
+        appSprintf(Dest, (const wchar_t*)D_102D10C4, V->X, V->Y, V->Z);
+        return Dest;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102D10A8);
+        throw;
     }
 }

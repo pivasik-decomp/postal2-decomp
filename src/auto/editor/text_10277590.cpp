@@ -1,22 +1,36 @@
-/* 2 functions from 0x10277590 to 0x10277651, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102D52B0[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 37 (0x10277590) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102D52B0[];
+extern "C" char D_102D52F8[];
+extern "C" char D_102D5368[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+__declspec(dllimport) void __cdecl appThrowf(const wchar_t* Fmt, ...);
+struct FNest {
+    int Pad;
+    int IsFunction;
+    unsigned int Allow;
+};
+struct FScriptCompiler {
+    char Pad[0x94];
+    FNest* TopNest;
+    void CheckAllow(const wchar_t* Keyword, unsigned int Flags);
+};
 
-extern "C" __declspec(naked) void func_10277635(void) {
-    __asm {
-        push offset D_102D52B0
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+void FScriptCompiler::CheckAllow(const wchar_t* Keyword, unsigned int Flags) {
+    try {
+        if ((TopNest->Allow & Flags) != Flags) {
+            if (!TopNest->IsFunction)
+                appThrowf((const wchar_t*)D_102D52F8, Keyword);
+            else
+                appThrowf((const wchar_t*)D_102D5368, Keyword);
+        }
+        if (Flags & 2) {
+            TopNest->Allow &= ~0x4044;
+        }
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102D52B0);
+        throw;
     }
 }

@@ -1,22 +1,41 @@
-/* 2 functions from 0x10246AA0 to 0x10246B58, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C56A8[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 37 (0x10246AA0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C56A8[];
+extern "C" char D_102C56FC[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+class __declspec(dllimport) UClass {
+public:
+    static UClass* StaticClass();
+};
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+class __declspec(dllimport) FString {
+public:
+    FString(const wchar_t* In);
+};
+void* __cdecl AddItem(int Size, void* Arr);
+struct UMyExporter {
+    char Pad[0x28];
+    UClass* SupportedClass;
+    char Pad2[0x28];
+    void* Formats;
+    int Pad3[2];
+    unsigned int Flags;
+    void Init();
+};
 
-extern "C" __declspec(naked) void func_10246B3C(void) {
-    __asm {
-        push offset D_102C56A8
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+void UMyExporter::Init() {
+    try {
+        SupportedClass = UClass::StaticClass();
+        void* Slot = AddItem(0xc, &Formats);
+        if (Slot)
+            new (Slot) FString((const wchar_t*)D_102C56FC);
+        Flags &= ~1;
+        Flags |= 8;
+        Flags |= 0x10;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C56A8);
+        throw;
     }
 }

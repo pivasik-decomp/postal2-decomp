@@ -1,16 +1,17 @@
-/* 2 functions from 0x11008C60 to 0x11008CEF, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_1104B77C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
+// --- repacked from Worker 6 w92 Batch 45 (0x11008C60) ---
+extern "C" char D_1104B7AC[];
+extern "C" char D_1104B7AC[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-void func_11008CD3(void) {
-    appUnwindf(D_1104B774, D_1104B77C);
-    func_1103DB1C(0, 0);
-    __assume(0);
+__declspec(dllimport) const wchar_t* __cdecl appPackage();
+__declspec(dllimport) int __cdecl appSprintf(wchar_t* Dest, const wchar_t* Fmt, ...);
+void __cdecl F11008C60(wchar_t* Buf, const wchar_t* Arg) {
+    try {
+        appSprintf(Buf, (const wchar_t*)D_1104B7AC, appPackage(), Arg);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_1104B7AC, (const wchar_t*)D_1104B7AC);
+        throw;
+    }
 }

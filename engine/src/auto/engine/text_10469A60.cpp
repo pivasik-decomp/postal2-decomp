@@ -24,3 +24,34 @@ public:
 };
 void call_it(UObject* o, int a) { o->func_10469B20(a); }
 }
+// --- repacked from Worker 4 tcc Wave 35 (0x10469A60) ---
+namespace w35_10469A60 {
+struct FName { int idx; };
+extern FName NAME_Ev;
+struct UFunction;
+struct FString {
+    int a, b, c;
+    __declspec(dllimport) FString();
+    __declspec(dllimport) ~FString();
+    __declspec(dllimport) FString& operator=(const FString&);
+};
+struct UObject {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void ProcessEvent(UFunction*, void*, void* = 0);
+    __declspec(dllimport) UFunction* FindFunctionChecked(FName, int = 0);
+};
+struct D : UObject {
+    int ev(const FString& s, int a) {
+        struct { FString S; int A; int ReturnValue; } Parms;
+        Parms.ReturnValue = 0;
+        Parms.S = s;
+        Parms.A = a;
+        ProcessEvent(FindFunctionChecked(NAME_Ev), &Parms);
+        return Parms.ReturnValue;
+    }
+};
+int call_ev(D* d, const FString& s, int a) { return d->ev(s, a); }
+}

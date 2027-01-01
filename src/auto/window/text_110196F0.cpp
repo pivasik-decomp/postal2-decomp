@@ -1,16 +1,25 @@
-/* 2 functions from 0x110196F0 to 0x1101977E, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_11050BD4[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
+// --- repacked from Worker 6 w92 Batch 45 (0x110196F0) ---
+extern "C" char D_1104B7AC[];
+extern "C" char D_11050BD4[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-void func_11019762(void) {
-    appUnwindf(D_1104B774, D_11050BD4);
-    func_1103DB1C(0, 0);
-    __assume(0);
+extern "C" char D_1104B73C[];
+class __declspec(dllimport) FString {
+public:
+    FString(const wchar_t* In);
+    ~FString();
+    int A, B, C;
+};
+struct W110196F0 {
+    FString Get();
+};
+FString W110196F0::Get() {
+    try {
+        return FString((const wchar_t*)D_1104B73C);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_1104B7AC, (const wchar_t*)D_11050BD4);
+        throw;
+    }
 }

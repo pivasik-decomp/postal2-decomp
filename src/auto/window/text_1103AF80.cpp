@@ -1,27 +1,42 @@
-/* 2 functions from 0x1103AF80 to 0x1103B03D, found by Ghidra. */
-#include "common.h"
+// --- repacked from Worker 6 w92 Batch 47 (0x1103AF80) ---
+typedef void* HWND;
+typedef void* HICON;
+typedef void* HGDIOBJ;
+typedef void* HINSTANCE;
+struct RECT { int left, top, right, bottom; };
+extern "C" {
+    extern const wchar_t D_1104B774[];
+    extern const char D_1105C0C4[];
+    extern HINSTANCE D_11075C3C;
+    void __stdcall func_1103DB1C(void*, const void*);
+}
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+__declspec(dllimport) extern int GUnicodeOS;
+__declspec(dllimport) extern int GIsEditor;
 
 extern "C" const wchar_t D_11054F54[];
-extern "C" const wchar_t D_1104B774[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-extern "C" __declspec(naked) void func_1103B00D() {
-    __asm {
-        push offset D_11054F54
-        push offset D_1104B774
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_1103DB1C
-        mov ecx, dword ptr [ebp-0Ch]
-        mov dword ptr fs:[0], ecx
-        pop ecx
-        pop edi
-        pop esi
-        pop ebx
-        mov esp, ebp
-        pop ebp
-        ret 0x4
-    }
+struct FArchive {};
+struct UObject {
+    __declspec(dllimport) virtual void Serialize(FArchive& Ar);
+};
+struct Elem3A {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v3(FArchive& Ar);
+};
+extern "C" {
+    extern Elem3A** D_1107628C;
+    extern int D_11076290;
+    extern Elem3A** D_1107679C;
+    extern int D_110767A0;
+}
+struct W3AF80 : UObject {
+    void __thiscall Ser(FArchive& Ar);
+};
+void __thiscall W3AF80::Ser(FArchive& Ar) {
+    try {
+        UObject::Serialize(Ar);
+        for (int i = 0; i < D_11076290; i++) D_1107628C[i]->v3(Ar);
+        for (int i = 0; i < D_110767A0; i++) D_1107679C[i]->v3(Ar);
+    } catch (wchar_t* Err) { throw Err; }
+    catch (...) { appUnwindf(D_1104B774, D_11054F54); throw; }
 }

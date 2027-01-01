@@ -1,22 +1,27 @@
-/* 2 functions from 0x10234860 to 0x102348FC, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C1830[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 39 (0x10234860) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C1830[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_102348E0(void) {
-    __asm {
-        push offset D_102C1830
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+class URenderDevice;
+class __declspec(dllimport) UModel {
+public:
+    void ClearRenderData(URenderDevice* RenDev);
+};
+int __cdecl FlushMode(UModel* M, int Mode);
+struct S10234860 {
+    char Pad[0x38];
+    URenderDevice* RenDev;
+    void Clear(UModel* M);
+};
+void S10234860::Clear(UModel* M) {
+    try {
+        while (FlushMode(M, 0) > 0);
+        M->ClearRenderData(RenDev);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C1830);
+        throw;
     }
 }

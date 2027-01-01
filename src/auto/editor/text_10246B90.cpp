@@ -1,22 +1,25 @@
-/* 2 functions from 0x10246B90 to 0x10246C16, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C7D38[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 43 (0x10246B90) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C18C4[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_10246BFA(void) {
-    __asm {
-        push offset D_102C7D38
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+class UClass;
+class __declspec(dllimport) UFont {
+public:
+    static UClass* StaticClass();
+};
+struct S10246B90 {
+    char Pad[0x28];
+    UClass* SupportedClass;
+    void StaticConstructor();
+};
+void S10246B90::StaticConstructor() {
+    try {
+        SupportedClass = UFont::StaticClass();
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C18C4);
+        throw;
     }
 }

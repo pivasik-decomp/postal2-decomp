@@ -1,22 +1,24 @@
-/* 2 functions from 0x1024B8D0 to 0x1024B966, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C86A4[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 40 (0x1024B8D0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C86A4[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_1024B94A(void) {
-    __asm {
-        push offset D_102C86A4
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+struct Helper {
+    void DoWork(void* Level, int a, int b, int c);
+};
+extern "C" Helper D_1030B7D8;
+struct UEd {
+    char Pad[0x110];
+    void* Level;
+    void Forward(int a, int b, int c);
+};
+void UEd::Forward(int a, int b, int c) {
+    try {
+        D_1030B7D8.DoWork(Level, a, b, c);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C86A4);
+        throw;
     }
 }

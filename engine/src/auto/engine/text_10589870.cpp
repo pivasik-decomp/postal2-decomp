@@ -25,3 +25,31 @@ void __thiscall FObj89AE::WrapAE0() {
         throw;
     }
 }
+// --- repacked from Worker 4 tcc Wave 36 (0x10589870) ---
+struct _w36_t_10589870 {};
+inline void* __cdecl operator new(unsigned int, _w36_t_10589870, void* p) { return p; }
+namespace w36_10589870 {
+extern unsigned int Counter;
+static unsigned __int64 next_id() { return ((unsigned __int64)Counter++ << 8) + 0xe1; }
+#pragma pack(push, 4)
+struct FArray {
+    int a, b, c;
+    __declspec(dllimport) FArray();
+    ~FArray();
+};
+struct TArr : FArray {
+    TArr() : FArray() {}
+};
+struct Base {
+    virtual void v0();
+    TArr arr;
+    unsigned __int64 id;
+    Base() { id = next_id(); }
+};
+struct D : Base {
+    int x, y, z;
+    D(int a, int b, int c) : x(a), y(b), z(c) {}
+};
+#pragma pack(pop)
+void make_it(D* d) { new (_w36_t_10589870(), d) D(1, 2, 3); }
+}

@@ -1,22 +1,39 @@
-/* 2 functions from 0x10247610 to 0x102476B9, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C7360[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 41 (0x10247610) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C7360[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_1024769D(void) {
-    __asm {
-        push offset D_102C7360
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+inline void* operator new(unsigned int, void* p) { return p; }
+extern "C" char D_102C73B8[];
+class UClass;
+class __declspec(dllimport) UTexture {
+public:
+    static UClass* StaticClass();
+};
+class __declspec(dllimport) FString {
+public:
+    FString(const wchar_t* In);
+};
+void* __cdecl AddItem(int Size, void* Arr);
+struct UFac10247610 {
+    char Pad[0x28];
+    UClass* SupportedClass;
+    char Pad2[0x28];
+    int Formats[3];
+    unsigned int bCreateNew:1;
+    void StaticConstructor();
+};
+void UFac10247610::StaticConstructor() {
+    try {
+        SupportedClass = UTexture::StaticClass();
+        void* p = AddItem(12, Formats);
+        if (p)
+            ::new (p) FString((const wchar_t*)D_102C73B8);
+        bCreateNew = 0;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C7360);
+        throw;
     }
 }

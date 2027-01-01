@@ -14,3 +14,42 @@ class Sub_10446FB0 : public UObject { public: char pad[0xfb0]; virtual ~Sub_1044
 Sub_10446FB0* make_10446FB0() { return new Sub_10446FB0[2]; }
 void kill_10446FB0(Sub_10446FB0* p) { delete[] p; }
 }
+
+// --- repacked from Worker 4 tcc Wave 24 (0x10446E90) ---
+namespace w24_10446E90 {
+struct FMalloc {
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+extern "C" __declspec(dllimport) FMalloc* GMalloc;
+struct MemC {
+    char pad[0x0c];
+    ~MemC();
+};
+struct UObject {
+    char pad[0x28 - 4];
+    __declspec(dllimport) virtual ~UObject();
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) static void operator delete(void* Object, unsigned int Size);
+    static void operator delete[](void* Object) { GMalloc->Free(Object); }
+};
+struct UBase : public UObject {
+    virtual ~UBase();
+};
+struct UDer : public UBase {
+    int unk28;
+    MemC m;
+    virtual ~UDer();
+};
+UDer::~UDer() {
+    ConditionalDestroy();
+}
+UBase::~UBase() {
+    ConditionalDestroy();
+}
+void force_vdd() {
+    UDer* a = new UDer[4];
+    delete[] a;
+}
+}

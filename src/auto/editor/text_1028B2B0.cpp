@@ -1,22 +1,47 @@
-/* 2 functions from 0x1028B2B0 to 0x1028B39A, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102D2F7C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 35 (0x1028B2B0) ---
+extern "C" char D_102D2F7C[];
+extern "C" char D_102BAF48[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+class __declspec(dllimport) FName {
+public:
+    int Index;
+    int operator==(const FName& Other) const;
+};
+struct FToken {
+    FToken();
+    char Pad[0x14];
+    int TokenType;
+    FName TokenName;
+    int StartPos;
+    int StartLine;
+    wchar_t Identifier[1024];
+    char Pad3[0x80];
+};
+struct FScriptCompiler {
+    char Pad[0x68];
+    int InputPos;
+    int InputLine;
+    int GetToken(FToken& Token, const wchar_t* NoConst, int bNoWarn);
+    int MatchName(FName Match);
+    int PeekName(FName Match);
+};
 
-extern "C" __declspec(naked) void func_1028B37E(void) {
-    __asm {
-        push offset D_102D2F7C
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+int FScriptCompiler::PeekName(FName Match) {
+    try {
+        FToken Token;
+        if (!GetToken(Token, 0, 1)) {
+            return 0;
+        }
+        InputPos = Token.StartPos;
+        InputLine = Token.StartLine;
+        if (Token.TokenType == 1 && Token.TokenName == Match) {
+            return 1;
+        }
+        return 0;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102D2F7C);
+        throw;
     }
 }

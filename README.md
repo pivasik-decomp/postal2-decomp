@@ -6,7 +6,7 @@ Unofficial matching C/C++ decompilation of **Postal 2** and its **Unreal Engine 
 Reconstructing clean, byte-verified source code for all 17 executable and DLL modules.
 
 <p>
-  <img src="https://img.shields.io/badge/progress-20.82%25-d97706?style=flat-square" alt="Progress 20.82%">
+  <img src="https://img.shields.io/badge/progress-22.93%25-d97706?style=flat-square" alt="Progress 22.93%">
   <img src="https://img.shields.io/badge/C%2FC%2B%2B-MSVC-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C/C++ MSVC">
   <img src="https://img.shields.io/badge/engine-Unreal%20Engine%202-111827?style=flat-square&logo=unrealengine&logoColor=white" alt="Unreal Engine 2">
   <img src="https://img.shields.io/badge/modules-17-4b5563?style=flat-square" alt="17 modules">
@@ -46,22 +46,22 @@ Each reconstructed `.c` / `.cpp` unit is compiled into an isolated COFF `.obj` w
 
 ## Progress
 
-Current verified pure non-stub C/C++ snapshot (`v17` additive import, incl. `trailing_cc_optional` SEH/noreturn alignment pools):
+Current verified pure non-stub C/C++ snapshot (`v18` additive import, incl. `trailing_cc_optional` SEH/noreturn alignment pools):
 
 | Scope | Pure C/C++ Bytes | Total Bytes | Progress | Units |
 | --- | ---: | ---: | ---: | --- |
-| **14 main modules** (`postal2.exe` + 13 DLLs) | `370,573 B` | `1,663,371 B` | **`22.28%`** | `4,014` full + `27` new / `190+` merged funcs |
+| **14 main modules** (`postal2.exe` + 13 DLLs) | `405,982 B` | `1,663,371 B` | **`24.41%`** | `4,233+` full + `190+` merged funcs |
 | **`Core.dll`** | `178,378 B` | `528,403 B` | **`33.76%`** | `1,704` full + `117` partial repacked |
 | **`D3DDrv.dll`** | `29,179 B` | `182,340 B` | **`16.00%`** | `86` full + `17` partial repacked |
-| **`Engine.dll`** | `522,402 B` | `2,912,401 B` | **`17.94%`** | `4,534` full + `471` partial repacked |
-| **All 17 modules combined** | **`1,100,532 B`** | **`5,286,515 B`** | **`20.82%`** | — |
+| **`Engine.dll`** | `598,577 B` | `2,912,401 B` | **`20.55%`** | `4,545` full + `586` partial repacked |
+| **All 17 modules combined** | **`1,212,116 B`** | **`5,286,515 B`** | **`22.93%`** | — |
 
 ## Modules
 
 Expand each group to view base addresses, directories, and verified pure C/C++ percentages.
 
 <details>
-<summary><b>Main 14 modules (<code>postal2.exe</code> + 13 DLLs — 22.28%)</b></summary>
+<summary><b>Main 14 modules (<code>postal2.exe</code> + 13 DLLs — 24.41%)</b></summary>
 
 | Module | Directory | Base Address | Pure C/C++ % |
 | --- | --- | --- | ---: |
@@ -72,12 +72,12 @@ Expand each group to view base addresses, directories, and verified pure C/C++ p
 | `encvag.dll` | `src/auto/encvag/` | `0x10140000` | `0.36%` |
 | `FPSGame.dll` | `src/auto/fpsgame/` | `0x10170000` | `26.01%` |
 | `OpenGLDrv.dll` | `src/auto/opengldrv/` | `0x101B0000` | `3.43%` |
-| `Editor.dll` | `src/auto/editor/` | `0x10200000` | `22.26%` |
+| `Editor.dll` | `src/auto/editor/` | `0x10200000` | `27.46%` |
 | `Shell.dll` | `src/auto/shell/` | `0x10370000` | `10.38%` |
 | `Fire.dll` | `src/auto/fire/` | `0x10500000` | `6.05%` |
-| `IpDrv.dll` | `src/auto/ipdrv/` | `0x10700000` | `30.58%` |
+| `IpDrv.dll` | `src/auto/ipdrv/` | `0x10700000` | `34.47%` |
 | `UWeb.dll` | `src/auto/uweb/` | `0x10740000` | `34.65%` |
-| `Window.dll` | `src/auto/window/` | `0x11000000` | `44.61%` |
+| `Window.dll` | `src/auto/window/` | `0x11000000` | `46.43%` |
 | `WinDrv.dll` | `src/auto/windrv/` | `0x11100000` | `56.53%` |
 
 </details>
@@ -89,7 +89,7 @@ Expand each group to view base addresses, directories, and verified pure C/C++ p
 | --- | --- | --- | ---: |
 | `Core.dll` | `core/src/auto/core/` | `0x10100000` | `33.76%` |
 | `D3DDrv.dll` | `d3ddrv/src/auto/d3ddrv/` | `0x10000000` | `16.00%` |
-| `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `17.94%` |
+| `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `20.55%` |
 
 </details>
 
@@ -101,7 +101,7 @@ Expand each group to view base addresses, directories, and verified pure C/C++ p
 | `src/auto/`, `include/`, `config/postal2/`, `tools/` | Main 14 game, editor, and driver modules plus `decompdecomp` build scripts (`configure.py`, `compile.py`, `delink.py`, `names.py`, etc.) |
 | `core/` | Standalone `Core.dll` subproject (`1,704` full + `117` partial repacked units + starter stubs, `include/`, `config/core/`, `tools/`) |
 | `d3ddrv/` | Standalone `D3DDrv.dll` subproject (`86` full + `17` partial repacked units + starter stubs, `include/`, `config/d3ddrv/`, `tools/`) |
-| `engine/` | Standalone `Engine.dll` subproject (`4,534` full + `471` partial repacked units + starter stubs, `include/`, `config/engine/`, `tools/`) |
+| `engine/` | Standalone `Engine.dll` subproject (`4,545` full + `586` partial repacked units + starter stubs, `include/`, `config/engine/`, `tools/`) |
 
 </details>
 

@@ -1,22 +1,26 @@
-/* 2 functions from 0x10718050 to 0x107180E7, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_10720808[];
-extern "C" const wchar_t D_10726074[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_10718FF8(int, int);
+// --- repacked from Worker 6 w92 Batch 45 (0x10718050) ---
+extern "C" char D_10726098[];
+extern "C" char D_10726098[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_107180CB(void) {
-    __asm {
-        push offset D_10726074
-        push offset D_10720808
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_10718FF8
+class __declspec(dllimport) FOutputDevice {
+public:
+    void Logf(const wchar_t* Fmt, ...);
+};
+class __declspec(dllimport) FFeedbackContext : public FOutputDevice {};
+__declspec(dllimport) FFeedbackContext* GWarn;
+struct S10718050 {
+    void Foo(int a);
+    void Do(int a);
+};
+void S10718050::Do(int a) {
+    try {
+        GWarn->Logf((const wchar_t*)D_10726098);
+        Foo(a);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_10726098, (const wchar_t*)D_10726098);
+        throw;
     }
 }

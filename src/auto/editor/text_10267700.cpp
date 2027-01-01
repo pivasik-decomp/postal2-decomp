@@ -1,22 +1,32 @@
-/* 2 functions from 0x10267700 to 0x102677AC, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102CEA44[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 48 (0x10267700) ---
+extern "C" {
+    extern const wchar_t D_102BAF48[];
+    extern const char D_102E55CC[];
+    void __stdcall func_102A1CBA(void*, const void*);
+}
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
 
-extern "C" __declspec(naked) void func_10267790(void) {
-    __asm {
-        push offset D_102CEA44
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
-    }
+extern "C" const wchar_t D_102CEA44[];
+struct Elem67B { int pad[3]; int Key; int pad2[8]; };
+struct List67B {
+    int pad0; Elem67B* Data; int Num;
+    void __thiscall D_10201217(List67B*);
+};
+struct E10267700 {
+    int pad[15];
+    List67B* List;
+    void __thiscall Match(int Key);
+};
+void __thiscall E10267700::Match(int Key) {
+    try {
+        if (List) {
+
+            for (int i = 0; i < List->Num; ++i) {
+                if (List->Data[i].Key == Key) {
+                    ((List67B*)&List->Data[i])->D_10201217(List);
+                }
+            }
+        }
+    } catch (wchar_t* Err) { throw Err; }
+    catch (...) { appUnwindf(D_102BAF48, D_102CEA44); throw; }
 }

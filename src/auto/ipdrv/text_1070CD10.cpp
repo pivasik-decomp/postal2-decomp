@@ -1,22 +1,24 @@
-/* 2 functions from 0x1070CD10 to 0x1070CDE4, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_10720808[];
-extern "C" const wchar_t D_10723018[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_10718FF8(int, int);
-
-extern "C" __declspec(naked) void func_1070CDC8(void) {
-    __asm {
-        push offset D_10723018
-        push offset D_10720808
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_10718FF8
-    }
+// --- repacked from Worker 6 w92 Batch 53 (0x1070CD10) ---
+extern "C" { extern const wchar_t D_10720808[]; extern const wchar_t D_10723018[]; extern const wchar_t D_10723068[]; extern const wchar_t D_107230C4[]; }
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+extern "C" int __stdcall closesocket(unsigned int);
+extern "C" int __stdcall WSAGetLastError();
+enum EName { NAME_DevNet = 0x2fb };
+struct FOutputDevice { __declspec(dllimport) void __cdecl Logf(EName, const wchar_t*, ...); };
+__declspec(dllimport) FOutputDevice* GLog;
+struct S {
+    char pad[0xbc];
+    unsigned int Socket;
+    void __thiscall Close();
+};
+void __thiscall S::Close() {
+    try {
+        if (Socket) {
+            if (closesocket(Socket))
+                GLog->Logf(NAME_DevNet, D_10723068, WSAGetLastError());
+            Socket = 0;
+            GLog->Logf(NAME_DevNet, D_107230C4);
+        }
+    } catch (wchar_t* Err) { throw Err; }
+    catch (...) { appUnwindf(D_10720808, D_10723018); throw; }
 }

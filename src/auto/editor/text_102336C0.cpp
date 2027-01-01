@@ -1,22 +1,17 @@
-/* 2 functions from 0x102336C0 to 0x10233750, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C1CE8[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
-
-extern "C" __declspec(naked) void func_10233734(void) {
-    __asm {
-        push offset D_102C1CE8
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+// --- repacked from Worker 6 w92 Batch 43 (0x102336C0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C18C4[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+void __cdecl Cb102336C0(int);
+void __cdecl DoOp102336C0(int, void(__cdecl*)(int), int);
+struct S102336C0 { void F(int, int); };
+void S102336C0::F(int a, int b) {
+    try {
+        DoOp102336C0(a, Cb102336C0, b);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C18C4);
+        throw;
     }
 }

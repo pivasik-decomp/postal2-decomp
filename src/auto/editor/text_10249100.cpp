@@ -1,22 +1,34 @@
-/* 2 functions from 0x10249100 to 0x102491AF, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C8BB4[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 40 (0x10249100) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C8BB4[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_10249193(void) {
-    __asm {
-        push offset D_102C8BB4
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+__declspec(dllimport) int __cdecl appAtoi(const wchar_t* Str);
+class __declspec(dllimport) FString {
+public:
+    const wchar_t* operator*() const;
+};
+class __declspec(dllimport) FOutputDevice {
+public:
+    void Log(const wchar_t* Str);
+};
+struct Entry {
+    char Pad[0x34];
+    FString Str;
+};
+struct Table {
+    char Pad[0x90];
+    Entry* Entries[16];
+};
+extern "C" void __stdcall LogEntry(Table* T, const wchar_t* IdxStr, FOutputDevice* Ar) {
+    try {
+        unsigned int Idx = (unsigned int)appAtoi(IdxStr);
+        if (Idx <= 15 && T->Entries[Idx])
+            Ar->Log(*T->Entries[Idx]->Str);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C8BB4);
+        throw;
     }
 }

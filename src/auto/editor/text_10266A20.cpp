@@ -1,22 +1,40 @@
-/* 2 functions from 0x10266A20 to 0x10266AE4, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102CEF58[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 37 (0x10266A20) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102CEF58[];
+extern "C" char D_102CEF90[];
+extern "C" char D_102CEFDC[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+class __declspec(dllimport) FString {
+public:
+    FString& operator=(const wchar_t* Other);
+};
+struct FCheckObj {
+    char Pad[0x34];
+    int IsValid;
+    char Pad2[0xc];
+    int HasError;
+    void Update();
+    int Validate(FString* OutErr);
+};
 
-extern "C" __declspec(naked) void func_10266AC8(void) {
-    __asm {
-        push offset D_102CEF58
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+int FCheckObj::Validate(FString* OutErr) {
+    try {
+        Update();
+        if (HasError) {
+            if (OutErr)
+                *OutErr = (const wchar_t*)D_102CEF90;
+            return 0;
+        }
+        if (!IsValid) {
+            if (OutErr)
+                *OutErr = (const wchar_t*)D_102CEFDC;
+            return 0;
+        }
+        return 1;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102CEF58);
+        throw;
     }
 }

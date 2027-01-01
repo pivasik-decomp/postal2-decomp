@@ -1,22 +1,20 @@
-/* 2 functions from 0x10706BB0 to 0x10706C48, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_10720808[];
-extern "C" const wchar_t D_10720D58[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_10718FF8(int, int);
+// --- repacked from Worker 6 w92 Batch 45 (0x10706BB0) ---
+extern "C" char D_10726098[];
+extern "C" char D_10726098[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_10706C2C(void) {
-    __asm {
-        push offset D_10720D58
-        push offset D_10720808
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_10718FF8
+int __cdecl Get10706BB0(int a, int* out);
+void __cdecl Set10706BB0(int* out, int flag);
+int __cdecl F10706BB0(int a) {
+    try {
+        int x;
+        if (Get10706BB0(a, &x))
+            Set10706BB0(&x, 0);
+        return x;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_10726098, (const wchar_t*)D_10726098);
+        throw;
     }
 }

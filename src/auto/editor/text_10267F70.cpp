@@ -1,22 +1,33 @@
-/* 2 functions from 0x10267F70 to 0x10268038, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102CEA6C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 38 (0x10267F70) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102CEA6C[];
+extern "C" char D_102CEAA8[];
+extern "C" char D_102CEAB8[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+__declspec(dllimport) void __cdecl appFailAssert(const char* Expr, const char* File, int Line);
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+void* __cdecl AddItem(int Size, void* Arr);
+struct FTransaction {
+    int Data[12];
+    FTransaction(void* Owner, const wchar_t* SessionName, int A, int B, int C, int D, int E, int F, int G);
+};
+struct UTransactor {
+    int Dummy;
+    int Array;
+    void Begin(const wchar_t* SessionName);
+};
 
-extern "C" __declspec(naked) void func_1026801C(void) {
-    __asm {
-        push offset D_102CEA6C
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+void UTransactor::Begin(const wchar_t* SessionName) {
+    try {
+        if (!SessionName)
+            appFailAssert(D_102CEAB8, D_102CEAA8, 0x113);
+        void* Slot = AddItem(0x30, &Array);
+        if (Slot)
+            new (Slot) FTransaction(this, SessionName, 0, 0, 0, 0, 0, 0, 0);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102CEA6C);
+        throw;
     }
 }

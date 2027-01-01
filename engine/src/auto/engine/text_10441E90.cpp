@@ -34,3 +34,71 @@ struct Mid : public UObject { virtual ~Mid() { ConditionalDestroy(); } static vo
 struct D_104421C0 : public Base { char pad[0x268 - sizeof(Base)]; D_104421C0() {} virtual ~D_104421C0() { ConditionalDestroy(); } };
 } // namespace W48T3V_10441E90
 extern "C" void __cdecl w4t3v_trig_10441E90() { W48T3V_10441E90::D_104421C0* v_104421C0 = new W48T3V_10441E90::D_104421C0[2]; delete[] v_104421C0; }
+
+// --- repacked from Worker 4 tcc Wave 23 (0x10441E90) ---
+namespace w23_10441E90 {
+struct FMalloc {
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+extern "C" __declspec(dllimport) FMalloc* GMalloc;
+struct UObject {
+    char pad[0x28 - 4];
+    virtual ~UObject();
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) static void operator delete(void* Object, unsigned int Size);
+    static void operator delete[](void* Object) { GMalloc->Free(Object); }
+};
+struct UBase : public UObject {
+    char bpad[0x268 - 0x28];
+    virtual ~UBase();
+};
+struct UDer : public UBase {
+    virtual ~UDer();
+};
+UDer::~UDer() {
+    ConditionalDestroy();
+}
+UBase::~UBase() {
+    ConditionalDestroy();
+}
+void force_vdd() {
+    UDer* b = new UDer[4];
+    delete[] b;
+}
+}
+
+// --- repacked from Worker 4 tcc Wave 23 (0x10441FA0) ---
+namespace w23_10441FA0 {
+struct FMalloc {
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+extern "C" __declspec(dllimport) FMalloc* GMalloc;
+struct UObject {
+    char pad[0x28 - 4];
+    virtual ~UObject();
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) static void operator delete(void* Object, unsigned int Size);
+    static void operator delete[](void* Object) { GMalloc->Free(Object); }
+};
+struct UBase : public UObject {
+    char bpad[0x268 - 0x28];
+    virtual ~UBase();
+};
+struct UDer : public UBase {
+    virtual ~UDer();
+};
+UDer::~UDer() {
+    ConditionalDestroy();
+}
+UBase::~UBase() {
+    ConditionalDestroy();
+}
+void force_vdd() {
+    UDer* b = new UDer[4];
+    delete[] b;
+}
+}

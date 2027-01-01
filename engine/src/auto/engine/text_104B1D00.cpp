@@ -54,3 +54,16 @@ void __stdcall dummy_cb_use() {
     CCallback<0x052a> c(0, 0);
     CCallback<0x044d> d(0, 0);
 }
+
+// --- repacked from Worker 4 tcc Wave 11 (0x104B24E0) ---
+namespace w4_tcc11_0x104B24E0 {
+    struct __declspec(dllimport) UObject { UObject(); virtual ~UObject(); void AddToRoot(); };
+    struct __declspec(dllimport) FArray { FArray(); ~FArray(); };
+    struct TArr : FArray { TArr() {} };
+    struct D : UObject {
+        char pad[0x28 - 4];
+        TArr m;
+        D() { AddToRoot(); }
+    };
+    D* make() { return new D(); }
+}

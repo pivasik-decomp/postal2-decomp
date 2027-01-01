@@ -1,22 +1,24 @@
-/* 2 functions from 0x102661B0 to 0x10266244, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102CEB7C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 44 (0x102661B0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C18C4[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_10266228(void) {
-    __asm {
-        push offset D_102CEB7C
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+class FArchive {};
+class __declspec(dllimport) FString {};
+struct FItem102661B0 {
+    int Pad;
+    int A[3];
+    FString B;
+};
+FArchive& __cdecl SerA102661B0(FArchive& Ar, int* A);
+__declspec(dllimport) FArchive& __cdecl operator<<(FArchive& Ar, FString& S);
+FArchive& __cdecl Ser102661B0(FArchive& Ar, FItem102661B0& Item) {
+    try {
+        return SerA102661B0(Ar, Item.A) << Item.B;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C18C4);
+        throw;
     }
 }

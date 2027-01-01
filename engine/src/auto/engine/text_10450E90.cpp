@@ -20,3 +20,28 @@ struct Mid : public UObject { virtual ~Mid() { ConditionalDestroy(); } };
 struct D_10451610 : public Base { char pad[0x398 - sizeof(Base)]; D_10451610() {} virtual ~D_10451610() { ConditionalDestroy(); } };
 } // namespace W48T3_10450E90
 extern "C" void __cdecl w4t3_trig_10450E90(void* p) { W48T3_10450E90::D_10451610 x_10451610; delete (W48T3_10450E90::D_10451610*)p; }
+// --- repacked from Worker 4 tcc Wave 35 (0x10451D70) ---
+namespace w35_10451D70 {
+struct UObject {
+    __declspec(dllimport) virtual ~UObject();
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) static void __cdecl operator delete(void*, unsigned int);
+    char pad[0x24];
+};
+struct Inner {
+    ~Inner();
+};
+struct Sub {
+    Inner in;
+    int x;
+    ~Sub() {}
+};
+struct D : UObject {
+    Sub sub;
+    char pad2[0x8];
+    virtual ~D();
+};
+D::~D() {
+    ConditionalDestroy();
+}
+}

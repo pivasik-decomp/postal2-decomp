@@ -1,22 +1,23 @@
-/* 2 functions from 0x1070EA70 to 0x1070EB02, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_10720808[];
-extern "C" const wchar_t D_1072389C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_10718FF8(int, int);
+// --- repacked from Worker 6 w92 Batch 45 (0x1070EA70) ---
+extern "C" char D_10726098[];
+extern "C" char D_1072389C[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_1070EAE6(void) {
-    __asm {
-        push offset D_1072389C
-        push offset D_10720808
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_10718FF8
+void __cdecl Cb1070EA70();
+void __stdcall DoFoo1070EA70(int, int, int, int, void(__cdecl*)());
+struct S1070EA70 {
+    int Pad[2];
+    int Num;
+    int F(int a, int b);
+};
+int S1070EA70::F(int a, int b) {
+    try {
+        DoFoo1070EA70(a, b, -1, Num - 1, Cb1070EA70);
+        return 1;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_10726098, (const wchar_t*)D_1072389C);
+        throw;
     }
 }

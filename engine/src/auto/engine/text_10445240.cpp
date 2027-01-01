@@ -51,3 +51,53 @@ struct D_10445B20 : public Mid { char pad[0x2c - sizeof(Mid)]; D_10445B20() {} v
 struct D_10445C30 : public Mid { char pad[0x38 - sizeof(Mid)]; D_10445C30() {} virtual ~D_10445C30() { ConditionalDestroy(); } };
 } // namespace W48T3V_10445240
 extern "C" void __cdecl w4t3v_trig_10445240() { W48T3V_10445240::D_10445320* v_10445320 = new W48T3V_10445240::D_10445320[2]; delete[] v_10445320; W48T3V_10445240::D_10445410* v_10445410 = new W48T3V_10445240::D_10445410[2]; delete[] v_10445410; W48T3V_10445240::D_10445500* v_10445500 = new W48T3V_10445240::D_10445500[2]; delete[] v_10445500; W48T3V_10445240::D_104455F0* v_104455F0 = new W48T3V_10445240::D_104455F0[2]; delete[] v_104455F0; W48T3V_10445240::D_104456E0* v_104456E0 = new W48T3V_10445240::D_104456E0[2]; delete[] v_104456E0; W48T3V_10445240::D_104457F0* v_104457F0 = new W48T3V_10445240::D_104457F0[2]; delete[] v_104457F0; W48T3V_10445240::D_10445900* v_10445900 = new W48T3V_10445240::D_10445900[2]; delete[] v_10445900; W48T3V_10445240::D_10445A10* v_10445A10 = new W48T3V_10445240::D_10445A10[2]; delete[] v_10445A10; W48T3V_10445240::D_10445B20* v_10445B20 = new W48T3V_10445240::D_10445B20[2]; delete[] v_10445B20; W48T3V_10445240::D_10445C30* v_10445C30 = new W48T3V_10445240::D_10445C30[2]; delete[] v_10445C30; }
+
+// --- repacked from Worker 4 tcc Wave 23 (0x10445D40) ---
+namespace w23_10445D40 {
+struct FMalloc {
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+extern "C" __declspec(dllimport) FMalloc* GMalloc;
+struct UObject {
+    char pad[0x28 - 4];
+    __declspec(dllimport) virtual ~UObject();
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) static void operator delete(void* Object, unsigned int Size);
+    static void operator delete[](void* Object) { GMalloc->Free(Object); }
+};
+struct UDer : public UObject {
+    virtual ~UDer();
+};
+UDer::~UDer() {
+    ConditionalDestroy();
+}
+void force_vdd() {
+    UDer* a = new UDer[4];
+    delete[] a;
+}
+}
+
+// --- repacked from Worker 4 tcc Wave 24 (0x10445240) ---
+namespace w24_10445240 {
+struct FMalloc {
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+extern "C" __declspec(dllimport) FMalloc* GMalloc;
+struct Base {
+    char pad[0x1d0 - 4];
+    virtual ~Base();
+    static void operator delete(void* p) { GMalloc->Free(p); }
+    static void operator delete[](void* p) { GMalloc->Free(p); }
+};
+struct __declspec(novtable) Der : public Base {
+    virtual ~Der() {}
+};
+void force_vdd() {
+    Der* a = new Der[4];
+    delete[] a;
+}
+}

@@ -1,22 +1,28 @@
-/* 2 functions from 0x1070E6F0 to 0x1070E77D, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_10720808[];
-extern "C" const wchar_t D_107238CC[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_10718FF8(int, int);
+// --- repacked from Worker 6 w92 Batch 45 (0x1070E6F0) ---
+extern "C" char D_10726098[];
+extern "C" char D_10726098[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_1070E761(void) {
-    __asm {
-        push offset D_107238CC
-        push offset D_10720808
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_10718FF8
+class __declspec(dllimport) FArray {
+public:
+    int Add(int Count, int ElementSize);
+    void** Data;
+    int Num;
+    int Max;
+};
+struct S1070E6F0 {
+    int Pad;
+    FArray Arr;
+    void AddItem(void* p);
+};
+void S1070E6F0::AddItem(void* p) {
+    try {
+        int idx = Arr.Add(1, 4);
+        Arr.Data[idx] = p;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_10726098, (const wchar_t*)D_10726098);
+        throw;
     }
 }

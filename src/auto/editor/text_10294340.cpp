@@ -1,22 +1,29 @@
-/* 2 functions from 0x10294340 to 0x102943F6, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102DAEDC[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 36 (0x10294340) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102DAEDC[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+__declspec(dllimport) int __cdecl appStricmp(const wchar_t* String1, const wchar_t* String2);
+struct FNode {
+    int Pad;
+    wchar_t Name[0x40];
+    FNode* Next;
+};
+struct FNodeList {
+    FNode* First;
+    FNode* Find(const wchar_t* Name);
+};
 
-extern "C" __declspec(naked) void func_102943DA(void) {
-    __asm {
-        push offset D_102DAEDC
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+FNode* FNodeList::Find(const wchar_t* Name) {
+    try {
+        for (FNode* N = First; N; N = N->Next) {
+            if (!appStricmp(Name, N->Name))
+                return N;
+        }
+        return 0;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102DAEDC);
+        throw;
     }
 }

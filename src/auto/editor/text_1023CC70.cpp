@@ -1,22 +1,30 @@
-/* 2 functions from 0x1023CC70 to 0x1023CD0B, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C5578[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 40 (0x1023CC70) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C5578[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_1023CCEF(void) {
-    __asm {
-        push offset D_102C5578
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+class __declspec(dllimport) FName {
+public:
+    FName();
+};
+class __declspec(dllimport) UFactory {
+public:
+    UFactory();
+    virtual ~UFactory();
+};
+struct UMyFac1023CC70 : public UFactory {
+    char Pad[0x64];
+    FName NameField;
+    UMyFac1023CC70();
+    virtual void Dummy();
+};
+UMyFac1023CC70::UMyFac1023CC70() {
+    try {
+
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C5578);
+        throw;
     }
 }

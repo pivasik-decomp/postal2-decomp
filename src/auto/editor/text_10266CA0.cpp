@@ -1,22 +1,31 @@
-/* 2 functions from 0x10266CA0 to 0x10266D59, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102CF160[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 38 (0x10266CA0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102CEAA8[];
+extern "C" char D_102CF160[];
+extern "C" char D_102CF19C[];
+extern "C" char D_102CF1C0[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+__declspec(dllimport) void __cdecl appFailAssert(const char* Expr, const char* File, int Line);
+struct UTransactor {
+    char Pad[0x2c];
+    int Num;
+    int Pad2;
+    int UndoCount;
+    char Pad3[0xc];
+    int ActiveCount;
+    void Check();
+};
 
-extern "C" __declspec(naked) void func_10266D3D(void) {
-    __asm {
-        push offset D_102CF160
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+void UTransactor::Check() {
+    try {
+        if (Num < UndoCount)
+            appFailAssert(D_102CF19C, D_102CEAA8, 0x253);
+        if (ActiveCount < 0)
+            appFailAssert(D_102CF1C0, D_102CEAA8, 0x254);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102CF160);
+        throw;
     }
 }

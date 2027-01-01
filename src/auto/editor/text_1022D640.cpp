@@ -1,22 +1,19 @@
-/* 2 functions from 0x1022D640 to 0x1022D6EA, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102BFC08[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 40 (0x1022D640) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102BFC08[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_1022D6CE(void) {
-    __asm {
-        push offset D_102BFC08
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+extern "C" float D_102C0E3C;
+extern "C" float D_102C0E40;
+float __cdecl DoBuild(void* Ptr, int B, float Scale, int One);
+extern "C" float __stdcall BuildBrush(char* Ptr, int B, int Flag) {
+    try {
+        float Scale = Flag ? D_102C0E3C : D_102C0E40;
+        return DoBuild(Ptr + 0x78, B, Scale, 1);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102BFC08);
+        throw;
     }
 }

@@ -24,3 +24,22 @@ extern "C" void __cdecl w4t2_1045A1C0(void* X) { new (X) W48T2_1045A1C0::D2(); }
 extern "C" void __cdecl w4t2_1045A360(void* X) { new (X) W48T2_1045A1C0::D1(); }
 // --- repacked from Worker 4 tcc Wave 2 (0x1045A460) ---
 extern "C" void __cdecl w4t2_1045A460(void* X) { new (X) W48T2_1045A1C0::D2(); }
+
+// --- repacked from Worker 4 tcc Wave 10 (0x1045A2E0) ---
+namespace w4_tcc10_0x1045A2E0 {
+    inline void* operator new(unsigned int, void* p) { return p; }
+    struct __declspec(dllimport) FName { FName();  };
+    struct Base { Base(); virtual ~Base(); };
+    struct D : Base { char pad[0x2b8 - 4]; FName m; D() {} };
+    void ic(void* X) { new(X) D(); }
+}
+
+// --- repacked from Worker 4 tcc Wave 10 (0x1045A3D0) ---
+namespace w4_tcc10_0x1045A3D0 {
+    inline void* operator new(unsigned int, void* p) { return p; }
+    struct __declspec(dllimport) FName { FName();  };
+    struct Base { Base(); virtual ~Base(); };
+    struct Mid : Base { Mid() {} };
+    struct D : Mid { char pad[0x274 - 4]; FName m; D() {} };
+    void ic(void* X) { new(X) D(); }
+}

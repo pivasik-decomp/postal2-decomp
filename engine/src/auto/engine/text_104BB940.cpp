@@ -37,3 +37,43 @@ template<class T> int TArr<T>::func_104BC120(const T& Item) {
 }
 template int TArr<int>::func_104BC120(const int&);
 }
+
+// --- repacked from Worker 4 tcc Wave 23 (0x104BBB50) ---
+namespace w23_104BBB50 {
+extern "C" __declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+struct G2 {
+    void c1();
+    void c2();
+    void wrap2();
+};
+void G2::wrap2() {
+    try {
+        c1();
+        c2();
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"w23_104BBB50");
+        throw;
+    }
+}
+}
+
+// --- repacked from Worker 4 tcc Wave 23 (0x104BBAA0) ---
+namespace w23_104BBAA0 {
+extern "C" __declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+struct G1 {
+    void base1();
+    void wrap1();
+};
+void G1::wrap1() {
+    try {
+        base1();
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"w23_104BBAA0");
+        throw;
+    }
+}
+}

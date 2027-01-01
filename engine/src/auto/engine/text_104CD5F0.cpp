@@ -35,3 +35,17 @@ struct TMapBase {
 };
 FString* call_it(TMapBase* m, const wchar_t* k, const wchar_t* v) { return m->func_104CDCD0(k, v); }
 }
+
+// --- repacked from Worker 4 tcc Wave 26 (0x104CD5F0) ---
+namespace w26_104CD5F0 {
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+void fn() {
+    try {
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"fn");
+        throw;
+    }
+}
+}

@@ -1,22 +1,29 @@
-/* 2 functions from 0x102262F0 to 0x1022639C, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102BF018[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// Worker 6 Batch 29 — postal2 editor/0x102262F0 (100.0% byte+reloc, VS2013 RTM /O2 /W3 /EHa /Oy- /GS, trailing_cc_optional: true)
+extern "C" char D_102BAF48[];
+extern "C" char D_102BF018[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_10226380(void) {
-    __asm {
-        push offset D_102BF018
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+struct FObj_102262F0 {
+    char Pad[0x1d8];
+    unsigned int b0 : 1;
+    unsigned int b1 : 1;
+    unsigned int b2 : 1;
+    unsigned int b3 : 1;
+    unsigned int b4 : 1;
+    void Reset();
+};
+
+void FObj_102262F0::Reset() {
+    try {
+        b0 = 0;
+        b2 = 0;
+        b3 = 0;
+        b1 = 0;
+        b4 = 1;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102BF018);
+        throw;
     }
 }

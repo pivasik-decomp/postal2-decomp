@@ -1,22 +1,31 @@
-/* 2 functions from 0x102465D0 to 0x10246683, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C50BC[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 40 (0x102465D0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C50BC[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_10246667(void) {
-    __asm {
-        push offset D_102C50BC
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+class __declspec(dllimport) FArchive { int Pad; };
+class FString { int A, B, C; };
+__declspec(dllimport) FArchive& __cdecl operator<<(FArchive& Ar, FString& S);
+FArchive& __cdecl SerExtra(FArchive& Ar, void* P);
+class __declspec(dllimport) UFactory {
+public:
+    virtual void Serialize(FArchive& Ar);
+};
+struct UMyFac : public UFactory {
+    char Pad[0x64];
+    FString S1;
+    FString S2;
+    int Extra;
+    virtual void Serialize(FArchive& Ar);
+};
+void UMyFac::Serialize(FArchive& Ar) {
+    try {
+        UFactory::Serialize(Ar);
+        SerExtra(Ar << S1 << S2, &Extra);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C50BC);
+        throw;
     }
 }

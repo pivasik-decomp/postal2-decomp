@@ -1,22 +1,30 @@
-/* 2 functions from 0x102673A0 to 0x10267457, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102CEE30[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
-
-extern "C" __declspec(naked) void func_1026743B(void) {
-    __asm {
-        push offset D_102CEE30
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+// --- repacked from Worker 6 w92 Batch 38 (0x102673A0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102CEAA8[];
+extern "C" char D_102CEE30[];
+extern "C" char D_102CEE5C[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+__declspec(dllimport) void __cdecl appFailAssert(const char* Expr, const char* File, int Line);
+struct FTransactionBase;
+__declspec(dllimport) FTransactionBase* GUndo;
+struct UTransactor {
+    char Pad[0x44];
+    int ActiveCount;
+    void Check();
+    void End();
+};
+void UTransactor::End() {
+    try {
+        Check();
+        if (ActiveCount < 1)
+            appFailAssert(D_102CEE5C, D_102CEAA8, 0x1d7);
+        if (--ActiveCount == 0)
+            GUndo = 0;
+        Check();
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102CEE30);
+        throw;
     }
 }

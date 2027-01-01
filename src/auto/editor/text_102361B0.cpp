@@ -1,22 +1,41 @@
-/* 2 functions from 0x102361B0 to 0x10236277, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C1BF0[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 36 (0x102361B0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C1BF0[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+struct URenderDevice;
+struct FBspSurf {
+    int Pad;
+    unsigned int PolyFlags;
+    char Pad2[0x38];
+};
+class __declspec(dllimport) UModel {
+public:
+    char Pad[0x98];
+    FBspSurf* Data;
+    int Num;
+    void ModifySurf(int Index, int UpdateTexCoords);
+    void ClearRenderData(URenderDevice* RenDev);
+};
+struct UEditorEngine {
+    char Pad[0x38];
+    URenderDevice* RenDev;
+    void SelectAllSurfs(UModel* Model);
+};
 
-extern "C" __declspec(naked) void func_1023625B(void) {
-    __asm {
-        push offset D_102C1BF0
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+void UEditorEngine::SelectAllSurfs(UModel* Model) {
+    try {
+        for (int i = 0; i < Model->Num; i++) {
+            FBspSurf& Surf = Model->Data[i];
+            if (!(Surf.PolyFlags & 0x01000000)) {
+                Model->ModifySurf(i, 0);
+                Surf.PolyFlags &= ~0x02000000;
+            }
+        }
+        Model->ClearRenderData(RenDev);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C1BF0);
+        throw;
     }
 }

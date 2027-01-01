@@ -1,22 +1,38 @@
-/* 2 functions from 0x102680F0 to 0x102681CA, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102CECF0[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 42 (0x102680F0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102CECF0[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_102681AE(void) {
-    __asm {
-        push offset D_102CECF0
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+class __declspec(dllimport) FArchive { int Pad; };
+class FString { int A, B, C; };
+__declspec(dllimport) FArchive& __cdecl operator<<(FArchive& Ar, FString& S);
+FArchive& __cdecl SerArr(FArchive& Ar, void* P);
+FArchive& __cdecl SerInt(FArchive& Ar, void* P);
+class __declspec(dllimport) UObject {
+public:
+    virtual void Serialize(FArchive& Ar);
+};
+struct UTrans102680F0 : public UObject {
+    char Pad[0x24];
+    int Arr[3];
+    int UndoCount;
+    FString Reason;
+    int ActiveCount;
+    int Pad2;
+    int Field4C;
+    void Check();
+    virtual void Serialize(FArchive& Ar);
+};
+void UTrans102680F0::Serialize(FArchive& Ar) {
+    try {
+        Check();
+        UObject::Serialize(Ar);
+        SerInt(SerInt(SerInt(SerArr(Ar, Arr) << Reason, &UndoCount), &ActiveCount), &Field4C);
+        Check();
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102CECF0);
+        throw;
     }
 }

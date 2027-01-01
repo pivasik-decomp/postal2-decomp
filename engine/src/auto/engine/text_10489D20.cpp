@@ -101,3 +101,52 @@ Obj_10489EE0::Obj_10489EE0(const Obj_10489EE0& O)
     f_448 = O.f_448; f_44c = O.f_44c; f_450 = O.f_450;
 }
 #pragma pack(pop)
+
+// --- repacked from Worker 4 tcc Wave 26 (0x1048ABA0) ---
+namespace w26_1048ABA0 {
+struct FArray {
+    __declspec(dllimport) ~FArray();
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+};
+struct TArr : public FArray {
+    void __thiscall Remove(int Index, int Count);
+    ~TArr();
+};
+TArr::~TArr() {
+    Remove(0, ArrayNum);
+}
+}
+
+// --- repacked from Worker 4 tcc Wave 26 (0x1048AC10) ---
+namespace w26_1048AC10 {
+struct FArray {
+    __declspec(dllimport) ~FArray();
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+};
+struct TArr : public FArray {
+    void __thiscall Remove(int Index, int Count);
+    ~TArr();
+};
+TArr::~TArr() {
+    Remove(0, ArrayNum);
+}
+}
+
+// --- repacked from Worker 4 tcc Wave 28 (0x10489FF0) ---
+namespace w28_10489FF0 {
+struct B4 {
+    char pad[0x60];
+    __declspec(noinline) B4(const B4&);
+    virtual ~B4();
+};
+struct D4 : public B4 {
+    int a, b;
+    int arr[128];
+    int c, d;
+};
+void force_d4(const D4& o) { D4 x(o); }
+}

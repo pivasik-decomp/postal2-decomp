@@ -38,3 +38,71 @@ struct D_10442FC0 : public Base { char pad[0x2c4 - sizeof(Base)]; D_10442FC0() {
 struct D_104430B0 : public Base { char pad[0x420 - sizeof(Base)]; D_104430B0() {} virtual ~D_104430B0() { ConditionalDestroy(); } };
 } // namespace W48T3V_10442CB0
 extern "C" void __cdecl w4t3v_trig_10442CB0() { W48T3V_10442CB0::D_10442CB0* v_10442CB0 = new W48T3V_10442CB0::D_10442CB0[2]; delete[] v_10442CB0; W48T3V_10442CB0::D_10442FC0* v_10442FC0 = new W48T3V_10442CB0::D_10442FC0[2]; delete[] v_10442FC0; W48T3V_10442CB0::D_104430B0* v_104430B0 = new W48T3V_10442CB0::D_104430B0[2]; delete[] v_104430B0; }
+
+// --- repacked from Worker 4 tcc Wave 23 (0x10442DA0) ---
+namespace w23_10442DA0 {
+struct FMalloc {
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+extern "C" __declspec(dllimport) FMalloc* GMalloc;
+struct UObject {
+    char pad[0x28 - 4];
+    virtual ~UObject();
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) static void operator delete(void* Object, unsigned int Size);
+    static void operator delete[](void* Object) { GMalloc->Free(Object); }
+};
+struct UBase : public UObject {
+    char bpad[0x284 - 0x28];
+    virtual ~UBase();
+};
+struct UDer : public UBase {
+    virtual ~UDer();
+};
+UDer::~UDer() {
+    ConditionalDestroy();
+}
+UBase::~UBase() {
+    ConditionalDestroy();
+}
+void force_vdd() {
+    UDer* b = new UDer[4];
+    delete[] b;
+}
+}
+
+// --- repacked from Worker 4 tcc Wave 23 (0x10442EB0) ---
+namespace w23_10442EB0 {
+struct FMalloc {
+    virtual void* Malloc(unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void* Realloc(void* Original, unsigned int Count, const wchar_t* Tag) = 0;
+    virtual void Free(void* Original) = 0;
+};
+extern "C" __declspec(dllimport) FMalloc* GMalloc;
+struct UObject {
+    char pad[0x28 - 4];
+    virtual ~UObject();
+    __declspec(dllimport) int ConditionalDestroy();
+    __declspec(dllimport) static void operator delete(void* Object, unsigned int Size);
+    static void operator delete[](void* Object) { GMalloc->Free(Object); }
+};
+struct UBase : public UObject {
+    char bpad[0x268 - 0x28];
+    virtual ~UBase();
+};
+struct UDer : public UBase {
+    virtual ~UDer();
+};
+UDer::~UDer() {
+    ConditionalDestroy();
+}
+UBase::~UBase() {
+    ConditionalDestroy();
+}
+void force_vdd() {
+    UDer* b = new UDer[4];
+    delete[] b;
+}
+}

@@ -1,22 +1,27 @@
-/* 2 functions from 0x1024B240 to 0x1024B2DA, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C8520[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 39 (0x1024B240) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C8520[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_1024B2BE(void) {
-    __asm {
-        push offset D_102C8520
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+class FArchive;
+class __declspec(dllimport) UEngine {
+public:
+    virtual void Serialize(FArchive& Ar);
+};
+void __cdecl SerField(FArchive& Ar, void* Ptr);
+struct UEdEng : public UEngine {
+    char Pad[0x1a8];
+    int Field1AC;
+    virtual void Serialize(FArchive& Ar);
+};
+void UEdEng::Serialize(FArchive& Ar) {
+    try {
+        UEngine::Serialize(Ar);
+        SerField(Ar, &Field1AC);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C8520);
+        throw;
     }
 }

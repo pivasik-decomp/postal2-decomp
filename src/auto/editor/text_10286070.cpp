@@ -1,22 +1,29 @@
-/* 2 functions from 0x10286070 to 0x1028611F, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102D598C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 39 (0x10286070) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102D598C[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_10286103(void) {
-    __asm {
-        push offset D_102D598C
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+struct Elem8F8 {
+    int Id;
+    char Pad[0x8f4];
+};
+struct S10286070 {
+    char Pad[0x90];
+    int Num;
+    char Pad2[0xc];
+    Elem8F8 Items[1];
+    int Find(int Id);
+};
+int S10286070::Find(int Id) {
+    try {
+        for (int i = Num - 1; i > 0; i--)
+            if (Items[i].Id == Id)
+                return i;
+        return -1;
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102D598C);
+        throw;
     }
 }

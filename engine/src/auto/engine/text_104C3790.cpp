@@ -56,3 +56,72 @@ void Obj::func_104C4340(float Prog) {
     }
 }
 }
+// --- repacked from Worker 4 tcc Wave 37 (0x104C3C30) ---
+namespace w37_104C3C30 {
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+struct S {
+    void fn(int a, int b, int c, int d) {
+        try { (void)a; (void)b; (void)c; (void)d; }
+        catch (const wchar_t* Err) { throw Err; }
+        catch (...) { appUnwindf(L"%s", L"fn"); throw; }
+    }
+};
+void call_it(S* s) { s->fn(1, 2, 3, 4); }
+}
+// --- repacked from Worker 4 tcc Wave 38 (0x104C3B70) ---
+namespace w38_104C3B70 {
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+struct S {
+    int fn(int a) {
+        try { return ((a >> 16) ^ (a * 0xed) ^ (a << 16)) ^ 0x93fe92ce; }
+        catch (const wchar_t* Err) { throw Err; }
+        catch (...) { appUnwindf(L"%s", L"fn"); throw; }
+    }
+};
+int call_it(S* s, int a) { return s->fn(a); }
+}
+
+__declspec(dllimport) void appUnwindf(const wchar_t*, ...);
+
+// --- repacked from Worker 4 tcc Wave 40 (0x104C3A60) ---
+namespace w40_104C3A60 {
+struct Del { virtual void m0(); virtual void m1(); virtual void m2(); virtual void dtor(int); };
+struct VObj {
+    virtual void p00(); virtual void p04(); virtual void p08(); virtual void p0c();
+    virtual void p10(); virtual void p14(); virtual void p18(); virtual void p1c();
+    virtual void p20(); virtual void p24(); virtual void p28(); virtual void p2c();
+    virtual void p30(); virtual void p34(); virtual void p38(); virtual void p3c();
+    virtual void p40(); virtual void p44(); virtual void p48(); virtual void p4c();
+    virtual void p50(); virtual void p54(); virtual void p58(); virtual void p5c();
+    virtual void p60(); virtual void p64(); virtual void p68(); virtual void p6c();
+    virtual void v70();
+    virtual void p74(); virtual void p78(); virtual void p7c(); virtual void p80();
+    virtual void v84();
+};
+void __fastcall f(char* s, int) {
+    try {
+        char* p1 = *(char**)(s + 0x118);
+        if (p1) {
+            char* p2 = *(char**)(p1 + 0x3c);
+            if (p2) {
+                char* p3 = *(char**)(p2 + 0x38);
+                if (p3) {
+                    VObj* p4 = *(VObj**)(p3 + 0xe8c);
+                    if (p4) {
+                        p4->v70();
+                        ((VObj*)(*(char**)(*(char**)(*(char**)(s + 0x118) + 0x3c) + 0x38)))->v84();
+                    }
+                }
+            }
+            Del* d = *(Del**)(s + 0x118);
+            if (d) d->dtor(1);
+            *(Del**)(s + 0x118) = 0;
+        }
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"f");
+        throw;
+    }
+}
+}

@@ -1,22 +1,31 @@
-/* 2 functions from 0x102498C0 to 0x10249971, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C87CC[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 41 (0x102498C0) ---
+extern "C" char D_102BAF48[];
+extern "C" char D_102C87CC[];
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
 
-extern "C" __declspec(naked) void func_10249955(void) {
-    __asm {
-        push offset D_102C87CC
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
+class __declspec(dllimport) FString {
+public:
+    int Len() const;
+    const wchar_t* operator*() const;
+};
+class __declspec(dllimport) FOutputDevice {
+public:
+    void Log(const wchar_t* S);
+};
+struct Obj {
+    char Pad[0x34];
+    FString Str;
+};
+Obj* __cdecl FindTarget(int Flags, const wchar_t* Name, int bExact);
+extern "C" void __stdcall LogStr(void* Unused, const wchar_t* Name, FOutputDevice* Ar) {
+    try {
+        Obj* O = FindTarget(-1, Name, 0);
+        if (O && O->Str.Len())
+            Ar->Log(*O->Str);
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf((const wchar_t*)D_102BAF48, (const wchar_t*)D_102C87CC);
+        throw;
     }
 }

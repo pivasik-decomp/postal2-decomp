@@ -1,22 +1,38 @@
-/* 2 functions from 0x10248FF0 to 0x102490C2, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102C86F0[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
+// --- repacked from Worker 6 w92 Batch 48 (0x10248FF0) ---
+extern "C" {
+    extern const wchar_t D_102BAF48[];
+    extern const char D_102E55CC[];
+    void __stdcall func_102A1CBA(void*, const void*);
+}
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
 
-extern "C" __declspec(naked) void func_102490A6(void) {
-    __asm {
-        push offset D_102C86F0
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
-    }
+extern "C" const wchar_t D_102C86F0[];
+extern "C" const wchar_t D_102C48C0[];
+extern "C" const wchar_t D_102C8724[];
+struct FName {
+    int Index;
+    __declspec(dllimport) const wchar_t* __thiscall operator*() const;
+};
+struct FOutputDevice {
+    __declspec(dllimport) void __cdecl Logf(const wchar_t* Fmt, ...);
+};
+struct Arr48 {
+    int pad[13];
+    FName* Data;
+    int Num;
+};
+extern "C" Arr48* __cdecl D_1020321A(int, void*, int);
+extern "C" void __stdcall func_10248FF0(void* a, void* b, FOutputDevice* Ar) {
+    try {
+        Arr48* arr = D_1020321A(-1, b, 0);
+        if (arr) {
+            for (int i = 0; i < arr->Num; i++) {
+                if (i > 0) {
+                    Ar->Logf(D_102C48C0);
+                }
+                Ar->Logf(D_102C8724, i, *arr->Data[i]);
+            }
+        }
+    } catch (wchar_t* Err) { throw Err; }
+    catch (...) { appUnwindf(D_102BAF48, D_102C86F0); throw; }
 }
