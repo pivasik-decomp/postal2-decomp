@@ -1,22 +1,28 @@
-/* 2 functions from 0x111126F0 to 0x111127A8, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_11121734[];
-extern "C" const wchar_t D_11122110[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1111B91C(int, int);
-
-extern "C" __declspec(naked) void func_1111278C(void) {
-    __asm {
-        push offset D_11122110
-        push offset D_11121734
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_1111B91C
+// --- repacked from src/auto/windrv/w81_111126F0.cpp (0x111126F0) ---
+struct FName { int Index; };
+class UClass;
+class FOutputDevice;
+class __declspec(dllimport) FOutputDeviceError;
+class __declspec(dllimport) UObject {
+public:
+    static UObject* StaticAllocateObject(UClass* Class, UObject* InOuter, FName Name, unsigned long SetFlags, UObject* Template, FOutputDevice* Error, UObject* SubobjectRoot, int a8);
+};
+extern "C" __declspec(dllimport) FOutputDeviceError* GError;
+extern UClass PrivateStaticClass;
+class MyObj : public UObject {
+public:
+    MyObj();
+    static void* operator new(unsigned int, UObject* InOuter, FName Name) {
+        return UObject::StaticAllocateObject(&PrivateStaticClass, InOuter, Name, 0, 0, (FOutputDevice*)GError, 0, 0);
     }
-}
+};
+struct Factory : public UObject {
+    UObject* Create(FName Name) {
+        try {
+            return new(this, Name) MyObj();
+        } catch (wchar_t* Error) {
+            throw Error;
+        }
+    }
+};
+void force_emit(Factory* f, FName n) { f->Create(n); }

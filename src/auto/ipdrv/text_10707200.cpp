@@ -1,22 +1,5 @@
-/* 2 functions from 0x10707200 to 0x10707299, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_10720808[];
-extern "C" const wchar_t D_10721A58[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_10718FF8(int, int);
-
-extern "C" __declspec(naked) void func_1070727D(void) {
-    __asm {
-        push offset D_10721A58
-        push offset D_10720808
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_10718FF8
-    }
-}
+// --- repacked from src/auto/ipdrv/w84_10707200.cpp (0x10707200) ---
+extern "C" int __stdcall closesocket(int s);
+struct __declspec(dllimport) AActor { virtual void Destroy(); };
+struct WObj : public AActor { char pad[0x268]; int Sock; void Call(); };
+void WObj::Call() { try { if (Sock != -1) { closesocket(Sock); Sock = -1; } AActor::Destroy(); } catch (wchar_t* Err) { throw Err; } }

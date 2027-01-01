@@ -45,3 +45,44 @@ FVal *TMapBase::Add(const FKey &Key, const FVal &Value) {
     }
     return &Pair->Value;
 }
+
+// --- repacked from src/auto/core/w254_func_1016D4B0.cpp (0x1016D4B0) ---
+struct FMalloc { virtual void v0(); virtual void v1(); virtual void Free(void* p); };
+extern "C" FMalloc* GMalloc;
+struct FBase {
+    virtual ~FBase() {}
+    static void operator delete(void* p) { GMalloc->Free(p); }
+};
+template <int N>
+struct __declspec(novtable) Obj1016D4B0 : public FBase {
+    virtual ~Obj1016D4B0() {}
+};
+template struct Obj1016D4B0<1>;
+
+// --- repacked from src/auto/core/w254_func_1016D530.cpp (0x1016D530) ---
+template <int N>
+struct __declspec(novtable) Obj1016D530 : public FBase {
+    virtual ~Obj1016D530() {}
+};
+template struct Obj1016D530<1>;
+
+// --- repacked from src/auto/core/w254_func_1016D5B0.cpp (0x1016D5B0) ---
+template <int N>
+struct __declspec(novtable) Obj1016D5B0 : public FBase {
+    virtual ~Obj1016D5B0() {}
+};
+template struct Obj1016D5B0<1>;
+
+// --- repacked from src/auto/core/w254_func_1016D630.cpp (0x1016D630) ---
+template <int N>
+struct __declspec(novtable) Obj1016D630 : public FBase {
+    virtual ~Obj1016D630() {}
+};
+template struct Obj1016D630<1>;
+
+// --- repacked from src/auto/core/w254_func_1016D6B0.cpp (0x1016D6B0) ---
+template <int N>
+struct __declspec(novtable) Obj1016D6B0 : public FBase {
+    virtual ~Obj1016D6B0() {}
+};
+template struct Obj1016D6B0<1>;

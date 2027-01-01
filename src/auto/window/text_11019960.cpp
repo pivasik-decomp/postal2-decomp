@@ -1,16 +1,5 @@
-/* 2 functions from 0x11019960 to 0x110199F3, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_1104F1A0[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_110199D7(void) {
-    appUnwindf(D_1104B774, D_1104F1A0);
-    func_1103DB1C(0, 0);
-    __assume(0);
-}
+// --- repacked from src/auto/window/w84_11019960.cpp (0x11019960) ---
+struct __declspec(dllimport) Out { Out(int v); ~Out(); };
+struct __declspec(dllimport) Sub { int Get(); };
+struct WObj { char pad[0x70]; Sub sub; Out Call(); };
+Out WObj::Call() { try { return Out(sub.Get()); } catch (wchar_t* Err) { throw Err; } }

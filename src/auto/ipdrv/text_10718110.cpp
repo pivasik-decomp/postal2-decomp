@@ -1,22 +1,36 @@
-/* 2 functions from 0x10718110 to 0x10718229, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_10720808[];
-extern "C" const wchar_t D_10725B58[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_10718FF8(int, int);
-
-extern "C" __declspec(naked) void func_1071820D(void) {
-    __asm {
-        push offset D_10725B58
-        push offset D_10720808
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_10718FF8
-    }
+// --- repacked from src/auto/ipdrv/w86_10718110.cpp (0x10718110) ---
+class __declspec(dllimport) FString {
+public:
+    void* Data; int Num; int Max;
+    ~FString();
+    const wchar_t* operator*() const;
+};
+__declspec(dllimport) const char* __cdecl appToAnsi(const wchar_t*, char*);
+class __declspec(dllimport) FOutputDevice {
+public:
+    void __cdecl Logf(const wchar_t*, ...);
+};
+class FFeedbackContext;
+extern __declspec(dllimport) FFeedbackContext* GWarn;
+extern "C" int __stdcall sendto(int, const char*, int, int, const void*, int);
+struct FMap { FString* Find(const FString&); };
+struct WObj {
+    char pad0[0x1f0];
+    int Socket;
+    char pad1[0xc];
+    FMap Map;
+    int Send(FString Key, const void* Addr);
+};
+int WObj::Send(FString Key, const void* Addr) {
+    try {
+        FString* Found = Map.Find(Key);
+        if (Found) {
+            int Len = Found->Num ? Found->Num - 1 : 0;
+            int Sent = sendto(Socket, appToAnsi(**Found, 0), Len, 0, Addr, 16);
+            if (!Sent)
+                ((FOutputDevice*)GWarn)->Logf(L"err");
+            return Sent;
+        }
+        return 0;
+    } catch (wchar_t* Err) { throw Err; }
 }

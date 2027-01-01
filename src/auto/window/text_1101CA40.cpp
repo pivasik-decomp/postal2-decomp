@@ -1,16 +1,45 @@
-/* 2 functions from 0x1101CA40 to 0x1101CADE, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_1105032C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_1101CAC2(void) {
-    appUnwindf(D_1104B774, D_1105032C);
-    func_1103DB1C(0, 0);
-    __assume(0);
-}
+// --- repacked from src/auto/window/w127_1101CA40.cpp (0x1101CA40) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct W_1101CA40 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35(const wchar_t* S);
+    char pad[0x5c-4]; int Flag;
+    void fn_1101CA40();
+};
+void W_1101CA40::fn_1101CA40() { guard(W_1101CA40::fn_1101CA40); v35(L"x"); v10(); if (Flag) { v20(); v21(); } unguard; }

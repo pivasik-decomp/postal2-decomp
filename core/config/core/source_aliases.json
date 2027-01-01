@@ -10163,6 +10163,13 @@
     "optional": true,
     "source_sha256": "c55c0d614f5d31d838cb3d7ae98a5e5d9e6cff1e1afb81e8a46ffc36d458792a"
   },
+  "src/auto/core/text_10152EF0.cpp": {
+    "aliases": {
+      "@func_10152EF0@16": "?execLen@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "81e83171c1a1d307dd13d7cb988ad4d245cffe4d1f63dfd55224311e43ba6e70"
+  },
   "src/auto/core/text_10153D00.cpp": {
     "aliases": {
       "@func_10153D00@16": "?func_10153D00@UObject@@QAEXAAUFFrame@@PAX@Z"
@@ -10184,6 +10191,13 @@
     "optional": true,
     "source_sha256": "1f44bb3ca625045fbd9f57cf4c4b60aa744f1b5b73c2eb68bc8469ca3703a08e"
   },
+  "src/auto/core/text_10153F80.cpp": {
+    "aliases": {
+      "@func_10154570@16": "?execLog@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "3eaf0ac5cb06540987b680a16cc223d7ba4161c0a8bcc7821da765f7912f2487"
+  },
   "src/auto/core/text_10154DA0.cpp": {
     "aliases": {
       "@func_10154DA0@16": "_D_101029DC"
@@ -10197,6 +10211,13 @@
     },
     "optional": true,
     "source_sha256": "dbed18f8c1cc81a2de5b96d57a6e4449c26b20868559b9723b67166f44adbf49"
+  },
+  "src/auto/core/text_10155260.cpp": {
+    "aliases": {
+      "@func_10155260@16": "?execGetPropertyText@UObject@@QAEXAAUFFrame@@QAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "9e19debfc818b3dd7395759b576ae9278c6cff7b0df032d5527f7572a2e20715"
   },
   "src/auto/core/text_10155DD0.cpp": {
     "aliases": {
@@ -10310,6 +10331,22 @@
     "optional": true,
     "source_sha256": "e469104a9001874c6912b5645c72576bce64564469d3e4b5a4bdc1fbbcafe8e0"
   },
+  "src/auto/core/text_10156700.cpp": {
+    "aliases": {
+      "@func_10156700@12": "?GotoLabel@UObject_10156700@@QAEHUFName@@@Z",
+      "@func_10156C00@8": "?Next@Iter@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "1b0b5d538703d05ad20086d2cdd8cdc8b9b5116da0aa69b21148f9260b88448a"
+  },
+  "src/auto/core/text_10156C70.cpp": {
+    "aliases": {
+      "@func_10156C70@24": "?Exec@UField@@QAEXPAXAAUFFrame_10156C70@@00@Z",
+      "@func_10157020@16": "?ProcessInternal@UObj@@QAEXAAUFFrame@@PAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "d31e4c99c21646bb3343f7b8d28f0eff702b10b83b4e63c0e205ff97069c2e8f"
+  },
   "src/auto/core/text_101571D0.cpp": {
     "aliases": {
       "@func_101571D0@20": "?Fn@S@@QAEHHHH@Z"
@@ -10379,6 +10416,22 @@
     },
     "optional": true,
     "source_sha256": "8815fd100c9007a20bb61a2a44d68ad70585a807e5a454db37892a161052254a"
+  },
+  "src/auto/core/text_101578A0.cpp": {
+    "aliases": {
+      "@func_101578A0@8": "??0Obj101578A0@@QAE@XZ",
+      "_func_10158680": "??1TArrayPtr@@QAE@XZ",
+      "_func_10158770": "??1Obj10158770@@UAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "7f4a3175eb48be476febbb64c4932a478745082f5d79a7e3900060fc871d2953"
+  },
+  "src/auto/core/text_10158810.cpp": {
+    "aliases": {
+      "_func_10158810": "??1Obj10158810@@UAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "65127fef3a5f33c04e3ba043a65d4644a550af03081af6b7ce66993d671419a3"
   },
   "src/auto/core/text_101591A0.cpp": {
     "aliases": {
@@ -10457,6 +10510,16 @@
     "optional": true,
     "source_sha256": "f6fefee2702bd4d0bacf12cd7b02b9cebf9428085ea9451e05bbf17680a866e4"
   },
+  "src/auto/core/text_10159700.cpp": {
+    "aliases": {
+      "@func_10159C10@12": "?CreateImport@LinkerImp@@QAEPAXH@Z",
+      "@func_10159F90@12": "?Clear@Obj_10159F90@@QAEXH@Z",
+      "@func_1015A3D0@12": "?func_1015A3D0@FArray@@QAEXH@Z",
+      "_func_10159EC0": "?Destroy@Obj@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "af0edb988b787cde99ea2e4bfee8f6ec6e24dba509ca177119ffb783c52da7d1"
+  },
   "src/auto/core/text_1015A6B0.cpp": {
     "aliases": {
       "@func_1015A6B0@16": "?GetExportClassPackage@ULinker@@QAEPAUFName@@PAU2@H@Z"
@@ -10471,6 +10534,16 @@
     "optional": true,
     "source_sha256": "ae03db8de2580851c2a09ec888eddc1f499cc79e4b98d888a038277b7d04252d"
   },
+  "src/auto/core/text_1015B8D0.cpp": {
+    "aliases": {
+      "@func_1015B8D0@12": "?Serialize@SubObj@@QAEXAAUFArchive@@@Z",
+      "@func_1015BAF0@16": "?Serialize@LinkerSer@@QAEXPAXH@Z",
+      "@func_1015BBB0@8": "?func_1015BBB0@FWrap@@QAEXH@Z",
+      "_func_1015BA30@4": "?Serialize@Obj@@QAEXAAUFArchive@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "35b521345e71cde410a10dc506cd553632e45a944311fa957dcd9836e3700120"
+  },
   "src/auto/core/text_1015BBC0.cpp": {
     "aliases": {
       "_func_1015BBC0": "?Set@FObj_1015BBC0@@QAEXII@Z"
@@ -10478,12 +10551,27 @@
     "optional": true,
     "source_sha256": "1cfe5c28111aba6d89cd58496ab00e640fcda507a525d4848eb09aec1eab0405"
   },
+  "src/auto/core/text_1015BCB0.cpp": {
+    "aliases": {
+      "@func_1015BCB0@8": "?TotalSize@LinkerSize@@QAEHXZ"
+    },
+    "optional": true,
+    "source_sha256": "cbf66317e7a636c787fe3168fc9b1994ff37f6f01bce4e67ef9c753f6b3dafb7"
+  },
   "src/auto/core/text_1015CA60.cpp": {
     "aliases": {
       "_func_1015CA60": "_func_1015CA60"
     },
     "optional": true,
     "source_sha256": "69f49c9e14bd455a48fb99b30d22e429e86c08fdde336e3f9706a528f1b9027f"
+  },
+  "src/auto/core/text_1015EAC0.cpp": {
+    "aliases": {
+      "@func_1015EAC0@12": "?AllocateNewChunk@FMemStack@@QAEPAEH@Z",
+      "@func_1015EBD0@8": "?Exit@FMemStack_1015EBD0@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "d6f6454faf8d5367b64ccaaf478dea65576eb9bc2638b0213d461e83ef652066"
   },
   "src/auto/core/text_1015F730.cpp": {
     "aliases": {
@@ -10597,6 +10685,15 @@
     "optional": true,
     "source_sha256": "0f4dba23bee39e583001e4eb071d31000c0758c08edb604a2a7e11c7fd3e578e"
   },
+  "src/auto/core/text_10161E60.cpp": {
+    "aliases": {
+      "@func_10162270@16": "?Get@Obj10162270@@QAEHHPAH@Z",
+      "@func_10162440@16": "?func_10162440@FArray_10162440@@QAEXHH@Z",
+      "_func_10162150": "?Printf_10162150@@YA?AUFString@@PB_WZZ"
+    },
+    "optional": true,
+    "source_sha256": "2fee6c82cf30187768e1834a27331a4032c5261d7c50ae4d01402a10e52ffbfe"
+  },
   "src/auto/core/text_101625B0.cpp": {
     "aliases": [
       "FArray::Remove(int,int,int)"
@@ -10695,6 +10792,13 @@
     "optional": true,
     "source_sha256": "41bce1d21f66b139fbb92144266be460e2469537b9bbba00a6118346f0e25697"
   },
+  "src/auto/core/text_10165830.cpp": {
+    "aliases": {
+      "_func_10165900": "?func_10165900_impl@@YAHAAUFArray@@PB_WPAUFFileManager@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "cd8162ba2147a7da8d9442ba4b67a35f8406924ff1f8698af1f25e4f15aabdc7"
+  },
   "src/auto/core/text_10165EA0.cpp": {
     "aliases": {
       "_func_10165EA0": "?appStrCrcCaps@@YAKPB_W@Z"
@@ -10715,6 +10819,13 @@
     },
     "optional": true,
     "source_sha256": "2b3f7938df882864f30e48a63d77959f490f873256e98df56627c6a8680f7640"
+  },
+  "src/auto/core/text_10166A80.cpp": {
+    "aliases": {
+      "@func_10166E40@12": "?func_10166E40@FArray@@QAEXH@Z"
+    },
+    "optional": true,
+    "source_sha256": "7926213262e78dcf4adf7c7623eb532e40572a1d9f4aefd44625ad7fcbd5d8c1"
   },
   "src/auto/core/text_10169C90.cpp": {
     "aliases": {
@@ -10814,12 +10925,36 @@
     "optional": true,
     "source_sha256": "2c883cf1ecb4130c0e9ee5630e06a0420ee4b7872072c21cb58d1d781fd4741b"
   },
+  "src/auto/core/text_1016A0D0.cpp": {
+    "aliases": {
+      "@func_1016A0D0@12": "??0?$TArray@H@@QAE@ABU0@@Z",
+      "@func_1016A480@8": "??0Map1016A480@@QAE@XZ",
+      "@func_1016A520@8": "??0Map1016A520@@QAE@XZ",
+      "@func_1016A5C0@8": "??0Map1016A5C0@@QAE@XZ",
+      "@func_1016A660@8": "??0Map1016A660@@QAE@XZ",
+      "@func_1016A700@8": "??0FObjIter@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "42127e87ef7f0402191b2180f5de117efd6dcfad8107ea77a1ed8563d1e9643c"
+  },
   "src/auto/core/text_1016A720.cpp": {
     "aliases": {
       "@func_1016A720@8": "?func_1016A720@Base@@QAEPAU1@XZ"
     },
     "optional": true,
     "source_sha256": "3beab8c91375794d19a981ff3f8a7a2cb2e582c4ddbf47d9af3a63acf6581163"
+  },
+  "src/auto/core/text_1016A740.cpp": {
+    "aliases": {
+      "@func_1016A740@16": "??0Obj1016A740@@QAE@HPAUNotify@@@Z",
+      "@func_1016A7D0@12": "??0Obj1016A7D0@@QAE@H@Z",
+      "@func_1016A860@16": "??0Obj1016A860@@QAE@HH@Z",
+      "@func_1016A8F0@24": "??0Obj1016A8F0@@QAE@HHPAUNotify@@H@Z",
+      "@func_1016A990@8": "??0FArchiveMark@@QAE@XZ",
+      "@func_1016AC70@20": "??0FVec3@@QAE@HHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "89afb0e1dbd2a116407e08b1b06ba6b3f5d49a670922b3acd6ff3650556b1d0e"
   },
   "src/auto/core/text_1016AC90.cpp": {
     "aliases": {
@@ -10834,6 +10969,35 @@
     },
     "optional": true,
     "source_sha256": "313dbe791552154f24b84ea81a285a3fea2a0e5f18cc2cae1aaac847bd3e4ee7"
+  },
+  "src/auto/core/text_1016ACE0.cpp": {
+    "aliases": {
+      "@func_1016AEE0@8": "??0Obj1016AEE0@@QAE@XZ",
+      "_func_1016ACE0@8": "??0Obj1016ACE0@@QAE@PB_WABH@Z"
+    },
+    "optional": true,
+    "source_sha256": "293ac39c4c5f015819d5f1feeba931cdc6f9983a2f4edf222779cb6bce6f8dea"
+  },
+  "src/auto/core/text_1016B670.cpp": {
+    "aliases": {
+      "@func_1016B740@12": "??0Obj1016B740@@QAE@PB_W@Z",
+      "@func_1016B830@8": "??0Obj1016B830@@QAE@XZ",
+      "@func_1016BB70@8": "??1Arr1016BB70@@QAE@XZ",
+      "@func_1016BC10@8": "??1Arr1016BC10@@QAE@XZ",
+      "@func_1016BDA0@8": "??1Arr1016BDA0@@QAE@XZ",
+      "@func_1016BE40@8": "??1Obj1016BE40@@QAE@XZ",
+      "@func_1016BF30@8": "??1Obj1016BF30@@QAE@XZ",
+      "@func_1016BFC0@8": "??1Obj1016BFC0@@QAE@XZ",
+      "@func_1016C2E0@8": "??1Obj1016C2E0@@QAE@XZ",
+      "@func_1016C370@8": "??1Obj1016C370@@QAE@XZ",
+      "_func_1016B670": "??0Obj1016B670@@QAE@XZ",
+      "_func_1016B8A0": "??1TArrayPtr@@QAE@XZ",
+      "_func_1016B990": "??1TArrayElem_1016BCB0@@QAE@XZ",
+      "_func_1016BA80": "??1TArrayElem_1016BA80@@QAE@XZ",
+      "_func_1016BCB0": "??1TArrayElem@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "60703c1779fb52035df36705f366da99ed50b760d27abd23b0b71ca36fd51c67"
   },
   "src/auto/core/text_1016C5E0.cpp": {
     "aliases": {
@@ -10855,6 +11019,22 @@
     },
     "optional": true,
     "source_sha256": "dd5b6308aef7939e45875602706ad740373a6604a2513c997a56887c9e6df32c"
+  },
+  "src/auto/core/text_1016C630.cpp": {
+    "aliases": {
+      "@func_1016CB80@12": "?func_1016CB80@FHelper@@QAEPAU1@ABUFName@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "c850d2097a71d6cbd6b47a93d8a877d01b3f7f200ad96898be5d0ac792e06569"
+  },
+  "src/auto/core/text_1016CBA0.cpp": {
+    "aliases": {
+      "@func_1016CCE0@12": "?Tag@FArchiveSaveTagExports@@QAEAAU1@AAPAUUObject@@@Z",
+      "@func_1016CE30@12": "?Ser@ArTag@@QAEAAUFArchive@@AAUFName@@@Z",
+      "@func_1016CF00@12": "?Ser@ArCheck@@QAEAAUFArchive@@AAPAUUObj@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "88fd1c25eaa0a369d6eef61976d6f6fad2f5f85f4a0dc3540aa875422e411ec4"
   },
   "src/auto/core/text_1016D310.cpp": {
     "aliases": {
@@ -10933,6 +11113,18 @@
     "optional": true,
     "source_sha256": "775b86c0aab8ebc92a2969ebd4b127df8b368da4b2a6d6880c8ebd3a5c5a3411"
   },
+  "src/auto/core/text_1016D4B0.cpp": {
+    "aliases": {
+      "@func_1016D4B0@12": "??_G?$Obj1016D4B0@$00@@UAEPAXI@Z",
+      "@func_1016D530@12": "??_G?$Obj1016D530@$00@@UAEPAXI@Z",
+      "@func_1016D5B0@12": "??_G?$Obj1016D5B0@$00@@UAEPAXI@Z",
+      "@func_1016D630@12": "??_G?$Obj1016D630@$00@@UAEPAXI@Z",
+      "@func_1016D6B0@12": "??_G?$Obj1016D6B0@$00@@UAEPAXI@Z",
+      "@func_1016D970@16": "?Add@TMapBase@@QAEPAUFVal@@ABUFKey@@ABU2@@Z"
+    },
+    "optional": true,
+    "source_sha256": "290b8acc8ae2a86ade2774f3614e55a1b8c53fb14797d1bf4adcd83ef64fa40e"
+  },
   "src/auto/core/text_1016DA40.cpp": {
     "aliases": {
       "@func_1016DA40@16": "?Add@TMapStr@@QAEAAHABUFString@@ABH@Z"
@@ -10960,6 +11152,14 @@
     },
     "optional": true,
     "source_sha256": "1a058059ba7fc508d980f65192ded61dc882cb4385be3967247f7e049b6b2d0d"
+  },
+  "src/auto/core/text_1016DC90.cpp": {
+    "aliases": {
+      "@func_1016DEC0@8": "?Register@RegObj@@QAEXXZ",
+      "@func_1016DF70@12": "?AddZeroed@FArrAZT@@QAEHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "36e5a412a3fc5c3c58a39403981644f743b490ca35e30320a7dcefdfd7432da7"
   },
   "src/auto/core/text_1016ECD0.cpp": {
     "aliases": {
@@ -11080,6 +11280,17 @@
     "optional": true,
     "source_sha256": "9765723151467e7e97de6a0673e3ceb04530461e856261a867d6f8edefe76ea6"
   },
+  "src/auto/core/text_10173430.cpp": {
+    "aliases": {
+      "@func_10173430@8": "?Call_10173430@UObject10173430@@QAEXXZ",
+      "@func_10173530@8": "?Call_10173530@UObject10173530@@QAEXXZ",
+      "@func_10173630@20": "?Dispatch@UObj10173630@@QAEXPAV1@PAX1@Z",
+      "@func_101740E0@8": "?Rehash@FMap@@QAEXXZ",
+      "_func_10173F20": "?Register@UObject_10173F20@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "bd65d4615e9ea57315dfbe33df7d984c5458cd7a9ef12091a22bb064c903f30b"
+  },
   "src/auto/core/text_101741B0.cpp": {
     "aliases": {
       "@func_101741B0@8": "?Rehash@TMapBase@@QAEXXZ"
@@ -11115,12 +11326,38 @@
     "optional": true,
     "source_sha256": "efd152285e44f06771da9af6de23a1e4049c21606caa0c93c548e9b2a7bbdd4d"
   },
+  "src/auto/core/text_10174B50.cpp": {
+    "aliases": {
+      "@func_10174B50@8": "?Unregister@UnregObj@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "279e754a2ff76ec9d2f2c3665486c4833d27faf55ee1fb9c7f8dfa19c52be08c"
+  },
   "src/auto/core/text_101783A0.cpp": {
     "aliases": {
       "_func_101783A0@8": "?Set@TMapStrObj@@QAEPAPAUUObject@@PB_WABQAU2@@Z"
     },
     "optional": true,
     "source_sha256": "47928e852b4174273648696ea71a519b97c39a62b1eb53e54e13afc01e53702e"
+  },
+  "src/auto/core/text_10178880.cpp": {
+    "aliases": {
+      "@func_10178880@8": "?Run@Obj10178880@@QAEXXZ",
+      "@func_10179140@8": "?Run@Obj10179140@@QAEXXZ",
+      "@func_101791E0@8": "?Init@Obj@@QAEXXZ"
+    },
+    "optional": true,
+    "source_sha256": "a6cc2c6943e2f3fb88ff9db97896003b474d5b1cd4506bc3f30db45f522aebf5"
+  },
+  "src/auto/core/text_1017B4B0.cpp": {
+    "aliases": {
+      "@func_1017B690@24": "??0FDerived1017B690@@QAE@HHHH@Z",
+      "@func_1017B8F0@12": "?AddCppProperty@UProp1017B8F0@@QAEXPAX@Z",
+      "@func_1017BBA0@12": "?ClearValue@UProp1017BBA0@@QAEXPAX@Z",
+      "@func_1017BE50@12": "?ClearValue@UProp1017BE50@@QAEXPAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "0584ff0f1cabbe60f702e0cf1389817840bb22e9124027bb962009ca4eef3abf"
   },
   "src/auto/core/text_1017C360.cpp": {
     "aliases": [
@@ -11241,6 +11478,30 @@
     "optional": true,
     "source_sha256": "f4b654f12dd1dd37c73a53133c56861f21549662e83d85657e4a19063996e246"
   },
+  "src/auto/core/text_1017CAE0.cpp": {
+    "aliases": {
+      "@func_1017CAE0@12": "?DestroyValue@UProperty_1017CAE0@@QAEXPAX@Z",
+      "@func_1017CBE0@12": "?DestroyValue@UStructProperty@@QBEXPAE@Z"
+    },
+    "optional": true,
+    "source_sha256": "39229d870399bbf56f3f5cdd2f2c8658f7f218b4bbbe37f78cf7175a21fbf812"
+  },
+  "src/auto/core/text_1017CCA0.cpp": {
+    "aliases": {
+      "@func_1017D130@16": "?ExportCppItem@UProp1017D130@@QAEXAAUFOutDev@@H@Z",
+      "@func_1017D230@16": "?ExportCppItem@UProp1017D230@@QAEXAAUFOutDev@@H@Z",
+      "@func_1017D330@16": "?ExportCppItem@UProp1017D330@@QAEXAAUFOutDev@@H@Z",
+      "@func_1017D430@16": "?ExportCppItem@UProp1017D430@@QAEXAAUFOutDev_1017D430@@H@Z",
+      "@func_1017D550@16": "?ExportCppItem@UProp1017D550@@QAEXAAUFOutDev@@H@Z",
+      "@func_1017D650@16": "?ExportCppItem@UProp1017D650@@QAEXAAUFOutDev@@H@Z",
+      "@func_1017D750@16": "?ExportCppItem@UProp1017D750@@QAEXAAUFOutDev_1017D750@@H@Z",
+      "@func_1017D8A0@16": "?ExportCppItem@UProp1017D8A0@@QAEXAAUFOutDev@@H@Z",
+      "@func_1017D9A0@16": "?ExportCppItem@UProp1017D9A0@@QAEXAAUFOutDev_1017D9A0@@H@Z",
+      "@func_1017DAC0@16": "?ExportCppItem@UProp1017DAC0@@QAEXAAUFOutDev@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "b19202b5937be521ee037e0b20884a91f3c218586219b81b04a80ca366bfe641"
+  },
   "src/auto/core/text_1017EFE0.cpp": {
     "aliases": {
       "@func_1017EFE0@8": "?Get@S@@QBEEXZ"
@@ -11332,6 +11593,29 @@
     "optional": true,
     "source_sha256": "97dff0b58e4f5d944862acac8f9b5039723ed11e3b5561890db544fd0991cb6b"
   },
+  "src/auto/core/text_10180420.cpp": {
+    "aliases": {
+      "@func_10180720@20": "?ImportText@UProp10180720@@QBEPB_WPB_WPAEH@Z",
+      "@func_10180E30@16": "?Link@UProp10180E30@@QAEXAAUFArchive@@PAX@Z",
+      "@func_10180F80@16": "?Link@UProp10180F80@@QAEXHPAU1@@Z",
+      "@func_101810E0@16": "?Link@UProp101810E0@@QAEXHH@Z",
+      "@func_101811F0@16": "?Link@UProp101811F0@@QAEXHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "88d6d41e7f8410a26e8d235b4a487327d577214858969bb19bb4122f605c3f62"
+  },
+  "src/auto/core/text_10181300.cpp": {
+    "aliases": {
+      "@func_10181300@16": "?Link@UArrayProp10181300@@UAEXAAVFArch10181300@@PAVUPropBase10181300@@@Z",
+      "@func_10181460@16": "?Link@UProp10181460@@QAEXHH@Z",
+      "@func_10181570@16": "?Link@UProp10181570@@QAEXHH@Z",
+      "@func_10181680@16": "?Link@UMapProp10181680@@UAEXAAVFArch10181680@@PAVUPropBase10181680@@@Z",
+      "@func_101817F0@16": "?Link@UProp101817F0@@QAEXHH@Z",
+      "@func_10181900@16": "?Link@UProp10181900@@QAEXHH@Z"
+    },
+    "optional": true,
+    "source_sha256": "789a3d832c8e0aba35748b623f12d3eb9eb57fe5a0afb461f7f6b4dff6e1a27e"
+  },
   "src/auto/core/text_10181CF0.cpp": {
     "aliases": {
       "@func_10181CF0": "?NetSerializeItem@UBoolProperty@@QBEHAAUFArchive@@PAUUPackageMap@@PAX@Z"
@@ -11401,6 +11685,22 @@
     },
     "optional": true,
     "source_sha256": "02c3c0c7c6fbacd94465cb393a65efef1af33c79337db82bcf821b42ff2eb64e"
+  },
+  "src/auto/core/text_10182360.cpp": {
+    "aliases": {
+      "@func_101825E0@12": "?Serialize@UProp101825E0@@QAEXAAUFArchive_101825E0@@@Z",
+      "@func_101826F0@12": "?Serialize@UProp101826F0@@QAEXAAUFArchive_101826F0@@@Z",
+      "@func_10182810@12": "?Serialize@UProp10182810@@QAEXAAUFArchive_10182810@@@Z",
+      "@func_10182A50@12": "?Serialize@UProp10182A50@@QAEXAAUFArchive_10182A50@@@Z",
+      "@func_10182B60@12": "?Serialize@UProp10182B60@@QAEXAAUFArchive_10182B60@@@Z",
+      "@func_10182C80@12": "?Serialize@UProp10182C80@@QAEXAAUFArchive_10182C80@@@Z",
+      "@func_10182DA0@12": "?Serialize@UProp10182DA0@@QAEXAAUFArchive_10182DA0@@@Z",
+      "@func_10183030@12": "?Serialize@UProp10183030@@QAEXAAUFArchive_10183030@@@Z",
+      "@func_10183130@12": "?Serialize@UProp10183130@@QAEXAAUFArchive_10183130@@@Z",
+      "@func_10183240@20": "?SerializeItem@UArrayProperty@@QAEXAAUFArchive@@PAXH@Z"
+    },
+    "optional": true,
+    "source_sha256": "b5e92cc5776d89e466ec918c3cf19dc35587800943aceedc616806d6f46c886c"
   },
   "src/auto/core/text_10183350.cpp": {
     "aliases": {
@@ -11485,6 +11785,14 @@
     },
     "optional": true,
     "source_sha256": "8175bd520617d3458abe4a0507b9d6961e398f8b1cf1901d556a288aa4f727eb"
+  },
+  "src/auto/core/text_10183610.cpp": {
+    "aliases": {
+      "@func_10183660@8": "??0FCriticalSection@@QAE@XZ",
+      "@func_10183720@12": "??0FScopeLock@@QAE@PAUFCriticalSection_10183720@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "ac16124afe4e175509da5bd6e93b29b343f9f90498533eb78805836968a5cfc2"
   },
   "src/auto/core/text_101838F0.cpp": {
     "aliases": {

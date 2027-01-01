@@ -22,7 +22,6 @@ extern struct Vert *func_10364EB0(int);
 extern void func_10364A60(int, char *, ...);
 extern void func_10364BA0(int, int, int);
 extern int func_10370800(void *);
-
 struct Vert *func_10369210(void *point) {
     struct Vert *v;
 
@@ -47,7 +46,6 @@ struct Vert *func_10369210(void *point) {
 extern void *func_10369AB0(void *, int);
 extern void func_103609E0(void **);
 extern void func_10360B10(void *);
-
 void func_10369A80(void **pp, int a1)
 {
     void *n = func_10369AB0(*pp, a1);
@@ -76,16 +74,12 @@ struct Face {
     unsigned int simplicial : 1;
 };
 extern int D_1094A9D0;
-extern int D_1094A418;
-extern int D_1094AB18;
 extern int D_1094ABDC;
 extern struct Face *D_1094AB2C;
 extern int D_1094A5AC;
 extern char D_1074DF10[];
-extern void func_10364A60(int, char *, ...);
 extern struct Set *func_10360610(int);
 extern void func_1035FDC0(struct Set **, struct Face *);
-
 void func_10369B30(void) {
     struct Face *f;
     struct Vertex **vp, *v;
@@ -110,4 +104,25 @@ void func_10369B30(void) {
         }
     }
     D_1094A9D0 = 1;
+}
+
+// --- repacked from src/auto/engine/func_10369400.c (0x10369400) ---
+struct Arr69400 {
+    int count;
+    int items[1];
+};
+extern int D_1094A5B4;
+extern int D_1094A5B8;
+extern struct Arr69400 *D_1094ABF4;
+extern int __cdecl func_10360930(struct Arr69400 *);
+int __cdecl func_10369400(int i) {
+    if (i < 0) return 0;
+    if (i < D_1094A5B4) {
+        return D_1094A5B8 + i * D_1094A5AC * 4;
+    }
+    i -= D_1094A5B4;
+    if (i < func_10360930(D_1094ABF4)) {
+        return D_1094ABF4->items[i];
+    }
+    return 0;
 }

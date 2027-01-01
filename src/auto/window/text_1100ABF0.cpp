@@ -1,16 +1,20 @@
-/* 2 functions from 0x1100ABF0 to 0x1100AC9E, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_1104C614[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_1100AC82(void) {
-    appUnwindf(D_1104B774, D_1104C614);
-    func_1103DB1C(0, 0);
-    __assume(0);
+// --- repacked from src/auto/window/w128_1100ABF0.cpp (0x1100ABF0) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+extern void* gInst_1100ABF0;
+struct Owner_1100ABF0 { int f0; void* hWnd; };
+struct W_1100ABF0 {
+    char pad[0xc];
+    unsigned short Id;
+    char pad2[0x6];
+    Owner_1100ABF0* Owner;
+    void PerformCreateWindow(int ExStyle, const wchar_t* ClassName, unsigned long Style, int X, int Y, int W, int H, void* Parent, void* Menu, void* Inst);
+    void fn_1100ABF0(int Vis, unsigned long Extra);
+};
+void W_1100ABF0::fn_1100ABF0(int Vis, unsigned long Extra) {
+    guard(W_1100ABF0::fn_1100ABF0);
+    void* h = Owner->hWnd;
+    PerformCreateWindow(0, 0, (Vis ? 0x10000000 : 0) | Extra | 0x4200000b, 0, 0, 0, 0, h, (void*)(unsigned int)Id, gInst_1100ABF0);
+    unguard;
 }

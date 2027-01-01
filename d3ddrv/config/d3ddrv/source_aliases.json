@@ -6,6 +6,16 @@
     "optional": true,
     "source_sha256": "4939bda1d01789e7cb13a97b134f213540958ac24170bee529ee67f24809bbd7"
   },
+  "src/auto/d3ddrv/text_10011F40.cpp": {
+    "aliases": {
+      "@func_10011F40@12": "??0FArrPtr@@QAE@ABU0@@Z",
+      "@func_10011FD0@12": "??0FArr42C@@QAE@ABU0@@Z",
+      "@func_10012090@12": "??0FArr16@@QAE@ABU0@@Z",
+      "@func_10012260@12": "??0FState12260@@QAE@ABU0@@Z"
+    },
+    "optional": true,
+    "source_sha256": "b677af9be9cf0a6977861b562dbfbaa49debf660bbbe1959e94d19fd4e47fc9b"
+  },
   "src/auto/d3ddrv/text_10012E50.cpp": {
     "aliases": {
       "@func_10012E50@12": "??4TArray42C@@QAEAAV0@ABV0@@Z"
@@ -63,6 +73,23 @@
     },
     "optional": true,
     "source_sha256": "f8370cb305d81864c4c2e70e21806c5bd5ca2e6ba9bd584e81cf8498fbb57828"
+  },
+  "src/auto/d3ddrv/text_10014B70.cpp": {
+    "aliases": {
+      "@func_10014B70@8": "??0FObj14B70@@QAE@XZ",
+      "@func_10014C80@8": "??1FObj14C80@@QAE@XZ",
+      "@func_10014CD0@12": "?Push@FObj14CD0@@QAEXPAX@Z"
+    },
+    "optional": true,
+    "source_sha256": "74f5375871441ef78a7521eb36d2072b67ee170ca48495369e20903a917e11b4"
+  },
+  "src/auto/d3ddrv/text_10016AF0.cpp": {
+    "aliases": {
+      "@func_10016AF0@156": "?Apply@FD3DRI16AF0@@QAEXPAXPAH1UFMatParam16AF0@@@Z",
+      "@func_10016D70@16": "?Method16D70@FObj16D70@@QAEXPAUFOutInfo@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "1e70d98b786b232ae3491b24d4b3818d747d1434505c90ef50269fe77022cb2c"
   },
   "src/auto/d3ddrv/text_10016DB0.cpp": {
     "aliases": {
@@ -131,6 +158,14 @@
     "optional": true,
     "source_sha256": "79b214092b98e9b87f110cd192163e392def6f1b9afafa73583a1c5f2f4e3240"
   },
+  "src/auto/d3ddrv/text_1001BAC0.cpp": {
+    "aliases": {
+      "@func_1001BAC0@8": "??0FObj1BAC0@@QAE@XZ",
+      "@func_1001BD30@12": "?Equals@FShaderDecls@@QBEHABU1@@Z"
+    },
+    "optional": true,
+    "source_sha256": "05714016e4cabf95022099310d691141730e6e1fe56ea67f4688b4ae986059e9"
+  },
   "src/auto/d3ddrv/text_1001BDD0.cpp": {
     "aliases": {
       "@func_10027CB0@4": "_func_10027CB0"
@@ -180,6 +215,94 @@
     "optional": true,
     "source_sha256": "0bf9609e37aaba96d7f767a34ab448637ee36397f521c6a28e798f5470a112bf"
   },
+  "src/auto/d3ddrv/text_1001BF20.cpp": {
+    "aliases": {
+      "@func_1001C330@12": "?Exit@UD3DRenderDevice1C330@@QAEXPAX@Z",
+      "@func_1001C590@16": "?FlushResource@UD3DRenderDevice1C590@@QAEX_K@Z"
+    },
+    "optional": true,
+    "source_sha256": "60f3aaccbb68ed48ababe70408f0eda2e93767fd05d0acc8f98b38de4fc9747f"
+  },
+  "src/auto/d3ddrv/text_1001C7A0.cpp": {
+    "aliases": {
+      "@func_1001C9B0@8": "?GetShaderInfo@FDev1C9B0@@QAEPAUFInfo1C9B0@@XZ",
+      "@func_1001CAA0@16": "?FindOrCreate@FDev1CAA0@@QAEPAUFVertexShader@@HABUFShaderDecls@@@Z",
+      "_func_1001C7A0@24": "?func_1001C7A0@@YGPAUFObj1C7A0@@HVFString@@HH@Z"
+    },
+    "optional": true,
+    "source_sha256": "2a8da563a100e5acb7ece5b6c347b58ae1669ff7a1a33bfe09ec97074a25fe02"
+  },
+  "src/auto/d3ddrv/text_1001E8F0.cpp": {
+    "aliases": {
+      "@func_1001EC50@12": "?Present@UD3DRenderDevice1EC50@@QAEXPAUUViewport1EC50@@@Z",
+      "@func_1001F180@16": "?HasTextureData@FD3DRenDev1F180@@QAEHII@Z"
+    },
+    "optional": true,
+    "source_sha256": "6619477edcedc3d2cd172fd638b0b067a86eeb6a394e3266f94b15636f144be7"
+  },
+  "src/auto/d3ddrv/text_1001F1C0.cpp": {
+    "aliases": {
+      "@func_1001F1C0@8": "?RestoreGamma@FDev1F1C0@@QAEXXZ",
+      "@func_1001F2C0@12": "?SetEmulationMode@FDev1F2C0@@QAEXH@Z"
+    },
+    "optional": true,
+    "source_sha256": "7e3bbaef16978722ea0a8c97445a015362bfa084ccd34661277c4750db952185"
+  },
+  "src/auto/d3ddrv/text_10020280.cpp": {
+    "aliases": {
+      "@func_10020A90@12": "?Unlock@UD3DRenderDevice20A90@@QAEXPAUUViewport20A90@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "da3caf38b0074b48e3ce2b338413f8691bfb142d99a147bad44376276bdb543e"
+  },
+  "src/auto/d3ddrv/text_100214B0.cpp": {
+    "aliases": {
+      "@func_100218D0@8": "??0FShaderDecls@@QAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "a5749d97acd371052c1df3fcb5fc8b6ba81c63fe20afbdc7d5c30458b36cce62"
+  },
+  "src/auto/d3ddrv/text_10022730.cpp": {
+    "aliases": {
+      "@func_10022730@8": "?PopState@FD3DRI22730@@QAEXXZ",
+      "@func_10022BF0@16": "?PushHit@FD3DRI22BF0@@QAEXPBEH@Z",
+      "@func_10022F00@8": "?PushState@FD3DRI22F00@@QAEXXZ",
+      "@func_10023040@12": "?SetFogColor@FD3DRI23040@@QAEXVFColor_10023040@@@Z",
+      "@func_10023130@12": "?SetCullMode@FD3DRI23130@@QAEXH@Z",
+      "@func_100231F0@24": "?SetDistanceFog@FD3DRI231F0@@QAEXHMMVFColor_100231F0@@@Z",
+      "@func_10023390@16": "?SetDynamicIndexBuffer@FD3DRI23390@@QAEHPAUFIndexBuf23390@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "553e200342128940f4fe7799878f90d858bed4c5bf4c0ef03fb8dca2e5479769"
+  },
+  "src/auto/d3ddrv/text_10023560.cpp": {
+    "aliases": {
+      "@func_10023560@16": "?SetDynamicStream@FD3DRI23560@@QAEHHPAUFVertexStream23560@@@Z",
+      "@func_100238C0@16": "?SetIndexBuffer@FD3DRI238C0@@QAEHPAUFIndexBuf238C0@@H@Z"
+    },
+    "optional": true,
+    "source_sha256": "23f8941662f49f84a688d877c81ccdcd2ee4ad094f171cd6392819f8e45e26b5"
+  },
+  "src/auto/d3ddrv/text_10023EB0.cpp": {
+    "aliases": {
+      "@func_10024B50@12": "?SetRenderTarget@FD3DRI24B50@@QAEHPAUFRenderTarget24B50@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "8b76dd93d7edd44467a2c1b422f7a8e2006a0327f25b9c2916432c8c77871943"
+  },
+  "src/auto/d3ddrv/text_10024D60.cpp": {
+    "aliases": {
+      "@func_10024D60@36": "?SetStencilOp@FD3DRI24D60@@QAEXHHHHHHH@Z",
+      "@func_10024EE0@76": "?SetTransform@FD3DRI24EE0@@QAEXHVFMatrix@@@Z",
+      "@func_10025060@20": "?SetVertexStreams@FD3DRI25060@@QAEHHPAPAUFVertexStream25060@@H@Z",
+      "@func_10025390@24": "?SetViewport@FD3DRI25390@@QAEXHHHH@Z",
+      "@func_10025490@12": "?SetZBias@FD3DRI25490@@QAEXH@Z",
+      "@func_10025550@8": "?LockedEnd@FD3DRI25550@@QAEXXZ",
+      "_func_10025630": "?D3DAttenuation@@YAMMM@Z"
+    },
+    "optional": true,
+    "source_sha256": "e05f89dedef5a27db2d1f6cca762eab7a53a1c293ce919d9faa23d1a57064071"
+  },
   "src/auto/d3ddrv/text_10027040.cpp": {
     "aliases": {
       "@func_10027040@16": "?SetSize@CState27040@@QAEXHH@Z"
@@ -225,6 +348,19 @@
     "optional": true,
     "source_sha256": "be4f5c6506e079922f81b94ff2142453a840cdd022612e9789d23af91ed84513"
   },
+  "src/auto/d3ddrv/text_10027200.cpp": {
+    "aliases": {
+      "@func_10027200@16": "??0FDer27200@@QAE@HH@Z",
+      "@func_100272B0@12": "??0FDer272B0@@QAE@H@Z",
+      "@func_10027480@20": "??0FDer27480@@QAE@HHH@Z",
+      "@func_10027710@20": "??0FRes27710@@QAE@PAUFDev27710@@HH@Z",
+      "@func_10027880@20": "??0FDer27880@@QAE@H_K@Z",
+      "@func_10027B30@20": "??0FDer27B30@@QAE@HHH@Z",
+      "@func_10027C40@8": "??1FDer27C40@@UAE@XZ"
+    },
+    "optional": true,
+    "source_sha256": "90484ef798696b98799e545cbe11f78abef994ab514be6a933ae4ed32fd8356f"
+  },
   "src/auto/d3ddrv/text_100281D0.cpp": {
     "aliases": {
       "@func_10027D80@4": "_func_10027D80"
@@ -255,6 +391,20 @@
     },
     "optional": true,
     "source_sha256": "ea2d9afb95243be8cdbae9be447515508431026f6d4e906e76a4d030f56e9d5f"
+  },
+  "src/auto/d3ddrv/text_10028290.cpp": {
+    "aliases": {
+      "@func_10028830@12": "?Cache@FD3DIndexBuffer28830@@QAEXPAUFIndexBuffer28830@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "35f7b0a3370594dfe2bab6557a6087300dc0e1cac6db6859149c39716a77fac6"
+  },
+  "src/auto/d3ddrv/text_10029BB0.cpp": {
+    "aliases": {
+      "@func_10029BB0@12": "?Cache@FD3DVertexStream29BB0@@QAEXPAUFVertexStream29BB0@@@Z"
+    },
+    "optional": true,
+    "source_sha256": "f994c7624426c6e4b95a2c81832809e875dbd263feeacac4eb2ba5894d7c8c67"
   },
   "src/auto/d3ddrv/text_10029EB0.cpp": {
     "aliases": {

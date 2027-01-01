@@ -64,3 +64,369 @@ void UArrayProperty::SerializeItem(FArchive& Ar, void* Value, int MaxReadBytes) 
         Data += ElementSize;
     }
 }
+
+// --- repacked from src/auto/core/w254_func_101825E0.cpp (0x101825E0) ---
+extern "C" {
+    void appUnwindf(const wchar_t* Fmt, ...);
+    extern const wchar_t _D_101A0014[];
+    extern const wchar_t _D_101A3614[];
+    extern const wchar_t _D_101AF054[];
+}
+struct FArchive_101825E0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual FArchive_101825E0& operator<<(void*& Ptr);
+};
+struct UBaseProp {
+    void Serialize(FArchive_101825E0& Ar);
+};
+struct UProp101825E0 : public UBaseProp {
+    int pad[27];   // 0x00..0x6b
+    void* f6c;     // 0x6c
+    const wchar_t* GetFullName(wchar_t* Str = 0) const;
+    void Serialize(FArchive_101825E0& Ar);
+};
+void UProp101825E0::Serialize(FArchive_101825E0& Ar) {
+    try {
+        UBaseProp::Serialize(Ar);
+        Ar << f6c;
+    }
+    catch (const wchar_t* Err) {
+        throw Err;
+    }
+    catch (...) {
+        try {
+            appUnwindf(_D_101A3614, GetFullName(0));
+        }
+        catch (const wchar_t* Err) {
+            throw Err;
+        }
+        catch (...) {
+            appUnwindf(_D_101A0014, _D_101AF054);
+            throw;
+        }
+    }
+}
+
+// --- repacked from src/auto/core/w254_func_101826F0.cpp (0x101826F0) ---
+extern "C" {
+    void appUnwindf(const wchar_t* Fmt, ...);
+    void helper_1011F4E0(void* Ar, void* Ptr);
+    extern const wchar_t _D_101A0014[];
+    extern const wchar_t _D_101A3614[];
+    extern const wchar_t _D_101AE428[];
+}
+struct FArchive_101826F0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual FArchive_101826F0& operator<<(void*& Ptr);
+    int pad0[3];
+    int IsLoading; int IsSaving;
+};
+struct UBaseProp_101826F0 { void Serialize(FArchive_101826F0& Ar); };
+struct UProp101826F0 : public UBaseProp_101826F0 {
+    int pad[27]; void* f6c;
+    const wchar_t* GetFullName(wchar_t* Str = 0) const;
+    void Serialize(FArchive_101826F0& Ar);
+};
+void UProp101826F0::Serialize(FArchive_101826F0& Ar) {
+    try {
+        UBaseProp_101826F0::Serialize(Ar);
+        if (!Ar.IsLoading && !Ar.IsSaving) helper_1011F4E0(&Ar, &f6c);
+    }
+    catch (const wchar_t* Err) { throw Err; }
+    catch (...) {
+        try { appUnwindf(_D_101A3614, GetFullName(0)); }
+        catch (const wchar_t* Err) { throw Err; }
+        catch (...) { appUnwindf(_D_101A0014, _D_101AE428); throw; }
+    }
+}
+
+// --- repacked from src/auto/core/w254_func_10182810.cpp (0x10182810) ---
+extern "C" {
+    void appUnwindf(const wchar_t* Fmt, ...);
+    extern const wchar_t _D_101A0014[];
+    extern const wchar_t _D_101A3614[];
+    extern const wchar_t _D_101ADF1C[];
+}
+struct FArchive_10182810 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual FArchive_10182810& operator<<(void*& Ptr);
+};
+struct UBaseProp_10182810 {
+    void Serialize(FArchive_10182810& Ar);
+};
+struct UProp10182810 : public UBaseProp_10182810 {
+    int pad[27];   // 0x00..0x6b
+    void* f6c;     // 0x6c
+    const wchar_t* GetFullName(wchar_t* Str = 0) const;
+    void Serialize(FArchive_10182810& Ar);
+};
+void UProp10182810::Serialize(FArchive_10182810& Ar) {
+    try {
+        UBaseProp_10182810::Serialize(Ar);
+        Ar << f6c;
+    }
+    catch (const wchar_t* Err) {
+        throw Err;
+    }
+    catch (...) {
+        try {
+            appUnwindf(_D_101A3614, GetFullName(0));
+        }
+        catch (const wchar_t* Err) {
+            throw Err;
+        }
+        catch (...) {
+            appUnwindf(_D_101A0014, _D_101ADF1C);
+            throw;
+        }
+    }
+}
+
+// --- repacked from src/auto/core/w254_func_10182A50.cpp (0x10182A50) ---
+extern "C" {
+    void appUnwindf(const wchar_t* Fmt, ...);
+    extern const wchar_t _D_101A0014[];
+    extern const wchar_t _D_101A3614[];
+    extern const wchar_t _D_101AE2F4[];
+}
+struct FArchive_10182A50 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual FArchive_10182A50& operator<<(void*& Ptr);
+};
+struct UBaseProp_10182A50 {
+    void Serialize(FArchive_10182A50& Ar);
+};
+struct UProp10182A50 : public UBaseProp_10182A50 {
+    int pad[27];   // 0x00..0x6b
+    void* f6c;     // 0x6c
+    const wchar_t* GetFullName(wchar_t* Str = 0) const;
+    void Serialize(FArchive_10182A50& Ar);
+};
+void UProp10182A50::Serialize(FArchive_10182A50& Ar) {
+    try {
+        UBaseProp_10182A50::Serialize(Ar);
+        Ar << f6c;
+    }
+    catch (const wchar_t* Err) {
+        throw Err;
+    }
+    catch (...) {
+        try {
+            appUnwindf(_D_101A3614, GetFullName(0));
+        }
+        catch (const wchar_t* Err) {
+            throw Err;
+        }
+        catch (...) {
+            appUnwindf(_D_101A0014, _D_101AE2F4);
+            throw;
+        }
+    }
+}
+
+// --- repacked from src/auto/core/w254_func_10182B60.cpp (0x10182B60) ---
+extern "C" {
+    void appUnwindf(const wchar_t* Fmt, ...);
+    void helper_1011F4C0(void* Ar, void* Ptr);
+    void helper_1011F4E0(void* Ar, void* Ptr);
+    extern const wchar_t _D_101A0014[];
+    extern const wchar_t _D_101A3614[];
+    extern const wchar_t _D_101AED7C[];
+}
+struct FArchive_10182B60 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual FArchive_10182B60& operator<<(void*& Ptr);
+    int pad0[2];
+    int IsLoading; // 0x10
+    int IsSaving;  // 0x14
+};
+struct UBaseProp_10182B60 {
+    void Serialize(FArchive_10182B60& Ar);
+};
+struct UProp10182B60 : public UBaseProp_10182B60 {
+    int pad[27];
+    void* f6c;
+    void* f70;
+    const wchar_t* GetFullName(wchar_t* Str = 0) const;
+    void Serialize(FArchive_10182B60& Ar);
+};
+void UProp10182B60::Serialize(FArchive_10182B60& Ar) {
+    try {
+        UBaseProp_10182B60::Serialize(Ar);
+        helper_1011F4C0(&(Ar << f6c), &f70);
+    }
+    catch (const wchar_t* Err) { throw Err; }
+    catch (...) {
+        try { appUnwindf(_D_101A3614, GetFullName(0)); }
+        catch (const wchar_t* Err) { throw Err; }
+        catch (...) { appUnwindf(_D_101A0014, _D_101AED7C); throw; }
+    }
+}
+
+// --- repacked from src/auto/core/w254_func_10182C80.cpp (0x10182C80) ---
+extern "C" {
+    void appUnwindf(const wchar_t* Fmt, ...);
+    void helper_1011F4C0(void* Ar, void* Ptr);
+    void helper_1011F4E0(void* Ar, void* Ptr);
+    extern const wchar_t _D_101A0014[];
+    extern const wchar_t _D_101A3614[];
+    extern const wchar_t _D_101AF298[];
+}
+struct FArchive_10182C80 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual FArchive_10182C80& operator<<(void*& Ptr);
+    int pad0[2];
+    int IsLoading; // 0x10
+    int IsSaving;  // 0x14
+};
+struct UBaseProp_10182C80 {
+    void Serialize(FArchive_10182C80& Ar);
+};
+struct UProp10182C80 : public UBaseProp_10182C80 {
+    int pad[27];
+    void* f6c;
+    void* f70;
+    const wchar_t* GetFullName(wchar_t* Str = 0) const;
+    void Serialize(FArchive_10182C80& Ar);
+};
+void UProp10182C80::Serialize(FArchive_10182C80& Ar) {
+    try {
+        UBaseProp_10182C80::Serialize(Ar);
+        Ar << f6c << f70;
+    }
+    catch (const wchar_t* Err) { throw Err; }
+    catch (...) {
+        try { appUnwindf(_D_101A3614, GetFullName(0)); }
+        catch (const wchar_t* Err) { throw Err; }
+        catch (...) { appUnwindf(_D_101A0014, _D_101AF298); throw; }
+    }
+}
+
+// --- repacked from src/auto/core/w254_func_10182DA0.cpp (0x10182DA0) ---
+extern "C" {
+    void appUnwindf(const wchar_t* Fmt, ...);
+    extern const wchar_t _D_101A0014[];
+    extern const wchar_t _D_101A3614[];
+    extern const wchar_t _D_101AE740[];
+}
+struct FArchive_10182DA0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual FArchive_10182DA0& operator<<(void*& Ptr);
+};
+struct UBaseProp_10182DA0 {
+    void Serialize(FArchive_10182DA0& Ar);
+};
+struct UProp10182DA0 : public UBaseProp_10182DA0 {
+    int pad[27];   // 0x00..0x6b
+    void* f6c;     // 0x6c
+    const wchar_t* GetFullName(wchar_t* Str = 0) const;
+    void Serialize(FArchive_10182DA0& Ar);
+};
+void UProp10182DA0::Serialize(FArchive_10182DA0& Ar) {
+    try {
+        UBaseProp_10182DA0::Serialize(Ar);
+        Ar << f6c;
+    }
+    catch (const wchar_t* Err) {
+        throw Err;
+    }
+    catch (...) {
+        try {
+            appUnwindf(_D_101A3614, GetFullName(0));
+        }
+        catch (const wchar_t* Err) {
+            throw Err;
+        }
+        catch (...) {
+            appUnwindf(_D_101A0014, _D_101AE740);
+            throw;
+        }
+    }
+}
+
+// --- repacked from src/auto/core/w254_func_10183030.cpp (0x10183030) ---
+extern "C" {
+    void appUnwindf(const wchar_t* Fmt, ...);
+    void helper_1011F4C0(void* Ar, void* Ptr);
+    void helper_1011F4E0(void* Ar, void* Ptr);
+    extern const wchar_t _D_101A0014[];
+    extern const wchar_t _D_101A3614[];
+    extern const wchar_t _D_101AEB54[];
+}
+struct FArchive_10183030 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual FArchive_10183030& operator<<(void*& Ptr);
+    int pad0[2];
+    int IsLoading; // 0x10
+    int IsSaving;  // 0x14
+};
+struct UBaseProp_10183030 {
+    void Serialize(FArchive_10183030& Ar);
+};
+struct UProp10183030 : public UBaseProp_10183030 {
+    int pad[27];
+    void* f6c;
+    void* f70;
+    const wchar_t* GetFullName(wchar_t* Str = 0) const;
+    void Serialize(FArchive_10183030& Ar);
+};
+void UProp10183030::Serialize(FArchive_10183030& Ar) {
+    try {
+        UBaseProp_10183030::Serialize(Ar);
+        
+    }
+    catch (const wchar_t* Err) { throw Err; }
+    catch (...) {
+        try { appUnwindf(_D_101A3614, GetFullName(0)); }
+        catch (const wchar_t* Err) { throw Err; }
+        catch (...) { appUnwindf(_D_101A0014, _D_101AEB54); throw; }
+    }
+}
+
+// --- repacked from src/auto/core/w254_func_10183130.cpp (0x10183130) ---
+extern "C" {
+    void appUnwindf(const wchar_t* Fmt, ...);
+    void helper_1011F4C0(void* Ar, void* Ptr);
+    void helper_1011F4E0(void* Ar, void* Ptr);
+    extern const wchar_t _D_101A0014[];
+    extern const wchar_t _D_101A3614[];
+    extern const wchar_t _D_101AF4A8[];
+}
+struct FArchive_10183130 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual FArchive_10183130& operator<<(void*& Ptr);
+    int pad0[2];
+    int IsLoading; // 0x10
+    int IsSaving;  // 0x14
+};
+struct UBaseProp_10183130 {
+    void Serialize(FArchive_10183130& Ar);
+};
+struct UProp10183130 : public UBaseProp_10183130 {
+    int pad[27];
+    void* f6c;
+    void* f70;
+    const wchar_t* GetFullName(wchar_t* Str = 0) const;
+    void Serialize(FArchive_10183130& Ar);
+};
+void UProp10183130::Serialize(FArchive_10183130& Ar) {
+    try {
+        UBaseProp_10183130::Serialize(Ar);
+        Ar << f6c;
+    }
+    catch (const wchar_t* Err) { throw Err; }
+    catch (...) {
+        try { appUnwindf(_D_101A3614, GetFullName(0)); }
+        catch (const wchar_t* Err) { throw Err; }
+        catch (...) { appUnwindf(_D_101A0014, _D_101AF4A8); throw; }
+    }
+}

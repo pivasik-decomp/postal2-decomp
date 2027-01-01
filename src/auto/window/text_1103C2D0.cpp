@@ -1,16 +1,7 @@
-/* 2 functions from 0x1103C2D0 to 0x1103C353, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_11055C40[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_1103C337(void) {
-    appUnwindf(D_1104B774, D_11055C40);
-    func_1103DB1C(0, 0);
-    __assume(0);
-}
+// --- repacked from src/auto/window/w126_1103C2D0.cpp (0x1103C2D0) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct Sub_1103C2D0 { void Helper(void* P); };
+struct W_1103C2D0 { char pad0[0x40]; Sub_1103C2D0 Sub; char pad1[0x9c - 0x41]; int Field; void fn_1103C2D0(); };
+void W_1103C2D0::fn_1103C2D0() { guard(W_1103C2D0::fn_1103C2D0); Sub.Helper(&Field); unguard; }

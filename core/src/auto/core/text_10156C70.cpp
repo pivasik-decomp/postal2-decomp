@@ -68,3 +68,40 @@ void UObj::ProcessInternal(FFrame& Stack, void* Result) {
         }
     }
 }
+
+// --- repacked from src/auto/core/w254_func_10156C70.cpp (0x10156C70) ---
+extern "C" const wchar_t S_FMT[];
+extern "C" const wchar_t S_FUNC[];
+extern "C" void appUnwindf(const wchar_t* Fmt, ...);
+struct UField;
+struct FFrame_10156C70 {
+    UField* Node;
+    void* Object;
+};
+struct UField {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(void* a);
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12();
+    virtual int v13();
+    void* Helper(void* a, int b, void* c, void* d);
+    void Exec(void* Result, FFrame_10156C70& Stack, void* a, void* b);
+};
+void UField::Exec(void* Result, FFrame_10156C70& Stack, void* a, void* b) {
+    try {
+        if (Stack.Node && Stack.Node->v13()) {
+            Stack.Node = 0;
+            Stack.Object = 0;
+        }
+        if (Stack.Node) {
+            Stack.Node->v4(Stack.Node->Helper(Stack.Object, 0, a, b));
+        } else {
+            v4(Helper(Result, 0, a, b));
+        }
+    } catch (wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(S_FMT, S_FUNC);
+        throw;
+    }
+}

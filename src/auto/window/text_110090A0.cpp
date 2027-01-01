@@ -1,16 +1,43 @@
-/* 2 functions from 0x110090A0 to 0x11009196, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_1104C1D4[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_1100917A(void) {
-    appUnwindf(D_1104B774, D_1104C1D4);
-    func_1103DB1C(0, 0);
-    __assume(0);
+// --- repacked from src/auto/window/w136_110090A0.cpp (0x110090A0) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct FMalloc { virtual void* Malloc(unsigned int Count, const wchar_t* Tag); };
+__declspec(dllimport) extern FMalloc* GMalloc;
+extern void* GTopClass;
+extern void __cdecl InitBase();
+inline void* __cdecl operator new(unsigned int sz, const wchar_t* tag) { return GMalloc->Malloc(sz, tag); }
+inline void __cdecl operator delete(void* ptr, const wchar_t* tag) {}
+struct WBase {
+    virtual void v0();
+    char pad[0x3c];
+    WBase(void* InOwner, int InID, void* InClass);
+    void OpenWindow(int a, int b);
+};
+struct FDelegate {
+    void* vtbl;
+    void* Obj;
+    void (WBase::*Func)();
+    static int DefaultVtbl;
+    FDelegate() : vtbl(&DefaultVtbl), Obj(0), Func(0) {}
+    template<class T> FDelegate(void* InObj, void (T::*InFunc)())
+        : vtbl(&DefaultVtbl), Obj(InObj), Func(static_cast<void (WBase::*)()>(InFunc)) {}
+};
+struct WChild : public WBase {
+    FDelegate Del;
+    WChild(void* InOwner, int InID, void* InClass) : WBase(InOwner, InID, InClass) {}
+    void OnCallback();
+};
+struct W_110090A0 {
+    char pad[0x40];
+    WChild* Child;
+    int pad2[5];
+    int bFlag;
+    void CreateChild();
+};
+void W_110090A0::CreateChild() {
+    guard(W_110090A0::CreateChild);
+    InitBase();
+    Child = new(L"WChild") WChild(this, 0x4dbc, GTopClass); Child->OpenWindow(1, bFlag ? 0x200 : 0); WChild* c = Child; c->Del.Obj = this; c->Del.Func = static_cast<void (WBase::*)()>(&WChild::OnCallback);
+    unguard;
 }

@@ -1,16 +1,7 @@
-/* 2 functions from 0x11038750 to 0x110387D2, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_110562E0[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_110387B6(void) {
-    appUnwindf(D_1104B774, D_110562E0);
-    func_1103DB1C(0, 0);
-    __assume(0);
-}
+// --- repacked from src/auto/window/w126_11038750.cpp (0x11038750) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct C_11038750 { void Helper(); };
+struct W_11038750 { char pad[0x3c]; C_11038750* Child; void fn_11038750(int A, int B, int C); };
+void W_11038750::fn_11038750(int A, int B, int C) { guard(W_11038750::fn_11038750); if (Child) Child->Helper(); unguard; }

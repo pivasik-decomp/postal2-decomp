@@ -1,16 +1,27 @@
-/* 2 functions from 0x1100A390 to 0x1100A466, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_1104C718[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_1100A44A(void) {
-    appUnwindf(D_1104B774, D_1104C718);
-    func_1103DB1C(0, 0);
-    __assume(0);
+// --- repacked from src/auto/window/w85_1100A390.cpp (0x1100A390) ---
+struct RECT { int l, t, r, b; };
+extern "C" __declspec(dllimport) int __stdcall GetClientRect(void*, RECT*);
+struct __declspec(dllimport) FString {
+    void* Data; int Num; int Max;
+    FString(const FString&);
+    ~FString();
+    int Len() const;
+};
+struct Tip { void AddTool(void* h, FString text, int a, int b); };
+struct WObj {
+    char pad0[4]; void* hWnd;
+    char pad1[0x6c]; FString Text;
+    char pad2[4]; Tip* tip;
+    void Base(int a, int b, int c);
+    void Call(int a, int b, int c);
+};
+void WObj::Call(int a, int b, int c) {
+    try {
+        Base(a, b, c);
+        RECT rc;
+        GetClientRect(hWnd, &rc);
+        if (tip && Text.Len()) {
+            tip->AddTool(hWnd, Text, 0, 0);
+        }
+    } catch (wchar_t* Err) { throw Err; }
 }

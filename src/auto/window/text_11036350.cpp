@@ -1,16 +1,6 @@
-#include "common.h"
-
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t _D_1104B774[];
-extern const wchar_t _D_110556CC[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_110363AD(void) {
-    appUnwindf(_D_1104B774, _D_110556CC);
-    func_1103DB1C(0, 0);
-    __assume(0);
-}
+// --- repacked from src/auto/window/w126_11036350.cpp (0x11036350) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct W_11036350 { void Helper(); void fn_11036350(); };
+void W_11036350::fn_11036350() { guard(W_11036350::fn_11036350); Helper(); unguard; }

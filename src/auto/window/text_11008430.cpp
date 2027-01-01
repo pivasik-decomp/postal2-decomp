@@ -1,28 +1,21 @@
-/* 2 functions from 0x11008430 to 0x11008571, found by Ghidra. */
-#include "common.h"
-
-extern "C" const wchar_t D_1104CFD8[];
-extern "C" const wchar_t D_1104B774[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-extern "C" __declspec(naked) void func_1100853F() {
-    __asm {
-        push offset D_1104CFD8
-        push offset D_1104B774
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_1103DB1C
-        xor eax, eax
-        mov ecx, dword ptr [ebp-0Ch]
-        mov dword ptr fs:[0], ecx
-        pop ecx
-        pop edi
-        pop esi
-        pop ebx
-        mov esp, ebp
-        pop ebp
-        ret 0xc
-    }
+// --- repacked from src/auto/window/w135_11008430.cpp (0x11008430) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct FDelegate { virtual void operator()(); char pad[8]; };
+struct W_11008430 {
+    char pad0[0x40];
+    FDelegate D2, D1, D3, D4, D5;
+    int InterceptControlCommand(unsigned int Message, unsigned int wParam, long lParam);
+};
+int W_11008430::InterceptControlCommand(unsigned int Message, unsigned int wParam, long lParam) {
+    guard(W_11008430::InterceptControlCommand);
+    unsigned short code = (unsigned short)(wParam >> 16);
+    if (code == 2) { D2(); return 1; }
+    else if (code == 1) { D1(); return 1; }
+    else if (code == 3) { D3(); return 1; }
+    else if (code == 4) { D4(); return 1; }
+    else if (code == 5) { D5(); return 1; }
+    unguard;
+    return 0;
 }

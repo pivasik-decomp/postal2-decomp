@@ -1,22 +1,27 @@
-/* 2 functions from 0x1021A2E0 to 0x1021A38C, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_102BAF48[];
-extern "C" const wchar_t D_102BCB38[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_102A1CBA(int, int);
-
-extern "C" __declspec(naked) void func_1021A370(void) {
-    __asm {
-        push offset D_102BCB38
-        push offset D_102BAF48
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_102A1CBA
-    }
+// --- repacked from src/auto/editor/w117_1021A2E0.cpp (0x1021A2E0) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+class UObject {
+public:
+    virtual ~UObject();
+};
+struct FFrame {
+    char pad[8];
+    UObject* Object;
+    unsigned char* Code;
+};
+typedef void (UObject::*Native)(FFrame& Stack, void* Result);
+extern __declspec(dllimport) Native GNatives[];
+#define P_FINISH { Stack.Code++; if (*Stack.Code == 0x42) { Stack.Code++; (Stack.Object->*GNatives[0x42])(Stack, 0); } }
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct Obj_1021A2E0 {
+    char pad[0x44];
+    int Val;
+    void exec_1021A2E0(FFrame& Stack, void* Result);
+};
+void Obj_1021A2E0::exec_1021A2E0(FFrame& Stack, void* Result) {
+    guard(exec_1021A2E0);
+    P_FINISH;
+    *(int*)Result = Val;
+    unguard;
 }

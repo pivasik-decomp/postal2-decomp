@@ -1,16 +1,7 @@
-/* 2 functions from 0x11019C50 to 0x11019CD4, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_1105079C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_11019CB8(void) {
-    appUnwindf(D_1104B774, D_1105079C);
-    func_1103DB1C(0, 0);
-    __assume(0);
-}
+// --- repacked from src/auto/window/w127_11019C50.cpp (0x11019C50) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct __declspec(dllimport) FName { int Idx; int GetIndex() const; };
+struct W_11019C50 { char pad[0x3c]; FName Name; __int64 fn_11019C50(); };
+__int64 W_11019C50::fn_11019C50() { guard(W_11019C50::fn_11019C50); return (__int64)Name.GetIndex() + 0x200000000LL; unguard; }

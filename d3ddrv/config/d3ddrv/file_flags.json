@@ -33,7 +33,12 @@
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_10011F40.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_10012DF0.cpp": [
     "/Oy-"
@@ -132,7 +137,12 @@
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_10014B70.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_10014E00.cpp": [
     "/Oy-"
@@ -141,7 +151,12 @@
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_10016AF0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_10016DB0.cpp": [
     "/Oy-"
@@ -186,7 +201,12 @@
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_1001BAC0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_1001BDD0.cpp": [
     "/Oy-"
@@ -210,10 +230,20 @@
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_1001BF20.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_1001C7A0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_1001CBC0.cpp": [
     "/Oy-"
@@ -222,16 +252,31 @@
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_1001E8F0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_1001F1C0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_1001F470.cpp": [
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_10020280.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_10020F00.cpp": [
     "/Oy-"
@@ -248,20 +293,46 @@
   "src/auto/d3ddrv/text_10021220.cpp": [
     "/Oy-"
   ],
+  "src/auto/d3ddrv/text_100214B0.cpp": [
+    "/O2",
+    "/MD",
+    "/GR-",
+    "/Oy-"
+  ],
   "src/auto/d3ddrv/text_10021910.cpp": [
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_10022730.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_10023560.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_10023EB0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_10024D60.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_100256A0.cpp": [
     "/Oy-"
@@ -291,7 +362,12 @@
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_10027200.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_100281D0.cpp": [
     "/Oy-"
@@ -306,13 +382,23 @@
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_10028290.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_10028A40.cpp": [
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_10029BB0.cpp": [
-    "/Oy-"
+    "/O2",
+    "/Oy-",
+    "/EHa",
+    "/GS",
+    "/MD",
+    "/GR-"
   ],
   "src/auto/d3ddrv/text_10029EB0.cpp": [
     "/Oy-"
@@ -342,6 +428,9 @@
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_1002A4D0.cpp": [
+    "/O2",
+    "/MD",
+    "/GR-",
     "/Oy-"
   ],
   "src/auto/d3ddrv/text_1002B90C.cpp": [

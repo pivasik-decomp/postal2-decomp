@@ -1,22 +1,44 @@
-/* 2 functions from 0x1070C9E0 to 0x1070CAF8, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_10720808[];
-extern "C" const wchar_t D_10722CCC[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_10718FF8(int, int);
-
-extern "C" __declspec(naked) void func_1070CADC(void) {
-    __asm {
-        push offset D_10722CCC
-        push offset D_10720808
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_10718FF8
-    }
+// --- repacked from src/auto/ipdrv/w86_1070C9E0.cpp (0x1070C9E0) ---
+class __declspec(dllimport) FString {
+public:
+    void* Data; int Num; int Max;
+    ~FString();
+    FString& operator=(const FString&);
+};
+class FURL {
+public:
+    char pad[0xc];
+    FString Host;
+    int Port;
+};
+class FNetworkNotify;
+class __declspec(dllimport) FOutputDevice {
+public:
+    void __cdecl Logf(enum EName, const wchar_t*, ...);
+};
+extern __declspec(dllimport) FOutputDevice* GLog;
+extern "C" unsigned short __stdcall ntohs(unsigned short);
+extern FString IpToStr(unsigned int, int);
+class __declspec(dllimport) UNetDriver {
+public:
+    virtual int InitListen(FNetworkNotify*, FURL&, FString&);
+};
+struct WObj : public UNetDriver {
+    char pad[0xaa];
+    unsigned short Port;
+    unsigned int Addr;
+    int BindPort(int Force, FNetworkNotify* Notify, FURL& URL, FString& Error);
+    int InitListen(FNetworkNotify* Notify, FURL& URL, FString& Error);
+};
+int WObj::InitListen(FNetworkNotify* Notify, FURL& URL, FString& Error) {
+    try {
+        if (!UNetDriver::InitListen(Notify, URL, Error))
+            return 0;
+        if (!BindPort(0, Notify, URL, Error))
+            return 0;
+        URL.Host = IpToStr(Addr, 0);
+        URL.Port = ntohs(Port);
+        GLog->Logf((enum EName)0x304, L"Listen %i", URL.Port);
+        return 1;
+    } catch (wchar_t* Err) { throw Err; }
 }

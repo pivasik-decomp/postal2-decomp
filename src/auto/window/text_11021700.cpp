@@ -1,16 +1,13 @@
-/* 2 functions from 0x11021700 to 0x1102178C, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_11051084[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_11021770(void) {
-    appUnwindf(D_1104B774, D_11051084);
-    func_1103DB1C(0, 0);
-    __assume(0);
-}
+// --- repacked from src/auto/window/w127_11021700.cpp (0x11021700) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct A_11021700 { virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6(void* P); };
+struct W_11021700 { char pad[0x4c]; int F; void Helper(A_11021700* Ar); void fn_11021700(A_11021700* Ar); };
+void W_11021700::fn_11021700(A_11021700* Ar) { guard(W_11021700::fn_11021700); Helper(Ar); Ar->v6(&F); unguard; }

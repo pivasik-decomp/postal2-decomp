@@ -1,1 +1,20 @@
-{}
+{
+  "src/auto/d3ddrv/text_10011F40.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_10014B70.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_10016AF0.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_1001BAC0.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_1001BF20.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_1001C7A0.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_1001E8F0.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_1001F1C0.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_10020280.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_100214B0.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_10022730.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_10023560.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_10023EB0.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_10024D60.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_10027200.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_10028290.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_10029BB0.cpp": "own-18.0.21005",
+  "src/auto/d3ddrv/text_1002A4D0.cpp": "own-18.0.21005"
+}

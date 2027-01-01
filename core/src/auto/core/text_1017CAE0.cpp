@@ -53,3 +53,40 @@ void UStructProperty::DestroyValue(unsigned char *Dest) const {
         }
     }
 }
+
+// --- repacked from src/auto/core/w254_func_1017CAE0.cpp (0x1017CAE0) ---
+extern "C" void* GLog;
+extern "C" void Logf(void* Ar, const wchar_t* Fmt, ...);
+extern "C" const wchar_t S_WARN[];
+struct FArray {
+    void* Data;
+    int ArrayNum;
+    int ArrayMax;
+    void Realloc(int ElemSize);
+    ~FArray();
+};
+struct FString : FArray {
+    ~FString() {
+        ArrayNum = 0;
+        ArrayMax = 0;
+        Realloc(2);
+    }
+};
+struct UProperty_1017CAE0 {
+    char pad[0x34];
+    int ArrayDim;
+    int ElementSize;
+    char pad2[0xC];
+    int PropertyFlags;
+    const wchar_t* GetFullName(wchar_t* Str = 0);
+    void DestroyValue(void* Dest);
+};
+void UProperty_1017CAE0::DestroyValue(void* Dest) {
+    if (!PropertyFlags && !ElementSize) {
+        Logf(GLog, S_WARN, GetFullName(0));
+        return;
+    }
+    for (int i = 0; i < ArrayDim; i++) {
+        ((FString*)((unsigned char*)Dest + i * ElementSize))->~FString();
+    }
+}

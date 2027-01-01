@@ -1,16 +1,20 @@
-#include "common.h"
-
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t _D_1104B774[];
-extern const wchar_t _D_11050CC0[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_1101CC27(void) {
-    appUnwindf(_D_1104B774, _D_11050CC0);
-    func_1103DB1C(0, 0);
-    __assume(0);
+// --- repacked from src/auto/window/w128_1101CBB0.cpp (0x1101CBB0) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct FArray {
+    void** Data;
+    __declspec(dllimport) int Add(int Count, int ElementSize);
+};
+extern FArray gArr_1101CBB0;
+struct B_1101CBB0 { void Base(); };
+struct W_1101CBB0 : B_1101CBB0 {
+    void fn_1101CBB0();
+};
+void W_1101CBB0::fn_1101CBB0() {
+    guard(W_1101CBB0::fn_1101CBB0);
+    Base();
+    int i = gArr_1101CBB0.Add(1, 4);
+    gArr_1101CBB0.Data[i] = this;
+    unguard;
 }

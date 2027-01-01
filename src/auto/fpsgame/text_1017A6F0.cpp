@@ -1,156 +1,119 @@
-/* 2 functions from 0x1017A6F0 to 0x1017A912, found by Ghidra. */
-#include "common.h"
-
-class FName { public: int Index; };
+// --- repacked from src/auto/fpsgame/w88_1017A6F0.cpp (0x1017A6F0) ---
+typedef unsigned long DWORD;
+typedef unsigned char BYTE;
+class FName {
+public:
+    int Index;
+};
 class UFunction;
 class UObject {
 public:
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void ProcessEvent(UFunction*, void*, void*) = 0;
-    __declspec(dllimport) UFunction* FindFunctionChecked(FName, int);
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
+    virtual void ProcessEvent(UFunction* Function, void* Parms, void* Result = 0);
+
+    __declspec(dllimport) UFunction* FindFunctionChecked(FName InName, int Global = 0);
+};
+class USkeletalMeshInstance {
+public:
+    __declspec(dllimport) int EnableChannelNotify(int Channel, int EnableNotify);
+    __declspec(dllimport) void SetBlendAlpha(int Channel, float Alpha);
 };
 class APawn : public UObject {
 public:
     __declspec(dllimport) void eventChangeAnimation();
-    __declspec(dllimport) virtual void UpdateMovementAnimation(float);
+    __declspec(dllimport) virtual void UpdateMovementAnimation(float DeltaSeconds);
 };
-class USkeletalMeshInstance {
+struct FLevelInfo {
+    char pad[0x3DC];
+    BYTE NetMode;           // +0x3DC
+};
+struct FPhysicsVolume {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
+    virtual void v80(); virtual void v84(); virtual void v88();
+    virtual void v8c(void* Pawn);
+};
+extern "C" USkeletalMeshInstance* __cdecl GetMeshInst(void* Mesh);
+extern FName NameFunc1;
+extern FName NameFunc2;
+extern FName NameFunc3;
+extern FName NameFunc4;
+extern FName NameFunc5;
+class AFPSPawn : public APawn {
 public:
-    __declspec(dllimport) int EnableChannelNotify(int, int);
-    __declspec(dllimport) void SetBlendAlpha(int, float);
+    char pad0[0x39];        // +0x04..+0x3D
+    BYTE Physics;           // +0x3D
+    char pad1[0x2E];
+    void* Mesh;             // +0x6C
+    char pad2[0x10];
+    FLevelInfo* Level;      // +0x80
+    char pad3[0xC8];
+    FPhysicsVolume* PhysicsVolume; // +0x14C
+    char pad4[0x2BC];
+    DWORD Flags1;           // +0x40C
+    char pad5[0x18];
+    int AnimVal;            // +0x428
+    char pad6[0x44];
+    DWORD Flags2;           // +0x470
+    int SavedAnimVal;       // +0x474
+    char pad7[0xAC];
+    DWORD Flags3;           // +0x524
+    char pad8[0x3C];
+    DWORD Flags4;           // +0x564
+
+    void CheckOtherAnim();
+    void UpdateAnim(float DeltaSeconds);
 };
-extern void* func_10178EA0(void*);
-extern void __fastcall func_101771C0(UObject*, void*);
-extern FName D_1019C3C4, D_1019CDD4, D_1019CDE8, D_1019D800, D_1019CDE4;
-union AnimArgument { float DeltaTime; int Result; };
-
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_1018A710[];
-extern "C" const wchar_t D_1018C870[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1017CD8A(int, int);
-
-void __fastcall func_1017A6F0(APawn* pawn, void*, AnimArgument arg)
-{
-    char* self = reinterpret_cast<char*>(pawn);
-    try
-    {
-        if ((self[0x470] & 1) && self[0x3D] == 4)
-            *reinterpret_cast<u32*>(self + 0x474) = *reinterpret_cast<u32*>(self + 0x428);
-        if ((*reinterpret_cast<char**>(self + 0x80))[0x3DC] == 1) return;
-        if (!(self[0x564] & 1))
-        {
-            u32& state = *reinterpret_cast<u32*>(self + 0x524);
-            if (((state >> 1) ^ state) & 2)
-            {
-                pawn->eventChangeAnimation();
-                state ^= ((state * 2) ^ state) & 4;
+void AFPSPawn::UpdateAnim(float DeltaSeconds) {
+    try {
+        if ((Flags2 & 0x1) && Physics == 4) {
+            SavedAnimVal = AnimVal;
+        }
+        if (Level->NetMode == 1)
+            return;
+        if (Flags4 & 0x1) {
+            PhysicsVolume->v8c(this);
+            USkeletalMeshInstance* Inst = GetMeshInst(Mesh);
+            if (!Inst)
+                return;
+            if (!(Flags1 & 0x10)) {
+                Flags1 |= 0x10;
+                for (int i = 2; i < 12; i++) {
+                    Inst->EnableChannelNotify(i, 0);
+                    Inst->SetBlendAlpha(i, 0.0f);
+                }
+                Inst->EnableChannelNotify(4, 1);
             }
-            pawn->APawn::UpdateMovementAnimation(arg.DeltaTime);
-            return;
-        }
-        struct Notifier
-        {
-           virtual void Slot0() = 0;
-           virtual void Slot1() = 0;
-           virtual void Slot2() = 0;
-           virtual void Slot3() = 0;
-           virtual void Slot4() = 0;
-           virtual void Slot5() = 0;
-           virtual void Slot6() = 0;
-           virtual void Slot7() = 0;
-           virtual void Slot8() = 0;
-           virtual void Slot9() = 0;
-           virtual void Slot10() = 0;
-           virtual void Slot11() = 0;
-           virtual void Slot12() = 0;
-           virtual void Slot13() = 0;
-           virtual void Slot14() = 0;
-           virtual void Slot15() = 0;
-           virtual void Slot16() = 0;
-           virtual void Slot17() = 0;
-           virtual void Slot18() = 0;
-           virtual void Slot19() = 0;
-           virtual void Slot20() = 0;
-           virtual void Slot21() = 0;
-           virtual void Slot22() = 0;
-           virtual void Slot23() = 0;
-           virtual void Slot24() = 0;
-           virtual void Slot25() = 0;
-           virtual void Slot26() = 0;
-           virtual void Slot27() = 0;
-           virtual void Slot28() = 0;
-           virtual void Slot29() = 0;
-           virtual void Slot30() = 0;
-           virtual void Slot31() = 0;
-           virtual void Slot32() = 0;
-           virtual void Slot33() = 0;
-           virtual void Slot34() = 0;
-            virtual void Update(APawn*) = 0;
-        };
-        (*reinterpret_cast<Notifier**>(self + 0x14C))->Update(pawn);
-        USkeletalMeshInstance* mesh = static_cast<USkeletalMeshInstance*>(func_10178EA0(*reinterpret_cast<void**>(self + 0x6C)));
-        if (!mesh) return;
-        u32& channelFlags = *reinterpret_cast<u32*>(self + 0x40C);
-        if (!(channelFlags & 0x10))
-        {
-            channelFlags |= 0x10;
-            for (int channel = 2; channel < 12; ++channel)
-            {
-                mesh->EnableChannelNotify(channel, 0);
-                mesh->SetBlendAlpha(channel, 0.0f);
+            int Ret = 0;
+            ProcessEvent(FindFunctionChecked(NameFunc1, 0), &Ret, 0);
+            if (Ret) {
+                ProcessEvent(FindFunctionChecked(NameFunc2, 0), 0, 0);
+                return;
             }
-            mesh->EnableChannelNotify(4, 1);
-        }
-        UFunction* fn;
-        arg.Result = 0;
-        fn = pawn->FindFunctionChecked(D_1019C3C4, 0);
-        pawn->ProcessEvent(fn, &arg.Result, 0);
-        if (arg.Result)
-        {
-            fn = pawn->FindFunctionChecked(D_1019CDD4, 0);
-            pawn->ProcessEvent(fn, 0, 0);
+            Ret = 0;
+            ProcessEvent(FindFunctionChecked(NameFunc3, 0), &Ret, 0);
+            if (Ret) {
+                ProcessEvent(FindFunctionChecked(NameFunc4, 0), 0, 0);
+                return;
+            }
+            Ret = 0;
+            ProcessEvent(FindFunctionChecked(NameFunc5, 0), &Ret, 0);
+            if (Ret) {
+                CheckOtherAnim();
+                return;
+            }
             return;
         }
-        arg.Result = 0;
-        fn = pawn->FindFunctionChecked(D_1019CDE8, 0);
-        pawn->ProcessEvent(fn, &arg.Result, 0);
-        if (arg.Result)
-        {
-            fn = pawn->FindFunctionChecked(D_1019D800, 0);
-            pawn->ProcessEvent(fn, 0, 0);
-            return;
+        if (((Flags3 >> 1) ^ Flags3) & 0x2) {
+            eventChangeAnimation();
+            Flags3 = ((Flags3 << 1) ^ Flags3) & 0x4 ^ Flags3;
         }
-        arg.Result = 0;
-        fn = pawn->FindFunctionChecked(D_1019CDE4, 0);
-        pawn->ProcessEvent(fn, &arg.Result, 0);
-        if (arg.Result) func_101771C0(pawn, 0);
-    }
-    catch (wchar_t* error)
-    {
-        throw error;
-    }
-    catch (...)
-    {
-        appUnwindf(D_1018A710, D_1018C870);
-        throw;
-    }
-}
-
-extern "C" __declspec(naked) void func_1017A8F6(void) {
-    __asm {
-        push offset D_1018C870
-        push offset D_1018A710
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_1017CD8A
-    }
+        APawn::UpdateMovementAnimation(DeltaSeconds);
+    } catch (wchar_t* Err) { throw Err; }
 }

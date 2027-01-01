@@ -1,16 +1,18 @@
-/* 2 functions from 0x11019EA0 to 0x11019F51, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_1104EE34[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_11019F35(void) {
-    appUnwindf(D_1104B774, D_1104EE34);
-    func_1103DB1C(0, 0);
-    __assume(0);
+// --- repacked from src/auto/window/w128_11019EA0.cpp (0x11019EA0) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct Owner_11019EA0 { char pad[0x40]; int Flag; };
+struct W_11019EA0 {
+    char pad[0x8];
+    Owner_11019EA0* Owner;
+    int GetCount();
+    int fn_11019EA0(int IncludeHeader);
+};
+int W_11019EA0::fn_11019EA0(int IncludeHeader) {
+    guard(W_11019EA0::fn_11019EA0);
+    int h = IncludeHeader ? (Owner->Flag ? 0x14 : 0x10) : 0;
+    int row = Owner->Flag ? 0x0c : 0x08;
+    return h + GetCount() * row;
+    unguard;
 }

@@ -1,16 +1,22 @@
-/* 2 functions from 0x1100D0A0 to 0x1100D13A, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_1104C318[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_1100D11E(void) {
-    appUnwindf(D_1104B774, D_1104C318);
-    func_1103DB1C(0, 0);
-    __assume(0);
+// --- repacked from src/auto/window/w128_1100D0A0.cpp (0x1100D0A0) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+struct Child_1100D0A0 { int A(int); };
+struct Other_1100D0A0 { void B(); };
+struct W_1100D0A0 {
+    char pad[0x40];
+    Child_1100D0A0* Child;
+    char pad2[0xc];
+    Other_1100D0A0* Other;
+    void Helper();
+    int fn_1100D0A0(int Arg);
+};
+int W_1100D0A0::fn_1100D0A0(int Arg) {
+    guard(W_1100D0A0::fn_1100D0A0);
+    int r = Child->A(Arg);
+    Helper();
+    if (Other) Other->B();
+    return r;
+    unguard;
 }

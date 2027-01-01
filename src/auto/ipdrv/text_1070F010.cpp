@@ -1,22 +1,6 @@
-/* 2 functions from 0x1070F010 to 0x1070F09C, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_10720808[];
-extern "C" const wchar_t D_1072386C[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_10718FF8(int, int);
-
-extern "C" __declspec(naked) void func_1070F080(void) {
-    __asm {
-        push offset D_1072386C
-        push offset D_10720808
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_10718FF8
-    }
-}
+// --- repacked from src/auto/ipdrv/w83_1070F010.cpp (0x1070F010) ---
+struct WObj {
+    void Helper(int a, int b, int c, int d, const wchar_t* s);
+    int Call(int a, int b);
+};
+int WObj::Call(int a, int b) { try { Helper(a, b, 1, 0, L"x"); return 0; } catch (wchar_t* Err) { throw Err; } }

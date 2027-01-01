@@ -1,22 +1,5 @@
-/* 2 functions from 0x103724E0 to 0x10372569, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern "C" const wchar_t D_1037F284[];
-extern "C" const wchar_t D_1037F7B0[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_10372C6C(int, int);
-
-extern "C" __declspec(naked) void func_1037254D(void) {
-    __asm {
-        push offset D_1037F7B0
-        push offset D_1037F284
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_10372C6C
-    }
-}
+// --- repacked from src/auto/shell/w84_103724E0.cpp (0x103724E0) ---
+struct __declspec(dllimport) FString { void* Data; int Num; int Max; ~FString(); };
+struct __declspec(dllimport) UMatSubAction { virtual FString GetStatString(); };
+struct WObj : public UMatSubAction { FString Call(); };
+FString WObj::Call() { try { return UMatSubAction::GetStatString(); } catch (wchar_t* Err) { throw Err; } }

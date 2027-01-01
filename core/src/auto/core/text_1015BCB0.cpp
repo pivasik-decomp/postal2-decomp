@@ -17,3 +17,33 @@ extern "C" DWORD __cdecl func_1015C9E0(const WORD* Data) {
     }
     return Hash;
 }
+
+// --- repacked from src/auto/core/w254_func_1015BCB0.cpp (0x1015BCB0) ---
+typedef int INT;
+typedef unsigned short TCHAR;
+struct LoaderObj {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28();
+    virtual INT TotalSize();
+};
+struct LinkerSize {
+    BYTE pad[0x450];
+    LoaderObj* Loader;
+    INT __thiscall TotalSize();
+};
+extern "C" {
+    extern TCHAR D_101A0014[];
+    extern TCHAR D_101A7554[];
+    void __cdecl func_101662E0(const TCHAR*, ...);
+}
+#define guard(func) { try {
+#define unguard \
+    } catch (TCHAR* Err) { throw Err; } \
+    catch (...) { func_101662E0(D_101A0014, D_101A7554); throw; } }
+INT __thiscall LinkerSize::TotalSize()
+{
+    guard(LinkerSize::TotalSize);
+    return Loader->TotalSize();
+    unguard;
+}

@@ -1,27 +1,26 @@
-/* 2 functions from 0x1103BE80 to 0x1103BF5B, found by Ghidra. */
-#include "common.h"
-
-extern "C" const wchar_t D_11054FFC[];
-extern "C" const wchar_t D_1104B774[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-extern "C" __declspec(naked) void func_1103BF2B() {
-    __asm {
-        push offset D_11054FFC
-        push offset D_1104B774
-        call dword ptr [appUnwindf]
-        add esp, 8
-        push 0
-        push 0
-        call func_1103DB1C
-        mov ecx, dword ptr [ebp-0Ch]
-        mov dword ptr fs:[0], ecx
-        pop ecx
-        pop edi
-        pop esi
-        pop ebx
-        mov esp, ebp
-        pop ebp
-        ret 0x4
+// --- repacked from src/auto/window/w135_1103BE80.cpp (0x1103BE80) ---
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+__declspec(dllimport) void __cdecl appFailAssert(const char* Expr, const char* File, int Line);
+#define guard(func) { static const wchar_t __FUNC_NAME__[]=L#func; try {
+#define unguard } catch(wchar_t* Err){throw Err;} catch(...){appUnwindf(L"%s",__FUNC_NAME__); throw;} }
+#define check(expr) { if(!(expr)) appFailAssert(#expr, __FILE__, __LINE__); }
+struct BaseObj {
+    virtual void v0();
+    virtual ~BaseObj();
+};
+extern BaseObj** GArrData;
+extern int GArrNum;
+void __stdcall fn_1103BE80(int a) {
+    guard(fn_1103BE80);
+    while (GArrNum) {
+        BaseObj* p = GArrData[0];
+        if (p) delete p;
+        int idx = -1;
+        for (int i = 0; i < GArrNum; i++) {
+            if (GArrData[i] == p) { idx = i; break; }
+        }
+#line 295 "Window.cpp"
+        check(idx == -1);
     }
+    unguard;
 }

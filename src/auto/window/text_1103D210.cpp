@@ -1,16 +1,5 @@
-/* 2 functions from 0x1103D210 to 0x1103D2AD, found by Ghidra. */
-#include "common.h"
-#if _MSC_VER < 1400
-typedef unsigned short wchar_t;
-#endif
-#pragma comment(linker, "/alternatename:__imp_?appUnwindf@@YAXPBGZZ=__imp_?appUnwindf@@YAXPB_WZZ")
-extern const wchar_t D_1104B774[];
-extern const wchar_t D_11055410[];
-__declspec(dllimport) void __cdecl appUnwindf(const wchar_t *, ...);
-extern "C" void __stdcall func_1103DB1C(int, int);
-
-void func_1103D291(void) {
-    appUnwindf(D_1104B774, D_11055410);
-    func_1103DB1C(0, 0);
-    __assume(0);
-}
+// --- repacked from src/auto/window/w84_1103D210.cpp (0x1103D210) ---
+extern "C" __declspec(dllimport) void __cdecl appFailAssert(const char*, const char*, int);
+extern "C" __declspec(dllimport) int __stdcall DestroyWindow(void*);
+struct WObj { char pad[4]; void* hWnd; void Call(); };
+void WObj::Call() { try { if (!hWnd) appFailAssert("hWnd", "f", 0x37b); DestroyWindow(hWnd); } catch (wchar_t* Err) { throw Err; } }
