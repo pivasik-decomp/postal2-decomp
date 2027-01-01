@@ -6,10 +6,17 @@ Unofficial matching C/C++ decompilation of **Postal 2** and its **Unreal Engine 
 Reconstructing clean, byte-verified source code for all 17 executable and DLL modules.
 
 <p>
+  <img src="https://img.shields.io/badge/progress-20.82%25-d97706?style=flat-square" alt="Progress 20.82%">
+  <img src="https://img.shields.io/badge/C%2FC%2B%2B-MSVC-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C/C++ MSVC">
+  <img src="https://img.shields.io/badge/engine-Unreal%20Engine%202-111827?style=flat-square&logo=unrealengine&logoColor=white" alt="Unreal Engine 2">
+  <img src="https://img.shields.io/badge/modules-17-4b5563?style=flat-square" alt="17 modules">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20(tooling)-2563eb?style=flat-square" alt="License MIT (tooling)"></a>
+</p>
+
+<p>
   <a href="#about">About</a> ·
   <a href="#progress">Progress</a> ·
   <a href="#modules">Modules</a> ·
-  <a href="#repository-layout">Layout</a> ·
   <a href="#building">Building</a> ·
   <a href="#notes">Notes</a> ·
   <a href="#license">License</a>
@@ -51,6 +58,11 @@ Current verified pure non-stub C/C++ snapshot (`v17` additive import, incl. `tra
 
 ## Modules
 
+Expand each group to view base addresses, directories, and verified pure C/C++ percentages.
+
+<details>
+<summary><b>Main 14 modules (<code>postal2.exe</code> + 13 DLLs — 22.28%)</b></summary>
+
 | Module | Directory | Base Address | Pure C/C++ % |
 | --- | --- | --- | ---: |
 | `postal2.exe` | `src/auto/` | `0x10900000` | `21.49%` |
@@ -67,11 +79,22 @@ Current verified pure non-stub C/C++ snapshot (`v17` additive import, incl. `tra
 | `UWeb.dll` | `src/auto/uweb/` | `0x10740000` | `34.65%` |
 | `Window.dll` | `src/auto/window/` | `0x11000000` | `44.61%` |
 | `WinDrv.dll` | `src/auto/windrv/` | `0x11100000` | `56.53%` |
+
+</details>
+
+<details>
+<summary><b>Core engine &amp; renderer DLLs (<code>Core.dll</code>, <code>D3DDrv.dll</code>, <code>Engine.dll</code>)</b></summary>
+
+| Module | Directory | Base Address | Pure C/C++ % |
+| --- | --- | --- | ---: |
 | `Core.dll` | `core/src/auto/core/` | `0x10100000` | `33.76%` |
 | `D3DDrv.dll` | `d3ddrv/src/auto/d3ddrv/` | `0x10000000` | `16.00%` |
 | `Engine.dll` | `engine/src/auto/engine/` | `0x10300000` | `17.94%` |
 
-## Repository Layout
+</details>
+
+<details>
+<summary><b>Repository layout &amp; subprojects</b></summary>
 
 | Path | Description |
 | --- | --- |
@@ -79,6 +102,8 @@ Current verified pure non-stub C/C++ snapshot (`v17` additive import, incl. `tra
 | `core/` | Standalone `Core.dll` subproject (`1,704` full + `117` partial repacked units + starter stubs, `include/`, `config/core/`, `tools/`) |
 | `d3ddrv/` | Standalone `D3DDrv.dll` subproject (`86` full + `17` partial repacked units + starter stubs, `include/`, `config/d3ddrv/`, `tools/`) |
 | `engine/` | Standalone `Engine.dll` subproject (`4,534` full + `471` partial repacked units + starter stubs, `include/`, `config/engine/`, `tools/`) |
+
+</details>
 
 ## Building
 
