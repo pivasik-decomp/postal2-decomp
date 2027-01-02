@@ -94,3 +94,49 @@ int Obj::Func(void* a, Level* b, FString s) {
     }
 }
 } // namespace w67_104F2BF0
+
+// --- repacked from Worker 4 tcc Wave 105 (0x104F2820) ---
+namespace w105_104F2820 {
+typedef wchar_t TCHAR; typedef char ANSICHAR; typedef int INT;
+__declspec(dllimport) void __cdecl appUnwindf(const TCHAR* Fmt, ...);
+__declspec(dllimport) void __cdecl appFailAssert(const ANSICHAR* Expr, const ANSICHAR* File, INT Line);
+#define check(expr) { if(!(expr)) appFailAssert(#expr, "f", __LINE__); }
+#define GUARD try {
+#define UNGUARD } catch (TCHAR* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"x"); throw; }
+
+struct UClass { int x; };
+struct __declspec(dllimport) UObject {
+    static UObject* __cdecl StaticFindObject(UClass* Class, UObject* InOuter, const TCHAR* Name, INT ExactClass = 0);
+};
+extern UClass GCls;
+extern UObject* __cdecl CastObj(UObject* Src);
+
+struct S {
+    INT vtbl;
+    UObject* f04;
+    UObject* f08;
+    UObject* f0c;
+    UObject* f10;
+    UObject* f14;
+    UObject* f18;
+    UObject* f1c;
+    UObject* f20;
+    UObject* f24;
+    void __thiscall func_104F2820();
+};
+
+void __thiscall S::func_104F2820() {
+    GUARD
+#line 0x23
+    f04 = CastObj(UObject::StaticFindObject(&GCls, (UObject*)-1, L"a", 0)); check(f04);
+    f08 = CastObj(UObject::StaticFindObject(&GCls, (UObject*)-1, L"b", 0)); check(f08);
+    f0c = CastObj(UObject::StaticFindObject(&GCls, (UObject*)-1, L"c", 0)); check(f0c);
+    f10 = CastObj(UObject::StaticFindObject(&GCls, (UObject*)-1, L"d", 0)); check(f10);
+    f14 = CastObj(UObject::StaticFindObject(&GCls, (UObject*)-1, L"e", 0)); check(f14);
+    f18 = CastObj(UObject::StaticFindObject(&GCls, (UObject*)-1, L"f", 0)); check(f18);
+    f1c = CastObj(UObject::StaticFindObject(&GCls, (UObject*)-1, L"g", 0)); check(f1c);
+    f20 = CastObj(UObject::StaticFindObject(&GCls, (UObject*)-1, L"h", 0)); check(f20);
+    f24 = CastObj(UObject::StaticFindObject(&GCls, (UObject*)-1, L"i", 0)); check(f24);
+    UNGUARD
+}
+} // namespace w105_104F2820

@@ -82,3 +82,65 @@ void Obj::Handle(const Msg* m) {
     }
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 91 (0x105AA170) ---
+namespace w91_105AA170 {
+typedef unsigned char BYTE;
+enum EName { NAME_Dev = 0x349 };
+struct __declspec(dllimport) FOutputDevice {
+    void __cdecl Logf(EName Type, const wchar_t* Fmt, ...);
+};
+struct FFeedbackContext {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void EndSlowTask();
+};
+struct FStatus {
+    virtual void SetStatus(const wchar_t* Status, FOutputDevice* Log);
+};
+struct FClient {
+    char pad[0x28];
+    FStatus Status;
+};
+struct FArg {
+    int Code;
+    BYTE Flag;
+};
+__declspec(dllimport) extern FOutputDevice* GLog;
+__declspec(dllimport) extern FFeedbackContext* GWarn;
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+
+struct UnetDrv {
+    char pad[0x1a8];
+    FClient* Client;
+    char pad2[0x2848 - 0x1ac];
+    int Active;
+    void __thiscall sub_cleanup();
+    void __thiscall sub_fail(int Code);
+    __declspec(noinline) void __thiscall fn_105AA170(FArg* Arg, BYTE bFail);
+};
+void __thiscall UnetDrv::fn_105AA170(FArg* Arg, BYTE bFail) {
+    try {
+        GLog->Logf(NAME_Dev, L"a");
+        if (bFail || Arg->Code != 1) {
+            sub_fail(Arg->Code);
+            return;
+        }
+        GLog->Logf(NAME_Dev, L"b");
+        if (Client) {
+            if (!Arg->Flag)
+                Client->Status.SetStatus(L"d", GLog);
+            else
+                Client->Status.SetStatus(L"c", GLog);
+            Client->Status.SetStatus(L"e", GLog);
+        }
+        sub_cleanup();
+        GWarn->EndSlowTask();
+        Active = 0;
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"u");
+        throw;
+    }
+}
+} // namespace w91_105AA170

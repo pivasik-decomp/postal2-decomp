@@ -242,3 +242,65 @@ void AActor::exec1056B0D0(FFrame& Stack, void* const Result) {
     }
 }
 } // namespace w83_1056B0D0
+
+// --- repacked from Worker 4 tcc Wave 87 (0x1056AEE0) ---
+namespace w87_1056AEE0 {
+typedef wchar_t TCHAR;
+extern "C" __declspec(dllimport) void __cdecl appUnwindf(const TCHAR*, ...);
+struct FString {
+    __declspec(dllimport) FString();
+    __declspec(dllimport) FString(const FString&);
+    __declspec(dllimport) ~FString();
+    __declspec(dllimport) const TCHAR* operator*() const;
+    void* Data; int ArrayNum; int ArrayMax;
+};
+struct FOutputDevice {
+    __declspec(dllimport) void __cdecl Logf(int, const TCHAR*, ...);
+};
+extern "C" __declspec(dllimport) FOutputDevice* GLog;
+struct UObject { virtual void Dummy(); };
+struct FFrame {
+    char pad[8];
+    UObject* Object;
+    unsigned char* Code;
+    unsigned char* Locals;
+    __forceinline void Step(UObject* Context, void* Result);
+};
+typedef void (__thiscall UObject::*Native)(FFrame& Stack, void* Result);
+extern "C" __declspec(dllimport) Native GNatives[];
+__forceinline void FFrame::Step(UObject* Context, void* Result) {
+    int B = *Code++;
+    (Context->*GNatives[B])(*this, Result);
+}
+struct Target { void __thiscall Call(FString, int, int); };
+struct Holder { char pad[0x3c]; Target* T; };
+struct Level { char pad[0x40]; Holder* H; };
+struct Actor {
+    char pad[0x84];
+    Level* XLevel;
+    void __thiscall exec1056AEE0(FFrame& Stack, void* const Result);
+};
+void __thiscall Actor::exec1056AEE0(FFrame& Stack, void* const Result) {
+    try {
+        FString S;
+        Stack.Step(Stack.Object, &S);
+        int A = 0;
+        Stack.Step(Stack.Object, &A);
+        int B = 0;
+        Stack.Step(Stack.Object, &B);
+        Stack.Code++;
+        if (*Stack.Code == 0x42) {
+            Stack.Code++;
+            (Stack.Object->*GNatives[0x42])(Stack, 0);
+        }
+        GLog->Logf(0x349, L"%s %i %i", *S, A, B);
+        if (XLevel->H->T)
+            XLevel->H->T->Call(S, A, B);
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"exec1056AEE0");
+        throw;
+    }
+}
+} // namespace w87_1056AEE0

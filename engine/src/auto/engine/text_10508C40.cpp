@@ -50,3 +50,187 @@ void S::f(Target* t, int b) {
     }
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 93 (0x10509520) ---
+namespace w93_10509520 {
+typedef unsigned long DWORD;
+extern __declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+enum EName { NAME_None = 0 };
+struct FName {
+    int Index;
+    __declspec(dllimport) FName(EName E);
+    FName(const FName& O) : Index(O.Index) {}
+    __declspec(dllimport) const wchar_t* operator*() const;
+};
+struct FString {
+    char pad[12];
+    __declspec(dllimport) int operator==(const wchar_t* Other) const;
+};
+struct FArray {
+    void* Data;
+    int Num;
+    int Max;
+    __declspec(dllimport) int Add(int Count, int ElementSize);
+};
+struct UObject {
+    __declspec(dllimport) UObject* GetOuter() const;
+};
+extern "C" int D_107B80C8;
+struct UReachSpec {
+    char pad28[0x28];
+    int distance;
+    void* Start;
+    void* End;
+    int CollisionRadius;
+    int CollisionHeight;
+    int reachFlags;
+    void func_10537370();
+};
+struct ULevel : public UObject {
+    char pad2c[0x2c];
+    void** ActorsData;
+    int ActorsNum;
+};
+struct UInfo {
+    char pad2b4[0x2b4];
+    int Flags;
+    char pad2[8];
+    FString Tag;
+    FName Name;
+};
+struct UActor {
+    char pad84[0x84];
+    ULevel* XLevel;
+    char pad2[0x268 - 0x88];
+    FArray PathList;
+    char pad3[0x2b4 - 0x274];
+    int bFlags;
+    UInfo* Info;
+    void func_10508C40(int a, int b);
+    void func_10509520(int a, int b);
+};
+extern "C" UReachSpec* __cdecl func_10505030(void* Cls, UObject* Outer, FName Name, DWORD Flags);
+extern "C" UActor* __cdecl func_10505000(void* ActorPtr);
+void UActor::func_10509520(int a, int b) {
+    try {
+        ULevel* L0 = XLevel;
+        UReachSpec* Spec = func_10505030(&D_107B80C8, L0->GetOuter(), FName(NAME_None), 4);
+        for (int i = 0; i < XLevel->ActorsNum; i++) {
+            UActor* Other = func_10505000(XLevel->ActorsData[i]);
+            if (Other && Other != this &&
+                (Info->Tag == *Other->Info->Name) &&
+                ((bFlags & 0x1000) || (Other->bFlags & 0x1000))) {
+                Spec->func_10537370();
+                Spec->CollisionRadius = 0x78;
+                Spec->CollisionHeight = 0x78;
+                Spec->reachFlags = 0x20;
+                Spec->Start = this;
+                Spec->End = Other;
+                Spec->distance = 0x64;
+                int idx = PathList.Add(1, 4);
+                ((UReachSpec**)PathList.Data)[idx] = Spec;
+                ULevel* L1 = XLevel;
+                func_10505030(&D_107B80C8, L1->GetOuter(), FName(NAME_None), 4);
+                break;
+            }
+        }
+        func_10508C40(a, b);
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"u");
+        throw;
+    }
+}
+}
+
+// --- repacked from Worker 4 tcc Wave 93 (0x105092D0) ---
+namespace w93_105092D0 {
+typedef unsigned long DWORD;
+extern __declspec(dllimport) void __cdecl appUnwindf(const wchar_t* Fmt, ...);
+enum EName { NAME_None = 0 };
+struct FName {
+    int Index;
+    __declspec(dllimport) FName(EName E);
+    FName(const FName& O) : Index(O.Index) {}
+    __declspec(dllimport) const wchar_t* operator*() const;
+};
+struct FString {
+    char pad[12];
+    __declspec(dllimport) int operator==(const wchar_t* Other) const;
+};
+struct FArray {
+    void* Data;
+    int Num;
+    int Max;
+    __declspec(dllimport) int Add(int Count, int ElementSize);
+};
+struct UObject {
+    __declspec(dllimport) UObject* GetOuter() const;
+};
+extern "C" int D_107B80C8;
+struct UReachSpec {
+    char pad28[0x28];
+    int distance;
+    void* Start;
+    void* End;
+    int CollisionRadius;
+    int CollisionHeight;
+    int reachFlags;
+    void func_10537370();
+};
+struct ULevel : public UObject {
+    char pad2c[0x2c];
+    void** ActorsData;
+    int ActorsNum;
+};
+struct UActor2 {
+    char pad48[0x48];
+    FName Name;
+    char pad4c[0x84 - 0x4c];
+    ULevel* XLevel;
+    char pad2[0x268 - 0x88];
+    FArray PathList;
+    char pad3[0x2b4 - 0x274];
+    unsigned int pad_bits : 12;
+    unsigned int bFlag : 1;
+    unsigned int pad_bits2 : 19;
+    FString Tag;
+    void func_10508C40(int a, int b);
+    void func_105092D0(int a, int b);
+};
+extern "C" UReachSpec* __cdecl func_10505030(void* Cls, UObject* Outer, FName Name, DWORD Flags);
+extern "C" UActor2* __cdecl func_10504FD0(void* ActorPtr);
+void UActor2::func_105092D0(int a, int b) {
+    try {
+        ULevel* L0 = XLevel;
+        UReachSpec* Spec = func_10505030(&D_107B80C8, L0->GetOuter(), FName(NAME_None), 4);
+        bFlag = (bFlag || !b);
+        for (int i = 0; i < XLevel->ActorsNum; i++) {
+            UActor2* Other = func_10504FD0(XLevel->ActorsData[i]);
+            if (Other && Other != this &&
+                (Tag == *Other->Name) &&
+                (bFlag || Other->bFlag)) {
+                Spec->func_10537370();
+                Spec->CollisionRadius = 0x78;
+                Spec->CollisionHeight = 0x78;
+                Spec->reachFlags = 0x20;
+                Spec->Start = this;
+                Spec->End = Other;
+                Spec->distance = 0x64;
+                int idx = PathList.Add(1, 4);
+                ((UReachSpec**)PathList.Data)[idx] = Spec;
+                ULevel* L1 = XLevel;
+                func_10505030(&D_107B80C8, L1->GetOuter(), FName(NAME_None), 4);
+                break;
+            }
+        }
+        func_10508C40(a, b);
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"u");
+        throw;
+    }
+}
+}

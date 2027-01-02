@@ -106,3 +106,68 @@ void S::f(int x) {
     } catch (wchar_t* Err) { throw Err; } catch (...) { appUnwindf(L"%s", L"tag"); throw; }
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 91 (0x104B4420) ---
+namespace w91_104B4420 {
+struct __declspec(dllimport) UObject {
+    virtual ~UObject();
+    virtual void v1();
+    virtual void v2();
+    virtual void Destroy();
+    void RemoveFromRoot();
+};
+struct __declspec(dllimport) FMemStack { void Exit(); };
+struct __declspec(dllimport) FMemCache { void Exit(int); };
+struct Helper1 { void __thiscall Free(int); };
+struct Helper2 { void __thiscall Free(int); };
+struct SubObj {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void Destroy(int);
+};
+extern FMemStack GMem;
+extern FMemCache GCache;
+extern Helper1* G1;
+extern Helper2* G2;
+void __cdecl sub1();
+void __cdecl sub2();
+__declspec(dllimport) void __cdecl appUnwindf(const wchar_t*, ...);
+
+struct UEng : public UObject {
+    int p01, p02, p03, p04, p05, p06, p07, p08, p09, p10, p11;
+    int p30;
+    int p34;
+    int p38;
+    SubObj* p3c;
+    __declspec(noinline) void __thiscall fn_104B4420();
+};
+
+void __thiscall UEng::fn_104B4420() {
+    try {
+        sub1();
+        RemoveFromRoot();
+        p34 = 0;
+        p30 = 0;
+        sub2();
+        GMem.Exit();
+        GCache.Exit(1);
+        if (G1) {
+            G1->Free(1);
+            G1 = 0;
+        }
+        if (G2) {
+            G2->Free(1);
+            G2 = 0;
+        }
+        if (p3c) {
+            p3c->Destroy(1);
+            p3c = 0;
+        }
+        UObject::Destroy();
+    } catch (const wchar_t* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"u");
+        throw;
+    }
+}
+} // namespace w91_104B4420

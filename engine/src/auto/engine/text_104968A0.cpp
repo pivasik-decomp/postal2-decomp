@@ -66,3 +66,65 @@ void S::f() {
     }
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 87 (0x10496A40) ---
+namespace w87_10496A40 {
+typedef wchar_t TCHAR;
+extern "C" __declspec(dllimport) void __cdecl appUnwindf(const TCHAR*, ...);
+extern "C" __declspec(dllimport) int GIsEditor;
+struct FName {
+    int Index;
+    __declspec(dllimport) const TCHAR* operator*() const;
+};
+extern FName NAME_Evt;
+struct FOutputDevice {
+    __declspec(dllimport) void __cdecl Logf(const TCHAR*, ...);
+};
+extern "C" __declspec(dllimport) FOutputDevice* GLog;
+struct UFunction;
+struct UObject {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4();
+    virtual void ProcessEvent(UFunction*, void*, void*);
+    __declspec(dllimport) const TCHAR* GetFullName(TCHAR*) const;
+    __declspec(dllimport) UFunction* FindFunction(FName, int);
+    __declspec(dllimport) virtual void PostEditChange();
+};
+struct Arr {
+    void** Data;
+    int Num;
+    void __thiscall Remove(int, int);
+};
+struct Obj : public UObject {
+    char pad[0x114 - sizeof(UObject)];
+    Arr List;
+    char pad2[0x1dc - 0x11c];
+    unsigned int Flags;
+    void __thiscall Finish();
+    virtual void PostEditChange();
+};
+void Obj::PostEditChange() {
+    try {
+        UObject::PostEditChange();
+        for (int i = 0; i < List.Num; i++) {
+            if (!List.Data[i]) {
+                List.Remove(i, 1);
+                i--;
+            }
+        }
+        if (GIsEditor)
+            Flags |= 8;
+        UFunction* Fn = FindFunction(NAME_Evt, 0);
+        if (Fn)
+            ProcessEvent(Fn, 0, 0);
+        else
+            GLog->Logf(L"Missing %s on %s", *NAME_Evt, GetFullName(0));
+        Finish();
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"Obj::PostEditChange");
+        throw;
+    }
+}
+} // namespace w87_10496A40

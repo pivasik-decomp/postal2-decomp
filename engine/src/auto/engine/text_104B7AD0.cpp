@@ -115,3 +115,43 @@ void Obj::CheckForErrors() {
     }
 }
 }
+
+// --- repacked from Worker 4 tcc Wave 88 (0x104B81D0) ---
+namespace w88_104B81D0 {
+typedef wchar_t TCHAR;
+extern "C" __declspec(dllimport) void __cdecl appUnwindf(const TCHAR*, ...);
+struct FString {
+    __declspec(dllimport) ~FString();
+    __declspec(dllimport) const TCHAR* operator*() const;
+    __declspec(dllimport) int Len() const;
+    __declspec(dllimport) static FString __cdecl Printf(const TCHAR*, ...);
+    void* Data; int ArrayNum; int ArrayMax;
+};
+struct FFeedbackContext {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10();
+    virtual void MapCheck_Add(int, void*, const TCHAR*);
+};
+extern "C" __declspec(dllimport) FFeedbackContext* GWarn;
+struct Actor {
+    char pad[0x2f0];
+    FString Str;
+    char pad2[0x36c - 0x2fc];
+    unsigned int Flags;
+    void __thiscall CheckForErrors();
+};
+void Actor::CheckForErrors() {
+    try {
+        if (!(Flags & 0x100))
+            GWarn->MapCheck_Add(1, this, *FString::Printf(L"A"));
+        if (!Str.Len())
+            GWarn->MapCheck_Add(1, this, *FString::Printf(L"B"));
+    } catch (TCHAR* Err) {
+        throw Err;
+    } catch (...) {
+        appUnwindf(L"%s", L"Actor::CheckForErrors");
+        throw;
+    }
+}
+} // namespace w88_104B81D0
